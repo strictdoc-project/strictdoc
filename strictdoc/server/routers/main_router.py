@@ -163,6 +163,7 @@ from strictdoc.html.html_generator import HTMLGenerator
 from strictdoc.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.html.relation_previews import (
     collect_relation_previews,
+    collect_source_relation_previews,
     document_url_for_relation_previews,
     render_relation_previews_js,
 )
@@ -5758,6 +5759,14 @@ def create_main_router(
             url_to_document
         )
         with lock_manager.acquire_global_read():
+            # The native path has backslashes on Windows, so match the
+            # POSIX one.
+            if document_relative_path.relative_path_posix.startswith(
+                "_source_files/"
+            ):
+                return get_source_relation_previews(
+                    document_relative_path.relative_path_posix
+                )
             document_tree = assert_cast(
                 export_action.traceability_index.document_tree,
                 DocumentTree,
@@ -5771,6 +5780,43 @@ def create_main_router(
             content = render_relation_previews_js(
                 collect_relation_previews(view_object)
             )
+        return Response(
+            content=content,
+            media_type="text/javascript",
+            headers={"Cache-Control": "no-cache"},
+        )
+
+    def get_source_relation_previews(url_to_source_file: str) -> Response:
+        """
+        Serve "_source_files/<path>-relation-previews.js", the first lines of
+        each range that relation_preview.js shows when hovering a File
+        relation link. The caller holds the global read lock.
+        """
+        if not project_config.is_activated_requirements_to_source_traceability():
+            return _error_response(HTTP_STATUS_NOT_FOUND)
+        source_file = HTMLGenerator.find_referenced_source_file(
+            traceability_index=export_action.traceability_index,
+            path_to_source_file=url_to_source_file,
+        )
+        if source_file is None:
+            return _error_response(HTTP_STATUS_NOT_FOUND)
+        # Imported on use like in HTMLGenerator, so that the server does not
+        # import Pygments at startup.
+        from strictdoc.features.source_file_view.generator import (  # noqa: PLC0415
+            SourceFileViewHTMLGenerator,
+        )
+
+        pygmented_source_file_lines, _, trace_info = (
+            SourceFileViewHTMLGenerator.read_pygmented_source(
+                source_file=source_file,
+                traceability_index=export_action.traceability_index,
+            )
+        )
+        content = render_relation_previews_js(
+            collect_source_relation_previews(
+                pygmented_source_file_lines, trace_info
+            )
+        )
         return Response(
             content=content,
             media_type="text/javascript",

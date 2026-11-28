@@ -20,7 +20,7 @@ from strictdoc.core.traceability_index import (
 from strictdoc.core.transforms.validation_error import (
     MultipleValidationError,
 )
-from strictdoc.export.html.form_objects.document_config_form_object import (
+from strictdoc.features.document.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
 )
 

@@ -12,7 +12,7 @@ from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.export.html.form_objects.grammar_form_object import (
+from strictdoc.features.document.form_objects.grammar_form_object import (
     GrammarFormObject,
 )
 

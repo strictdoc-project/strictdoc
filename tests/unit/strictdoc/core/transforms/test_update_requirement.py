@@ -16,7 +16,7 @@ from strictdoc.core.transforms.update_requirement import (
     CreateOrUpdateNodeCommand,
     UpdateNodeInfo,
 )
-from strictdoc.export.html.form_objects.requirement_form_object import (
+from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
     RequirementReferenceFormField,
 )

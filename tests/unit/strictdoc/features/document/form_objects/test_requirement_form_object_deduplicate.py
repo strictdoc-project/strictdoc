@@ -1,4 +1,4 @@
-from strictdoc.export.html.form_objects.requirement_form_object import (
+from strictdoc.features.document.form_objects.requirement_form_object import (
     deduplicate_comma_separated_value,
 )
 

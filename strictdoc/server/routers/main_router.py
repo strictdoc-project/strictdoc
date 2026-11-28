@@ -100,27 +100,6 @@ from strictdoc.core.transforms.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
-from strictdoc.export.html.form_objects.document_config_form_object import (
-    DocumentConfigFormObject,
-    DocumentMetadataFormField,
-)
-from strictdoc.export.html.form_objects.error_object import ErrorObject
-from strictdoc.export.html.form_objects.grammar_element_form_object import (
-    GrammarElementFormObject,
-)
-from strictdoc.export.html.form_objects.grammar_form_object import (
-    GrammarFormObject,
-)
-from strictdoc.export.html.form_objects.included_document_form_object import (
-    IncludedDocumentFormObject,
-)
-from strictdoc.export.html.form_objects.requirement_form_object import (
-    RequirementFormField,
-    RequirementFormFieldType,
-    RequirementFormObject,
-    RequirementReferenceFormField,
-    deduplicate_comma_separated_value,
-)
 from strictdoc.export.html.html_generator import HTMLGenerator
 from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
@@ -128,6 +107,27 @@ from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
+)
+from strictdoc.features.document.form_objects.document_config_form_object import (
+    DocumentConfigFormObject,
+    DocumentMetadataFormField,
+)
+from strictdoc.features.document.form_objects.error_object import ErrorObject
+from strictdoc.features.document.form_objects.grammar_element_form_object import (
+    GrammarElementFormObject,
+)
+from strictdoc.features.document.form_objects.grammar_form_object import (
+    GrammarFormObject,
+)
+from strictdoc.features.document.form_objects.included_document_form_object import (
+    IncludedDocumentFormObject,
+)
+from strictdoc.features.document.form_objects.requirement_form_object import (
+    RequirementFormField,
+    RequirementFormFieldType,
+    RequirementFormObject,
+    RequirementReferenceFormField,
+    deduplicate_comma_separated_value,
 )
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,

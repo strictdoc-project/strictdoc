@@ -45,7 +45,7 @@ from strictdoc.core.transforms.constants import NodeCreationOrder
 from strictdoc.core.transforms.validation_error import (
     SingleValidationError,
 )
-from strictdoc.export.html.form_objects.requirement_form_object import (
+from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormField,
     RequirementFormFieldType,
     RequirementFormObject,

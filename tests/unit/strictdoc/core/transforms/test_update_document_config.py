@@ -3,7 +3,7 @@ from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.core.transforms.update_document_config import (
     UpdateDocumentConfigTransform,
 )
-from strictdoc.export.html.form_objects.document_config_form_object import (
+from strictdoc.features.document.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
     DocumentMetadataFormField,
 )

@@ -14,7 +14,7 @@ from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.export.html.form_objects.grammar_element_form_object import (
+from strictdoc.features.document.form_objects.grammar_element_form_object import (
     GrammarElementFormObject,
 )
 from strictdoc.helpers.cast import assert_cast

@@ -120,9 +120,6 @@ from strictdoc.export.html.form_objects.requirement_form_object import (
     RequirementReferenceFormField,
     deduplicate_comma_separated_value,
 )
-from strictdoc.export.html.generators.view_objects.document_chunks import (
-    CHUNK_SIZE,
-)
 from strictdoc.export.html.generators.view_objects.server_error_view_object import (
     ServerErrorViewObject,
 )
@@ -130,6 +127,9 @@ from strictdoc.export.html.html_generator import HTMLGenerator
 from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.features.document.document_chunks import (
+    CHUNK_SIZE,
+)
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,
 )

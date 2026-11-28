@@ -48,11 +48,6 @@ from strictdoc.core.file_system.file_tree import File, FileOrFolderEntry, Folder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.export.html.document_type import DocumentType
-from strictdoc.export.html.generators.view_objects.document_chunks import (
-    CHUNK_SIZE,
-    DocumentChunk,
-    slice_chunks,
-)
 from strictdoc.export.html.generators.view_objects.helpers import (
     screen_should_display_file,
     screen_should_display_folder,
@@ -63,6 +58,11 @@ from strictdoc.export.html.renderers.html_fragment_writer import (
 )
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.features.document.document_chunks import (
+    CHUNK_SIZE,
+    DocumentChunk,
+    slice_chunks,
+)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.git_client import GitClient

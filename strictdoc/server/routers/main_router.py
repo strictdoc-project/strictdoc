@@ -124,6 +124,7 @@ from strictdoc.export.html.html_generator import HTMLGenerator
 from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
 )
@@ -168,7 +169,6 @@ from strictdoc.server.helpers.hierarchical_rw_lock_manager import (
     HierarchicalRWLockManager,
 )
 from strictdoc.server.helpers.http import request_is_for_non_modified_file
-from strictdoc.server.helpers.turbo import render_turbo_stream
 from strictdoc.server.server_error_view_object import (
     ServerErrorViewObject,
 )

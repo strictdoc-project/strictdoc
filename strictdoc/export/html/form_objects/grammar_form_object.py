@@ -17,6 +17,7 @@ from strictdoc.export.html.form_objects.rows.row_with_grammar_element_form_objec
     RowWithGrammarElementFormObject,
 )
 from strictdoc.export.html.html_templates import JinjaEnvironment
+from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import (
@@ -26,7 +27,6 @@ from strictdoc.helpers.form_data import (
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import is_uppercase_underscore_string
 from strictdoc.server.error_object import ErrorObject
-from strictdoc.server.helpers.turbo import render_turbo_stream
 
 
 @auto_described

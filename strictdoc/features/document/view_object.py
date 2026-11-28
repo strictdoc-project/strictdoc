@@ -58,6 +58,7 @@ from strictdoc.export.html.renderers.html_fragment_writer import (
 )
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
     DocumentChunk,
@@ -68,7 +69,6 @@ from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.helpers.string import interpolate_at_pattern_lazy
 from strictdoc.helpers.text_width import double_width_ranges
-from strictdoc.server.helpers.turbo import render_turbo_stream
 
 MOVE_NODE_TREE_PREVIEW_LENGTH = 80
 

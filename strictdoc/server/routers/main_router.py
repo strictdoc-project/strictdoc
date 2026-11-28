@@ -61,6 +61,7 @@ from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.document_tree import DocumentTree
+from strictdoc.core.document_type import DocumentType
 from strictdoc.core.feature import Feature, FeatureContext
 from strictdoc.core.image_formats import (
     SUPPORTED_IMAGE_FORMAT_NAMES,
@@ -99,7 +100,6 @@ from strictdoc.core.transforms.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
-from strictdoc.export.html.document_type import DocumentType
 from strictdoc.export.html.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
     DocumentMetadataFormField,

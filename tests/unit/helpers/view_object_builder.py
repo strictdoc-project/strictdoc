@@ -2,8 +2,8 @@ from datetime import datetime
 from typing import Optional
 
 from strictdoc.core.document_tree import DocumentTree
+from strictdoc.core.document_type import DocumentType
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.export.html.document_type import DocumentType
 from strictdoc.export.html.html_templates import HTMLTemplates
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer

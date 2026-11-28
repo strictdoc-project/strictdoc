@@ -1,7 +1,7 @@
 from typing import List, Optional, Tuple
 
+from strictdoc.core.document_type import DocumentType
 from strictdoc.core.format import ExportContext, Format
-from strictdoc.export.html.document_type import DocumentType
 
 
 class HTMLFormat(Format):

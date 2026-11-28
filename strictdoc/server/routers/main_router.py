@@ -120,9 +120,6 @@ from strictdoc.export.html.form_objects.requirement_form_object import (
     RequirementReferenceFormField,
     deduplicate_comma_separated_value,
 )
-from strictdoc.export.html.generators.view_objects.server_error_view_object import (
-    ServerErrorViewObject,
-)
 from strictdoc.export.html.html_generator import HTMLGenerator
 from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
@@ -172,6 +169,9 @@ from strictdoc.server.helpers.hierarchical_rw_lock_manager import (
 )
 from strictdoc.server.helpers.http import request_is_for_non_modified_file
 from strictdoc.server.helpers.turbo import render_turbo_stream
+from strictdoc.server.server_error_view_object import (
+    ServerErrorViewObject,
+)
 
 HTTP_STATUS_BAD_REQUEST = 400
 HTTP_STATUS_NOT_FOUND = 404

@@ -48,11 +48,11 @@ from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.file_tree import File, FileOrFolderEntry, Folder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.generators.view_objects.helpers import (
+from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
+from strictdoc.export.html.project_tree_visibility import (
     screen_should_display_file,
     screen_should_display_folder,
 )
-from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.html_fragment_writer import (
     HTMLFragmentWriter,
 )

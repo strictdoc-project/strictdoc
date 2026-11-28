@@ -17,11 +17,11 @@ from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.file_system.file_tree import File, Folder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.generators.view_objects.helpers import (
+from strictdoc.export.html.html_templates import JinjaEnvironment
+from strictdoc.export.html.project_tree_visibility import (
     screen_should_display_file,
     screen_should_display_folder,
 )
-from strictdoc.export.html.html_templates import JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.helpers.cast import assert_cast
 

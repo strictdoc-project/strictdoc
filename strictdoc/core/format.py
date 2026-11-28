@@ -16,10 +16,10 @@ if TYPE_CHECKING:
     from strictdoc.backend.sdoc.models.document import SDocDocument
     from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
     from strictdoc.commands.convert_config import ConvertCommandConfig
+    from strictdoc.core.document_type import DocumentType
     from strictdoc.core.file_system.file_tree import File
     from strictdoc.core.project_config import ProjectConfig
     from strictdoc.core.traceability_index import TraceabilityIndex
-    from strictdoc.export.html.document_type import DocumentType
     from strictdoc.export.html.html_templates import HTMLTemplates
     from strictdoc.helpers.parallelizer import Parallelizer
 

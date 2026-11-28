@@ -1,6 +1,6 @@
 import pytest
 
-from strictdoc.export.html.generators.view_objects.document_chunks import (
+from strictdoc.features.document.document_chunks import (
     slice_chunks,
 )
 

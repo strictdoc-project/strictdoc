@@ -44,6 +44,7 @@ HTML_STATIC_DIRS = [
     os.path.join("strictdoc", "features", "project_configuration", "assets"),
     os.path.join("strictdoc", "features", "source_coverage", "assets"),
     os.path.join("strictdoc", "features", "source_file_view", "assets"),
+    os.path.join("strictdoc", "features", "table", "assets"),
     os.path.join("strictdoc", "features", "traceability_matrix", "assets"),
     os.path.join("strictdoc", "features", "tree_map", "assets"),
 ]

@@ -79,22 +79,6 @@ from strictdoc.core.transforms.delete_requirement import (
 from strictdoc.core.transforms.move_node_across_documents import (
     MoveNodeAcrossDocumentsCommand,
 )
-from strictdoc.core.transforms.update_document_config import (
-    UpdateDocumentConfigTransform,
-)
-from strictdoc.core.transforms.update_grammar import UpdateGrammarCommand
-from strictdoc.core.transforms.update_grammar_element import (
-    UpdateGrammarElementCommand,
-)
-from strictdoc.core.transforms.update_included_document import (
-    UpdateIncludedDocumentTransform,
-)
-from strictdoc.core.transforms.update_requirement import (
-    CreateNodeInfo,
-    CreateOrUpdateNodeCommand,
-    CreateOrUpdateNodeResult,
-    UpdateNodeInfo,
-)
 from strictdoc.core.transforms.validation_error import (
     MultipleValidationError,
     MultipleValidationErrorAsList,
@@ -128,6 +112,24 @@ from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
     RequirementReferenceFormField,
     deduplicate_comma_separated_value,
+)
+from strictdoc.features.document.transforms.update_document_config import (
+    UpdateDocumentConfigTransform,
+)
+from strictdoc.features.document.transforms.update_grammar import (
+    UpdateGrammarCommand,
+)
+from strictdoc.features.document.transforms.update_grammar_element import (
+    UpdateGrammarElementCommand,
+)
+from strictdoc.features.document.transforms.update_included_document import (
+    UpdateIncludedDocumentTransform,
+)
+from strictdoc.features.document.transforms.update_requirement import (
+    CreateNodeInfo,
+    CreateOrUpdateNodeCommand,
+    CreateOrUpdateNodeResult,
+    UpdateNodeInfo,
 )
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,

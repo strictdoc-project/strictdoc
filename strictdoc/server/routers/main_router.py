@@ -68,12 +68,12 @@ from strictdoc.core.image_formats import (
     SUPPORTED_IMAGE_FORMATS,
     is_supported_image_format,
 )
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.query_engine.query_object import Query, QueryObject
 from strictdoc.core.query_engine.query_reader import QueryReader
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
     MultipleValidationErrorAsList,
     SingleValidationError,

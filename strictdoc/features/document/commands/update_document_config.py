@@ -17,7 +17,7 @@ from strictdoc.backend.sdoc.models.inline_link import InlineLink
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
 )
 from strictdoc.features.document.form_objects.document_config_form_object import (

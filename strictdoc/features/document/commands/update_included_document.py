@@ -5,7 +5,7 @@ from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
 )
 from strictdoc.features.document.form_objects.included_document_form_object import (

@@ -13,7 +13,7 @@ from strictdoc.features.document.form_objects.included_document_form_object impo
 )
 
 
-class UpdateIncludedDocumentTransform:
+class UpdateIncludedDocumentCommand:
     def __init__(
         self,
         form_object: IncludedDocumentFormObject,

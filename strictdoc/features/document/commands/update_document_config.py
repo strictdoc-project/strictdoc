@@ -27,7 +27,7 @@ from strictdoc.features.document.form_objects.document_config_form_object import
 DOCUMENT_CUSTOM_METADATA_KEY_RE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_-]*")
 
 
-class UpdateDocumentConfigTransform:
+class UpdateDocumentConfigCommand:
     def __init__(
         self,
         form_object: DocumentConfigFormObject,

@@ -89,6 +89,24 @@ from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.export.html.turbo import render_turbo_stream
+from strictdoc.features.document.commands.update_document_config import (
+    UpdateDocumentConfigCommand,
+)
+from strictdoc.features.document.commands.update_grammar import (
+    UpdateGrammarCommand,
+)
+from strictdoc.features.document.commands.update_grammar_element import (
+    UpdateGrammarElementCommand,
+)
+from strictdoc.features.document.commands.update_included_document import (
+    UpdateIncludedDocumentCommand,
+)
+from strictdoc.features.document.commands.update_requirement import (
+    CreateNodeInfo,
+    CreateOrUpdateNodeCommand,
+    CreateOrUpdateNodeResult,
+    UpdateNodeInfo,
+)
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
 )
@@ -112,24 +130,6 @@ from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
     RequirementReferenceFormField,
     deduplicate_comma_separated_value,
-)
-from strictdoc.features.document.transforms.update_document_config import (
-    UpdateDocumentConfigTransform,
-)
-from strictdoc.features.document.transforms.update_grammar import (
-    UpdateGrammarCommand,
-)
-from strictdoc.features.document.transforms.update_grammar_element import (
-    UpdateGrammarElementCommand,
-)
-from strictdoc.features.document.transforms.update_included_document import (
-    UpdateIncludedDocumentTransform,
-)
-from strictdoc.features.document.transforms.update_requirement import (
-    CreateNodeInfo,
-    CreateOrUpdateNodeCommand,
-    CreateOrUpdateNodeResult,
-    UpdateNodeInfo,
 )
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,
@@ -1838,7 +1838,7 @@ def create_main_router(
             form_object.document_requirement_prefix = sanitized_value
 
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -2082,7 +2082,7 @@ def create_main_router(
                     headers={"Content-Type": "text/vnd.turbo-stream.html"},
                 )
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -3934,7 +3934,7 @@ def create_main_router(
             )
         )
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -4025,7 +4025,7 @@ def create_main_router(
             )
         )
         try:
-            update_command = UpdateIncludedDocumentTransform(
+            update_command = UpdateIncludedDocumentCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,

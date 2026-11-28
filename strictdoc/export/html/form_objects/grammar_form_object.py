@@ -13,6 +13,7 @@ from strictdoc.backend.sdoc.models.document_grammar import (
 )
 from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.core.project_config import ProjectConfig
+from strictdoc.export.html.form_objects.error_object import ErrorObject
 from strictdoc.export.html.form_objects.rows.row_with_grammar_element_form_object import (
     RowWithGrammarElementFormObject,
 )
@@ -26,7 +27,6 @@ from strictdoc.helpers.form_data import (
 )
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import is_uppercase_underscore_string
-from strictdoc.server.error_object import ErrorObject
 
 
 @auto_described

@@ -7,12 +7,12 @@ from typing import Dict, List, Optional
 from starlette.datastructures import FormData
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
+from strictdoc.export.html.form_objects.error_object import ErrorObject
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import sanitize_html_form_field
-from strictdoc.server.error_object import ErrorObject
 
 
 @auto_described

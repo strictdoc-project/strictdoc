@@ -104,6 +104,7 @@ from strictdoc.export.html.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
     DocumentMetadataFormField,
 )
+from strictdoc.export.html.form_objects.error_object import ErrorObject
 from strictdoc.export.html.form_objects.grammar_element_form_object import (
     GrammarElementFormObject,
 )
@@ -163,7 +164,6 @@ from strictdoc.server.document_watcher import (
     DocumentWatcher,
     get_watched_document_extensions,
 )
-from strictdoc.server.error_object import ErrorObject
 from strictdoc.server.helpers.autocomplete import find_autocomplete_matches
 from strictdoc.server.helpers.hierarchical_rw_lock_manager import (
     HierarchicalRWLockManager,

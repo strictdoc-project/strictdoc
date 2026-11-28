@@ -44,12 +44,12 @@ from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
 from strictdoc.core.tree_cycle_detector import SingleShotTreeCycleDetector
+from strictdoc.export.html.form_objects.error_object import ErrorObject
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import sanitize_html_form_field
-from strictdoc.server.error_object import ErrorObject
 
 
 class RequirementFormFieldType(str, Enum):

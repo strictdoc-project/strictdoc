@@ -1,9 +1,9 @@
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.update_document_config import (
-    UpdateDocumentConfigTransform,
+from strictdoc.features.document.commands.update_document_config import (
+    UpdateDocumentConfigCommand,
 )
-from strictdoc.export.html.form_objects.document_config_form_object import (
+from strictdoc.features.document.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
     DocumentMetadataFormField,
 )
@@ -39,7 +39,7 @@ def _perform_metadata_update(document, traceability_index, metadata_value):
             ),
         ],
     )
-    UpdateDocumentConfigTransform(
+    UpdateDocumentConfigCommand(
         form_object=form_object,
         document=document,
         traceability_index=traceability_index,

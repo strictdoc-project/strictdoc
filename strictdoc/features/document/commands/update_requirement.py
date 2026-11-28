@@ -37,15 +37,15 @@ from strictdoc.backend.sdoc.models.reference import (
 from strictdoc.core.constants import (
     GraphLinkType,
 )
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     SingleValidationError,
 )
-from strictdoc.export.html.form_objects.requirement_form_object import (
+from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormField,
     RequirementFormFieldType,
     RequirementFormObject,

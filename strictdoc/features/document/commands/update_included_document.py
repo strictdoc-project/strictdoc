@@ -5,15 +5,15 @@ from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
 )
-from strictdoc.export.html.form_objects.included_document_form_object import (
+from strictdoc.features.document.form_objects.included_document_form_object import (
     IncludedDocumentFormObject,
 )
 
 
-class UpdateIncludedDocumentTransform:
+class UpdateIncludedDocumentCommand:
     def __init__(
         self,
         form_object: IncludedDocumentFormObject,

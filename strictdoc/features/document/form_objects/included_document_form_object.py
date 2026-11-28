@@ -6,9 +6,9 @@ from markupsafe import Markup
 from starlette.datastructures import FormData
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.export.html.form_objects.error_object import ErrorObject
 from strictdoc.export.html.html_templates import JinjaEnvironment
 from strictdoc.export.html.turbo import render_turbo_stream
+from strictdoc.features.document.form_objects.error_object import ErrorObject
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data

@@ -10,7 +10,7 @@ from strictdoc.backend.sdoc.document_reference import DocumentReference
 from strictdoc.backend.sdoc.models.inline_link import InlineLink
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
 )
 from tests.unit.helpers.document_builder import DocumentBuilder

@@ -17,17 +17,17 @@ from strictdoc.backend.sdoc.models.inline_link import InlineLink
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
 )
-from strictdoc.export.html.form_objects.document_config_form_object import (
+from strictdoc.features.document.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
 )
 
 DOCUMENT_CUSTOM_METADATA_KEY_RE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_-]*")
 
 
-class UpdateDocumentConfigTransform:
+class UpdateDocumentConfigCommand:
     def __init__(
         self,
         form_object: DocumentConfigFormObject,

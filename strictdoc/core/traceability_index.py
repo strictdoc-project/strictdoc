@@ -34,13 +34,13 @@ from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.file_traceability_index import FileTraceabilityIndex
 from strictdoc.core.graph.abstract_bucket import ALL_EDGES
 from strictdoc.core.graph_database import GraphDatabase
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.tree_cycle_detector import TreeCycleDetector
+from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
-from strictdoc.core.tree_cycle_detector import TreeCycleDetector
 from strictdoc.core.validation_index import ValidationIndex
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time

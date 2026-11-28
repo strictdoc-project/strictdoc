@@ -44,7 +44,7 @@ from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
 from strictdoc.core.tree_cycle_detector import SingleShotTreeCycleDetector
-from strictdoc.export.html.form_objects.error_object import ErrorObject
+from strictdoc.features.document.form_objects.error_object import ErrorObject
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data

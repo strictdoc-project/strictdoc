@@ -12,11 +12,11 @@ from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.update_requirement import (
+from strictdoc.features.document.commands.update_requirement import (
     CreateOrUpdateNodeCommand,
     UpdateNodeInfo,
 )
-from strictdoc.export.html.form_objects.requirement_form_object import (
+from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
     RequirementReferenceFormField,
 )

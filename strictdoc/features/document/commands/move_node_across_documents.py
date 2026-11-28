@@ -4,9 +4,9 @@ from strictdoc.backend.sdoc.document_reference import DocumentReference
 from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_iterator import SDocDocumentIterator
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     SingleValidationError,
 )
 from strictdoc.helpers.cast import assert_cast

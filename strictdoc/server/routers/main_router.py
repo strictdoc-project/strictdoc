@@ -68,66 +68,68 @@ from strictdoc.core.image_formats import (
     SUPPORTED_IMAGE_FORMATS,
     is_supported_image_format,
 )
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.query_engine.query_object import Query, QueryObject
 from strictdoc.core.query_engine.query_reader import QueryReader
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.delete_requirement import (
-    DeleteRequirementCommand,
-)
-from strictdoc.core.transforms.move_node_across_documents import (
-    MoveNodeAcrossDocumentsCommand,
-)
-from strictdoc.core.transforms.update_document_config import (
-    UpdateDocumentConfigTransform,
-)
-from strictdoc.core.transforms.update_grammar import UpdateGrammarCommand
-from strictdoc.core.transforms.update_grammar_element import (
-    UpdateGrammarElementCommand,
-)
-from strictdoc.core.transforms.update_included_document import (
-    UpdateIncludedDocumentTransform,
-)
-from strictdoc.core.transforms.update_requirement import (
-    CreateNodeInfo,
-    CreateOrUpdateNodeCommand,
-    CreateOrUpdateNodeResult,
-    UpdateNodeInfo,
-)
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.validation_error import (
     MultipleValidationError,
     MultipleValidationErrorAsList,
     SingleValidationError,
-)
-from strictdoc.export.html.form_objects.document_config_form_object import (
-    DocumentConfigFormObject,
-    DocumentMetadataFormField,
-)
-from strictdoc.export.html.form_objects.error_object import ErrorObject
-from strictdoc.export.html.form_objects.grammar_element_form_object import (
-    GrammarElementFormObject,
-)
-from strictdoc.export.html.form_objects.grammar_form_object import (
-    GrammarFormObject,
-)
-from strictdoc.export.html.form_objects.included_document_form_object import (
-    IncludedDocumentFormObject,
-)
-from strictdoc.export.html.form_objects.requirement_form_object import (
-    RequirementFormField,
-    RequirementFormFieldType,
-    RequirementFormObject,
-    RequirementReferenceFormField,
-    deduplicate_comma_separated_value,
 )
 from strictdoc.export.html.html_generator import HTMLGenerator
 from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.export.html.turbo import render_turbo_stream
+from strictdoc.features.document.commands.delete_requirement import (
+    DeleteRequirementCommand,
+)
+from strictdoc.features.document.commands.move_node_across_documents import (
+    MoveNodeAcrossDocumentsCommand,
+)
+from strictdoc.features.document.commands.update_document_config import (
+    UpdateDocumentConfigCommand,
+)
+from strictdoc.features.document.commands.update_grammar import (
+    UpdateGrammarCommand,
+)
+from strictdoc.features.document.commands.update_grammar_element import (
+    UpdateGrammarElementCommand,
+)
+from strictdoc.features.document.commands.update_included_document import (
+    UpdateIncludedDocumentCommand,
+)
+from strictdoc.features.document.commands.update_requirement import (
+    CreateNodeInfo,
+    CreateOrUpdateNodeCommand,
+    CreateOrUpdateNodeResult,
+    UpdateNodeInfo,
+)
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
+)
+from strictdoc.features.document.form_objects.document_config_form_object import (
+    DocumentConfigFormObject,
+    DocumentMetadataFormField,
+)
+from strictdoc.features.document.form_objects.error_object import ErrorObject
+from strictdoc.features.document.form_objects.grammar_element_form_object import (
+    GrammarElementFormObject,
+)
+from strictdoc.features.document.form_objects.grammar_form_object import (
+    GrammarFormObject,
+)
+from strictdoc.features.document.form_objects.included_document_form_object import (
+    IncludedDocumentFormObject,
+)
+from strictdoc.features.document.form_objects.requirement_form_object import (
+    RequirementFormField,
+    RequirementFormFieldType,
+    RequirementFormObject,
+    RequirementReferenceFormField,
+    deduplicate_comma_separated_value,
 )
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,
@@ -1836,7 +1838,7 @@ def create_main_router(
             form_object.document_requirement_prefix = sanitized_value
 
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -2080,7 +2082,7 @@ def create_main_router(
                     headers={"Content-Type": "text/vnd.turbo-stream.html"},
                 )
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -3932,7 +3934,7 @@ def create_main_router(
             )
         )
         try:
-            update_command = UpdateDocumentConfigTransform(
+            update_command = UpdateDocumentConfigCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,
@@ -4023,7 +4025,7 @@ def create_main_router(
             )
         )
         try:
-            update_command = UpdateIncludedDocumentTransform(
+            update_command = UpdateIncludedDocumentCommand(
                 form_object=form_object,
                 document=document,
                 traceability_index=export_action.traceability_index,

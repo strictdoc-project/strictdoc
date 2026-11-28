@@ -4,13 +4,13 @@ from strictdoc.backend.sdoc.document_reference import DocumentReference
 from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.backend.sdoc.models.node import SDocNodeField
 from strictdoc.core.document_tree import DocumentTree
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.move_node_across_documents import (
+from strictdoc.core.validation_error import SingleValidationError
+from strictdoc.features.document.commands.move_node_across_documents import (
     MoveNodeAcrossDocumentsCommand,
 )
-from strictdoc.core.transforms.validation_error import SingleValidationError
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

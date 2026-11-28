@@ -7,10 +7,10 @@ from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.move_node_across_documents import (
+from strictdoc.core.transforms.validation_error import SingleValidationError
+from strictdoc.features.document.commands.move_node_across_documents import (
     MoveNodeAcrossDocumentsCommand,
 )
-from strictdoc.core.transforms.validation_error import SingleValidationError
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

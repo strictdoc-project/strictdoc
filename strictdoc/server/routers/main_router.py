@@ -73,12 +73,6 @@ from strictdoc.core.query_engine.query_object import Query, QueryObject
 from strictdoc.core.query_engine.query_reader import QueryReader
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.delete_requirement import (
-    DeleteRequirementCommand,
-)
-from strictdoc.core.transforms.move_node_across_documents import (
-    MoveNodeAcrossDocumentsCommand,
-)
 from strictdoc.core.transforms.validation_error import (
     MultipleValidationError,
     MultipleValidationErrorAsList,
@@ -89,6 +83,12 @@ from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.export.html.turbo import render_turbo_stream
+from strictdoc.features.document.commands.delete_requirement import (
+    DeleteRequirementCommand,
+)
+from strictdoc.features.document.commands.move_node_across_documents import (
+    MoveNodeAcrossDocumentsCommand,
+)
 from strictdoc.features.document.commands.update_document_config import (
     UpdateDocumentConfigCommand,
 )

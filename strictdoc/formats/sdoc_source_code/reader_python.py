@@ -266,7 +266,7 @@ class SourceFileTraceabilityReader_Python:
                 pass
 
         assert module_function is not None
-        assert module_function.name in ("module", "translation_unit")
+        assert module_function.name == "module"
 
         source_file_traceability_info_processor(
             traceability_info, parse_context

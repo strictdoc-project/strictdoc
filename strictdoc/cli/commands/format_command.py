@@ -2,6 +2,7 @@ import argparse
 import sys
 
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.format_config import FormatCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -35,11 +36,7 @@ If `document_line_width` is not configured, the command does not wrap the text.
             type=str,
             help="Path to the project tree.",
         )
-        parser.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(parser)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

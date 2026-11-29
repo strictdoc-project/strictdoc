@@ -4,6 +4,7 @@ import sys
 from typing import Optional, Union
 
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
@@ -72,11 +73,7 @@ added to that document's root level.
                 "Defaults to REQUIREMENT when the grammar has one."
             ),
         )
-        parser.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(parser)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

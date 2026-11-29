@@ -7,6 +7,7 @@ from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands._shared import (
     _check_reqif_profile,
     _SilentArgumentParser,
+    add_config_argument,
 )
 from strictdoc.cli.commands.export_config import ExportCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
@@ -198,7 +199,10 @@ class ExportCLICommand(BaseCLICommand):
             "--reqif-profile",
             type=_check_reqif_profile,
             default=ReqIFProfile.P01_SDOC,
-            help="Export formats",
+            help=(
+                "ReqIF export profile "
+                "(only for the reqif-sdoc and reqifz-sdoc formats)."
+            ),
         )
         command_parser_export.add_argument(
             "--reqif-multiline-is-xhtml",
@@ -240,7 +244,6 @@ class ExportCLICommand(BaseCLICommand):
         )
         command_parser_export.add_argument(
             "--generate-diff-dirs",
-            "--generate-diff-dirs",
             metavar=("OLD_PATH", "NEW_PATH"),
             nargs=2,
             help=(
@@ -271,11 +274,7 @@ class ExportCLICommand(BaseCLICommand):
                 "HTTP downloads."
             ),
         )
-        command_parser_export.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(command_parser_export)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

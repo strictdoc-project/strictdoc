@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Set
 
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_assets_config import (
     ManageAssetsCLICommandConfig,
 )
@@ -45,11 +46,7 @@ and optionally delete them to keep the repository clean.
             action="store_true",
             help="If provided, unused images will be permanently deleted.",
         )
-        command_parser.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(command_parser)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

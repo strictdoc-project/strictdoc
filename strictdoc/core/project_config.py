@@ -302,12 +302,12 @@ class ProjectConfig:
         # server_host and server_port
         #
         assert is_valid_host(server_host), (
-            f"config: server_host: invalid host: {server_host}'."
+            f"config: server_host: invalid host: {server_host}."
         )
         self.server_host: str = server_host
 
         assert isinstance(server_port, int) and 1024 < server_port < 65000, (
-            f"strictdoc.toml: 'port': invalid port: {server_port}'."
+            f"config: server_port: invalid port: {server_port}."
         )
         self.server_port: int = server_port
 

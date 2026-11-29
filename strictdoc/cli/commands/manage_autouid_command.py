@@ -3,6 +3,7 @@ import sys
 from typing import Dict, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCLICommandConfig,
 )
@@ -78,11 +79,7 @@ the document's PREFIX (if provided or "REQ-" by default).
                 "sections."
             ),
         )
-        parser.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(parser)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

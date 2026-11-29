@@ -834,39 +834,6 @@ class DocumentScreenViewObject:
     ) -> bool:
         return self.traceability_index.can_insert_next_to_node(node)
 
-    def get_table_first_editable_field_name(
-        self, element_type: str
-    ) -> Optional[str]:
-        grammar = self.document.grammar
-        if grammar is None:
-            return None
-        element = grammar.elements_by_type.get(element_type)
-        if element is None:
-            return None
-        preferred_fields = (
-            "TITLE",
-            "STATEMENT",
-            "RATIONALE",
-            "DESCRIPTION",
-            "CONTENT",
-            "COMMENT",
-        )
-        for field_name in preferred_fields:
-            if (
-                field_name in element.field_titles
-                and self.is_table_cell_editable(element_type, field_name)
-            ):
-                return field_name
-        for field_name in element.field_titles:
-            if field_name in ("UID", "MID", "LEVEL", "STATUS", "TAGS"):
-                continue
-            if self.is_table_cell_editable(element_type, field_name):
-                return field_name
-        for field_name in element.field_titles:
-            if self.is_table_cell_editable(element_type, field_name):
-                return field_name
-        return None
-
     def can_move_node(self, node: Union[SDocDocument, SDocNode]) -> bool:
         return self.traceability_index.can_move_node(node)
 
@@ -985,23 +952,6 @@ class DocumentScreenViewObject:
         return (
             self.get_table_cell_edit_mode(element_type, field_name)
             != TableCellEditMode.READONLY
-        )
-
-    def is_table_cell_multiple_choice(
-        self, element_type: str, field_name: str
-    ) -> bool:
-        grammar = self.document.grammar
-        if grammar is None:
-            return False
-        element = grammar.elements_by_type.get(element_type)
-        if element is None:
-            return False
-        field = element.fields_map.get(field_name)
-        if field is None:
-            return False
-        return isinstance(
-            field,
-            (GrammarElementFieldMultipleChoice, GrammarElementFieldTag),
         )
 
     def enumerate_table_columns(self) -> Generator[str, None, None]:

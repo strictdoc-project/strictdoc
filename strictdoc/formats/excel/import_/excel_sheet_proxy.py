@@ -73,16 +73,6 @@ class ExcelSheetProxy:
             return assert_cast(self.sheet.nrows, int)
         raise AssertionError
 
-    def get_cell_value(self, row: int, col: int) -> str:
-        """
-        Returns the value at row/col as string.
-        """
-        if self.lib == ExcelLibType.OPENPYXL:
-            return self.sheet.cell(row=row + 1, column=col + 1).value or ""
-        elif self.lib == ExcelLibType.XLRD:
-            return assert_cast(self.sheet.cell_value(row, col), str)
-        raise AssertionError
-
     def row_values(self, row: int) -> List[str]:
         """
         Returns a full row as list.

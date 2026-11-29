@@ -206,29 +206,6 @@ ELEMENTS:
         )
 
     @staticmethod
-    def unexpected_field_outside_grammar(
-        node: SDocNode,
-        requirement_field: SDocNodeField,
-        document_grammar: DocumentGrammar,
-        path_to_sdoc_file: str,
-    ) -> "StrictDocSemanticError":
-        grammar_fields = document_grammar.dump_fields(node.node_type)
-        return StrictDocSemanticError(
-            title=(
-                f"Unexpected field outside grammar: "
-                f"{requirement_field.field_name}"
-            ),
-            hint=(
-                f"Requirement fields: [{node.dump_fields_as_parsed()}], "
-                f"grammar fields: [{grammar_fields}]."
-            ),
-            example=None,
-            line=node.ng_line_start,
-            col=node.ng_col_start,
-            filename=path_to_sdoc_file,
-        )
-
-    @staticmethod
     def wrong_field_order(
         node: SDocNode,
         document_grammar: DocumentGrammar,

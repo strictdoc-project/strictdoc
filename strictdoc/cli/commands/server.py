@@ -1,13 +1,13 @@
 import argparse
 
 from strictdoc.cli.argument_int_range import IntRange
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.server_config import ServerCommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ServerCLICommand(BaseCommand):
+class ServerCLICommand(BaseCLICommand):
     HELP = "Run StrictDoc web server."
     DETAILED_HELP = HELP
 

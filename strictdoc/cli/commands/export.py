@@ -4,7 +4,7 @@ import sys
 from typing import List, Optional
 
 from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands._shared import (
     _check_reqif_profile,
     _SilentArgumentParser,
@@ -128,7 +128,7 @@ def _parse_fields(fields: str) -> List[str]:
     return fields_array
 
 
-class ExportCLICommand(BaseCommand):
+class ExportCLICommand(BaseCLICommand):
     HELP = "Print the version of StrictDoc."
     DETAILED_HELP = HELP
 

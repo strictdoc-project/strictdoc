@@ -3,7 +3,7 @@ import os
 import sys
 from typing import List, Optional
 
-from strictdoc.cli.base_command import BaseCommand
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import (
     _SilentArgumentParser,
     add_config_argument,
@@ -97,7 +97,7 @@ def _check_output_format(output_format: str) -> str:
     raise argparse.ArgumentTypeError(message)
 
 
-class ConvertCLICommand(BaseCommand):
+class ConvertCLICommand(BaseCLICommand):
     HELP = (
         "Convert a document from one format to another "
         "(e.g. Excel/ReqIF -> SDoc)."

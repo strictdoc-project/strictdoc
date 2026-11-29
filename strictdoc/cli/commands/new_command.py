@@ -6,12 +6,12 @@ import argparse
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class NewCLICommand(BaseCommand):
+class NewCLICommand(BaseCLICommand):
     HELP = "Create an initial StrictDoc project."
     DETAILED_HELP = HELP
 

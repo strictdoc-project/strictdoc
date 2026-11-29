@@ -9,7 +9,7 @@ from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_new_config import ManageNewCommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
@@ -22,7 +22,7 @@ from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ManageNewCLICommand(BaseCommand):
+class ManageNewCLICommand(BaseCLICommand):
     HELP = "Creates a new node with a unique MID/UID."
     DETAILED_HELP = """\
 This command creates a new node with a unique MID and UID in the specified

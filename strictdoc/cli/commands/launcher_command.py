@@ -3,7 +3,7 @@
 import argparse
 import importlib.util
 
-from strictdoc.cli.base_command import BaseCommand
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
@@ -14,7 +14,7 @@ def is_launcher_available() -> bool:
     )
 
 
-class LauncherCLICommand(BaseCommand):
+class LauncherCLICommand(BaseCLICommand):
     HELP = "Launch StrictDoc's desktop launcher (experimental)."
     DETAILED_HELP = HELP
 

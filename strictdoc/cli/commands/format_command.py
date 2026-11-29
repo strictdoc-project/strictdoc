@@ -3,7 +3,7 @@ import sys
 
 from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.format_config import FormatCommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -11,7 +11,7 @@ from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class FormatCLICommand(BaseCommand):
+class FormatCLICommand(BaseCLICommand):
     """
     @relation(SDOC-SRS-212, SDOC-SRS-213, scope=class)
     """

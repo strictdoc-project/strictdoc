@@ -14,7 +14,7 @@ from strictdoc.backend.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.backend.sdoc_source_code.source_writer import SourceWriter
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCommandConfig,
 )
@@ -52,7 +52,7 @@ def generate_code_hash(
     return bytes(get_sha256(hash_input), encoding="utf8")
 
 
-class ManageAutoUIDCLICommand(BaseCommand):
+class ManageAutoUIDCLICommand(BaseCLICommand):
     HELP = "Generates missing requirements UIDs automatically."
     DETAILED_HELP = """\
 This command generates missing requirement UID automatically.

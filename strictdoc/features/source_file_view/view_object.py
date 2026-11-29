@@ -3,7 +3,7 @@
 """
 
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple, Union, cast
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union, cast
 
 from markupsafe import Markup
 from pygments import highlight
@@ -416,7 +416,13 @@ class SourceFileViewObject:
         SourceFileViewObject._reset_render_state(state)
         return state
 
-    def render_screen(self, jinja_environment: JinjaEnvironment) -> Markup:
+    def render_screen(
+        self,
+        jinja_environment: JinjaEnvironment,
+        on_highlighted: Optional[
+            Callable[[List[SourceLineEntry]], None]
+        ] = None,
+    ) -> Markup:
         """
         Use cases: static export, in a worker process or in the main process,
         and server, in the server process.
@@ -430,6 +436,9 @@ class SourceFileViewObject:
             entries, pygments_styles = highlight_source_file_lines(
                 self.source_file, source_file_lines, self.trace_info
             )
+
+        if on_highlighted is not None:
+            on_highlighted(entries)
 
         self.source_lines = create_source_lines(entries)
         self.range_begin_lines = [

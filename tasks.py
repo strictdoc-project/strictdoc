@@ -864,6 +864,7 @@ def lint_format_js(context):
                 strictdoc/html/_static/editable_field.js
                 strictdoc/html/_static/modal.js
                 strictdoc/html/_static/movable_field.js
+                strictdoc/html/_static/relation_preview.js
                 strictdoc/html/_static/scroll_into_view.js
                 strictdoc/html/_static/static_html_search.js
                 strictdoc/html/_static/tabs.js

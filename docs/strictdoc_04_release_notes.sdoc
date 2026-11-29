@@ -50,6 +50,24 @@ releases:
 <<<
 
 [[SECTION]]
+MID: f4d253509e4c435bb61db9d2d119471a
+TITLE: Unreleased
+
+[TEXT]
+MID: 508f54adfc8945eba0e81519ae7af959
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) On the DOCUMENT and TRACE screens, hovering over or focusing a relation
+link shows a card with the target's UID, title and statement, or for a File
+link, the first lines of the linked range. The cards load on demand from
+small ``-relation-previews.js`` files and work in the static export, from
+``file://``, and on the server.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 47316fcefedf4760b658efaee7230ef5
 TITLE: 0.32.2 (2026-11-26)
 

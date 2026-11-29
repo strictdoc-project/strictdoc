@@ -10,7 +10,7 @@ from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.timing import SimpleNominalExit
 
 
-class AboutCommand(BaseCommand):
+class AboutCLICommand(BaseCommand):
     HELP = "About StrictDoc."
     DETAILED_HELP = HELP
 

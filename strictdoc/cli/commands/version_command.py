@@ -10,7 +10,7 @@ from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.timing import SimpleNominalExit
 
 
-class VersionCommand(BaseCommand):
+class VersionCLICommand(BaseCommand):
     HELP = "Print the version of StrictDoc."
     DETAILED_HELP = HELP
 

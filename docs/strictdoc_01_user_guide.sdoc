@@ -5176,7 +5176,7 @@ the ReqIF format. There, the core classes from the Python data model, e.g.
 SDocNode, Section, Document, Grammar, etc. are created or read from and to the
 ReqIF format.
 
-The ``ManageAutoUIDCommand`` class features a good use of all APIs that one may
+The ``ManageAutoUIDCLICommand`` class features a good use of all APIs that one may
 need to read/update/write back a SDoc document tree:
 
 - The ``TraceabilityIndex`` is created from a project config. The traceability

@@ -22,7 +22,7 @@ from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ManageNewCommand(BaseCommand):
+class ManageNewCLICommand(BaseCommand):
     HELP = "Creates a new node with a unique MID/UID."
     DETAILED_HELP = """\
 This command creates a new node with a unique MID and UID in the specified
@@ -139,7 +139,7 @@ added to that document's root level.
         parent: Union[SDocDocument, SDocNode]
 
         if parent_uid_or_mid is not None:
-            parent = ManageNewCommand._find_parent(
+            parent = ManageNewCLICommand._find_parent(
                 traceability_index, parent_uid_or_mid
             )
             # When --document-path is also given, validate that the parent
@@ -161,7 +161,7 @@ added to that document's root level.
                     )
                     sys.exit(1)
         elif document_path_abs is not None:
-            parent = ManageNewCommand._find_document_by_path(
+            parent = ManageNewCLICommand._find_document_by_path(
                 traceability_index, document_path_abs, document_path
             )
         else:

@@ -17,7 +17,7 @@ from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ManageAssetsCommand(BaseCommand):
+class ManageAssetsCLICommand(BaseCommand):
     """
     Identify and remove orphaned assets, and asset folders.
 

@@ -52,7 +52,7 @@ def generate_code_hash(
     return bytes(get_sha256(hash_input), encoding="utf8")
 
 
-class ManageAutoUIDCommand(BaseCommand):
+class ManageAutoUIDCLICommand(BaseCommand):
     HELP = "Generates missing requirements UIDs automatically."
     DETAILED_HELP = """\
 This command generates missing requirement UID automatically.
@@ -173,7 +173,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         for (
             trace_info_
         ) in traceability_index.get_file_traceability_index().trace_infos:
-            ManageAutoUIDCommand._rewrite_source_file(
+            ManageAutoUIDCLICommand._rewrite_source_file(
                 trace_info_,
                 project_config,
                 traceability_index=traceability_index,

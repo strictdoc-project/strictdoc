@@ -17,7 +17,7 @@ def _preparse_config_path() -> Optional[str]:
     """
     Best-effort pre-parse of sys.argv to discover --config's value (if any)
     before the real argparse parse happens. Only --config is extracted here
-    -- unlike a full mirror of ConvertCommand's own arguments -- since that's
+    -- unlike a full mirror of ConvertCLICommand's own arguments -- since that's
     all _load_project_config_for_preparse() below needs, and it keeps this
     independent of which Format-contributed flags exist (see
     add_arguments()), avoiding any recursion between the two.
@@ -50,7 +50,7 @@ def _load_project_config_for_preparse() -> ProjectConfig:
             path_to_config=config_path
         )
     except Exception:
-        # A broken config surfaces properly later, when ConvertCommand.run()
+        # A broken config surfaces properly later, when ConvertCLICommand.run()
         # loads it for real.
         return ProjectConfig.default_config()
 
@@ -97,7 +97,7 @@ def _check_output_format(output_format: str) -> str:
     raise argparse.ArgumentTypeError(message)
 
 
-class ConvertCommand(BaseCommand):
+class ConvertCLICommand(BaseCommand):
     HELP = (
         "Convert a document from one format to another "
         "(e.g. Excel/ReqIF -> SDoc)."
@@ -136,7 +136,7 @@ class ConvertCommand(BaseCommand):
         # Each import-capable Format contributes its own CLI flags (e.g.
         # ExcelFormat's --excel-parser, ReqIFFormat's --reqif-profile). A
         # custom Format registered via the project config gets its flags
-        # added here too, without any change to ConvertCommand/
+        # added here too, without any change to ConvertCLICommand/
         # ConvertCommandConfig. Only attempted when "convert" is actually
         # being run -- this same `add_arguments` is invoked for every
         # command's subparser construction on every CLI invocation (e.g.

@@ -11,7 +11,7 @@ from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class NewCommand(BaseCommand):
+class NewCLICommand(BaseCommand):
     HELP = "Create an initial StrictDoc project."
     DETAILED_HELP = HELP
 

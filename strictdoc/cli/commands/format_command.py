@@ -11,7 +11,7 @@ from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class FormatCommand(BaseCommand):
+class FormatCLICommand(BaseCommand):
     """
     @relation(SDOC-SRS-212, SDOC-SRS-213, scope=class)
     """

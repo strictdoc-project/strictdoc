@@ -198,7 +198,7 @@ class Format(ABC):
         (e.g. ExcelFormat adds --excel-parser, ReqIFFormat adds
         --reqif-profile/--reqif-enable-mid/--reqif-import-markup). A custom
         Format registered via the project config can add its own flags here
-        without touching ConvertCommand/ConvertCommandConfig at all -- the
+        without touching ConvertCLICommand/ConvertCommandConfig at all -- the
         only thing shared across formats is input_path/output_path/
         --input-format/--output-format/--config. Default: no extra flags.
         """

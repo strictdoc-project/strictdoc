@@ -35,10 +35,10 @@ def _preparse_config_path() -> Optional[str]:
     before the real argparse parse happens.
 
     This is needed because --formats is validated by an argparse `type=`
-    callback, which runs during parsing -- before ExportCommand.run() loads
+    callback, which runs during parsing -- before ExportCLICommand.run() loads
     the project config -- while custom Format handles registered in that
     same config are only known once it is loaded. Mirroring
-    ExportCommand's own argument shape (rather than manually scanning
+    ExportCLICommand's own argument shape (rather than manually scanning
     sys.argv token by token) ensures option values aren't misread as
     positional input paths.
     """
@@ -52,7 +52,7 @@ def _preparse_config_path() -> Optional[str]:
         return None
 
     pre_parser = _SilentArgumentParser(add_help=False)
-    ExportCommand.add_arguments(pre_parser, validate_formats=False)
+    ExportCLICommand.add_arguments(pre_parser, validate_formats=False)
     try:
         pre_args, _ = pre_parser.parse_known_args(sys.argv[export_index + 1 :])
     except (SystemExit, argparse.ArgumentError):
@@ -86,7 +86,7 @@ def _get_allowed_format_handles() -> List[str]:
         )
     except Exception:
         # A broken config surfaces properly later, when
-        # ExportCommand.run() loads it for real.
+        # ExportCLICommand.run() loads it for real.
         return allowed_handles
 
     for format_ in project_config.formats:
@@ -128,7 +128,7 @@ def _parse_fields(fields: str) -> List[str]:
     return fields_array
 
 
-class ExportCommand(BaseCommand):
+class ExportCLICommand(BaseCommand):
     HELP = "Print the version of StrictDoc."
     DETAILED_HELP = HELP
 

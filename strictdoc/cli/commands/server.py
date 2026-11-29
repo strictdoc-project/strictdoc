@@ -7,7 +7,7 @@ from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ServerCommand(BaseCommand):
+class ServerCLICommand(BaseCommand):
     HELP = "Run StrictDoc web server."
     DETAILED_HELP = HELP
 

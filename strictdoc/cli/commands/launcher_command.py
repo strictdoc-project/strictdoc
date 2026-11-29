@@ -14,7 +14,7 @@ def is_launcher_available() -> bool:
     )
 
 
-class LauncherCommand(BaseCommand):
+class LauncherCLICommand(BaseCommand):
     HELP = "Launch StrictDoc's desktop launcher (experimental)."
     DETAILED_HELP = HELP
 

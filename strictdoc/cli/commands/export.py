@@ -129,7 +129,7 @@ def _parse_fields(fields: str) -> List[str]:
 
 
 class ExportCLICommand(BaseCLICommand):
-    HELP = "Print the version of StrictDoc."
+    HELP = "Export documents to HTML and other formats."
     DETAILED_HELP = HELP
 
     @classmethod

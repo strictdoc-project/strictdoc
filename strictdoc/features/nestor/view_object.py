@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from typing import Optional
 
 from strictdoc import __version__
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_view import DocumentView
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_view import DocumentView
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.html.html_templates import HTMLTemplates, JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer

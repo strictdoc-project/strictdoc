@@ -4,14 +4,14 @@ from typing import List, Optional, Union
 from markupsafe import Markup
 
 from strictdoc import __version__
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.file_system.file_tree import File, Folder
 from strictdoc.core.file_system.source_tree import SourceFile, SourceTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
+)
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.html.html_templates import JinjaEnvironment

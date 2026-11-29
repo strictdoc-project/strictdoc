@@ -1,8 +1,5 @@
 import pytest
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.node import SDocNodeField
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -11,6 +8,9 @@ from strictdoc.core.validation_error import SingleValidationError
 from strictdoc.features.document.commands.move_node_across_documents import (
     MoveNodeAcrossDocumentsCommand,
 )
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.node import SDocNodeField
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
@@ -248,7 +248,7 @@ def test_move_node_as_child_of_non_composite_node_is_rejected():
 
 # Regression test: SDocParsingProcessor.process_requirement() assigns every
 # node of a document the SAME DocumentReference instance (by reference, not
-# a copy), see strictdoc/backend/sdoc/processor.py. An earlier version of
+# a copy), see strictdoc/formats/sdoc/processor.py. An earlier version of
 # MoveNodeAcrossDocumentsCommand called
 # moved_node.ng_document_reference.set_document(destination) directly,
 # which mutated that shared instance in place and silently repointed every

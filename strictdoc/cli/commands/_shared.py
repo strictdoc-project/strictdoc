@@ -1,8 +1,8 @@
 import argparse
 from typing import NoReturn, Optional
 
-from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
-from strictdoc.backend.sdoc.constants import SDocMarkup
+from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
+from strictdoc.formats.sdoc.constants import SDocMarkup
 
 
 class _SilentArgumentParser(argparse.ArgumentParser):

@@ -8,8 +8,6 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple, Union
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
@@ -20,6 +18,8 @@ from strictdoc.features.tree_map.models import (
     TreeMapLegendItem,
     TreeMapNode,
 )
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 PROJECT_ROOT_IDENTIFIER = "project-root"

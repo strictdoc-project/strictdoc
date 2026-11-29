@@ -2,12 +2,6 @@
 @relation(SDOC-SRS-55, scope=file)
 """
 
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.grammar_element import (
-    GrammarElementRelationChild,
-    GrammarElementRelationParent,
-)
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -19,6 +13,12 @@ from strictdoc.features.document.commands.update_requirement import (
 from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
     RequirementReferenceFormField,
+)
+from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.grammar_element import (
+    GrammarElementRelationChild,
+    GrammarElementRelationParent,
 )
 from strictdoc.helpers.mid import MID
 from tests.unit.helpers.document_builder import DocumentBuilder

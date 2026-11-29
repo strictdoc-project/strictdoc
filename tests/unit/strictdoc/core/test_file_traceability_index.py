@@ -1,12 +1,12 @@
-from strictdoc.backend.sdoc_source_code.reader import (
-    SourceFileTraceabilityReader,
-)
-from strictdoc.backend.sdoc_source_code.reader_c import (
-    SourceFileTraceabilityReader_C,
-)
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.file_traceability_index import FileTraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.sdoc_source_code.reader import (
+    SourceFileTraceabilityReader,
+)
+from strictdoc.formats.sdoc_source_code.reader_c import (
+    SourceFileTraceabilityReader_C,
+)
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

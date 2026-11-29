@@ -4,19 +4,19 @@
 
 from typing import Any, List, Optional
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
 )
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.model import (
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.model import (
     SDocExtendedElementIF,
 )
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.helpers.cast import assert_cast
 
 

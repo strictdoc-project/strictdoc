@@ -1,19 +1,19 @@
 from dataclasses import dataclass
 from typing import Iterator, Optional, Tuple, Union
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_from_file import DocumentFromFile
-from strictdoc.backend.sdoc.models.model import (
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_from_file import DocumentFromFile
+from strictdoc.formats.sdoc.models.model import (
     SDocDocumentFromFileIF,
     SDocDocumentIF,
     SDocElementIF,
     SDocIteratedElementIF,
     SDocNodeIF,
 )
-from strictdoc.backend.sdoc.models.node import (
+from strictdoc.formats.sdoc.models.node import (
     SDocNode,
 )
-from strictdoc.backend.sdoc.node_filter import NodeFilter
+from strictdoc.formats.sdoc.node_filter import NodeFilter
 from strictdoc.helpers.cast import assert_cast
 
 

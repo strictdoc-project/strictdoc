@@ -8,11 +8,18 @@ from jinja2 import Template
 from markupsafe import Markup
 from starlette.datastructures import FormData
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
+from strictdoc.core.project_config import ProjectConfig
+from strictdoc.features.document.form_objects.error_object import ErrorObject
+from strictdoc.features.document.form_objects.form_object import (
+    RowWithCustomFieldFormObject,
+    RowWithRelationFormObject,
+    RowWithReservedFieldFormObject,
+)
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
 )
-from strictdoc.backend.sdoc.models.grammar_element import (
+from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementField,
     GrammarElementFieldString,
@@ -22,14 +29,7 @@ from strictdoc.backend.sdoc.models.grammar_element import (
     GrammarElementRelationParent,
     GrammarElementRelationType,
 )
-from strictdoc.backend.sdoc.models.model import RequirementFieldName
-from strictdoc.core.project_config import ProjectConfig
-from strictdoc.features.document.form_objects.error_object import ErrorObject
-from strictdoc.features.document.form_objects.form_object import (
-    RowWithCustomFieldFormObject,
-    RowWithRelationFormObject,
-    RowWithReservedFieldFormObject,
-)
+from strictdoc.formats.sdoc.models.model import RequirementFieldName
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data

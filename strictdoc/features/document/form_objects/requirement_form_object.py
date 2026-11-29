@@ -8,35 +8,6 @@ from typing import Dict, Iterator, List, Optional, Set, Tuple, Union
 
 from starlette.datastructures import FormData
 
-from strictdoc.backend.markdown.markdown_to_html_fragment_writer import (
-    MarkdownToHtmlFragmentWriter,
-)
-from strictdoc.backend.rst.rst_to_html_fragment_writer import (
-    RstToHtmlFragmentWriter,
-)
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
-    DocumentGrammar,
-)
-from strictdoc.backend.sdoc.models.grammar_element import (
-    GrammarElement,
-    GrammarElementField,
-    GrammarElementFieldMultipleChoice,
-    GrammarElementFieldSingleChoice,
-    RequirementFieldType,
-)
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    FileEntry,
-    FileEntryFormat,
-    FileReference,
-    ParentReqReference,
-    Reference,
-)
 from strictdoc.core.constants import GraphLinkType
 from strictdoc.core.graph.abstract_bucket import ALL_EDGES
 from strictdoc.core.project_config import ProjectConfig
@@ -45,6 +16,35 @@ from strictdoc.core.traceability_index import (
 )
 from strictdoc.core.tree_cycle_detector import SingleShotTreeCycleDetector
 from strictdoc.features.document.form_objects.error_object import ErrorObject
+from strictdoc.formats.markdown.markdown_to_html_fragment_writer import (
+    MarkdownToHtmlFragmentWriter,
+)
+from strictdoc.formats.rst.rst_to_html_fragment_writer import (
+    RstToHtmlFragmentWriter,
+)
+from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
+    DocumentGrammar,
+)
+from strictdoc.formats.sdoc.models.grammar_element import (
+    GrammarElement,
+    GrammarElementField,
+    GrammarElementFieldMultipleChoice,
+    GrammarElementFieldSingleChoice,
+    RequirementFieldType,
+)
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    FileEntry,
+    FileEntryFormat,
+    FileReference,
+    ParentReqReference,
+    Reference,
+)
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data
@@ -393,7 +393,7 @@ class RequirementFormObject(ErrorObject):
                 # collapsing it here changes no output and lets the reader
                 # parse the saved file.
                 if multiline and is_markdown_file:
-                    from strictdoc.backend.markdown.reader import (  # noqa: PLC0415
+                    from strictdoc.formats.markdown.reader import (  # noqa: PLC0415
                         SDMarkdownReader,
                     )
 

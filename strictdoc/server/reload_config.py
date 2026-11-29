@@ -101,7 +101,7 @@ class UvicornReloadConfig:
         "tests/**",  # Makes the process hang, server doesn't start.
 
         Example of a possible StrictDoc path that must be excluded:
-        output/cache/server/html/_source_files/strictdoc/backend/reqif/sdoc_reqif_fields.py.html
+        output/cache/server/html/_source_files/strictdoc/formats/reqif/sdoc_reqif_fields.py.html
 
         This function produces output like this:
         [

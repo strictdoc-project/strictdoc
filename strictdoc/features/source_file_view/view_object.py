@@ -21,19 +21,6 @@ from pygments.lexers.templates import HtmlDjangoLexer
 from pygments.util import ClassNotFound
 
 from strictdoc import __version__
-from strictdoc.backend.sdoc.models.document_view import NullViewElement
-from strictdoc.backend.sdoc_source_code.models.language_item_marker import (
-    ForwardLanguageItemMarker,
-    LanguageItemMarker,
-)
-from strictdoc.backend.sdoc_source_code.models.line_marker import LineMarker
-from strictdoc.backend.sdoc_source_code.models.range_marker import (
-    ForwardRangeMarker,
-    RangeMarker,
-)
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.features.source_file_view.view_data import (
@@ -44,6 +31,19 @@ from strictdoc.features.source_file_view.view_data import (
     SourceFileDataIndex,
     SourceFileDataLinkRenderer,
     SourceFileViewDataCollector,
+)
+from strictdoc.formats.sdoc.models.document_view import NullViewElement
+from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
+    ForwardLanguageItemMarker,
+    LanguageItemMarker,
+)
+from strictdoc.formats.sdoc_source_code.models.line_marker import LineMarker
+from strictdoc.formats.sdoc_source_code.models.range_marker import (
+    ForwardRangeMarker,
+    RangeMarker,
+)
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_system import file_open_read_utf8

@@ -34,29 +34,6 @@ from starlette.responses import (
 )
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-from strictdoc.backend.json.json_generator import JSONGenerator
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
-    DocumentGrammar,
-)
-from strictdoc.backend.sdoc.models.grammar_element import (
-    GrammarElement,
-    GrammarElementField,
-    RequirementFieldType,
-)
-from strictdoc.backend.sdoc.models.model import (
-    SDocExtendedElementIF,
-    SDocNodeIF,
-)
-from strictdoc.backend.sdoc.models.node import (
-    SDocNode,
-)
-from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.document_meta import DocumentMeta
@@ -141,6 +118,29 @@ from strictdoc.features.project_index.view_object import (
 )
 from strictdoc.features.search.view_object import (
     SearchScreenViewObject,
+)
+from strictdoc.formats.json.json_generator import JSONGenerator
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
+    DocumentGrammar,
+)
+from strictdoc.formats.sdoc.models.grammar_element import (
+    GrammarElement,
+    GrammarElementField,
+    RequirementFieldType,
+)
+from strictdoc.formats.sdoc.models.model import (
+    SDocExtendedElementIF,
+    SDocNodeIF,
+)
+from strictdoc.formats.sdoc.models.node import (
+    SDocNode,
+)
+from strictdoc.formats.sdoc.writer import SDWriter
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_modification_time import (
@@ -382,7 +382,7 @@ def create_main_router(
                 (".md", ".markdown")
             )
         ):
-            from strictdoc.backend.markdown.writer import (  # noqa: PLC0415
+            from strictdoc.formats.markdown.writer import (  # noqa: PLC0415
                 SDMarkdownWriter,
             )
 
@@ -4516,7 +4516,7 @@ def create_main_router(
         )
         from reqif.parser import ReqIFParser  # noqa: PLC0415
 
-        from strictdoc.backend.reqif.p01_sdoc.reqif_to_sdoc_converter import (  # noqa: PLC0415
+        from strictdoc.formats.reqif.p01_sdoc.reqif_to_sdoc_converter import (  # noqa: PLC0415
             P01_ReqIFToSDocConverter,
         )
 
@@ -4743,7 +4743,7 @@ def create_main_router(
     def get_reqif_export_tree() -> Response:
         from reqif.unparser import ReqIFUnparser  # noqa: PLC0415
 
-        from strictdoc.backend.reqif.p01_sdoc.sdoc_to_reqif_converter import (  # noqa: PLC0415
+        from strictdoc.formats.reqif.p01_sdoc.sdoc_to_reqif_converter import (  # noqa: PLC0415
             P01_SDocToReqIFObjectConverter,
         )
 

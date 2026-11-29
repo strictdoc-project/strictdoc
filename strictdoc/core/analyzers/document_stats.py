@@ -3,8 +3,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, List
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.helpers.string import create_safe_title_string
 
 

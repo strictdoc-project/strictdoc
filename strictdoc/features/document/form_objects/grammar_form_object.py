@@ -7,16 +7,16 @@ from typing import List, Optional, Set
 from markupsafe import Markup
 from starlette.datastructures import FormData
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
-    DocumentGrammar,
-)
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.features.document.form_objects.error_object import ErrorObject
 from strictdoc.features.document.form_objects.rows.row_with_grammar_element_form_object import (
     RowWithGrammarElementFormObject,
 )
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
+    DocumentGrammar,
+)
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import (

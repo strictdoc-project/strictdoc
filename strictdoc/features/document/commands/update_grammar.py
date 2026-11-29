@@ -4,17 +4,17 @@
 
 from typing import Dict, List
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import (
-    DocumentGrammar,
-)
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
 from strictdoc.features.document.form_objects.grammar_form_object import (
     GrammarFormObject,
 )
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import (
+    DocumentGrammar,
+)
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 
 
 class UpdateGrammarCommand:

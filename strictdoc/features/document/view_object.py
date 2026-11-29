@@ -23,24 +23,6 @@ from jinja2 import Template
 from markupsafe import Markup, escape
 
 from strictdoc import __version__
-from strictdoc.backend.sdoc.free_text_reader import SDFreeTextReader
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_view import ViewElement
-from strictdoc.backend.sdoc.models.grammar_element import (
-    GrammarElement,
-    GrammarElementFieldMultipleChoice,
-    GrammarElementFieldSingleChoice,
-    GrammarElementFieldTag,
-)
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.model import (
-    RequirementFieldName,
-    SDocDocumentIF,
-    SDocElementIF,
-    SDocNodeIF,
-)
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.core.document_iterator import DocumentIterationContext
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_tree_iterator import DocumentTreeIterator
@@ -53,6 +35,24 @@ from strictdoc.features.document.document_chunks import (
     DocumentChunk,
     slice_chunks,
 )
+from strictdoc.formats.sdoc.free_text_reader import SDFreeTextReader
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_view import ViewElement
+from strictdoc.formats.sdoc.models.grammar_element import (
+    GrammarElement,
+    GrammarElementFieldMultipleChoice,
+    GrammarElementFieldSingleChoice,
+    GrammarElementFieldTag,
+)
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.model import (
+    RequirementFieldName,
+    SDocDocumentIF,
+    SDocElementIF,
+    SDocNodeIF,
+)
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.git_client import GitClient

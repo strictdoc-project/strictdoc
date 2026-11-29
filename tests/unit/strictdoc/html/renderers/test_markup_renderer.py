@@ -1,12 +1,12 @@
-from strictdoc.backend.markdown.markdown_to_html_fragment_writer import (
-    MarkdownToHtmlFragmentWriter,
-)
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.node import SDocNodeField
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.markdown.markdown_to_html_fragment_writer import (
+    MarkdownToHtmlFragmentWriter,
+)
+from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.node import SDocNodeField
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.html.renderers.markup_renderer import MarkupRenderer

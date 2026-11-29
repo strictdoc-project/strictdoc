@@ -3,7 +3,6 @@ import os
 import sys
 from typing import List, Optional
 
-from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands._shared import (
     _check_reqif_profile,
@@ -11,6 +10,7 @@ from strictdoc.cli.commands._shared import (
 )
 from strictdoc.cli.commands.export_config import ExportCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
+from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.helpers.garbage_collector import create_long_lived_objects
 from strictdoc.helpers.parallelizer import Parallelizer
 

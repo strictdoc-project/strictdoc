@@ -1,14 +1,14 @@
 import html
 from typing import Any, Dict, Optional, Tuple, Union
 
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc_source_code.models.range_marker import (
-    RangeMarker,
-)
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc_source_code.models.range_marker import (
+    RangeMarker,
+)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.string import create_safe_title_string
 

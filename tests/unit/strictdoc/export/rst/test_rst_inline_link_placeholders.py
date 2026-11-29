@@ -1,4 +1,4 @@
-from strictdoc.backend.rst.rst_inline_link_placeholders import (
+from strictdoc.formats.rst.rst_inline_link_placeholders import (
     RstInlineLinkPlaceholders,
 )
 

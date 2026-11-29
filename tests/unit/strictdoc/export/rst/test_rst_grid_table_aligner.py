@@ -1,6 +1,6 @@
 from docutils.core import publish_parts
 
-from strictdoc.backend.rst.rst_grid_table_aligner import (
+from strictdoc.formats.rst.rst_grid_table_aligner import (
     align_grid_tables,
     format_grid_tables,
 )

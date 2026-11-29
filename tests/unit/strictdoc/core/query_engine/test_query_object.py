@@ -1,6 +1,6 @@
-from strictdoc.backend.sdoc.models.object_factory import SDocObjectFactory
 from strictdoc.core.query_engine.query_object import QueryObject
 from strictdoc.core.query_engine.query_reader import QueryReader
+from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

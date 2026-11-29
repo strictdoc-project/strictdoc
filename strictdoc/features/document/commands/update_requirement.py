@@ -9,31 +9,6 @@ from typing import Dict, List, Optional, Set, Tuple, Union
 
 from textx import TextXSyntaxError
 
-from strictdoc.backend.markdown.markdown_to_html_fragment_writer import (
-    MarkdownToHtmlFragmentWriter,
-)
-from strictdoc.backend.rst.rst_to_html_fragment_writer import (
-    RstToHtmlFragmentWriter,
-)
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.error_handling import get_textx_syntax_error_message
-from strictdoc.backend.sdoc.free_text_reader import SDFreeTextReader
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.free_text import FreeTextContainer
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.model import (
-    RequirementFieldName,
-    SDocDocumentIF,
-    SDocNodeIF,
-)
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
-from strictdoc.backend.sdoc.models.object_factory import SDocObjectFactory
-from strictdoc.backend.sdoc.models.reference import (
-    Reference,
-)
 from strictdoc.core.constants import (
     GraphLinkType,
 )
@@ -49,6 +24,31 @@ from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormField,
     RequirementFormFieldType,
     RequirementFormObject,
+)
+from strictdoc.formats.markdown.markdown_to_html_fragment_writer import (
+    MarkdownToHtmlFragmentWriter,
+)
+from strictdoc.formats.rst.rst_to_html_fragment_writer import (
+    RstToHtmlFragmentWriter,
+)
+from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.error_handling import get_textx_syntax_error_message
+from strictdoc.formats.sdoc.free_text_reader import SDFreeTextReader
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.free_text import FreeTextContainer
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.model import (
+    RequirementFieldName,
+    SDocDocumentIF,
+    SDocNodeIF,
+)
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
+from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
+from strictdoc.formats.sdoc.models.reference import (
+    Reference,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time

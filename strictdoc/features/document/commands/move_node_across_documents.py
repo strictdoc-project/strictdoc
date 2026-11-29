@@ -1,14 +1,14 @@
 from typing import List, Union
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.validation_error import (
     SingleValidationError,
 )
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.helpers.cast import assert_cast
 
 

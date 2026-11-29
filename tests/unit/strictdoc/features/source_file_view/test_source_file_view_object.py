@@ -61,9 +61,9 @@ CONTENT 3
 # Otherwise, pickling it for a worker process would copy large parts of the
 # project.
 FORBIDDEN_CLASSES = {
-    ("strictdoc.backend.sdoc.models.node", "SDocNode"),
-    ("strictdoc.backend.sdoc.models.node", "SDocNodeField"),
-    ("strictdoc.backend.sdoc.models.document", "SDocDocument"),
+    ("strictdoc.formats.sdoc.models.node", "SDocNode"),
+    ("strictdoc.formats.sdoc.models.node", "SDocNodeField"),
+    ("strictdoc.formats.sdoc.models.document", "SDocDocument"),
     ("strictdoc.core.traceability_index", "TraceabilityIndex"),
 }
 

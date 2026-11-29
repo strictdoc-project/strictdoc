@@ -4,10 +4,10 @@
 
 import pytest
 
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

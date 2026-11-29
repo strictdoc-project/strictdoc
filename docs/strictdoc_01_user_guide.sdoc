@@ -718,7 +718,7 @@ tool.
 
 The grammar is defined using textX language for defining grammars and is located
 in a grammar file:
-`grammar.py <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc/backend/sdoc/grammar/grammar.py>`_.
+`grammar.py <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc/formats/sdoc/grammar/grammar.py>`_.
 
 This is how a minimal possible SDoc document looks like:
 
@@ -5171,7 +5171,7 @@ primary data format of StrictDoc, the SDWriter is quite feature-rich in what it
 does and covers. The ``RSTWriter`` is less powerful because it does not reflect
 the full data model, but is probably worth a look as well.
 
-The ``strictdoc/backend/reqif`` folder contains exporter/importer routines for
+The ``strictdoc/formats/reqif`` folder contains exporter/importer routines for
 the ReqIF format. There, the core classes from the Python data model, e.g.
 SDocNode, Section, Document, Grammar, etc. are created or read from and to the
 ReqIF format.

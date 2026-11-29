@@ -2,6 +2,7 @@ import argparse
 
 from strictdoc.cli.argument_int_range import IntRange
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
@@ -44,11 +45,7 @@ class ServerCLICommand(BaseCLICommand):
                 "documents change on disk."
             ),
         )
-        command_parser_server.add_argument(
-            "--config",
-            type=str,
-            help="Path to the StrictDoc TOML config file.",
-        )
+        add_config_argument(command_parser_server)
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args

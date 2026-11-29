@@ -99,7 +99,7 @@ ELEMENTS:
         return StrictDocSemanticError(
             title=f"The non-composite node's grammar element is declared as composite: [[{node.node_type}]].",
             hint=(
-                "The composite node grammar element declaration must "
+                "The non-composite node grammar element declaration must "
                 "have a 'PROPERTIES/IS_COMPOSITE: False' declaration or the "
                 "PROPERTIES/IS_COMPOSITE can be simply omitted."
             ),

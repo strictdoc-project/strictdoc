@@ -1521,7 +1521,7 @@ class TraceabilityIndex:
                     )
                 )
                 errors.append(
-                    f"Cannot remove document '{document_node_.get_display_title()}' "
+                    f"Cannot remove node '{document_node_.get_display_title()}' "
                     f"with incoming relations from:\n{nodes_list_message}."
                 )
 

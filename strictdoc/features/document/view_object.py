@@ -48,17 +48,6 @@ from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.file_tree import File, FileOrFolderEntry, Folder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
-from strictdoc.export.html.project_tree_visibility import (
-    screen_should_display_file,
-    screen_should_display_folder,
-)
-from strictdoc.export.html.renderers.html_fragment_writer import (
-    HTMLFragmentWriter,
-)
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
-from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.document_chunks import (
     CHUNK_SIZE,
     DocumentChunk,
@@ -69,6 +58,17 @@ from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.helpers.string import interpolate_at_pattern_lazy
 from strictdoc.helpers.text_width import double_width_ranges
+from strictdoc.html.html_templates import HTMLTemplates, JinjaEnvironment
+from strictdoc.html.project_tree_visibility import (
+    screen_should_display_file,
+    screen_should_display_folder,
+)
+from strictdoc.html.renderers.html_fragment_writer import (
+    HTMLFragmentWriter,
+)
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.html.turbo import render_turbo_stream
 
 MOVE_NODE_TREE_PREVIEW_LENGTH = 80
 

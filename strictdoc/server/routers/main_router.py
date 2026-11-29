@@ -78,11 +78,6 @@ from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
-from strictdoc.export.html.html_generator import HTMLGenerator
-from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
-from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.commands.delete_requirement import (
     DeleteRequirementCommand,
 )
@@ -162,6 +157,11 @@ from strictdoc.helpers.string import (
     sanitize_html_form_field,
 )
 from strictdoc.helpers.timing import measure_performance
+from strictdoc.html.html_generator import HTMLGenerator
+from strictdoc.html.html_templates import HTMLTemplates, JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.html.turbo import render_turbo_stream
 from strictdoc.server.document_watcher import (
     DocumentWatcher,
     get_watched_document_extensions,

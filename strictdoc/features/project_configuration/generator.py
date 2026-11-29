@@ -1,11 +1,11 @@
 from markupsafe import Markup
 
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.project_configuration.view_object import (
     ProjectConfigurationViewObject,
 )
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 class ProjectConfigurationHTMLGenerator:

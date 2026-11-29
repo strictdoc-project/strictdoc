@@ -24,8 +24,6 @@ from strictdoc.backend.sdoc.models.grammar_element import (
 )
 from strictdoc.backend.sdoc.models.model import RequirementFieldName
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.turbo import render_turbo_stream
 from strictdoc.features.document.form_objects.error_object import ErrorObject
 from strictdoc.features.document.form_objects.form_object import (
     RowWithCustomFieldFormObject,
@@ -37,6 +35,8 @@ from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import is_uppercase_underscore_string
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.turbo import render_turbo_stream
 
 
 def is_reserved_field(field_name: str) -> bool:

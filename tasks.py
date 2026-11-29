@@ -857,16 +857,16 @@ def lint_format_js(context):
                 --end-with-newline
                 --replace
                 -w100
-                strictdoc/export/html/_static/autocompletable_field.js
-                strictdoc/export/html/_static/copy_to_clipboard.js
-                strictdoc/export/html/_static/deletable_field.js
-                strictdoc/export/html/_static/draggable_list.js
-                strictdoc/export/html/_static/editable_field.js
-                strictdoc/export/html/_static/modal.js
-                strictdoc/export/html/_static/movable_field.js
-                strictdoc/export/html/_static/scroll_into_view.js
-                strictdoc/export/html/_static/static_html_search.js
-                strictdoc/export/html/_static/tabs.js
+                strictdoc/html/_static/autocompletable_field.js
+                strictdoc/html/_static/copy_to_clipboard.js
+                strictdoc/html/_static/deletable_field.js
+                strictdoc/html/_static/draggable_list.js
+                strictdoc/html/_static/editable_field.js
+                strictdoc/html/_static/modal.js
+                strictdoc/html/_static/movable_field.js
+                strictdoc/html/_static/scroll_into_view.js
+                strictdoc/html/_static/static_html_search.js
+                strictdoc/html/_static/tabs.js
                 strictdoc/features/project_index/assets/stable_uri_forwarder.js
         """,
     )
@@ -1210,9 +1210,9 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --hidden-import strictdoc.api
             --hidden-import strictdoc.backend.rst.strictdoc_lexer
             --hidden-import strictdoc.core.statistics.metric
-            --hidden-import strictdoc.export.html.generators.project_statistics
-            --hidden-import strictdoc.export.html.generators.view_objects.project_statistics_view_object
-            --hidden-import strictdoc.export.html.generators.view_objects.project_tree_stats
+            --hidden-import strictdoc.html.generators.project_statistics
+            --hidden-import strictdoc.html.generators.view_objects.project_statistics_view_object
+            --hidden-import strictdoc.html.generators.view_objects.project_tree_stats
             --hidden-import strictdoc.server.app
             {html_template_data_options}
             {html_static_data_options}

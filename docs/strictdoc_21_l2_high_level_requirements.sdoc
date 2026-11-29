@@ -835,7 +835,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-30
 - TYPE: File
-  VALUE: strictdoc/export/html/html_generator.py
+  VALUE: strictdoc/html/html_generator.py
 
 [REQUIREMENT]
 MID: 37399be2a8ac46889e3437209f9dffa9
@@ -891,7 +891,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/export/html/_static/field_widgets.js
+  VALUE: strictdoc/html/_static/field_widgets.js
 
 [REQUIREMENT]
 MID: 93321c779b8a4e94a13ee351115c325b
@@ -1200,7 +1200,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/export/html/_static/copy_to_clipboard.js
+  VALUE: strictdoc/html/_static/copy_to_clipboard.js
 
 [REQUIREMENT]
 MID: fa7fd8fd3a694d8e93953fd60e19fdde
@@ -1214,7 +1214,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/export/html/_static/table_editor.js
+  VALUE: strictdoc/html/_static/table_editor.js
 
 [[/SECTION]]
 
@@ -2372,7 +2372,7 @@ RELATIONS:
   VALUE: SDOC-SSS-14
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/export/html/html_templates.py
+  VALUE: strictdoc/html/html_templates.py
 
 [[/SECTION]]
 

@@ -3,12 +3,12 @@ from strictdoc.core.project_config import (
     ProjectConfig,
     ProjectFeature,
 )
-from strictdoc.export.html.html_templates import NormalHTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.project_configuration.view_object import (
     ProjectConfigurationViewObject,
 )
 from strictdoc.features.tree_map.feature import TreeMapFeature
+from strictdoc.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 def create_view_object(

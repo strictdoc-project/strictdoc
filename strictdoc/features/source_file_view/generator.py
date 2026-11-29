@@ -22,7 +22,6 @@ from markupsafe import Markup
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates
 from strictdoc.features.source_file_view.view_data import (
     SourceFileViewDataCollector,
 )
@@ -30,6 +29,7 @@ from strictdoc.features.source_file_view.view_object import (
     SourceFileViewObject,
 )
 from strictdoc.helpers.timing import measure_performance
+from strictdoc.html.html_templates import HTMLTemplates
 
 
 class SourceFileViewHTMLGenerator:

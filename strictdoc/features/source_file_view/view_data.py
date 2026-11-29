@@ -58,22 +58,22 @@ from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import (
+from strictdoc.helpers.cast import assert_cast
+from strictdoc.helpers.mid import MID
+from strictdoc.html.html_templates import (
     HTMLTemplates,
     JinjaEnvironment,
 )
-from strictdoc.export.html.renderers.html_fragment_writer import (
+from strictdoc.html.renderers.html_fragment_writer import (
     HTMLFragmentWriter,
 )
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import (
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import (
     FragmentWriterType,
     MarkupRenderer,
     flatten_html_block_for_markdown,
 )
-from strictdoc.export.html.renderers.text_to_html_writer import TextToHtmlWriter
-from strictdoc.helpers.cast import assert_cast
-from strictdoc.helpers.mid import MID
+from strictdoc.html.renderers.text_to_html_writer import TextToHtmlWriter
 
 #
 # Data classes.

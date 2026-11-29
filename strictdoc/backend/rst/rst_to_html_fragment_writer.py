@@ -49,7 +49,7 @@ class RstToHtmlFragmentWriter:
     BASE_SETTINGS = {
         # This is important for code syntax highlighting. The setting of
         # "short" is coupled to the CSS file that we auto-generated using Pygments:
-        # strictdoc/export/html/_static/pygments.css
+        # strictdoc/html/_static/pygments.css
         "syntax_highlight": "short",
         "syntax_highlight_opts": {
             "linenos": "inline",  # "table"

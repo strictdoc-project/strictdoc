@@ -28,12 +28,12 @@ from strictdoc.core.project_config import (
 )
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 if TYPE_CHECKING:
     from strictdoc.backend.excel.export.excel_generator import ExcelGenerator

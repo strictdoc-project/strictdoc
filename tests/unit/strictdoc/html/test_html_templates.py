@@ -1,7 +1,7 @@
 import pytest
 from jinja2 import DictLoader, Environment, TemplateRuntimeError
 
-from strictdoc.export.html.jinja.assert_extension import AssertExtension
+from strictdoc.html.jinja.assert_extension import AssertExtension
 
 
 def test_assert():

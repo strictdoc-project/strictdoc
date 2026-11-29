@@ -20,8 +20,8 @@ if TYPE_CHECKING:
     from strictdoc.core.file_system.file_tree import File
     from strictdoc.core.project_config import ProjectConfig
     from strictdoc.core.traceability_index import TraceabilityIndex
-    from strictdoc.export.html.html_templates import HTMLTemplates
     from strictdoc.helpers.parallelizer import Parallelizer
+    from strictdoc.html.html_templates import HTMLTemplates
 
 
 @dataclass

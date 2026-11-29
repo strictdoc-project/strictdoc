@@ -11,7 +11,7 @@ import pytest
 from jinja2 import Environment
 
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import CompiledHTMLTemplates
+from strictdoc.html.html_templates import CompiledHTMLTemplates
 
 TEMPLATE = "features/document/index.jinja"
 

@@ -26,10 +26,10 @@ from strictdoc.core.file_system.file_tree import FileOrFolderEntry
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates, JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.helpers.cast import assert_cast
+from strictdoc.html.html_templates import HTMLTemplates, JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 
 # Matches the start of an <img> tag whose src is a relative path, i.e. not
 # absolute, not a URL with a scheme (http:, data:, ...) and not an anchor.

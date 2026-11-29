@@ -7,7 +7,7 @@ from typing import Any, Dict, List
 
 from markupsafe import Markup
 
-from strictdoc.export.html.html_templates import JinjaEnvironment
+from strictdoc.html.html_templates import JinjaEnvironment
 
 
 @dataclass

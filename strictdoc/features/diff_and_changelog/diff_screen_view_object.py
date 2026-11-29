@@ -10,8 +10,8 @@ from markupsafe import Markup
 
 from strictdoc import __version__
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 @dataclass

@@ -20,12 +20,12 @@ from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.html_fragment_writer import (
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.html_fragment_writer import (
     HTMLFragmentWriter,
 )
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.text_to_html_writer import TextToHtmlWriter
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.text_to_html_writer import TextToHtmlWriter
 
 FragmentWriterType = Union[
     RstToHtmlFragmentWriter,

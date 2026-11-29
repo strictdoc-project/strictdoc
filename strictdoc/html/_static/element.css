@@ -537,7 +537,7 @@ sdoc-anchor .anchor_block {
 
 /*
   This styles should only be triggered if
-  export/html/_static/controllers/copy_clipboard_controller.js
+  html/_static/controllers/copy_clipboard_controller.js
   processes anchors in the parent sdoc-node.
 */
 

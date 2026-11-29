@@ -18,7 +18,6 @@ _FORMATTER = HtmlFormatter(nowrap=True)
 _PYGMENTS_CSS_PATH = (
     Path(__file__).resolve().parents[3]
     / "strictdoc"
-    / "export"
     / "html"
     / "_static"
     / "pygments.css"

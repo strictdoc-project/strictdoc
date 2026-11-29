@@ -7,9 +7,9 @@ from strictdoc.backend.sdoc.models.node import SDocNodeField
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 

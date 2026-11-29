@@ -7,7 +7,6 @@ from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.export.html.html_templates import HTMLTemplates
 from strictdoc.features.diff_and_changelog.change_container import (
     ChangeContainer,
 )
@@ -23,6 +22,7 @@ from strictdoc.features.diff_and_changelog.project_diff_analyzer import (
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.parallelizer import NullParallelizer
+from strictdoc.html.html_templates import HTMLTemplates
 
 
 class ChangeGenerator:

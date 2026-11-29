@@ -13,9 +13,9 @@ from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.export.html.renderers.markup_renderer import MarkupRenderer
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 
 
 class TraceabilityMatrixViewObject:

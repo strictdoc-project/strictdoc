@@ -541,7 +541,7 @@ class TraceabilityIndexBuilder:
                     link_type=GraphLinkType.MID_TO_NODE,
                     lhs_node=node.reserved_mid,
                 ):
-                    other_node: SDocDocument = graph_database.get_link_value(
+                    other_node: SDocNode = graph_database.get_link_value(
                         link_type=GraphLinkType.MID_TO_NODE,
                         lhs_node=node.reserved_mid,
                     )

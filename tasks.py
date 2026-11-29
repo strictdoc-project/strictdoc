@@ -178,10 +178,10 @@ def run_invoke_with_uv(
 
 @task(default=True)
 def list_tasks(context):
-    clean_command = """
+    list_command = """
         invoke --list
     """
-    run_invoke(context, clean_command)
+    run_invoke(context, list_command)
 
 
 @task

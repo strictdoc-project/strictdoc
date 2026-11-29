@@ -66,7 +66,7 @@ def run_strictdoc_server(
             # "server" command port overrides the strictdoc_config.py option for now.
             # Eventually, I am considering to remove the CLI option for the
             # port, to simplify the maintenance of two configs: the config file
-            # and the "export" command's interface.
+            # and the "server" command's interface.
             port=(
                 server_config.port
                 if server_config.port is not None

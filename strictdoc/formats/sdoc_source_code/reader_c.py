@@ -101,8 +101,8 @@ class SourceFileTraceabilityReader_C:
             language_arg = tree_sitter_c.language()
         else:
             language_arg = tree_sitter_cpp.language()
-        py_language = Language(language_arg)
-        parser = Parser(py_language)
+        c_language = Language(language_arg)
+        parser = Parser(c_language)
 
         tree = parser.parse(input_buffer)
 

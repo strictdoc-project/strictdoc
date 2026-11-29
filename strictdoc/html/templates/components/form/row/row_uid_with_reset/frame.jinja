@@ -1,12 +1,12 @@
 {%- extends "components/form/row/index.jinja" %}
 
-{% assert text_field_row_context is defined, "row_with_text: row_context must be defined." %}
+{% assert text_field_row_context is defined, "row_uid_with_reset: row_context must be defined." %}
 
-{% assert text_field_row_context.errors is defined, "row_with_text: errors must be defined." %}
-{% assert text_field_row_context.field is defined, "row_with_text: field must be defined." %}
-{% assert text_field_row_context.field_type is defined, "row_with_text: field_type must be defined." %}
-{% assert text_field_row_context.field_type in ("singleline", "multiline"), "row_with_text: field_type must be singleline or multiline." %}
-{% assert text_field_row_context.reference_mid is defined, "row_with_text: reference_mid must be defined." %}
+{% assert text_field_row_context.errors is defined, "row_uid_with_reset: errors must be defined." %}
+{% assert text_field_row_context.field is defined, "row_uid_with_reset: field must be defined." %}
+{% assert text_field_row_context.field_type is defined, "row_uid_with_reset: field_type must be defined." %}
+{% assert text_field_row_context.field_type in ("singleline", "multiline"), "row_uid_with_reset: field_type must be singleline or multiline." %}
+{% assert text_field_row_context.reference_mid is defined, "row_uid_with_reset: reference_mid must be defined." %}
 
 {%- set row_context = text_field_row_context -%}
 

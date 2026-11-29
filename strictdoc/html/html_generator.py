@@ -1049,18 +1049,18 @@ class HTMLGenerator:
                 + b";\n"
             )
 
-        # Export StrictDoc's own assets.
+        # Write the search index to the assets folder.
         output_html_static_files = os.path.join(
             self.project_config.export_output_html_root,
             self.project_config.dir_for_sdoc_assets,
         )
-        output_html_source_coverage = os.path.join(
+        output_search_index_path = os.path.join(
             output_html_static_files,
             "static_html_search_index.js",
         )
-        with open(output_html_source_coverage, "wb") as file:
+        with open(output_search_index_path, "wb") as file:
             file.write(document_content)
 
         traceability_index.search_index_timestamp = get_file_modification_time(
-            output_html_source_coverage
+            output_search_index_path
         )

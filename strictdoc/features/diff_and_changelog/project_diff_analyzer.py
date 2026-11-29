@@ -338,9 +338,9 @@ class ChangeStats:
                 lhs_colored_title_diff: Optional[Markup] = None
                 rhs_colored_title_diff: Optional[Markup] = None
 
-                # If there is another section and the UIDs are not the
+                # If there is another document and the UIDs are not the
                 # same, consider the UID modified.
-                # If there is no other section, consider the UID
+                # If there is no other document, consider the UID
                 # modified.
                 if other_document_or_none is not None:
                     if (

@@ -8,7 +8,7 @@ from strictdoc.cli.commands._shared import (
     _SilentArgumentParser,
     add_config_argument,
 )
-from strictdoc.cli.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 
@@ -137,7 +137,7 @@ class ConvertCLICommand(BaseCLICommand):
         # ExcelFormat's --excel-parser, ReqIFFormat's --reqif-profile). A
         # custom Format registered via the project config gets its flags
         # added here too, without any change to ConvertCLICommand/
-        # ConvertCommandConfig. Only attempted when "convert" is actually
+        # ConvertCLICommandConfig. Only attempted when "convert" is actually
         # being run -- this same `add_arguments` is invoked for every
         # command's subparser construction on every CLI invocation (e.g.
         # `strictdoc version`), and there is no reason to load a project
@@ -150,7 +150,9 @@ class ConvertCLICommand(BaseCLICommand):
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: ConvertCommandConfig = ConvertCommandConfig(**vars(args))
+        self.config: ConvertCLICommandConfig = ConvertCLICommandConfig(
+            **vars(args)
+        )
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
         project_config = ProjectConfigLoader.load_using_convert_config(

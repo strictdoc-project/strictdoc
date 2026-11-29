@@ -4,7 +4,7 @@ from typing import Optional
 from strictdoc.cli.base_command import CLIValidationError
 
 
-class FormatCommandConfig:
+class FormatCLICommandConfig:
     def __init__(
         self,
         *,

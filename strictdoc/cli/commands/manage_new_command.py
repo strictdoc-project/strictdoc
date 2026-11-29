@@ -10,7 +10,7 @@ from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
-from strictdoc.cli.commands.manage_new_config import ManageNewCommandConfig
+from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.file_system.document_finder import DocumentFinder
@@ -80,10 +80,10 @@ added to that document's root level.
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config = ManageNewCommandConfig(**vars(args))
+        self.config = ManageNewCLICommandConfig(**vars(args))
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
-        manage_config: ManageNewCommandConfig = self.config
+        manage_config: ManageNewCLICommandConfig = self.config
         try:
             manage_config.validate()
         except CLIValidationError as exc:

@@ -9,7 +9,7 @@ from strictdoc.cli.commands._shared import (
     _check_reqif_profile,
     _SilentArgumentParser,
 )
-from strictdoc.cli.commands.export_config import ExportCommandConfig
+from strictdoc.cli.commands.export_config import ExportCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.garbage_collector import create_long_lived_objects
 from strictdoc.helpers.parallelizer import Parallelizer
@@ -279,7 +279,9 @@ class ExportCLICommand(BaseCLICommand):
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: ExportCommandConfig = ExportCommandConfig(**vars(args))
+        self.config: ExportCLICommandConfig = ExportCLICommandConfig(
+            **vars(args)
+        )
 
     def run(self, parallelizer: Parallelizer) -> None:
         export_config = self.config

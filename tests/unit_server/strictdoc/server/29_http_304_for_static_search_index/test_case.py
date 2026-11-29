@@ -7,7 +7,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from strictdoc.cli.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.server.app import create_app
 from strictdoc.server.helpers.http import get_etag
@@ -22,7 +22,7 @@ URL_TO_SEARCH_INDEX = "/_static/static_html_search_index.js"
 
 @pytest.fixture(scope="module")
 def project_config() -> ProjectConfig:
-    server_config = ServerCommandConfig(
+    server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
         input_path=PATH_TO_THIS_TEST_FOLDER,

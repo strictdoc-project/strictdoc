@@ -5,7 +5,7 @@ from strictdoc.helpers.auto_described import auto_described
 
 
 @auto_described
-class ConvertCommandConfig:
+class ConvertCLICommandConfig:
     """
     Generic, format-agnostic slice of `convert`'s CLI arguments only:
     input/output paths, --input-format/--output-format/--config. Anything

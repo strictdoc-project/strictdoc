@@ -4,7 +4,7 @@ from typing import List, cast
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.cli.base_command import CLIValidationError
-from strictdoc.cli.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
 from strictdoc.core.format import Format
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.helpers.timing import timing_decorator
@@ -40,7 +40,7 @@ class ConvertAction:
     @timing_decorator("Convert")
     def do_convert(
         args: argparse.Namespace,
-        convert_config: ConvertCommandConfig,
+        convert_config: ConvertCLICommandConfig,
         project_config: ProjectConfig,
     ) -> None:
         input_format_handle = (

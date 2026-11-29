@@ -7,7 +7,7 @@ from strictdoc.helpers.net import is_valid_host
 
 
 @auto_described
-class ServerCommandConfig:
+class ServerCLICommandConfig:
     def __init__(
         self,
         *,

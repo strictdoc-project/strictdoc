@@ -16,7 +16,7 @@ from strictdoc.backend.sdoc_source_code.models.source_file_info import (
 from strictdoc.backend.sdoc_source_code.source_writer import SourceWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_autouid_config import (
-    ManageAutoUIDCommandConfig,
+    ManageAutoUIDCLICommandConfig,
 )
 from strictdoc.core.analyzers.document_stats import (
     DocumentStats,
@@ -86,8 +86,8 @@ the document's PREFIX (if provided or "REQ-" by default).
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: ManageAutoUIDCommandConfig = ManageAutoUIDCommandConfig(
-            **vars(args)
+        self.config: ManageAutoUIDCLICommandConfig = (
+            ManageAutoUIDCLICommandConfig(**vars(args))
         )
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
@@ -95,7 +95,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         @relation(SDOC-SRS-85, scope=function)
         """
 
-        manage_config: ManageAutoUIDCommandConfig = self.config
+        manage_config: ManageAutoUIDCLICommandConfig = self.config
         try:
             manage_config.validate()
         except CLIValidationError as exception_:

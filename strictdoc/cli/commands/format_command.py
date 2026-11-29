@@ -4,7 +4,7 @@ import sys
 from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
-from strictdoc.cli.commands.format_config import FormatCommandConfig
+from strictdoc.cli.commands.format_config import FormatCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
@@ -43,10 +43,12 @@ If `document_line_width` is not configured, the command does not wrap the text.
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: FormatCommandConfig = FormatCommandConfig(**vars(args))
+        self.config: FormatCLICommandConfig = FormatCLICommandConfig(
+            **vars(args)
+        )
 
     def run(self, parallelizer: Parallelizer) -> None:
-        format_config: FormatCommandConfig = self.config
+        format_config: FormatCLICommandConfig = self.config
         try:
             format_config.validate()
         except CLIValidationError as exception_:

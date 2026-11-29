@@ -9,7 +9,7 @@ from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_assets_config import (
-    ManageAssetsCommandConfig,
+    ManageAssetsCLICommandConfig,
 )
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
@@ -53,7 +53,7 @@ and optionally delete them to keep the repository clean.
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config = ManageAssetsCommandConfig(**vars(args))
+        self.config = ManageAssetsCLICommandConfig(**vars(args))
 
     def run(self, parallelizer: Parallelizer) -> None:
         try:

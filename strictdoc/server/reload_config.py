@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass
 from typing import List, Optional
 
-from strictdoc.cli.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig
 
 
@@ -36,7 +36,9 @@ class UvicornReloadConfig:
 
     @classmethod
     def create(
-        cls, project_config: ProjectConfig, server_config: ServerCommandConfig
+        cls,
+        project_config: ProjectConfig,
+        server_config: ServerCLICommandConfig,
     ) -> "UvicornReloadConfig":
         reload: bool = server_config.reload
         reload_dirs: Optional[List[str]] = None

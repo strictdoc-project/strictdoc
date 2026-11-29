@@ -5,15 +5,15 @@
 from pathlib import Path
 from typing import List, Optional
 
-from strictdoc.backend.sdoc_source_code.reader import (
-    SourceFileTraceabilityReader,
-)
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.features.source_file_view.view_object import (
     SourceLine,
     SourceMarkerTuple,
     create_source_lines,
     highlight_source_file_lines,
+)
+from strictdoc.formats.sdoc_source_code.reader import (
+    SourceFileTraceabilityReader,
 )
 
 

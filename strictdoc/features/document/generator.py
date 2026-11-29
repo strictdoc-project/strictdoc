@@ -9,13 +9,13 @@ import os
 import orjson
 from markupsafe import Markup
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.features.document.view_object import (
     DocumentScreenViewObject,
 )
+from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer

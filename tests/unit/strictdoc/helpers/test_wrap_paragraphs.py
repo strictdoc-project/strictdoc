@@ -2,7 +2,7 @@
 Tests for RST and Markdown text formatters.
 """
 
-from strictdoc.backend.rst.formatter import wrap_rst_text
+from strictdoc.formats.rst.formatter import wrap_rst_text
 
 
 def test_short_text_unchanged():

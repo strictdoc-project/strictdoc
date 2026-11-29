@@ -1,7 +1,7 @@
 from collections import deque
 from typing import Callable, Deque, List, Set, Tuple
 
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 
 BEFORE = 1
 AFTER = 2

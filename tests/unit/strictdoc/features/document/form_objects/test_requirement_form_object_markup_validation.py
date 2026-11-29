@@ -2,7 +2,6 @@
 @relation(SDOC-SRS-55, scope=file)
 """
 
-from strictdoc.backend.sdoc.constants import SDocMarkup
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -10,6 +9,7 @@ from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
 )
+from strictdoc.formats.sdoc.constants import SDocMarkup
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 # A Markdown pipe table. It is valid Markdown but not valid RST: the separator

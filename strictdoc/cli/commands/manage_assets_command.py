@@ -5,8 +5,6 @@ import sys
 from pathlib import Path
 from typing import Set
 
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_assets_config import (
     ManageAssetsCLICommandConfig,
@@ -14,6 +12,8 @@ from strictdoc.cli.commands.manage_assets_config import (
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
@@ -186,7 +186,7 @@ and optionally delete them to keep the repository clean.
     def _find_physical_assets(self, asset_manager: AssetManager) -> Set[str]:
         """Finds image files in asset directories registered for the project."""
         # Imported here so that the other commands do not load Docutils.
-        from strictdoc.backend.rst.directives.wildcard_enhanced_image import (  # noqa: PLC0415
+        from strictdoc.formats.rst.directives.wildcard_enhanced_image import (  # noqa: PLC0415
             WildcardEnhancedImage,
         )
 

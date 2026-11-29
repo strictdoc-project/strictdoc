@@ -7,15 +7,6 @@ from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 from markupsafe import Markup
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import (
-    SDocNode,
-    SDocNodeField,
-)
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    ParentReqReference,
-)
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.features.diff_and_changelog.change import (
@@ -24,6 +15,15 @@ from strictdoc.features.diff_and_changelog.change import (
     DocumentChange,
     RequirementChange,
     RequirementFieldChange,
+)
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import (
+    SDocNode,
+    SDocNodeField,
+)
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    ParentReqReference,
 )
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.diff import get_colored_html_diff_string, similar

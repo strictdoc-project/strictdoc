@@ -2,18 +2,6 @@ import argparse
 import sys
 from typing import Dict, Optional
 
-from strictdoc.backend.markdown.markdown_format import MarkdownFormat
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.backend.sdoc_source_code.marker_writer import MarkerWriter
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
-from strictdoc.backend.sdoc_source_code.source_writer import SourceWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCLICommandConfig,
@@ -26,6 +14,18 @@ from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.markdown.markdown_format import MarkdownFormat
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.writer import SDWriter
+from strictdoc.formats.sdoc_source_code.marker_writer import MarkerWriter
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
+)
+from strictdoc.formats.sdoc_source_code.source_writer import SourceWriter
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.sha256 import get_random_sha256, get_sha256, is_sha256
@@ -197,7 +197,7 @@ the document's PREFIX (if provided or "REQ-" by default).
             elif document_filename.endswith(
                 tuple(MarkdownFormat.read_extensions())
             ):
-                from strictdoc.backend.markdown.writer import (  # noqa: PLC0415
+                from strictdoc.formats.markdown.writer import (  # noqa: PLC0415
                     SDMarkdownWriter,
                 )
 

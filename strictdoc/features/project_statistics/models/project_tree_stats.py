@@ -14,7 +14,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-from strictdoc.backend.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.node import SDocNode
 
 
 @dataclass

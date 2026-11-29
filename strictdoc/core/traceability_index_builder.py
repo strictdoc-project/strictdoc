@@ -11,33 +11,6 @@ from typing import Any, Dict, Iterator, List, Optional, Set, Tuple, Union
 
 from textx import TextXSyntaxError
 
-from strictdoc.backend.markdown.composite_nodes import fixup_composite_nodes
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.backend.sdoc.error_handling import StrictDocSemanticError
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_from_file import DocumentFromFile
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import (
-    GrammarElement,
-    ReferenceType,
-)
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.model import (
-    SDocDocumentFromFileIF,
-    SDocElementIF,
-    SDocNodeIF,
-)
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    ParentReqReference,
-)
-from strictdoc.backend.sdoc.node_filter import NodeFilter
-from strictdoc.backend.sdoc.validations.sdoc_validator import SDocValidator
-from strictdoc.backend.sdoc_source_code.caching_reader import (
-    SourceFileTraceabilityCachingReader,
-)
 from strictdoc.core.constants import GraphLinkType
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_tree import DocumentTree
@@ -66,6 +39,33 @@ from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
 from strictdoc.core.tree_cycle_detector import TreeCycleDetector
+from strictdoc.formats.markdown.composite_nodes import fixup_composite_nodes
+from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_from_file import DocumentFromFile
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import (
+    GrammarElement,
+    ReferenceType,
+)
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.model import (
+    SDocDocumentFromFileIF,
+    SDocElementIF,
+    SDocNodeIF,
+)
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    ParentReqReference,
+)
+from strictdoc.formats.sdoc.node_filter import NodeFilter
+from strictdoc.formats.sdoc.validations.sdoc_validator import SDocValidator
+from strictdoc.formats.sdoc_source_code.caching_reader import (
+    SourceFileTraceabilityCachingReader,
+)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.exception import StrictDocException

@@ -25,8 +25,6 @@ from typing import (
 import toml
 
 from strictdoc import __version__, environment
-from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
-from strictdoc.backend.sdoc.constants import SDocMarkup
 from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
 from strictdoc.cli.commands.export_config import ExportCLICommandConfig
 from strictdoc.cli.commands.format_config import FormatCLICommandConfig
@@ -41,6 +39,8 @@ from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.environment import SDocRuntimeEnvironment
 from strictdoc.core.feature import Feature
 from strictdoc.core.plugin import StrictDocPlugin
+from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
+from strictdoc.formats.sdoc.constants import SDocMarkup
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.exception import StrictDocException
@@ -51,11 +51,11 @@ from strictdoc.helpers.net import is_valid_host, is_valid_url
 from strictdoc.helpers.path_filter import validate_mask
 
 if TYPE_CHECKING:
-    from strictdoc.backend.sdoc.models.document import SDocDocument
-    from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-    from strictdoc.backend.sdoc.models.node import SDocNode
     from strictdoc.core.format import Format
     from strictdoc.core.traceability_index import TraceabilityIndex
+    from strictdoc.formats.sdoc.models.document import SDocDocument
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+    from strictdoc.formats.sdoc.models.node import SDocNode
 
 CustomNodePrefixFunction = Callable[
     [
@@ -666,41 +666,41 @@ class ProjectConfig:
         # Imported locally to avoid a circular import: each Format module
         # imports generator/writer classes that, transitively, import
         # ProjectConfig itself.
-        from strictdoc.backend.excel.export.excel_format import (  # noqa: PLC0415
-            ExcelFormat,
-        )
-        from strictdoc.backend.gcov.gcov_format import (  # noqa: PLC0415
-            GCovJSONFormat,
-        )
-        from strictdoc.backend.json.json_format import (  # noqa: PLC0415
-            JSONFormat,
-        )
-        from strictdoc.backend.markdown.markdown_format import (  # noqa: PLC0415
-            MarkdownFormat,
-        )
-        from strictdoc.backend.reqif.reqif_format import (  # noqa: PLC0415
-            ReqIFFormat,
-        )
-        from strictdoc.backend.rst.rst_format import (  # noqa: PLC0415
-            RSTFormat,
-        )
-        from strictdoc.backend.sdoc.sdoc_format import (  # noqa: PLC0415
-            SDocFormat,
-        )
-        from strictdoc.backend.sdoc_source_code.test_reports.junit_xml_format import (  # noqa: PLC0415
-            JUnitXMLFormat,
-        )
-        from strictdoc.backend.sdoc_source_code.test_reports.robot_xml_format import (  # noqa: PLC0415
-            RobotXMLFormat,
-        )
-        from strictdoc.backend.spdx.spdx_format import (  # noqa: PLC0415
-            SPDXFormat,
-        )
         from strictdoc.features.doxygen.doxygen_format import (  # noqa: PLC0415
             DoxygenFormat,
         )
         from strictdoc.features.html2pdf.html2pdf_format import (  # noqa: PLC0415
             HTML2PDFFormat,
+        )
+        from strictdoc.formats.excel.export.excel_format import (  # noqa: PLC0415
+            ExcelFormat,
+        )
+        from strictdoc.formats.gcov.gcov_format import (  # noqa: PLC0415
+            GCovJSONFormat,
+        )
+        from strictdoc.formats.json.json_format import (  # noqa: PLC0415
+            JSONFormat,
+        )
+        from strictdoc.formats.markdown.markdown_format import (  # noqa: PLC0415
+            MarkdownFormat,
+        )
+        from strictdoc.formats.reqif.reqif_format import (  # noqa: PLC0415
+            ReqIFFormat,
+        )
+        from strictdoc.formats.rst.rst_format import (  # noqa: PLC0415
+            RSTFormat,
+        )
+        from strictdoc.formats.sdoc.sdoc_format import (  # noqa: PLC0415
+            SDocFormat,
+        )
+        from strictdoc.formats.sdoc_source_code.test_reports.junit_xml_format import (  # noqa: PLC0415
+            JUnitXMLFormat,
+        )
+        from strictdoc.formats.sdoc_source_code.test_reports.robot_xml_format import (  # noqa: PLC0415
+            RobotXMLFormat,
+        )
+        from strictdoc.formats.spdx.spdx_format import (  # noqa: PLC0415
+            SPDXFormat,
         )
         from strictdoc.html.html_format import (  # noqa: PLC0415
             HTMLFormat,

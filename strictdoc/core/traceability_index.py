@@ -6,24 +6,6 @@ import datetime
 from copy import copy, deepcopy
 from typing import Any, Dict, Generator, List, Optional, Set, Tuple, Union
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.error_handling import StrictDocSemanticError
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_config import DocumentConfig
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    ParentReqReference,
-)
-from strictdoc.backend.sdoc.node_filter import NodeFilter
-from strictdoc.backend.sdoc.validations.sdoc_validator import SDocValidator
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    RelationMarkerType,
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.constants import GraphLinkType
 from strictdoc.core.document_iterator import SDocDocumentIterator
@@ -42,6 +24,24 @@ from strictdoc.core.validation_error import (
     SingleValidationError,
 )
 from strictdoc.core.validation_index import ValidationIndex
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    ParentReqReference,
+)
+from strictdoc.formats.sdoc.node_filter import NodeFilter
+from strictdoc.formats.sdoc.validations.sdoc_validator import SDocValidator
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    RelationMarkerType,
+    SourceFileTraceabilityInfo,
+)
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time
 from strictdoc.helpers.mid import MID

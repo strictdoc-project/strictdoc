@@ -3,7 +3,6 @@ import tempfile
 
 import pytest
 
-from strictdoc.backend.sdoc.sdoc_format import SDocFormat
 from strictdoc.core.project_config import (
     DEPRECATED_FEATURES,
     ProjectConfig,
@@ -12,6 +11,7 @@ from strictdoc.core.project_config import (
     SourceNodesEntry,
 )
 from strictdoc.features.html2pdf.html2pdf_format import HTML2PDFFormat
+from strictdoc.formats.sdoc.sdoc_format import SDocFormat
 from strictdoc.helpers.path_filter import PathFilter
 
 

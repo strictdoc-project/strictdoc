@@ -117,7 +117,7 @@ def test_05_markdown_document_from_cache_does_not_import_the_parser(
     An export without changes reads the Markdown documents from the cache.
     The cache entry does not need the Markdown parser or PyYAML.
     """
-    from strictdoc.backend.markdown.reader import (  # noqa: PLC0415
+    from strictdoc.formats.markdown.reader import (  # noqa: PLC0415
         SDMarkdownReader,
     )
 
@@ -130,7 +130,7 @@ def test_05_markdown_document_from_cache_does_not_import_the_parser(
     SDMarkdownReader().read_from_file(str(path_to_document), project_config)
 
     imported_packages = _get_imported_optional_packages(
-        "from strictdoc.backend.markdown.markdown_format import MarkdownFormat\n"
+        "from strictdoc.formats.markdown.markdown_format import MarkdownFormat\n"
         "from strictdoc.core.file_system.file_tree import File\n"
         "from strictdoc.core.project_config import ProjectConfig\n"
         "from strictdoc.helpers.paths import SDocRelativePath\n"

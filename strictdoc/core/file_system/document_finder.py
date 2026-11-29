@@ -8,8 +8,6 @@ import time
 from functools import partial
 from typing import Dict, List, Optional, Tuple, Union
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.document_tree import DocumentTree
@@ -22,6 +20,8 @@ from strictdoc.core.file_system.file_tree import (
 )
 from strictdoc.core.format import Format
 from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.paths import SDocRelativePath

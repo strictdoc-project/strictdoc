@@ -16,39 +16,39 @@ from typing import (
     Union,
 )
 
-from strictdoc.backend.gcov.helpers import convert_function_name_to_gcovr_style
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.error_handling import StrictDocSemanticError
-from strictdoc.backend.sdoc.free_text_reader import SDFreeTextReader
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document_grammar import (
-    DocumentGrammar,
-)
-from strictdoc.backend.sdoc.models.model import SDocDocumentIF
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
-from strictdoc.backend.sdoc.models.reference import FileEntry, FileReference
-from strictdoc.backend.sdoc_source_code.models.language import LanguageItem
-from strictdoc.backend.sdoc_source_code.models.language_item_marker import (
-    ForwardLanguageItemMarker,
-    LanguageItemMarker,
-    RangeMarkerType,
-)
-from strictdoc.backend.sdoc_source_code.models.line_marker import LineMarker
-from strictdoc.backend.sdoc_source_code.models.range_marker import (
-    ForwardFileMarker,
-    ForwardRangeMarker,
-    RangeMarker,
-)
-from strictdoc.backend.sdoc_source_code.models.requirement_marker import Req
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    RelationMarkerType,
-    SourceFileTraceabilityInfo,
-)
-from strictdoc.backend.sdoc_source_code.models.source_node import SourceNode
 from strictdoc.core.constants import GraphEdgeLabel, GraphLinkType
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig, SourceNodesEntry
+from strictdoc.formats.gcov.helpers import convert_function_name_to_gcovr_style
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
+from strictdoc.formats.sdoc.free_text_reader import SDFreeTextReader
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document_grammar import (
+    DocumentGrammar,
+)
+from strictdoc.formats.sdoc.models.model import SDocDocumentIF
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
+from strictdoc.formats.sdoc.models.reference import FileEntry, FileReference
+from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
+from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
+    ForwardLanguageItemMarker,
+    LanguageItemMarker,
+    RangeMarkerType,
+)
+from strictdoc.formats.sdoc_source_code.models.line_marker import LineMarker
+from strictdoc.formats.sdoc_source_code.models.range_marker import (
+    ForwardFileMarker,
+    ForwardRangeMarker,
+    RangeMarker,
+)
+from strictdoc.formats.sdoc_source_code.models.requirement_marker import Req
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    RelationMarkerType,
+    SourceFileTraceabilityInfo,
+)
+from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 from strictdoc.helpers.cargo_nextest import (
     convert_nextest_test_to_rust_canonical_paths,
 )

@@ -1,7 +1,7 @@
 import pytest
 
-from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_type import DocumentType
+from strictdoc.formats.sdoc.models.node import SDocNode
 from tests.unit.helpers.view_object_builder import (
     create_document_screen_view_object as create_view_object,
 )

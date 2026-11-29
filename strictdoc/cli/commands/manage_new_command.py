@@ -3,12 +3,6 @@ import os
 import sys
 from typing import Optional, Union
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
-from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
@@ -17,6 +11,12 @@ from strictdoc.core.file_system.document_finder import DocumentFinder
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
+from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
@@ -319,7 +319,7 @@ added to that document's root level.
             ) as output_file:
                 output_file.write(document_content)
         elif doc_filename.endswith(".md"):
-            from strictdoc.backend.markdown.writer import (  # noqa: PLC0415
+            from strictdoc.formats.markdown.writer import (  # noqa: PLC0415
                 SDMarkdownWriter,
             )
 

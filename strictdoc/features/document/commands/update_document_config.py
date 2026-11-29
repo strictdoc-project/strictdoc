@@ -6,14 +6,6 @@ import re
 from collections import defaultdict
 from typing import Dict, List, Optional
 
-from strictdoc.backend.sdoc.free_text_reader import SDFreeTextReader
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_config import (
-    DocumentCustomMetadata,
-    DocumentCustomMetadataKeyValuePair,
-)
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
@@ -23,6 +15,14 @@ from strictdoc.core.validation_error import (
 from strictdoc.features.document.form_objects.document_config_form_object import (
     DocumentConfigFormObject,
 )
+from strictdoc.formats.sdoc.free_text_reader import SDFreeTextReader
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_config import (
+    DocumentCustomMetadata,
+    DocumentCustomMetadataKeyValuePair,
+)
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
 
 DOCUMENT_CUSTOM_METADATA_KEY_RE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_-]*")
 

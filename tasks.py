@@ -814,7 +814,7 @@ def lint_mypy(context):
         """
             mypy docs/
                  strictdoc/
-                 tests/unit/strictdoc/backend/sdoc_source_code/test_marker_lexer.py
+                 tests/unit/strictdoc/formats/sdoc_source_code/test_marker_lexer.py
 
                 --show-error-codes
                 --disable-error-code=import
@@ -1208,7 +1208,7 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --additional-hooks-dir developer/pyinstaller_hooks
             --distpath {path_to_pyi_dist}
             --hidden-import strictdoc.api
-            --hidden-import strictdoc.backend.rst.strictdoc_lexer
+            --hidden-import strictdoc.formats.rst.strictdoc_lexer
             --hidden-import strictdoc.core.statistics.metric
             --hidden-import strictdoc.html.generators.project_statistics
             --hidden-import strictdoc.html.generators.view_objects.project_statistics_view_object
@@ -1216,7 +1216,7 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --hidden-import strictdoc.server.app
             {html_template_data_options}
             {html_static_data_options}
-            --add-data strictdoc/backend/rst/templates:templates/rst
+            --add-data strictdoc/formats/rst/templates:templates/rst
             strictdoc/cli/main.py
     """
 
@@ -1303,7 +1303,7 @@ def nuitka(context):
             --include-module=docutils.parsers.rst
             {html_template_data_options}
             {html_static_data_options}
-            --include-data-dir=strictdoc/backend/rst/templates=templates/rst
+            --include-data-dir=strictdoc/formats/rst/templates=templates/rst
             --include-package-data=docutils
             strictdoc/cli/main.py
         """,

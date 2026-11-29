@@ -1,13 +1,13 @@
 import argparse
 import sys
 
-from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands.format_config import FormatCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
+from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
+from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
@@ -87,7 +87,7 @@ If `document_line_width` is not configured, the command does not wrap the text.
                 ) as output_file:
                     output_file.write(document_content)
             elif filename.endswith(".md"):
-                from strictdoc.backend.markdown.writer import (  # noqa: PLC0415
+                from strictdoc.formats.markdown.writer import (  # noqa: PLC0415
                     SDMarkdownWriter,
                 )
 

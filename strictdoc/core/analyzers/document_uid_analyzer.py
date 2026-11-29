@@ -2,10 +2,6 @@ import typing
 from collections import Counter
 from typing import Dict, List, Optional
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.analyzers.document_stats import (
     DocumentStats,
     DocumentTreeStats,
@@ -15,6 +11,10 @@ from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.string import (
     extract_last_numeric_part,

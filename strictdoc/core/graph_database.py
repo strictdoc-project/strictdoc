@@ -8,11 +8,6 @@ from strictdoc.core.graph.abstract_bucket import AbstractBucket
 from strictdoc.helpers.ordered_set import OrderedSet
 
 
-class ConstraintViolation(Exception):
-    def __init__(self, message: str) -> None:
-        super().__init__(message)
-
-
 class GraphDatabase:
     def __init__(self, buckets: List[Tuple[Any, AbstractBucket]]):
         self._links = None

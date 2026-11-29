@@ -4,7 +4,7 @@
 
 import threading
 from functools import partial
-from typing import ClassVar, Optional, TypedDict
+from typing import ClassVar, Optional
 
 from textx import get_location, metamodel_from_str
 from textx.metamodel import TextXMetaModel
@@ -34,12 +34,6 @@ from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_stats import SourceFileStats
 from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.textx import drop_textx_meta
-
-
-class TextXLocation(TypedDict):
-    line: int
-    col: int
-    filename: str
 
 
 def req_processor(req: Req) -> None:

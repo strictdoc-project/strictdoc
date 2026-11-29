@@ -442,7 +442,7 @@ def test_screencast(context, *, focus=None, record_video=False):
         {record_video_argument}
         --junit-xml={TEST_REPORTS_DIR}/tests_screencast.pytest.junit.xml
         -o junit_suite_name="StrictDoc Screencast Tests"
-        -o cache_dir=build/pytest_screencast
+        -o cache_dir=build/pytest_cache/screencast
         tests/screencast/scenarios
     """
 
@@ -488,7 +488,7 @@ def test_unit(context, coverage=False, focus=None, path=None, output=False):
     path_to_coverage_file = f"{cwd}/build/coverage/unit/.coverage"
 
     pytest_command = (
-        """
+        f"""
         coverage run
             --rcfile=.coveragerc.unit
             --data-file={path_to_coverage_file}
@@ -870,9 +870,17 @@ def lint_format_js(context):
                 strictdoc/features/project_index/assets/stable_uri_forwarder.js
         """,
     )
-    # Ruff always exits with 0, so we handle the output.
-    if "reformatted" in result.stdout:
-        print("invoke: ruff format found issues")  # noqa: T201
+    # js-beautify always exits with 0, so we handle the output. For each
+    # file, js-beautify prints "beautified <path>" and appends " - unchanged"
+    # if the file did not change.
+    reformatted_lines = [
+        line_
+        for line_ in result.stdout.splitlines()
+        if line_.startswith("beautified ")
+        and not line_.endswith(" - unchanged")
+    ]
+    if len(reformatted_lines) > 0:
+        print("invoke: js-beautify found issues")  # noqa: T201
         result.exited = 1
         raise invoke.exceptions.UnexpectedExit(result)
 
@@ -1210,9 +1218,9 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --hidden-import strictdoc.api
             --hidden-import strictdoc.formats.rst.strictdoc_lexer
             --hidden-import strictdoc.core.statistics.metric
-            --hidden-import strictdoc.html.generators.project_statistics
-            --hidden-import strictdoc.html.generators.view_objects.project_statistics_view_object
-            --hidden-import strictdoc.html.generators.view_objects.project_tree_stats
+            --hidden-import strictdoc.export.html.generators.project_statistics
+            --hidden-import strictdoc.export.html.generators.view_objects.project_statistics_view_object
+            --hidden-import strictdoc.export.html.generators.view_objects.project_tree_stats
             --hidden-import strictdoc.server.app
             {html_template_data_options}
             {html_static_data_options}

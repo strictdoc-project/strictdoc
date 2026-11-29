@@ -1108,6 +1108,7 @@ class Test(E2ECase):
             form_edit_grammar_element = (
                 form_edit_grammar.do_click_edit_grammar_element(3)
             )
+            form_edit_grammar_element.assert_on_grammar()
             grammar_field_mid = form_edit_grammar_element.do_add_grammar_field()
             form_edit_grammar_element.do_fill_in_grammar_field_mid(
                 grammar_field_mid, "CUSTOM_FIELD"

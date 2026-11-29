@@ -49,7 +49,18 @@ class Form_EditGrammarElements(Form):  # pylint: disable=invalid-name
             f"//a[@data-testid='edit-link-grammar-element-{grammar_element_mid}']"
         )
 
-        return Form_EditGrammar(self.test_case)
+        # The click replaces the list of grammar elements in the modal with
+        # the form of one grammar element. The server can take a moment to
+        # send this form. The helper waits for the field list of the form,
+        # so that the next step works with the form and not with the list.
+        # Without this wait, do_add_grammar_field() can count the fields
+        # while the modal still shows the list. The count is then zero, and
+        # the helper returns the first reserved field instead of the new
+        # field. Reserved field names cannot be edited, so typing into that
+        # field fails.
+        form_edit_grammar = Form_EditGrammar(self.test_case)
+        form_edit_grammar.assert_on_grammar()
+        return form_edit_grammar
 
     def do_add_grammar_element(self) -> MID:
         any_grammar_field_xpath = (

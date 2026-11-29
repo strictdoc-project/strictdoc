@@ -39,6 +39,8 @@ select = [
   "Q",  # Quotes
   # "RET",
   # "RUF",
+  # Keep __all__ sorted. The other RUF rules stay disabled.
+  "RUF022",
   # "S",
   # "SIM",
   # "SLF",

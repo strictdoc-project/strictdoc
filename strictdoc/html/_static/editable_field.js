@@ -299,9 +299,8 @@
     const history = fieldHistory(field);
     const step = history.steps[redo ? history.done : history.done - 1];
     if (!step) return;
-    const [current, restored] = redo ?
-      [step.removed, step.inserted] :
-      [step.inserted, step.removed];
+    const current = redo ? step.removed : step.inserted;
+    const restored = redo ? step.inserted : step.removed;
     replaceText(field, step.start, step.start + current.length, restored);
     history.done += redo ? 1 : -1;
     history.text = fieldText(field);

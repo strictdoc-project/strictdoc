@@ -156,9 +156,6 @@ class LinkRenderer:
     ) -> str:
         """
         Create a Doxygen link for a given node.
-
-        allow_local:     used on the DTR screen where we want to ensure that only
-                         full paths are used when jumping to the DOC screen.
         """
 
         assert isinstance(node, (SDocNode, Anchor)), node

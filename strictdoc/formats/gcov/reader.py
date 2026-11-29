@@ -77,9 +77,7 @@ class GCovJSONReader:
 
         document_stats = GCovStatsObject()
 
-        """
-        Parse individual <testcase> elements.
-        """
+        # Read the coverage data of each file in the gcov JSON report.
 
         source_root_path = (
             project_config.source_root_path

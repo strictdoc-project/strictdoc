@@ -538,9 +538,9 @@ class CreateOrUpdateNodeCommand:
         for node_field_ in updated_node.enumerate_fields():
             for part_ in node_field_.parts:
                 if isinstance(part_, Anchor):
-                    # Since this is a new section, we just need to register the
-                    # new anchor. By this time, we know that there is no
-                    # existing anchor with this name.
+                    # The loop above removed the old anchors of this node, so
+                    # we just need to register the new anchor. By this time, we
+                    # know that there is no existing anchor with this name.
                     traceability_index.update_with_anchor(part_)
                 elif isinstance(part_, InlineLink):
                     traceability_index.create_inline_link(part_)

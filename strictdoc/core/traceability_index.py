@@ -1010,7 +1010,7 @@ class TraceabilityIndex:
             edge=role,
         )
 
-        # If a relation to the parent uid through a given role already exists,
+        # If a relation to the child uid through a given role already exists,
         # there is nothing to do.
         if any(node_.reserved_uid == child_uid for node_ in child_nodes):
             return
@@ -1059,7 +1059,7 @@ class TraceabilityIndex:
             child_cycle_traverse_,
         )
 
-        # Mark document and parent document (if different) for re-generation.
+        # Mark document and child document (if different) for re-generation.
         assert document.meta is not None
         set_file_modification_time(
             document.meta.input_doc_full_path, datetime.datetime.today()
@@ -1161,7 +1161,7 @@ class TraceabilityIndex:
             )
 
     def delete_requirement(self, requirement: SDocNode) -> None:
-        assert isinstance(requirement, SDocNode), SDocNode
+        assert isinstance(requirement, SDocNode), requirement
 
         self.graph_database.delete_link(
             link_type=GraphLinkType.MID_TO_NODE,
@@ -1285,7 +1285,7 @@ class TraceabilityIndex:
                 document, child_requirement_document
             )
 
-        # Mark document and parent document (if different) for re-generation.
+        # Mark document and child document (if different) for re-generation.
         assert document.meta is not None
         set_file_modification_time(
             document.meta.input_doc_full_path, datetime.datetime.today()

@@ -53,7 +53,7 @@ def screen_should_display_file(
     must_only_include_non_included_sdoc:
         the argument controls whether to only display non-included SDoc
         documents or also included (fragment) documents. The Project Tree screen
-        uses this as False while Document screen uses it as False where the
+        uses this as False while Document screen uses it as True where the
         standalone fragments are not printed, and instead the including documents
         prints its included documents recursively.
     """

@@ -64,9 +64,9 @@ def render_project_statistics_screen(
         link_renderer,
         html_templates=html_templates,
     )
-    output_html_source_coverage = os.path.join(
+    output_path = os.path.join(
         project_config.export_output_html_root,
         "project_statistics.html",
     )
-    with open(output_html_source_coverage, "w", encoding="utf8") as file:
+    with open(output_path, "w", encoding="utf8") as file:
         file.write(document_content)

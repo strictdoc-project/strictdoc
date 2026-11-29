@@ -526,7 +526,8 @@ class ParserRun:
             if not isinstance(marker_, LanguageItemMarker):
                 continue
             # At the top level, only accept the scope=file markers.
-            # Everything else will be handled by functions and classes.
+            # Everything else will be handled by functions, structs, impl
+            # blocks and the other items.
             if marker_.scope != RangeMarkerType.FILE:
                 print(  # noqa: T201
                     "warning: comment to top-level module is not scope=file, ignoring"

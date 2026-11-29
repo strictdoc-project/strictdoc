@@ -33,7 +33,7 @@ def test_valid_01_one_document_with_1req():
     assert parent_requirements == []
 
 
-def test_valid_02_one_document_with_1req():
+def test_valid_02_one_document_with_4reqs_and_parent_relations():
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")

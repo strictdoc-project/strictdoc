@@ -6,24 +6,6 @@ import datetime
 from copy import copy, deepcopy
 from typing import Any, Dict, Generator, List, Optional, Set, Tuple, Union
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.error_handling import StrictDocSemanticError
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_config import DocumentConfig
-from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-from strictdoc.backend.sdoc.models.inline_link import InlineLink
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    ParentReqReference,
-)
-from strictdoc.backend.sdoc.node_filter import NodeFilter
-from strictdoc.backend.sdoc.validations.sdoc_validator import SDocValidator
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    RelationMarkerType,
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.constants import GraphLinkType
 from strictdoc.core.document_iterator import SDocDocumentIterator
@@ -34,14 +16,32 @@ from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.file_traceability_index import FileTraceabilityIndex
 from strictdoc.core.graph.abstract_bucket import ALL_EDGES
 from strictdoc.core.graph_database import GraphDatabase
+from strictdoc.core.node_creation_order import NodeCreationOrder
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.core.transforms.constants import NodeCreationOrder
-from strictdoc.core.transforms.validation_error import (
+from strictdoc.core.tree_cycle_detector import TreeCycleDetector
+from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
-from strictdoc.core.tree_cycle_detector import TreeCycleDetector
 from strictdoc.core.validation_index import ValidationIndex
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+from strictdoc.formats.sdoc.models.inline_link import InlineLink
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    ParentReqReference,
+)
+from strictdoc.formats.sdoc.node_filter import NodeFilter
+from strictdoc.formats.sdoc.validations.sdoc_validator import SDocValidator
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    RelationMarkerType,
+    SourceFileTraceabilityInfo,
+)
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time
 from strictdoc.helpers.mid import MID
@@ -1010,7 +1010,7 @@ class TraceabilityIndex:
             edge=role,
         )
 
-        # If a relation to the parent uid through a given role already exists,
+        # If a relation to the child uid through a given role already exists,
         # there is nothing to do.
         if any(node_.reserved_uid == child_uid for node_ in child_nodes):
             return
@@ -1059,7 +1059,7 @@ class TraceabilityIndex:
             child_cycle_traverse_,
         )
 
-        # Mark document and parent document (if different) for re-generation.
+        # Mark document and child document (if different) for re-generation.
         assert document.meta is not None
         set_file_modification_time(
             document.meta.input_doc_full_path, datetime.datetime.today()
@@ -1161,7 +1161,7 @@ class TraceabilityIndex:
             )
 
     def delete_requirement(self, requirement: SDocNode) -> None:
-        assert isinstance(requirement, SDocNode), SDocNode
+        assert isinstance(requirement, SDocNode), requirement
 
         self.graph_database.delete_link(
             link_type=GraphLinkType.MID_TO_NODE,
@@ -1285,7 +1285,7 @@ class TraceabilityIndex:
                 document, child_requirement_document
             )
 
-        # Mark document and parent document (if different) for re-generation.
+        # Mark document and child document (if different) for re-generation.
         assert document.meta is not None
         set_file_modification_time(
             document.meta.input_doc_full_path, datetime.datetime.today()
@@ -1521,7 +1521,7 @@ class TraceabilityIndex:
                     )
                 )
                 errors.append(
-                    f"Cannot remove document '{document_node_.get_display_title()}' "
+                    f"Cannot remove node '{document_node_.get_display_title()}' "
                     f"with incoming relations from:\n{nodes_list_message}."
                 )
 

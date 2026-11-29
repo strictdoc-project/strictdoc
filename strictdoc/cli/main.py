@@ -9,20 +9,22 @@ from strictdoc import environment
 from strictdoc.cli.cli_arg_parser import (
     SDocArgsParser,
 )
-from strictdoc.commands.about_command import AboutCommand
-from strictdoc.commands.convert import ConvertCommand
-from strictdoc.commands.export import ExportCommand
-from strictdoc.commands.format_command import FormatCommand
-from strictdoc.commands.launcher_command import (
-    LauncherCommand,
+from strictdoc.cli.commands.about_command import AboutCLICommand
+from strictdoc.cli.commands.convert import ConvertCLICommand
+from strictdoc.cli.commands.export import ExportCLICommand
+from strictdoc.cli.commands.format_command import FormatCLICommand
+from strictdoc.cli.commands.launcher_command import (
+    LauncherCLICommand,
     is_launcher_available,
 )
-from strictdoc.commands.manage_assets_command import ManageAssetsCommand
-from strictdoc.commands.manage_autouid_command import ManageAutoUIDCommand
-from strictdoc.commands.manage_new_command import ManageNewCommand
-from strictdoc.commands.new_command import NewCommand
-from strictdoc.commands.server import ServerCommand
-from strictdoc.commands.version_command import VersionCommand
+from strictdoc.cli.commands.manage_assets_command import ManageAssetsCLICommand
+from strictdoc.cli.commands.manage_autouid_command import (
+    ManageAutoUIDCLICommand,
+)
+from strictdoc.cli.commands.manage_new_command import ManageNewCLICommand
+from strictdoc.cli.commands.new_command import NewCLICommand
+from strictdoc.cli.commands.server import ServerCLICommand
+from strictdoc.cli.commands.version_command import VersionCLICommand
 from strictdoc.helpers.coverage import register_code_coverage_hook
 from strictdoc.helpers.exception import (
     ExceptionInfo,
@@ -35,22 +37,22 @@ from strictdoc.helpers.timing import SimpleNominalExit, measure_performance
 
 def create_command_registry() -> Dict[str, Any]:
     command_registry: Dict[str, Any] = {
-        "about": AboutCommand,
-        "convert": ConvertCommand,
-        "export": ExportCommand,
-        "format": FormatCommand,
+        "about": AboutCLICommand,
+        "convert": ConvertCLICommand,
+        "export": ExportCLICommand,
+        "format": FormatCLICommand,
         "manage": {
-            "assets": ManageAssetsCommand,
-            "auto-uid": ManageAutoUIDCommand,
-            "new": ManageNewCommand,
+            "assets": ManageAssetsCLICommand,
+            "auto-uid": ManageAutoUIDCLICommand,
+            "new": ManageNewCLICommand,
         },
-        "new": NewCommand,
-        "server": ServerCommand,
-        "version": VersionCommand,
+        "new": NewCLICommand,
+        "server": ServerCLICommand,
+        "version": VersionCLICommand,
     }
 
     if is_launcher_available():
-        command_registry["launcher"] = LauncherCommand
+        command_registry["launcher"] = LauncherCLICommand
 
     return command_registry
 

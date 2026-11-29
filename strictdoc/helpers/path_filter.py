@@ -1,15 +1,20 @@
 import re
-from typing import List
+from typing import List, Optional
 
-REGEX_NAME_PART = r"[A-Za-z0-9-_\.() ]*"
+REGEX_NAME_CHARACTERS = r"A-Za-z0-9-_\.() "
+REGEX_NAME_PART = rf"[{REGEX_NAME_CHARACTERS}]*"
 REGEX_FILENAME = rf"{REGEX_NAME_PART}"
 REGEX_FOLDER = rf"{REGEX_NAME_PART}"
 
 REGEX_WILDCARD = REGEX_FILENAME
-# FIXME: This does the job but most probably could be simplified.
-REGEX_DOUBLE_WILDCARD = (
-    rf"(\\|\/)?({REGEX_NAME_PART})?((\\|\/){REGEX_NAME_PART})*(\\|\/)?"
-)
+# "**" matches any sequence of name characters and path separators, also an
+# empty one. The regex is one character class on purpose. The earlier form
+# with nested groups, "(sep)?(name)?((sep)(name))*(sep)?", matched the same
+# paths, but it was slow: before the regex engine rejected a path, it tried
+# many ways to split the path into names and separators. Most paths match no
+# exclude mask, so every mask runs on almost every path. A mask with a leading
+# "**", or without a leading "/", took about 90 times longer than other masks.
+REGEX_DOUBLE_WILDCARD = rf"[{REGEX_NAME_CHARACTERS}\\/]*"
 
 REGEX_MASK_VALIDATION = rf"[^(\\|\/)]{REGEX_DOUBLE_WILDCARD}"
 
@@ -88,18 +93,60 @@ class PathFilter:
 
         self.compiled_masks: List[re.Pattern[str]] = compiled_masks
 
+        # All masks as one regex. match() runs on every found file and
+        # folder, and most paths match no mask. One regex call that tries
+        # each mask in C is faster than a Python loop over the masks.
+        self.combined_mask: Optional[re.Pattern[str]] = (
+            re.compile(
+                "|".join(f"(?:{mask_.pattern})" for mask_ in compiled_masks)
+            )
+            if len(compiled_masks) > 0
+            else None
+        )
+
+        # A path matches an anchored mask, for example "/docs/**.sdoc", only if
+        # it starts with the text of the mask before its first wildcard, here
+        # "docs/". may_match_inside() uses these prefixes to skip folders. A
+        # mask that is not anchored, or that uses Windows separators, can
+        # match in any folder, so then no folder is skipped (None).
+        self.anchored_prefixes: Optional[List[str]] = None
+        if len(filtered_paths) > 0 and all(
+            path_.startswith("/") and "\\" not in path_
+            for path_ in filtered_paths
+        ):
+            self.anchored_prefixes = [
+                path_[1:].split("*", 1)[0] for path_ in filtered_paths
+            ]
+
+    def may_match_inside(self, folder_path: str) -> bool:
+        """
+        Return False only if no path inside the folder can match the filter.
+
+        folder_path is a POSIX path relative to the root, with a trailing "/",
+        for example "docs/" or "docs/subfolder/".
+        """
+        assert folder_path.endswith("/"), folder_path
+
+        if self.anchored_prefixes is None:
+            return True
+
+        for prefix_ in self.anchored_prefixes:
+            # The folder is on the way to the prefix, or inside it.
+            if prefix_.startswith(folder_path) or folder_path.startswith(
+                prefix_
+            ):
+                return True
+
+        return False
+
     def match(self, found_path: str) -> bool:
         # If this is an empty positive filter, we want to match everything
         # positively. If this is an empty negative filter, we want to match
         # everything negatively.
-        if len(self.filtered_paths) == 0:
+        if self.combined_mask is None:
             return self.positive_or_negative
 
-        for rx in self.compiled_masks:
-            if rx.match(found_path):
-                return True
-
-        return False
+        return self.combined_mask.match(found_path) is not None
 
     def dump(self) -> str:
         return "\n".join(

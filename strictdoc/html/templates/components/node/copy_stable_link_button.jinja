@@ -1,0 +1,26 @@
+{#
+  Stable link copy button — handled by the delegated document-level
+  listener in copy_to_clipboard.js.
+
+  Expected attributes on this element:
+    data-copy-clipboard-target="button"  — marks this as a copy button
+    data-path                            — relative path resolved to a full URL at click time
+
+  Expected targets inside this element (used by the feedback() function in copy_to_clipboard.js):
+    data-copy-clipboard-target="copyIcon"
+    data-copy-clipboard-target="doneIcon"     — added by the script on first use
+
+  Requires: path
+#}
+{%- if path is defined -%}
+  <div
+    data-copy-clipboard-target="button"
+    data-path="{{ path }}"
+    class="copy_stable_link-button"
+    title="Click to copy a stable node link to the clipboard"
+  >
+    <span data-copy-clipboard-target="copyIcon">
+      {% include "icons/ico16_link.svg" %}
+    </span>
+  </div>
+{%- endif -%}

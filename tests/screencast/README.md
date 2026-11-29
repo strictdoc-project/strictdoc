@@ -42,7 +42,7 @@ Where to change what:
 | Cursor/highlight look (color, size, shape) | `helpers/pointer.css`. |
 | Terminal/editor/IDE scene visuals (layout, colors) | `terminal.html` / `editor.html` / `demo.html` (plain CSS). |
 | What a scene shows, or when | The scenario's `test_case.py`, or `helpers/editor_scene.py`. |
-| `.sdoc` syntax colors in the editor scene | Not here — it reuses the product's own `strictdoc/export/html/_static/pygments.css`. |
+| `.sdoc` syntax colors in the editor scene | Not here — it reuses the product's own `strictdoc/html/_static/pygments.css`. |
 | Which project a manual server (`--focus=`) serves | `manual_scenarios.py`'s `SCENARIOS` registry. |
 
 Each row is explained in its own section below.
@@ -160,10 +160,10 @@ visual/color changes, which stay CSS-only.
 
 `editor.html`'s content isn't hand-highlighted: `editor_scene.py` reuses
 StrictDoc's own Pygments lexer
-(`strictdoc.backend.rst.strictdoc_lexer.StrictDocLexer` — the same one
+(`strictdoc.formats.rst.strictdoc_lexer.StrictDocLexer` — the same one
 that highlights `.. code:: strictdoc` blocks in the docs) to tokenize
 each `.sdoc` line, and reuses the product's own
-`strictdoc/export/html/_static/pygments.css` for the token colors, so the
+`strictdoc/html/_static/pygments.css` for the token colors, so the
 video's colors match the real product's highlighting. If StrictDoc's sdoc
 grammar or its lexer's token colors change, this scene picks it up for
 free — nothing here needs to be kept in sync by hand.
@@ -322,7 +322,7 @@ freshly generated state on the next run.
 
 Note: the refusal of `strictdoc new` to overwrite existing project files
 is that command's own, native behavior (see
-`strictdoc/commands/new_command.py`), not something specific to
+`strictdoc/cli/commands/new_command.py`), not something specific to
 screencasts; `manual_scenarios.py` simply avoids triggering it by
 skipping the call entirely once its target directory is already
 populated (in `--edit` mode only — the read-only copy is always rebuilt

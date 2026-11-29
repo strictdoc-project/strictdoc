@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass
 from typing import List, Optional
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig
 
 
@@ -36,7 +36,9 @@ class UvicornReloadConfig:
 
     @classmethod
     def create(
-        cls, project_config: ProjectConfig, server_config: ServerCommandConfig
+        cls,
+        project_config: ProjectConfig,
+        server_config: ServerCLICommandConfig,
     ) -> "UvicornReloadConfig":
         reload: bool = server_config.reload
         reload_dirs: Optional[List[str]] = None
@@ -99,7 +101,7 @@ class UvicornReloadConfig:
         "tests/**",  # Makes the process hang, server doesn't start.
 
         Example of a possible StrictDoc path that must be excluded:
-        output/cache/server/html/_source_files/strictdoc/backend/reqif/sdoc_reqif_fields.py.html
+        output/cache/server/html/_source_files/strictdoc/formats/reqif/sdoc_reqif_fields.py.html
 
         This function produces output like this:
         [

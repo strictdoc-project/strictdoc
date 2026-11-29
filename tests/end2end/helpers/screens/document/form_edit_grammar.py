@@ -39,6 +39,9 @@ class Form_EditGrammar(Form):  # pylint: disable=invalid-name
         return MID(element_mid)
 
     def do_add_grammar_field(self) -> MID:
+        # The new field gets the next number after the existing fields. The
+        # count is correct only when the modal already shows the form of the
+        # grammar element. do_click_edit_grammar_element() waits for the form.
         any_grammar_field_xpath = (
             "//*[@data-testid='form-field-reserved_field_name']"
         )

@@ -2,7 +2,7 @@ import os
 
 from fastapi.testclient import TestClient
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.server.app import create_app
 
@@ -10,7 +10,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 def test_get_document():
-    server_config = ServerCommandConfig(
+    server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
         input_path=PATH_TO_THIS_TEST_FOLDER,

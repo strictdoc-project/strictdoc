@@ -8,7 +8,7 @@ export. It also adapts to the browser/OS light/dark color scheme.
 
 ## How it works
 
-- Template: `strictdoc/export/html/templates/_shared/favicon.svg.jinja`.
+- Template: `strictdoc/html/templates/_shared/favicon.svg.jinja`.
   Takes one parameter, `variant` (`"default"`, `"dev"`, `"test"`,
   `"export"`, ...).
 - Each `variant` defines its own `light_color`/`dark_color` pair, used by
@@ -54,11 +54,11 @@ export. It also adapts to the browser/OS light/dark color scheme.
   `SDocRuntimeEnvironment.is_development_mode` in
   `strictdoc/cli/main.py`. `invoke server`'s dev task (`tasks.py`) passes
   both `--debug --development`. Every command's `*CommandConfig` class
-  (`strictdoc/commands/*_config.py`) declares a `development: bool =
+  (`strictdoc/cli/commands/*_config.py`) declares a `development: bool =
   False` field alongside its existing `debug: bool` one, because
   `--development` is a top-level argparse flag and every command
   constructs its config via `SomeCommandConfig(**vars(args))`.
-- Tests: `tests/unit/strictdoc/export/html/test_favicon.py`.
+- Tests: `tests/unit/strictdoc/html/test_favicon.py`.
 - The original static SVG is kept only as a design source at
   `developer/design/favicon/logo_s.svg` and is never served directly.
 
@@ -66,7 +66,7 @@ export. It also adapts to the browser/OS light/dark color scheme.
 
 The desktop launcher window icon
 (`strictdoc/features/launcher/launcher_frame.py`) uses a separate,
-pre-built `strictdoc/export/html/_static/favicon.ico` file — it is not
+pre-built `strictdoc/html/_static/favicon.ico` file — it is not
 generated automatically. To regenerate it from `logo_s.svg` (or a
 rendered instance of `favicon.svg.jinja`), use one of the two methods
 below. Both run entirely locally — no third-party web converters needed.

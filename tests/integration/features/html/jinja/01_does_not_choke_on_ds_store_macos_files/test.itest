@@ -1,7 +1,7 @@
 # On macOS, the .DS_Store files make Jinja templates compiler to crash.
 # https://github.com/strictdoc-project/strictdoc/issues/1266
 
-RUN: %check_exists --file "%strictdoc_root/strictdoc/export/html/templates/.DS_Store"
+RUN: %check_exists --file "%strictdoc_root/strictdoc/html/templates/.DS_Store"
 
 RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
 CHECK: Export completed.

@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional, Union
 
-from strictdoc.backend.sdoc.models.model import (
+from strictdoc.formats.sdoc.models.model import (
     SDocDocumentIF,
     SDocNodeIF,
 )

@@ -178,10 +178,10 @@ def run_invoke_with_uv(
 
 @task(default=True)
 def list_tasks(context):
-    clean_command = """
+    list_command = """
         invoke --list
     """
-    run_invoke(context, clean_command)
+    run_invoke(context, list_command)
 
 
 @task
@@ -442,7 +442,7 @@ def test_screencast(context, *, focus=None, record_video=False):
         {record_video_argument}
         --junit-xml={TEST_REPORTS_DIR}/tests_screencast.pytest.junit.xml
         -o junit_suite_name="StrictDoc Screencast Tests"
-        -o cache_dir=build/pytest_screencast
+        -o cache_dir=build/pytest_cache/screencast
         tests/screencast/scenarios
     """
 
@@ -488,7 +488,7 @@ def test_unit(context, coverage=False, focus=None, path=None, output=False):
     path_to_coverage_file = f"{cwd}/build/coverage/unit/.coverage"
 
     pytest_command = (
-        """
+        f"""
         coverage run
             --rcfile=.coveragerc.unit
             --data-file={path_to_coverage_file}
@@ -814,7 +814,7 @@ def lint_mypy(context):
         """
             mypy docs/
                  strictdoc/
-                 tests/unit/strictdoc/backend/sdoc_source_code/test_marker_lexer.py
+                 tests/unit/strictdoc/formats/sdoc_source_code/test_marker_lexer.py
 
                 --show-error-codes
                 --disable-error-code=import
@@ -857,22 +857,30 @@ def lint_format_js(context):
                 --end-with-newline
                 --replace
                 -w100
-                strictdoc/export/html/_static/autocompletable_field.js
-                strictdoc/export/html/_static/copy_to_clipboard.js
-                strictdoc/export/html/_static/deletable_field.js
-                strictdoc/export/html/_static/draggable_list.js
-                strictdoc/export/html/_static/editable_field.js
-                strictdoc/export/html/_static/modal.js
-                strictdoc/export/html/_static/movable_field.js
-                strictdoc/export/html/_static/scroll_into_view.js
-                strictdoc/export/html/_static/static_html_search.js
-                strictdoc/export/html/_static/tabs.js
+                strictdoc/html/_static/autocompletable_field.js
+                strictdoc/html/_static/copy_to_clipboard.js
+                strictdoc/html/_static/deletable_field.js
+                strictdoc/html/_static/draggable_list.js
+                strictdoc/html/_static/editable_field.js
+                strictdoc/html/_static/modal.js
+                strictdoc/html/_static/movable_field.js
+                strictdoc/html/_static/scroll_into_view.js
+                strictdoc/html/_static/static_html_search.js
+                strictdoc/html/_static/tabs.js
                 strictdoc/features/project_index/assets/stable_uri_forwarder.js
         """,
     )
-    # Ruff always exits with 0, so we handle the output.
-    if "reformatted" in result.stdout:
-        print("invoke: ruff format found issues")  # noqa: T201
+    # js-beautify always exits with 0, so we handle the output. For each
+    # file, js-beautify prints "beautified <path>" and appends " - unchanged"
+    # if the file did not change.
+    reformatted_lines = [
+        line_
+        for line_ in result.stdout.splitlines()
+        if line_.startswith("beautified ")
+        and not line_.endswith(" - unchanged")
+    ]
+    if len(reformatted_lines) > 0:
+        print("invoke: js-beautify found issues")  # noqa: T201
         result.exited = 1
         raise invoke.exceptions.UnexpectedExit(result)
 
@@ -1208,7 +1216,7 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --additional-hooks-dir developer/pyinstaller_hooks
             --distpath {path_to_pyi_dist}
             --hidden-import strictdoc.api
-            --hidden-import strictdoc.backend.rst.strictdoc_lexer
+            --hidden-import strictdoc.formats.rst.strictdoc_lexer
             --hidden-import strictdoc.core.statistics.metric
             --hidden-import strictdoc.export.html.generators.project_statistics
             --hidden-import strictdoc.export.html.generators.view_objects.project_statistics_view_object
@@ -1216,7 +1224,7 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
             --hidden-import strictdoc.server.app
             {html_template_data_options}
             {html_static_data_options}
-            --add-data strictdoc/backend/rst/templates:templates/rst
+            --add-data strictdoc/formats/rst/templates:templates/rst
             strictdoc/cli/main.py
     """
 
@@ -1303,7 +1311,7 @@ def nuitka(context):
             --include-module=docutils.parsers.rst
             {html_template_data_options}
             {html_static_data_options}
-            --include-data-dir=strictdoc/backend/rst/templates=templates/rst
+            --include-data-dir=strictdoc/formats/rst/templates=templates/rst
             --include-package-data=docutils
             strictdoc/cli/main.py
         """,

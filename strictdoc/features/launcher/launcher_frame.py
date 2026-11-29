@@ -20,12 +20,12 @@ from strictdoc.helpers.frozen import get_strictdoc_command
 STRICTDOC_RES = files("strictdoc")
 
 LOGO = STRICTDOC_RES / "sw_logo.png"
-ICON = STRICTDOC_RES / "export" / "html" / "_static" / "favicon.ico"
+ICON = STRICTDOC_RES / "html" / "_static" / "favicon.ico"
 
 LOGO_PATH = str(LOGO)
 ICON_PATH = str(ICON)
 
-from strictdoc.commands.export import EXPORT_FORMATS
+from strictdoc.cli.commands.export import EXPORT_FORMATS
 from strictdoc.helpers.module import import_from_path
 
 if sys.platform == "win32":

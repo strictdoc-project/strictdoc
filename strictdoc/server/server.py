@@ -10,7 +10,7 @@ from typing import List, Tuple
 
 import uvicorn
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.helpers.pickle import pickle_dump
 from strictdoc.server.config import SDocServerEnvVariable
@@ -18,7 +18,7 @@ from strictdoc.server.reload_config import UvicornReloadConfig
 
 
 def run_strictdoc_server(
-    *, server_config: ServerCommandConfig, project_config: ProjectConfig
+    *, server_config: ServerCLICommandConfig, project_config: ProjectConfig
 ) -> None:
     with ExitStack() as stack:
         reload_config = UvicornReloadConfig.create(
@@ -66,7 +66,7 @@ def run_strictdoc_server(
             # "server" command port overrides the strictdoc_config.py option for now.
             # Eventually, I am considering to remove the CLI option for the
             # port, to simplify the maintenance of two configs: the config file
-            # and the "export" command's interface.
+            # and the "server" command's interface.
             port=(
                 server_config.port
                 if server_config.port is not None

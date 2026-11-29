@@ -108,6 +108,18 @@ class FieldWidgets:  # pylint: disable=invalid-name
             "{block: 'end', behavior: 'instant'})"
         )
 
+    def do_scroll_caret_to_viewport_center(self) -> None:
+        """
+        Away from the edges of the viewport, the whole caret line is in
+        view, so typing does not make the browser scroll to the caret.
+        do_scroll_caret_to_viewport_bottom() does not give this: it leaves
+        the lower part of the caret line below the bottom edge.
+        """
+        self.test_case.execute_script(
+            self.CARET_MARKER_SCRIPT % "(marker) => marker.scrollIntoView("
+            "{block: 'center', behavior: 'instant'})"
+        )
+
     def wait_for_caret_in_viewport(self, timeout: float = 5) -> None:
         """
         The caret must be inside the visible area of the scroll container
@@ -299,7 +311,35 @@ class FieldWidgets:  # pylint: disable=invalid-name
         )
         self.assert_insert_menu_closed()
 
+    def wait_for_insert_menu_still(self, timeout: float = 5) -> None:
+        """
+        The menu follows the placeholder, so it moves while the page
+        scrolls, for example when the browser scrolls to a caret that is
+        out of view after typing. Selenium reads the position of an item
+        before the click, so a click on a moving menu can land on another
+        item, or between the items, where it does nothing. The scrolling
+        starts a moment after the typing, so the wait lasts until two
+        readings of the menu position, one poll interval apart, are equal.
+        """
+        last_position = [None]
+
+        def menu_still(_) -> bool:
+            menu = self.test_case.find_element(self.INSERT_MENU, by=By.XPATH)
+            position = self.test_case.execute_script(
+                """
+                const rect = arguments[0].getBoundingClientRect();
+                return [rect.left, rect.top];
+                """,
+                menu,
+            )
+            still = position == last_position[0]
+            last_position[0] = position
+            return still
+
+        WebDriverWait(self.test_case.driver, timeout).until(menu_still)
+
     def do_choose_insert_item(self, widget_id: str) -> None:
+        self.wait_for_insert_menu_still()
         self.test_case.click_xpath(
             f"{self.INSERT_MENU}"
             f"//*[@data-testid='field-widgets-insert-{widget_id}']"

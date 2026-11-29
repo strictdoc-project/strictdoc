@@ -6,10 +6,10 @@ from markupsafe import Markup
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates
 from strictdoc.features.source_coverage.view_object import (
     SourceCoverageViewObject,
 )
+from strictdoc.html.html_templates import HTMLTemplates
 
 
 class SourceFileCoverageHTMLGenerator:

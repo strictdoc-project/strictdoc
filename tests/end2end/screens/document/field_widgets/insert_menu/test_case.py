@@ -79,8 +79,12 @@ class Test(E2ECase):
             widgets.wait_for_caret_in_viewport()
 
             # At the end of the field, the block gets a blank line before it
-            # only.
+            # only. After the first insert, the line with "Last" is below the
+            # visible area. A user types only at a caret that they see, and
+            # typing at a hidden caret makes the browser scroll to it, so the
+            # caret line is scrolled into view first.
             widgets.do_place_caret_after("Last")
+            widgets.do_scroll_caret_to_viewport_center()
             widgets.do_type_at_caret("/")
             widgets.do_choose_insert_item("anchor")
             widgets.do_type_uid("NEW-2")

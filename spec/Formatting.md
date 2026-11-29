@@ -7,8 +7,8 @@ Markdown and reStructuredText (RST) content. The formatter wraps long lines to
 a configurable maximum width while preserving document structure and semantics.
 
 The formatter is implemented in two separate modules:
-`strictdoc/backend/rst/formatter.py` for RST content in SDoc TEXT nodes and
-`strictdoc/backend/markdown/formatter.py` for Markdown content in SDoc TEXT
+`strictdoc/formats/rst/formatter.py` for RST content in SDoc TEXT nodes and
+`strictdoc/formats/markdown/formatter.py` for Markdown content in SDoc TEXT
 nodes and standalone `.md` files.
 
 ## General behavior

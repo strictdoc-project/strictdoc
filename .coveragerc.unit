@@ -1,9 +1,12 @@
 [run]
 branch = True
+# Measure only the StrictDoc package. Without this setting, coverage also
+# measures the tests and the temporary files that some tests create and delete.
+source = strictdoc
 omit =
     build/
     output/
-    strictdoc/server/
+    strictdoc/server/*
 
 [report]
 fail_under = 50.0

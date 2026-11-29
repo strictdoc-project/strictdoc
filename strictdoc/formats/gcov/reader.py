@@ -260,7 +260,7 @@ class GCovJSONReader:
                 field_name="STATEMENT",
                 form_field_index=0,
                 value=SDocNodeField(
-                    parent=file_section,
+                    parent=testcase_node,
                     field_name="STATEMENT",
                     parts=[summary_table],
                     multiline__="True",
@@ -307,10 +307,4 @@ class GCovJSONReader:
             ),
         )
         document.section_contents.insert(0, testcase_node)
-        document_stats.total_number_of_covered_functions += (
-            stats.total_number_of_covered_functions
-        )
-        document_stats.total_number_of_non_covered_functions += (
-            stats.total_number_of_non_covered_functions
-        )
         return document

@@ -333,7 +333,8 @@ reading and computation of already-parsed objects.
 
 The cached artifacts include:
 
-- Precompiled Jinja templates
+- Compiled Jinja templates. They are stored in the Jinja bytecode cache of
+  the user, which all projects share.
 - RST fragments converted to HTML
 - Pickled Python objects from parsed SDoc files
 - Pickled Python objects from parsed source files

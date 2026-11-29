@@ -59,13 +59,7 @@ class ExportAction:
         bundle_document: Optional[SDocDocument] = None
 
         if needs_html_templates:
-            is_small_project = self.traceability_index.is_small_project()
-
-            html_templates = HTMLTemplates.create(
-                project_config=self.project_config,
-                enable_caching=not is_small_project,
-                strictdoc_last_update=self.traceability_index.strictdoc_last_update,
-            )
+            html_templates = HTMLTemplates.create()
 
             # The bundle document is generated only when the option is provided.
             if self.project_config.generate_bundle_document:

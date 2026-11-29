@@ -3,7 +3,7 @@ import copy
 from strictdoc import environment as strictdoc_environment
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.html.html_generator import HTMLGenerator
-from strictdoc.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_templates import HTMLTemplates
 from tests.unit.helpers.view_object_builder import (
     create_document_screen_view_object,
 )
@@ -40,7 +40,7 @@ def test_export_strictdoc_assets_copies_custom_css(tmp_path):
 
     HTMLGenerator.export_strictdoc_assets(
         project_config=project_config,
-        html_templates=NormalHTMLTemplates(),
+        html_templates=HTMLTemplates(),
         export_output_html_root=str(output_root),
     )
 
@@ -58,7 +58,7 @@ def test_export_strictdoc_assets_writes_no_custom_css_when_not_configured(
 
     HTMLGenerator.export_strictdoc_assets(
         project_config=project_config,
-        html_templates=NormalHTMLTemplates(),
+        html_templates=HTMLTemplates(),
         export_output_html_root=str(output_root),
     )
 

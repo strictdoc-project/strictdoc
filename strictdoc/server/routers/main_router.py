@@ -314,13 +314,7 @@ def create_main_router(
         parallelizer=parallelizer,
     )
 
-    is_small_project = export_action.traceability_index.is_small_project()
-
-    html_templates: HTMLTemplates = HTMLTemplates.create(
-        project_config=project_config,
-        enable_caching=not is_small_project,
-        strictdoc_last_update=export_action.traceability_index.strictdoc_last_update,
-    )
+    html_templates: HTMLTemplates = HTMLTemplates.create()
 
     html_generator = HTMLGenerator(project_config, html_templates)
 

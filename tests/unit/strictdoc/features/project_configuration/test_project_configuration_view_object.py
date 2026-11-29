@@ -7,7 +7,7 @@ from strictdoc.features.project_configuration.view_object import (
     ProjectConfigurationViewObject,
 )
 from strictdoc.features.tree_map.feature import TreeMapFeature
-from strictdoc.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
@@ -17,7 +17,7 @@ def create_view_object(
     return ProjectConfigurationViewObject(
         project_config=project_config,
         link_renderer=LinkRenderer(root_path="", static_path="_static"),
-        jinja_environment=NormalHTMLTemplates().jinja_environment(),
+        jinja_environment=HTMLTemplates().jinja_environment(),
     )
 
 

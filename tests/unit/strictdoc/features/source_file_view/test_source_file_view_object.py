@@ -17,7 +17,7 @@ from strictdoc.features.source_file_view.view_object import (
     SourceFileViewObject,
 )
 from strictdoc.helpers.parallelizer import NullParallelizer
-from strictdoc.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_templates import HTMLTemplates
 
 INPUT_SDOC = """\
 [DOCUMENT]
@@ -80,7 +80,7 @@ class ClassRecordingUnpickler(pickle.Unpickler):
 
 def create_view_object(
     tmp_path: Path,
-) -> Tuple[SourceFileViewObject, NormalHTMLTemplates]:
+) -> Tuple[SourceFileViewObject, HTMLTemplates]:
     input_root = tmp_path / "input"
     input_root.mkdir()
     (input_root / "input.sdoc").write_text(INPUT_SDOC, encoding="utf8")
@@ -107,7 +107,7 @@ def create_view_object(
     assert len(source_files) == 1
     source_file: SourceFile = source_files[0]
 
-    html_templates = NormalHTMLTemplates()
+    html_templates = HTMLTemplates()
     data_collector = SourceFileViewDataCollector(
         traceability_index=traceability_index,
         project_config=project_config,

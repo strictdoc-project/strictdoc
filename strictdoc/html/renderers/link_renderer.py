@@ -1,5 +1,5 @@
 import html
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Union
 
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile
@@ -25,11 +25,16 @@ class LinkRenderer:
             if len(root_path) > 0
             else f"{static_path}"
         )
+        # The templates call render_local_anchor() many times for the same
+        # node on one page. In a 16 s export of the StrictDoc documentation
+        # (StrictDoc 0.32.2), about 80% of the calls were cache hits, and the
+        # cache saved about 0.1 s.
         self.local_anchor_cache: Dict[Any, str] = {}
-        self.req_link_cache: Dict[
-            Tuple[DocumentType, int],
-            Dict[Union[SDocDocument, SDocNode, Anchor], str],
-        ] = {}
+        # render_node_link() and render_requirement_link_from_source_file() do
+        # not cache their results. An earlier req_link_cache saved about 6 ms
+        # in the same export. Only 16% of the calls were cache hits, and a
+        # cache miss costs a few microseconds. The cache was removed because
+        # it did not improve the performance.
 
     def render_url(self, url: str) -> str:
         url = html.escape(url)
@@ -131,14 +136,6 @@ class LinkRenderer:
             assert context_document.meta is not None
             level = context_document.meta.level
 
-        link_cache_key = (document_type, level)
-        if link_cache_key in self.req_link_cache:
-            document_type_cache = self.req_link_cache[link_cache_key]
-            if node in document_type_cache:
-                return document_type_cache[node]
-        else:
-            self.req_link_cache[link_cache_key] = {}
-
         parent_or_including_document = (
             node.get_parent_or_including_document()
             if not isinstance(node, SDocDocument)
@@ -149,9 +146,7 @@ class LinkRenderer:
             document_type,
             level,
         )
-        requirement_link = f"{document_link}#{local_link}"
-        self.req_link_cache[link_cache_key][node] = requirement_link
-        return requirement_link
+        return f"{document_link}#{local_link}"
 
     def render_node_doxygen_link(
         self,
@@ -181,22 +176,12 @@ class LinkRenderer:
         assert isinstance(node, SDocNode)
         assert isinstance(source_file, SourceFile)
         local_link = self.render_local_anchor(node)
-        link_cache_key = (DocumentType.DOCUMENT, source_file.level)
-        if link_cache_key in self.req_link_cache:
-            document_type_cache = self.req_link_cache[link_cache_key]
-            if node in document_type_cache:
-                return document_type_cache[node]
-        else:
-            self.req_link_cache[link_cache_key] = {}
-
         document = assert_cast(node.get_document(), SDocDocument)
         assert document.meta is not None
         document_link = document.meta.get_html_link(
             DocumentType.DOCUMENT, source_file.level + 1
         )
-        requirement_link = f"{document_link}#{local_link}"
-        self.req_link_cache[link_cache_key][node] = requirement_link
-        return requirement_link
+        return f"{document_link}#{local_link}"
 
     def render_source_file_link(
         self, requirement: SDocNode, requirement_source_path: str

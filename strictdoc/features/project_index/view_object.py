@@ -9,21 +9,21 @@ from typing import Tuple, Union
 from markupsafe import Markup
 
 from strictdoc import __version__
-from strictdoc.backend.sdoc.models.anchor import Anchor
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import SDocNode
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.file_system.file_tree import File, Folder
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.generators.view_objects.helpers import (
+from strictdoc.formats.sdoc.models.anchor import Anchor
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.helpers.cast import assert_cast
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.project_tree_visibility import (
     screen_should_display_file,
     screen_should_display_folder,
 )
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
-from strictdoc.helpers.cast import assert_cast
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 @dataclass

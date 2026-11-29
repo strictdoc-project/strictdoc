@@ -25,18 +25,22 @@ from typing import (
 import toml
 
 from strictdoc import __version__, environment
-from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
-from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.commands.convert_config import ConvertCommandConfig
-from strictdoc.commands.export_config import ExportCommandConfig
-from strictdoc.commands.format_config import FormatCommandConfig
-from strictdoc.commands.manage_assets_config import ManageAssetsCommandConfig
-from strictdoc.commands.manage_autouid_config import ManageAutoUIDCommandConfig
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
+from strictdoc.cli.commands.export_config import ExportCLICommandConfig
+from strictdoc.cli.commands.format_config import FormatCLICommandConfig
+from strictdoc.cli.commands.manage_assets_config import (
+    ManageAssetsCLICommandConfig,
+)
+from strictdoc.cli.commands.manage_autouid_config import (
+    ManageAutoUIDCLICommandConfig,
+)
+from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.environment import SDocRuntimeEnvironment
 from strictdoc.core.feature import Feature
 from strictdoc.core.plugin import StrictDocPlugin
+from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
+from strictdoc.formats.sdoc.constants import SDocMarkup
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.exception import StrictDocException
@@ -47,11 +51,11 @@ from strictdoc.helpers.net import is_valid_host, is_valid_url
 from strictdoc.helpers.path_filter import validate_mask
 
 if TYPE_CHECKING:
-    from strictdoc.backend.sdoc.models.document import SDocDocument
-    from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
-    from strictdoc.backend.sdoc.models.node import SDocNode
     from strictdoc.core.format import Format
     from strictdoc.core.traceability_index import TraceabilityIndex
+    from strictdoc.formats.sdoc.models.document import SDocDocument
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+    from strictdoc.formats.sdoc.models.node import SDocNode
 
 CustomNodePrefixFunction = Callable[
     [
@@ -298,12 +302,12 @@ class ProjectConfig:
         # server_host and server_port
         #
         assert is_valid_host(server_host), (
-            f"config: server_host: invalid host: {server_host}'."
+            f"config: server_host: invalid host: {server_host}."
         )
         self.server_host: str = server_host
 
         assert isinstance(server_port, int) and 1024 < server_port < 65000, (
-            f"strictdoc.toml: 'port': invalid port: {server_port}'."
+            f"config: server_port: invalid port: {server_port}."
         )
         self.server_port: int = server_port
 
@@ -662,44 +666,44 @@ class ProjectConfig:
         # Imported locally to avoid a circular import: each Format module
         # imports generator/writer classes that, transitively, import
         # ProjectConfig itself.
-        from strictdoc.backend.excel.export.excel_format import (  # noqa: PLC0415
-            ExcelFormat,
-        )
-        from strictdoc.backend.gcov.gcov_format import (  # noqa: PLC0415
-            GCovJSONFormat,
-        )
-        from strictdoc.backend.json.json_format import (  # noqa: PLC0415
-            JSONFormat,
-        )
-        from strictdoc.backend.markdown.markdown_format import (  # noqa: PLC0415
-            MarkdownFormat,
-        )
-        from strictdoc.backend.reqif.reqif_format import (  # noqa: PLC0415
-            ReqIFFormat,
-        )
-        from strictdoc.backend.rst.rst_format import (  # noqa: PLC0415
-            RSTFormat,
-        )
-        from strictdoc.backend.sdoc.sdoc_format import (  # noqa: PLC0415
-            SDocFormat,
-        )
-        from strictdoc.backend.sdoc_source_code.test_reports.junit_xml_format import (  # noqa: PLC0415
-            JUnitXMLFormat,
-        )
-        from strictdoc.backend.sdoc_source_code.test_reports.robot_xml_format import (  # noqa: PLC0415
-            RobotXMLFormat,
-        )
-        from strictdoc.backend.spdx.spdx_format import (  # noqa: PLC0415
-            SPDXFormat,
-        )
-        from strictdoc.export.html.html_format import (  # noqa: PLC0415
-            HTMLFormat,
-        )
         from strictdoc.features.doxygen.doxygen_format import (  # noqa: PLC0415
             DoxygenFormat,
         )
         from strictdoc.features.html2pdf.html2pdf_format import (  # noqa: PLC0415
             HTML2PDFFormat,
+        )
+        from strictdoc.formats.excel.export.excel_format import (  # noqa: PLC0415
+            ExcelFormat,
+        )
+        from strictdoc.formats.gcov.gcov_format import (  # noqa: PLC0415
+            GCovJSONFormat,
+        )
+        from strictdoc.formats.json.json_format import (  # noqa: PLC0415
+            JSONFormat,
+        )
+        from strictdoc.formats.markdown.markdown_format import (  # noqa: PLC0415
+            MarkdownFormat,
+        )
+        from strictdoc.formats.reqif.reqif_format import (  # noqa: PLC0415
+            ReqIFFormat,
+        )
+        from strictdoc.formats.rst.rst_format import (  # noqa: PLC0415
+            RSTFormat,
+        )
+        from strictdoc.formats.sdoc.sdoc_format import (  # noqa: PLC0415
+            SDocFormat,
+        )
+        from strictdoc.formats.sdoc_source_code.test_reports.junit_xml_format import (  # noqa: PLC0415
+            JUnitXMLFormat,
+        )
+        from strictdoc.formats.sdoc_source_code.test_reports.robot_xml_format import (  # noqa: PLC0415
+            RobotXMLFormat,
+        )
+        from strictdoc.formats.spdx.spdx_format import (  # noqa: PLC0415
+            SPDXFormat,
+        )
+        from strictdoc.html.html_format import (  # noqa: PLC0415
+            HTMLFormat,
         )
 
         return [
@@ -779,7 +783,7 @@ class ProjectConfig:
 
     # Some server command settings can override the project config settings.
     def integrate_server_config(
-        self, server_config: ServerCommandConfig
+        self, server_config: ServerCLICommandConfig
     ) -> None:
         self.is_running_on_server = True
         self.watch_enabled = server_config.watch
@@ -821,7 +825,7 @@ class ProjectConfig:
         self.export_included_documents = True
 
     def integrate_export_config(
-        self, export_config: ExportCommandConfig
+        self, export_config: ExportCLICommandConfig
     ) -> None:
         if export_config.project_title is not None:
             self.project_title = export_config.project_title
@@ -1213,6 +1217,13 @@ class ProjectConfig:
 
         source_root_path = self.source_root_path
         assert source_root_path is not None
+
+        # Without source nodes, no entry can match. The export calls this
+        # method for every source file, and the path checks below cost about
+        # 7 ms for the 1,564 source files of the StrictDoc repository.
+        if len(self.source_nodes) == 0:
+            return None
+
         assert os.path.exists(source_root_path), source_root_path
 
         source_file_path = Path(path_to_file)
@@ -1258,7 +1269,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_export_config(
         cls,
-        export_config: ExportCommandConfig,
+        export_config: ExportCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = export_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1271,7 +1282,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_server_config(
         cls,
-        server_config: ServerCommandConfig,
+        server_config: ServerCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = server_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1284,7 +1295,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_convert_config(
         cls,
-        convert_config: ConvertCommandConfig,
+        convert_config: ConvertCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = convert_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1297,7 +1308,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_autouid_config(
         cls,
-        manage_autouid_config: ManageAutoUIDCommandConfig,
+        manage_autouid_config: ManageAutoUIDCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = manage_autouid_config.get_path_to_config()
 
@@ -1327,7 +1338,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_format_config(
         cls,
-        format_config: FormatCommandConfig,
+        format_config: FormatCLICommandConfig,
     ) -> "ProjectConfig":
         path_to_config = format_config.get_path_to_config()
 
@@ -1351,7 +1362,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_new_config(
         cls,
-        manage_new_config: ManageNewCommandConfig,
+        manage_new_config: ManageNewCLICommandConfig,
     ) -> "ProjectConfig":
         path_to_config = manage_new_config.get_path_to_config()
 
@@ -1375,7 +1386,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_assets_config(
         cls,
-        manage_assets_config: ManageAssetsCommandConfig,
+        manage_assets_config: ManageAssetsCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = manage_assets_config.get_path_to_config()
 

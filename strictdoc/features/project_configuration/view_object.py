@@ -12,8 +12,8 @@ from strictdoc.core.project_config import (
     ProjectConfigDefault,
     ProjectFeature,
 )
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 # NESTOR is hidden because the feature is still very immature. The deprecated
 # features are always enabled and no longer need to be listed in

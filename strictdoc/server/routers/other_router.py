@@ -13,10 +13,8 @@ from fastapi import APIRouter
 from starlette.responses import HTMLResponse, Response
 
 from strictdoc import __version__
+from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.document_type import DocumentType
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.diff_and_changelog.change_container import (
     ChangeContainer,
 )
@@ -30,6 +28,8 @@ from strictdoc.features.diff_and_changelog.diff_screen_view_object import (
     DiffScreenViewObject,
 )
 from strictdoc.features.diff_and_changelog.git_client import GitClient
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.server.helpers.hierarchical_rw_lock_manager import (
     HierarchicalRWLockManager,
 )
@@ -129,7 +129,7 @@ def create_other_router(
         if tab is not None and tab not in ("diff", "changelog"):
             return Response(
                 content="The tab= parameter must be either 'diff' or 'changelog'.",
-                status_code=HTTP_STATUS_PRECONDITION_FAILED,
+                status_code=HTTP_STATUS_BAD_REQUEST,
             )
         elif tab is None:
             tab = "diff"

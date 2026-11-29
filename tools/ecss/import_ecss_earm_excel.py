@@ -46,19 +46,19 @@ from typing import Dict, List
 
 import openpyxl
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_config import DocumentConfig
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import (
+from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementFieldString,
     GrammarElementFieldType,
 )
-from strictdoc.backend.sdoc.models.model import SDocDocumentIF
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.models.model import SDocDocumentIF
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.writer import SDWriter
 
 
 def strip_spaces_and_nbsp(input_string: str) -> str:

@@ -8,7 +8,7 @@ import shutil
 
 from fastapi.testclient import TestClient
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectFeature
 from strictdoc.server.app import create_app
 
@@ -19,7 +19,7 @@ PATH_TO_OUTPUT_FOLDER = os.path.join(PATH_TO_THIS_TEST_FOLDER, "output")
 def test_export_document_to_reqif():
     shutil.rmtree(PATH_TO_OUTPUT_FOLDER, ignore_errors=True)
 
-    server_config = ServerCommandConfig(
+    server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
         input_path=PATH_TO_THIS_TEST_FOLDER,

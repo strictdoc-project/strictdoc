@@ -1,9 +1,9 @@
 from typing import Dict, List, Optional
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.core.file_system.file_tree import FileTree
 from strictdoc.core.file_system.source_tree import SourceTree
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 
 
 class DocumentTree:

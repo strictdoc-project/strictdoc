@@ -7,15 +7,6 @@ from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
 from markupsafe import Markup
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import (
-    SDocNode,
-    SDocNodeField,
-)
-from strictdoc.backend.sdoc.models.reference import (
-    ChildReqReference,
-    ParentReqReference,
-)
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.features.diff_and_changelog.change import (
@@ -24,6 +15,15 @@ from strictdoc.features.diff_and_changelog.change import (
     DocumentChange,
     RequirementChange,
     RequirementFieldChange,
+)
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import (
+    SDocNode,
+    SDocNodeField,
+)
+from strictdoc.formats.sdoc.models.reference import (
+    ChildReqReference,
+    ParentReqReference,
 )
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.diff import get_colored_html_diff_string, similar
@@ -338,9 +338,9 @@ class ChangeStats:
                 lhs_colored_title_diff: Optional[Markup] = None
                 rhs_colored_title_diff: Optional[Markup] = None
 
-                # If there is another section and the UIDs are not the
+                # If there is another document and the UIDs are not the
                 # same, consider the UID modified.
-                # If there is no other section, consider the UID
+                # If there is no other document, consider the UID
                 # modified.
                 if other_document_or_none is not None:
                     if (

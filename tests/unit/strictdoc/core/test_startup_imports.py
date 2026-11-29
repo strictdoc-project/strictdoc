@@ -9,9 +9,11 @@ most of these packages through other tests.
 import os
 import subprocess
 import sys
+from pathlib import Path
 from typing import Dict, List
 
 import strictdoc
+from strictdoc.core.project_config import ProjectConfig
 
 # The package and the format, feature, or command that needs it.
 OPTIONAL_PACKAGES: Dict[str, str] = {
@@ -90,6 +92,110 @@ def test_03_server_startup_imports_only_the_server_packages():
         for package_ in imported_packages
         if package_.split(" ")[0] not in server_packages
     ] == []
+
+
+def test_04_api_imports_excel_export_on_first_access():
+    """
+    Every export loads the project config, which usually imports
+    strictdoc.api. The Excel export of strictdoc.api loads only on access.
+    """
+    imported_packages = _get_imported_optional_packages(
+        "import strictdoc.api\nfrom strictdoc.api import ProjectConfig\n"
+    )
+    assert "xlsxwriter (Excel format)" not in imported_packages
+
+    imported_packages = _get_imported_optional_packages(
+        "from strictdoc.api import ExcelGenerator\n"
+    )
+    assert "xlsxwriter (Excel format)" in imported_packages
+
+
+def test_05_markdown_document_from_cache_does_not_import_the_parser(
+    tmp_path: Path,
+):
+    """
+    An export without changes reads the Markdown documents from the cache.
+    The cache entry does not need the Markdown parser or PyYAML.
+    """
+    from strictdoc.formats.markdown.reader import (  # noqa: PLC0415
+        SDMarkdownReader,
+    )
+
+    path_to_document = tmp_path / "document.md"
+    path_to_document.write_text("# Document\n\nText.\n")
+    project_config = ProjectConfig.default_config()
+    project_config.output_dir = str(tmp_path / "output")
+    project_config.dir_for_sdoc_cache = str(tmp_path / "cache")
+    # The first read parses the document and saves it to the cache.
+    SDMarkdownReader().read_from_file(str(path_to_document), project_config)
+
+    imported_packages = _get_imported_optional_packages(
+        "from strictdoc.formats.markdown.markdown_format import MarkdownFormat\n"
+        "from strictdoc.core.file_system.file_tree import File\n"
+        "from strictdoc.core.project_config import ProjectConfig\n"
+        "from strictdoc.helpers.paths import SDocRelativePath\n"
+        "project_config = ProjectConfig.default_config()\n"
+        f"project_config.output_dir = {project_config.output_dir!r}\n"
+        f"project_config.dir_for_sdoc_cache = {project_config.dir_for_sdoc_cache!r}\n"
+        "document = MarkdownFormat().read_from_cache(\n"
+        f"    File(1, {str(path_to_document)!r}, SDocRelativePath('document.md')),\n"
+        "    project_config,\n"
+        ")\n"
+        "assert document is not None\n"
+    )
+
+    assert "yaml (Markdown format)" not in imported_packages
+    assert "markdown_it (Markdown format)" not in imported_packages
+
+
+def test_06_export_without_changes_does_not_import_the_page_generators(
+    tmp_path: Path,
+):
+    """
+    An export without changes writes no pages, so it does not need the page
+    generators of the HTML export and the packages of MarkupRenderer.
+    """
+    path_to_input = tmp_path / "input"
+    path_to_input.mkdir()
+    (path_to_input / "document.sdoc").write_text(
+        "[DOCUMENT]\n"
+        "TITLE: Document\n"
+        "\n"
+        "[REQUIREMENT]\n"
+        "UID: REQ-1\n"
+        "STATEMENT: Statement\n"
+    )
+    # The export prints to the standard output, which the check of the
+    # imported packages reads. The output of the export goes to os.devnull.
+    export_code = (
+        "import os, sys\n"
+        "from strictdoc.cli.main import main\n"
+        "sys.argv = [\n"
+        "    'strictdoc', 'export', "
+        f"{str(path_to_input)!r}, '--output-dir', "
+        f"{str(tmp_path / 'output')!r},\n"
+        "]\n"
+        "stdout_fd = os.dup(1)\n"
+        "os.dup2(os.open(os.devnull, os.O_WRONLY), 1)\n"
+        "try:\n"
+        "    main()\n"
+        "except SystemExit:\n"
+        "    pass\n"
+        "finally:\n"
+        "    sys.stdout.flush()\n"
+        "    os.dup2(stdout_fd, 1)\n"
+    )
+    # The first export writes the pages and the caches.
+    imported_packages = _get_imported_optional_packages(export_code)
+    assert "docutils (HTML and RST export)" in imported_packages
+
+    imported_packages = _get_imported_optional_packages(export_code)
+
+    for package_ in ("docutils", "pygments", "PIL"):
+        assert all(
+            not imported_package_.startswith(f"{package_} ")
+            for imported_package_ in imported_packages
+        ), imported_packages
 
 
 def _get_imported_optional_packages(code: str) -> List[str]:

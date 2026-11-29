@@ -4,12 +4,12 @@ import sys
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.project_statistics.generator import (
     ProgressStatisticsGenerator,
 )
 from strictdoc.helpers.exception import StrictDocException
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 def render_project_statistics_screen(
@@ -64,9 +64,9 @@ def render_project_statistics_screen(
         link_renderer,
         html_templates=html_templates,
     )
-    output_html_source_coverage = os.path.join(
+    output_path = os.path.join(
         project_config.export_output_html_root,
         "project_statistics.html",
     )
-    with open(output_html_source_coverage, "w", encoding="utf8") as file:
+    with open(output_path, "w", encoding="utf8") as file:
         file.write(document_content)

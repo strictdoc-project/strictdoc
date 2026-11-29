@@ -8,12 +8,12 @@ import os
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import HTMLTemplates
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.tree_map.data_generator import (
     TreeMapDataGenerator,
 )
 from strictdoc.features.tree_map.view_object import TreeMapViewObject
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 def render_tree_map_screen(

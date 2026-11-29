@@ -1,0 +1,82 @@
+{%- extends "components/form/row/index.jinja" %}
+
+{% assert text_field_row_context is defined, "row_uid_with_reset: row_context must be defined." %}
+
+{% assert text_field_row_context.errors is defined, "row_uid_with_reset: errors must be defined." %}
+{% assert text_field_row_context.field is defined, "row_uid_with_reset: field must be defined." %}
+{% assert text_field_row_context.field_type is defined, "row_uid_with_reset: field_type must be defined." %}
+{% assert text_field_row_context.field_type in ("singleline", "multiline"), "row_uid_with_reset: field_type must be singleline or multiline." %}
+{% assert text_field_row_context.reference_mid is defined, "row_uid_with_reset: reference_mid must be defined." %}
+
+{%- set row_context = text_field_row_context -%}
+
+{# FIXME: Rewrite everything to just form_object. #}
+{%- set form_object = text_field_row_context -%}
+
+{% block row_form_attributes %}
+{# Explicitly no attributes. #}
+{% endblock row_form_attributes %}
+
+{% block row_left %}
+  {# Explicitly nothing. #}
+{% endblock row_left %}
+
+{% block row_content scoped %}
+
+  {%- if form_object.errors|length > 0 -%}
+    {%- for error_ in form_object.errors -%}
+    <sdoc-form-error>
+      {{ error_ }}
+    </sdoc-form-error>
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- set placeholder_name = text_field_row_context.field.field_name %}
+
+  {%- with
+    mid = text_field_row_context.field.field_mid,
+    field_class_name = none,
+    field_editable = text_field_row_context.field_editable,
+    field_input_name = text_field_row_context.field.get_input_field_name(),
+    field_label = text_field_row_context.field.field_name,
+    field_placeholder = "Enter "~placeholder_name~" here...",
+    field_type = text_field_row_context.field_type,
+    field_value = text_field_row_context.field.field_value,
+    testid_postfix = text_field_row_context.field.field_name
+  %}
+    {%- include "components/form/field/contenteditable/index.jinja" %}
+  {%- endwith -%}
+
+  <input
+    type="hidden"
+    name="{{ text_field_row_context.field.get_input_field_type_name() }}"
+    value="{{ text_field_row_context.field.field_name }}"
+  />
+{% endblock row_content %}
+
+{% block row_right scoped %}
+  {%- if
+    text_field_row_context.uid_restore_available is defined
+    and text_field_row_context.uid_restore_available
+  -%}
+    <a
+      class="field_action"
+      href="#"
+      title="Restore UID"
+      data-action-type="restore"
+      data-js-restore-field-action
+      data-restore-value="{{ text_field_row_context.existing_requirement_uid }}"
+      data-testid="restore-uid-field-action"
+    >{% include "icons/ico16_restore.svg" %}</a>
+  {%- endif -%}
+    <a
+      class="field_action"
+      href="/reset_uid?reference_mid={{ text_field_row_context.reference_mid }}"
+      mid="{{ text_field_row_context.field.field_mid }}"
+      title="Generate default UID"
+      data-action-type="reset"
+      data-turbo-action="replace"
+      data-turbo="true"
+      data-testid="reset-uid-field-action"
+    >{% include "icons/ico16_reset.svg" %}</a>
+{% endblock row_right %}

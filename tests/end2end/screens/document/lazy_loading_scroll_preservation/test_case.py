@@ -358,13 +358,30 @@ class Test(E2ECase):
             # reject the original independent 199px geometry displacement.
             # See test_50px_upward_scroll_regression.md for the full contract
             # and the production mutations this assertion must reject.
-            residual_tolerance = wheel_step + 4
-            assert (
-                min(load_steps) >= -1 and max(load_steps) <= 80
-                if scroll_key is not None
-                else max(abs(step) for step in load_residual_steps)
-                <= residual_tolerance
-            ), (
+            #
+            # For keyboard input, the recorder does not use the key events.
+            # It measures how far the browser scrolled (see
+            # do_record_anchor_while_scrolling_upward()). So the residual is
+            # exactly the height change that the controller did not
+            # compensate. Unlike with wheel input, there is no extra
+            # allowance for an event that falls on the other side of a
+            # sample. The 4px tolerance is only for rounding, because node
+            # positions can have fractions of a pixel. If the compensation
+            # does not run, the residual is the full difference between the
+            # placeholder height and the real height of the chunk, about
+            # 400px in this test document.
+            #
+            # For keyboard input, the test does not limit how big one step
+            # between two samples can be, because the browser decides how
+            # far it scrolls in that time, and on macOS this is often more
+            # than 100px. A step in
+            # the wrong direction is rejected instead: ArrowUp only moves the
+            # content down, so a step below -1px can only come from the
+            # controller, for example when it restores an older position.
+            residual_tolerance = 4 if scroll_key is not None else wheel_step + 4
+            assert (scroll_key is None or min(load_steps) >= -1) and max(
+                abs(step) for step in load_residual_steps
+            ) <= residual_tolerance, (
                 "Loading the five-node preceding chunk moved its visible "
                 "last node opposite to or independently of the upward input: "
                 f"residual_steps={load_residual_steps}, "
@@ -409,11 +426,10 @@ class Test(E2ECase):
             ]
             assert initial_load_steps
             assert (
-                min(initial_load_steps) >= -1 and max(initial_load_steps) <= 80
-                if scroll_key is not None
-                else max(abs(step) for step in initial_load_residual_steps)
-                <= residual_tolerance
-            ), (
+                scroll_key is None or min(initial_load_steps) >= -1
+            ) and max(
+                abs(step) for step in initial_load_residual_steps
+            ) <= residual_tolerance, (
                 "Loading the five-node preceding chunk moved an existing "
                 "node opposite to or independently of the upward input: "
                 f"residual_steps={initial_load_residual_steps}, "
@@ -441,6 +457,33 @@ class Test(E2ECase):
         )
 
     def test_arrow_up_scroll_does_not_reverse_when_chunk_loads(self):
+        # The user scrolls up with real ArrowUp key presses, sent through
+        # Selenium, while chunk 1 loads above the visible content. The test
+        # checks that the viewport controller compensates the chunk's height
+        # change by adding only that change to the current scrollTop, and
+        # keeps the scrolling that the user did after the controller took its
+        # snapshot. It must never restore the scroll position from the
+        # snapshot.
+        #
+        # Keyboard input needs its own test because the browser keeps
+        # scrolling for several frames after the keydown event. So while a
+        # chunk loads, the user's movement is almost always still in
+        # progress, and a controller that restored an older position would
+        # move the content back or make it jump.
+        #
+        # Because the key presses are real, the test also checks that a
+        # real keydown event reaches the controller's keydown handler,
+        # handleScrollingKey(). The controller numbers its states as
+        # "generations". User input starts a new generation, and saved work
+        # from an older generation is skipped. handleScrollingKey() must
+        # move the snapshots of chunks that are still loading into the new
+        # generation. If it does not, the controller treats such a snapshot
+        # as outdated, the compensation does not run, and the content jumps
+        # by the chunk's height difference. This test sees that only when a
+        # key press happens after the chunk response arrives and before the
+        # chunk is rendered, which depends on timing.
+        # test_arrow_up_during_chunk_request_keeps_compensation makes this
+        # order happen on purpose and sees the problem on every run.
         self._assert_upward_scroll_preserves_short_last_node(
             50,
             additional_upper_chunk_height=200,
@@ -580,6 +623,66 @@ class Test(E2ECase):
                 chunk_id=CHUNK_2_ID,
                 witness_anchor="CAB-038",
                 scroll_delta=-120,
+            )
+            assert abs(top_after_user_scroll - top_before_user_scroll) >= 100
+            screen_document.assert_anchor_viewport_top_stable(
+                "CAB-038",
+                top_after_user_scroll,
+                duration=1.0,
+            )
+
+    def test_arrow_up_during_chunk_request_keeps_compensation(self):
+        # This test checks the same problem as
+        # test_arrow_up_scroll_does_not_reverse_when_chunk_loads, but makes
+        # it happen on every run. For wheel input,
+        # test_user_scroll_during_chunk_request_supersedes_old_position does
+        # the same.
+        #
+        # When the response for a chunk arrives, the controller takes a
+        # snapshot of the visible content. Turbo renders the chunk a bit
+        # later. The controller numbers its states as "generations". User
+        # input starts a new generation, and saved work from an older
+        # generation is skipped. If the user presses a scrolling key between
+        # the response and the rendering, the controller's keydown handler,
+        # handleScrollingKey(), starts a new generation. It must move the
+        # snapshot of the loading chunk into this new generation, so that
+        # the compensation still runs when the chunk is rendered. If the
+        # snapshot stays in the old generation, the controller treats it as
+        # outdated and skips the compensation, and the content jumps by the
+        # chunk's height difference.
+        #
+        # With real key presses, a key press falls between the response and
+        # the rendering only by chance. Here the test sends the ArrowUp
+        # keydown event and moves the viewport exactly at that moment.
+        test_setup = End2EndTestSetup(path_to_test_file=__file__)
+        write_long_document_with_tall_chunk_above_viewport(test_setup)
+
+        with SDocTestServer(
+            input_path=test_setup.path_to_sandbox
+        ) as test_server:
+            self.open(test_server.get_host_and_port())
+            screen_document = self._open_chunk_above_document()
+
+            # Keep chunk 2 unloaded above the witness, as in the wheel test.
+            screen_document.get_toc().do_toc_go_to_anchor(
+                USER_SCROLL_INITIAL_TARGET
+            )
+            screen_document.assert_document_chunk_loaded(CHUNK_3_ID)
+            screen_document.assert_document_chunk_unloaded(CHUNK_2_ID)
+            screen_document.do_scroll_anchor_to_viewport_top("CAB-038")
+
+            # Move upward by 120px after the ArrowUp keydown, in the gap
+            # between the chunk response and the chunk rendering. After the
+            # chunk renders, the witness must stay where this movement put
+            # it.
+            (
+                top_before_user_scroll,
+                top_after_user_scroll,
+            ) = screen_document.do_scroll_during_document_chunk_response(
+                chunk_id=CHUNK_2_ID,
+                witness_anchor="CAB-038",
+                scroll_delta=-120,
+                user_input="keydown",
             )
             assert abs(top_after_user_scroll - top_before_user_scroll) >= 100
             screen_document.assert_anchor_viewport_top_stable(
@@ -877,7 +980,19 @@ class Test(E2ECase):
                 """
             )
 
-            self.assert_text("Created Before Explicit Navigation")
+            # Wait for the created node, not only for its title. This test
+            # only clicks submit, so the form stays open until the create
+            # response is applied. The title field of the form is
+            # contenteditable, so the title is page text in the old DOM, and
+            # assert_text() would pass before the response is applied.
+            # The response replaces the whole content and turns chunk 2 back
+            # into a placeholder, so REQ-025 is missing until chunk 2 loads
+            # again. The created node exists only in the new DOM. After it
+            # appears, the next check waits for REQ-025 in the new DOM, and
+            # the stability check measures the final state, not the old DOM.
+            screen_document.assert_xpath_contains(
+                "//sdoc-node", "Created Before Explicit Navigation"
+            )
             screen_document.assert_anchor_viewport_top_close(
                 MID_CHUNK_TARGET,
                 CONTENT_VIEWPORT_TOP,
@@ -933,6 +1048,10 @@ class Test(E2ECase):
             form.do_fill_in_field_title("Created Before Last Chunk Node")
             form.do_form_submit()
             self.assert_text("Created Before Last Chunk Node")
+            # The create response replaces the whole content and turns chunk 3
+            # back into a placeholder, while the new title already appears in
+            # the TOC. Wait until chunk 3 loads again with the new node.
+            screen_document.assert_document_chunk_loaded(CHUNK_3_ID)
             # Wait for the create operation's own restoration to settle
             # before treating the current position as the reference. Reading
             # it immediately can race the async setTimeout()+rAF correction
@@ -1104,6 +1223,7 @@ class Test(E2ECase):
             form_edit_grammar_element = (
                 form_edit_grammar.do_click_edit_grammar_element(3)
             )
+            form_edit_grammar_element.assert_on_grammar()
             grammar_field_mid = form_edit_grammar_element.do_add_grammar_field()
             form_edit_grammar_element.do_fill_in_grammar_field_mid(
                 grammar_field_mid, "CUSTOM_FIELD"

@@ -3,8 +3,8 @@ from typing import Dict, List, Optional, Union
 
 from markupsafe import Markup
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.node import (
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import (
     SDocNode,
     SDocNodeField,
 )

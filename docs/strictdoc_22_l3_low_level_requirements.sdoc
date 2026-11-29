@@ -395,7 +395,7 @@ UID: SDOC-LLR-166
 STATUS: Active
 TITLE: Inner line docs
 STATEMENT: >>>
-StrictDoc shall support auto-scoped relation relation markers in `inner line
+StrictDoc shall support auto-scoped relation markers in `inner line
 docs`_.
 
 .. _inner line docs: https://doc.rust-lang.org/reference/comments.html#grammar-INNER_LINE_DOC
@@ -410,7 +410,7 @@ UID: SDOC-LLR-167
 STATUS: Active
 TITLE: Inner block docs
 STATEMENT: >>>
-StrictDoc shall support auto-scoped relation relation markers in `inner block
+StrictDoc shall support auto-scoped relation markers in `inner block
 docs`_.
 
 .. _inner block docs: https://doc.rust-lang.org/reference/comments.html#grammar-INNER_BLOCK_DOC

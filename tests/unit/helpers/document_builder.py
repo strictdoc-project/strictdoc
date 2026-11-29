@@ -2,23 +2,23 @@ import os
 import tempfile
 from typing import Optional
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_config import DocumentConfig
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import (
+from strictdoc.core.document_meta import DocumentMeta
+from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElementRelationChild,
     GrammarElementRelationParent,
 )
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.object_factory import SDocObjectFactory
-from strictdoc.backend.sdoc.models.reference import (
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
+from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     ParentReqReference,
 )
-from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.paths import SDocRelativePath
 
 

@@ -169,7 +169,16 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         WebDriverWait(self.test_case.driver, 20).until(_form_top)
 
     def get_node_containing_text_viewport_top(self, text: str) -> float:
-        top = self.test_case.execute_script(
+        top = self._measure_node_containing_text_viewport_top(text)
+        assert top is not None, (
+            f"Could not measure viewport top for node containing '{text}'."
+        )
+        return top
+
+    def _measure_node_containing_text_viewport_top(
+        self, text: str
+    ) -> float | None:
+        return self.test_case.execute_script(
             """
             const node = [...document.querySelectorAll("sdoc-node")]
               .find((item) => item.textContent.includes(arguments[0]));
@@ -184,10 +193,6 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             """,
             text,
         )
-        assert top is not None, (
-            f"Could not measure viewport top for node containing '{text}'."
-        )
-        return top
 
     def get_stable_node_containing_text_viewport_top(
         self,
@@ -205,7 +210,18 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # against. Wait until consecutive samples stop moving instead of
         # relying on a single read.
         start_time = datetime.now()
-        last_top = self.get_node_containing_text_viewport_top(text)
+        # A full content replacement can turn the node's chunk back into a
+        # lazy placeholder, so the node may not be rendered yet. Wait for it
+        # to appear. Once it has appeared, a missing node is a failure.
+        while (
+            last_top := self._measure_node_containing_text_viewport_top(text)
+        ) is None:
+            if (datetime.now() - start_time).total_seconds() >= timeout:
+                raise AssertionError(
+                    f"Node containing '{text}' did not appear within "
+                    f"{timeout}s."
+                )
+            self.test_case.sleep(sample_interval)
         stable_since = datetime.now()
 
         while True:
@@ -218,7 +234,10 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 return current_top
             last_top = current_top
             if (now - start_time).total_seconds() >= timeout:
-                return current_top
+                raise AssertionError(
+                    f"Viewport top of node containing '{text}' did not "
+                    f"settle within {timeout}s; last top was {current_top}."
+                )
 
     def assert_anchor_viewport_top_close(
         self,
@@ -642,6 +661,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         chunk_id: str,
         witness_anchor: str,
         scroll_delta: int,
+        user_input: str = "wheel",
     ) -> tuple[float, float]:
         # This helper deliberately uses JavaScript rather than Selenium wheel
         # actions. The regression requires a precise lifecycle ordering:
@@ -654,6 +674,14 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # listeners of the same Turbo event. The WheelEvent establishes real
         # user-scroll intent for the controller; changing scrollTop supplies a
         # deterministic geometric delta before the DOM mutation starts.
+        #
+        # With user_input="keydown", the helper sends an ArrowUp keydown
+        # event instead of the WheelEvent. The controller handles wheel
+        # events and scrolling keys in different listeners, so each one
+        # needs its own check. A keydown event created by JavaScript does not
+        # make the browser scroll. So in both cases, the helper moves the
+        # content itself by changing scrollTop.
+        assert user_input in ("wheel", "keydown"), user_input
         self.test_case.execute_script(
             """
             const frame = document.getElementById(arguments[0]);
@@ -673,10 +701,17 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 // initialization and has already captured its response-time
                 // snapshot. Establish newer user intent before Turbo is
                 // allowed to mutate the frame.
-                container.dispatchEvent(new WheelEvent("wheel", {
-                  bubbles: true,
-                  deltaY: scrollDelta
-                }));
+                if (arguments[3] === "keydown") {
+                  container.dispatchEvent(new KeyboardEvent("keydown", {
+                    bubbles: true,
+                    key: "ArrowUp"
+                  }));
+                } else {
+                  container.dispatchEvent(new WheelEvent("wheel", {
+                    bubbles: true,
+                    deltaY: scrollDelta
+                  }));
+                }
                 const containerTop =
                   container.getBoundingClientRect().top;
                 const topBefore =
@@ -701,6 +736,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             chunk_id,
             witness_anchor,
             scroll_delta,
+            user_input,
         )
         self.assert_chunk_frame_placeholder_cleared(chunk_id)
 
@@ -955,6 +991,39 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # or keyboard input. Also record frame-load order and the sample index
         # at each relevant load so the test can inspect the corresponding
         # trajectory.
+        #
+        # For every sample, the recorder also stores the user's scroll
+        # movement so far, in "inputSamples" and "initialInputSamples". The
+        # test subtracts this movement from the movement of a node. What is
+        # left (the residual) is the movement that the user did not cause,
+        # that is, a change of the document geometry above the node that the
+        # viewport controller did not compensate.
+        #
+        # For wheel input, the user's movement is the sum of the wheel event
+        # deltas.
+        #
+        # For keyboard input, this is not possible. A keydown event has no
+        # scroll delta, and the browser decides how far and how fast one key
+        # press scrolls. The browser can also spread the scrolling of one
+        # key press over several frames, and after a delay it can scroll a
+        # larger distance at once. So the movement between two samples can
+        # contain any part of one or several key presses. On macOS, more
+        # than 100px between two samples is normal. For this reason, the
+        # recorder measures the scrolling that the browser did:
+        #
+        #   browser scrolling = change of scrollTop
+        #                       - change of scrollTop made by JavaScript
+        #
+        # To know the change made by JavaScript, the recorder replaces the
+        # scrollTop property of the content container with a wrapper that
+        # adds up every change made through its setter. The browser's own
+        # keyboard scrolling does not go through this setter. This works
+        # because the viewport controller moves the content viewport only by
+        # assigning scrollTop (see content_viewport_restoration.js), and the
+        # chunk frames do not use Turbo autoscroll. If the controller starts
+        # to scroll with scrollTo(), scrollBy() or scrollIntoView(), this
+        # wrapper does not see that movement, and the test reports it as
+        # residual movement.
         self.test_case.execute_script(
             """
             const state = {
@@ -967,6 +1036,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
               loadedChunkIds: [],
               prerequisiteLoadSampleIndex: null,
               samples: [],
+              scriptScroll: 0,
               targetLoadInitialSampleIndex: null,
               targetLoadSampleIndex: null,
               wheelMovement: 0
@@ -975,6 +1045,37 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             document.addEventListener("wheel", (event) => {
               state.wheelMovement -= event.deltaY;
             }, { capture: true, passive: true });
+
+            // Count the scrollTop changes made by JavaScript, see the comment
+            // in Python above.
+            const keyboardInput = arguments[4];
+            if (keyboardInput) {
+              const container = document.querySelector(
+                "[js-toc_highlighting-content_root]"
+              );
+              const scrollTop = Object.getOwnPropertyDescriptor(
+                Element.prototype, "scrollTop"
+              );
+              Object.defineProperty(container, "scrollTop", {
+                configurable: true,
+                get() {
+                  return scrollTop.get.call(this);
+                },
+                set(value) {
+                  const previous = scrollTop.get.call(this);
+                  scrollTop.set.call(this, value);
+                  state.scriptScroll += scrollTop.get.call(this) - previous;
+                },
+              });
+            }
+            // The user's scroll movement so far, with the same sign as the
+            // movement of a node: scrolling up moves the content down, so
+            // both are positive.
+            const inputMovement = (container) => (
+              keyboardInput
+                ? state.scriptScroll - container.scrollTop
+                : state.wheelMovement
+            );
 
             const schedulePostPaintSample = () => {
               requestAnimationFrame(() => {
@@ -990,6 +1091,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
               const detailedSample = {
                 initialWitnessTop: null,
                 loadedChunkIds: [...state.loadedChunkIds],
+                scriptScroll: state.scriptScroll,
                 scrollTop: container.scrollTop,
                 timestamp: performance.now(),
                 wheelMovement: state.wheelMovement,
@@ -999,14 +1101,14 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 detailedSample.initialWitnessTop =
                   initialTarget.getBoundingClientRect().top -
                   container.getBoundingClientRect().top;
-                state.initialInputSamples.push(state.wheelMovement);
+                state.initialInputSamples.push(inputMovement(container));
                 state.initialSamples.push(detailedSample.initialWitnessTop);
               }
               if (target) {
                 detailedSample.witnessTop =
                   target.getBoundingClientRect().top -
                   container.getBoundingClientRect().top;
-                state.inputSamples.push(state.wheelMovement);
+                state.inputSamples.push(inputMovement(container));
                 state.samples.push(detailedSample.witnessTop);
               }
               state.detailedSamples.push(detailedSample);
@@ -1042,6 +1144,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             chunk_id_to_load,
             initial_witness_anchor,
             prerequisite_chunk_id,
+            scroll_key is not None,
         )
 
         container = self.test_case.find_element(

@@ -219,6 +219,15 @@ class SDocTestServer:
         )
 
     def close(self, *, exit_due_exception: Optional[Exception]) -> None:
+        self._stop_server_process()
+        # The server may have exited on its own. The stderr log thread still
+        # needs a stop marker. Otherwise, Python waits for the thread at exit.
+        self._close_logs(exit_due_exception)
+
+    def get_host_and_port(self):
+        return f"http://localhost:{self.server_port}"
+
+    def _stop_server_process(self) -> None:
         if self.process is not None:
             try:
                 parent = psutil.Process(self.process.pid)
@@ -320,10 +329,7 @@ class SDocTestServer:
                     )
                 sleep(0.1)
 
-        assert isinstance(
-            self.server_stderr_capture_thread, ServerStderrReadThread
-        ), self.server_stderr_capture_thread
-
+    def _close_logs(self, exit_due_exception: Optional[Exception]) -> None:
         # The read thread ends when the stopped server closes its stderr. After
         # that, the queue holds all stderr lines, and the stop marker goes
         # after the last line.
@@ -355,9 +361,6 @@ class SDocTestServer:
 
             with open(self.path_to_err_log, encoding="utf8") as err_temp_file:
                 print(err_temp_file.read())  # noqa: T201
-
-    def get_host_and_port(self):
-        return f"http://localhost:{self.server_port}"
 
     def _get_strictdoc_command(self) -> Tuple[List[str], Dict[str, str]]:
         # It is important that the current environment is passed along with the

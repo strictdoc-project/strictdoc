@@ -13,15 +13,15 @@ from typing import TYPE_CHECKING, List, Optional, Tuple
 from strictdoc.helpers.string import create_safe_document_file_name
 
 if TYPE_CHECKING:
-    from strictdoc.backend.sdoc.models.document import SDocDocument
-    from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-    from strictdoc.commands.convert_config import ConvertCommandConfig
+    from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
+    from strictdoc.core.document_type import DocumentType
     from strictdoc.core.file_system.file_tree import File
     from strictdoc.core.project_config import ProjectConfig
     from strictdoc.core.traceability_index import TraceabilityIndex
-    from strictdoc.export.html.document_type import DocumentType
-    from strictdoc.export.html.html_templates import HTMLTemplates
+    from strictdoc.formats.sdoc.models.document import SDocDocument
+    from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
     from strictdoc.helpers.parallelizer import Parallelizer
+    from strictdoc.html.html_templates import HTMLTemplates
 
 
 @dataclass
@@ -91,6 +91,18 @@ class Format(ABC):
             f"{self.__class__.__name__} does not support reading."
         )
 
+    def read_from_cache(
+        self,
+        doc_file: "File",  # noqa: ARG002
+        project_config: "ProjectConfig",  # noqa: ARG002
+    ) -> Optional["SDocDocument"]:
+        """
+        Return the document from the cache of this format, or None if the
+        cache has no up-to-date entry for the file. A format without a cache
+        returns None, and the document is read with read_from_file().
+        """
+        return None
+
     @staticmethod
     @abstractmethod
     def supports_grammar() -> bool:
@@ -106,6 +118,18 @@ class Format(ABC):
         raise NotImplementedError(
             f"{self.__class__.__name__} does not support reading a grammar."
         )
+
+    def read_grammar_from_cache(
+        self,
+        doc_file: "File",  # noqa: ARG002
+        project_config: "ProjectConfig",  # noqa: ARG002
+    ) -> Optional["DocumentGrammar"]:
+        """
+        Return the grammar from the cache of this format, or None if the
+        cache has no up-to-date entry for the file. A format without a cache
+        returns None, and the grammar is read with read_grammar().
+        """
+        return None
 
     @abstractmethod
     def export_complete_tree(self, context: ExportContext, handle: str) -> None:
@@ -163,7 +187,7 @@ class Format(ABC):
     def import_output_filename_stem(
         self,
         document: "SDocDocument",
-        convert_config: "ConvertCommandConfig",  # noqa: ARG002
+        convert_config: "ConvertCLICommandConfig",  # noqa: ARG002
     ) -> str:
         return create_safe_document_file_name(document.reserved_title)
 
@@ -174,7 +198,7 @@ class Format(ABC):
         (e.g. ExcelFormat adds --excel-parser, ReqIFFormat adds
         --reqif-profile/--reqif-enable-mid/--reqif-import-markup). A custom
         Format registered via the project config can add its own flags here
-        without touching ConvertCommand/ConvertCommandConfig at all -- the
+        without touching ConvertCLICommand/ConvertCLICommandConfig at all -- the
         only thing shared across formats is input_path/output_path/
         --input-format/--output-format/--config. Default: no extra flags.
         """

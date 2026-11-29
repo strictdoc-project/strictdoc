@@ -6,11 +6,12 @@ from typing import List
 #
 # HTML templates.
 #
-HTML_TEMPLATES_DIR = os.path.join("strictdoc", "export", "html", "templates")
+HTML_TEMPLATES_DIR = os.path.join("strictdoc", "html", "templates")
 HTML_TEMPLATE_DIRS = [
     HTML_TEMPLATES_DIR,
     os.path.join("strictdoc", "features", "deep_trace", "templates"),
     os.path.join("strictdoc", "features", "diff_and_changelog", "templates"),
+    os.path.join("strictdoc", "features", "document", "templates"),
     os.path.join("strictdoc", "features", "html2pdf", "templates"),
     os.path.join("strictdoc", "features", "nestor", "templates"),
     os.path.join("strictdoc", "features", "project_index", "templates"),
@@ -19,6 +20,7 @@ HTML_TEMPLATE_DIRS = [
     os.path.join("strictdoc", "features", "search", "templates"),
     os.path.join("strictdoc", "features", "source_coverage", "templates"),
     os.path.join("strictdoc", "features", "source_file_view", "templates"),
+    os.path.join("strictdoc", "features", "table", "templates"),
     os.path.join("strictdoc", "features", "traceability_matrix", "templates"),
     os.path.join("strictdoc", "features", "tree_map", "templates"),
     os.path.join("strictdoc", "features", "trace", "templates"),
@@ -28,10 +30,12 @@ BINARY_HTML_TEMPLATES_DIR = os.path.join("templates", "html")
 #
 # HTML static files.
 #
-HTML_STATIC_DIR = os.path.join("strictdoc", "export", "html", "_static")
+HTML_STATIC_DIR = os.path.join("strictdoc", "html", "_static")
 HTML_STATIC_DIRS = [
     HTML_STATIC_DIR,
+    os.path.join("strictdoc", "features", "deep_trace", "assets"),
     os.path.join("strictdoc", "features", "diff_and_changelog", "assets"),
+    os.path.join("strictdoc", "features", "document", "assets"),
     os.path.join("strictdoc", "features", "html2pdf", "assets"),
     os.path.join("strictdoc", "features", "mathjax", "assets"),
     os.path.join("strictdoc", "features", "mermaid", "assets"),
@@ -41,6 +45,7 @@ HTML_STATIC_DIRS = [
     os.path.join("strictdoc", "features", "project_configuration", "assets"),
     os.path.join("strictdoc", "features", "source_coverage", "assets"),
     os.path.join("strictdoc", "features", "source_file_view", "assets"),
+    os.path.join("strictdoc", "features", "table", "assets"),
     os.path.join("strictdoc", "features", "traceability_matrix", "assets"),
     os.path.join("strictdoc", "features", "tree_map", "assets"),
 ]
@@ -159,7 +164,7 @@ class SDocRuntimeEnvironment:
             return os.path.join(self.path_to_strictdoc, "templates/rst")
         # Normal Python
         return os.path.join(
-            self.path_to_strictdoc, "strictdoc", "backend", "rst", "templates"
+            self.path_to_strictdoc, "strictdoc", "formats", "rst", "templates"
         )
 
     def get_path_to_html_templates(self) -> List[str]:

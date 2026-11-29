@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from strictdoc.core.project_config import ProjectConfig
     from strictdoc.core.traceability_index import TraceabilityIndex
-    from strictdoc.export.html.html_templates import HTMLTemplates
+    from strictdoc.html.html_templates import HTMLTemplates
 
 
 @dataclass

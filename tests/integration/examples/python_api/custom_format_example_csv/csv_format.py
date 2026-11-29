@@ -28,12 +28,12 @@ import os
 from dataclasses import dataclass
 from typing import List
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.object_factory import SDocObjectFactory
 from strictdoc.core.format import ExportContext, Format
 from strictdoc.core.project_config import ProjectConfig
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 
 CSV_FIELDNAMES = ["TYPE", "PARENT_SECTION", "UID", "TITLE", "STATEMENT"]
 

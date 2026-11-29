@@ -1,10 +1,10 @@
-from strictdoc.backend.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.features.tree_map.data_generator import (
     TreeMapDataGenerator,
+)
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
 )
 from tests.unit.helpers.document_builder import DocumentBuilder
 

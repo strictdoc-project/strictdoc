@@ -1,0 +1,42 @@
+"""
+@relation(SDOC-SRS-62, scope=file)
+"""
+
+from markupsafe import Markup
+
+from strictdoc.core.document_type import DocumentType
+from strictdoc.core.project_config import ProjectConfig
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.features.document.view_object import (
+    DocumentScreenViewObject,
+)
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.helpers.git_client import GitClient
+from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.renderers.link_renderer import LinkRenderer
+from strictdoc.html.renderers.markup_renderer import MarkupRenderer
+
+
+class DocumentTableHTMLGenerator:
+    @staticmethod
+    def export(
+        *,
+        project_config: ProjectConfig,
+        document: SDocDocument,
+        traceability_index: TraceabilityIndex,
+        markup_renderer: MarkupRenderer,
+        link_renderer: LinkRenderer,
+        git_client: GitClient,
+        html_templates: HTMLTemplates,
+    ) -> Markup:
+        view_object = DocumentScreenViewObject(
+            document_type=DocumentType.TABLE,
+            document=document,
+            traceability_index=traceability_index,
+            project_config=project_config,
+            link_renderer=link_renderer,
+            markup_renderer=markup_renderer,
+            jinja_environment=html_templates.jinja_environment(),
+            git_client=git_client,
+        )
+        return view_object.render_screen()

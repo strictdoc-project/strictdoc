@@ -7,7 +7,7 @@ JINJA_TEMPLATE_CACHE_SIZE for the reasons.
 from jinja2 import Environment
 
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import (
+from strictdoc.html.html_templates import (
     CompiledHTMLTemplates,
     NormalHTMLTemplates,
 )

@@ -14,13 +14,13 @@ from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.tree_map.models import (
     TreeMap,
     TreeMapData,
     TreeMapLegendItem,
     TreeMapNode,
 )
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 PROJECT_ROOT_IDENTIFIER = "project-root"
 

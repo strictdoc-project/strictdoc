@@ -8,9 +8,9 @@ from strictdoc.core.format import ExportContext
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
-from strictdoc.export.html.html_templates import HTMLTemplates
 from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.timing import timing_decorator
+from strictdoc.html.html_templates import HTMLTemplates
 
 
 class ExportAction:

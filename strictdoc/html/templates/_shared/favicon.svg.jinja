@@ -7,7 +7,7 @@
   documentation export), StrictDoc resolves the favicon variant once via
   ProjectConfig.get_favicon_variant() (strictdoc/core/project_config.py),
   renders the SVG once, and writes it to _static/favicon.svg via
-  HTMLGenerator.export_strictdoc_assets() (strictdoc/export/html/html_generator.py).
+  HTMLGenerator.export_strictdoc_assets() (strictdoc/html/html_generator.py).
   Every later browser request just serves that already-rendered file —
   not read live per HTTP request.
 
@@ -25,7 +25,7 @@
 
   data-testid="{variant}-favicon" on the root <svg> has no runtime effect
   (a favicon is never inserted into a page's DOM) — it exists only so
-  tests/unit/strictdoc/export/html/test_favicon.py can assert which
+  tests/unit/strictdoc/html/test_favicon.py can assert which
   variant a given render produced without hardcoding colors.
 
   See developer/design/favicon/favicon.md and

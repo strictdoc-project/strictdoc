@@ -2,8 +2,8 @@ import copy
 
 from strictdoc import environment as strictdoc_environment
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_generator import HTMLGenerator
-from strictdoc.export.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_generator import HTMLGenerator
+from strictdoc.html.html_templates import NormalHTMLTemplates
 from tests.unit.helpers.view_object_builder import (
     create_document_screen_view_object,
 )

@@ -20,7 +20,7 @@ from pygments.util import ClassNotFound
 
 # This mirrors RstToHtmlFragmentWriter.BASE_SETTINGS' "syntax_highlight":
 # "short", so that Markdown and RST code blocks emit the same short Pygments
-# CSS classes and share strictdoc/export/html/_static/pygments.css.
+# CSS classes and share strictdoc/html/_static/pygments.css.
 _PYGMENTS_HTML_FORMATTER = HtmlFormatter(nowrap=True)
 
 
@@ -40,7 +40,7 @@ def _highlight_fenced_code_with_pygments(
     )
     # The "code" class is the only one docutils' RST output guarantees for a
     # highlighted code block (see RstToHtmlFragmentWriter.BASE_SETTINGS), and
-    # it is the only one strictdoc/export/html/_static/pygments.css and
+    # it is the only one strictdoc/html/_static/pygments.css and
     # autogen.css rely on, so it is also the only class we add here.
     return f'<pre class="code">\n{highlighted_code_html}</pre>'
 

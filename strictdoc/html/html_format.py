@@ -40,7 +40,7 @@ class HTMLFormat(Format):
         # The HTML generator imports the generators of all HTML screens.
         # Imported here so that a command or export without HTML does not
         # load them.
-        from strictdoc.export.html.html_generator import (  # noqa: PLC0415
+        from strictdoc.html.html_generator import (  # noqa: PLC0415
             HTMLGenerator,
         )
 
@@ -95,7 +95,7 @@ class HTMLFormat(Format):
     ) -> None:
         assert context.html_templates is not None
 
-        from strictdoc.export.html.html_generator import (  # noqa: PLC0415
+        from strictdoc.html.html_generator import (  # noqa: PLC0415
             HTMLGenerator,
         )
 

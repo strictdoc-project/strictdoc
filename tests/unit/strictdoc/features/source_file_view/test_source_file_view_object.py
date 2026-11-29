@@ -9,7 +9,6 @@ from typing import Any, Set, Tuple
 
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig, ProjectFeature
-from strictdoc.export.html.html_templates import NormalHTMLTemplates
 from strictdoc.features.export.export_action import ExportAction
 from strictdoc.features.source_file_view.view_data import (
     SourceFileViewDataCollector,
@@ -18,6 +17,7 @@ from strictdoc.features.source_file_view.view_object import (
     SourceFileViewObject,
 )
 from strictdoc.helpers.parallelizer import NullParallelizer
+from strictdoc.html.html_templates import NormalHTMLTemplates
 
 INPUT_SDOC = """\
 [DOCUMENT]

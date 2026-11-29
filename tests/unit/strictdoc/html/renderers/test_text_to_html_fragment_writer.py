@@ -1,4 +1,4 @@
-from strictdoc.export.html.renderers.text_to_html_writer import TextToHtmlWriter
+from strictdoc.html.renderers.text_to_html_writer import TextToHtmlWriter
 
 
 def test_write_anchor_link():

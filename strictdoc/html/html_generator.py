@@ -16,11 +16,6 @@ from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile, SourceTree
 from strictdoc.core.project_config import ProjectConfig, ProjectFeature
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import (
-    HTMLTemplates,
-    NormalHTMLTemplates,
-)
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.project_configuration.generator import (
     ProjectConfigurationHTMLGenerator,
 )
@@ -49,6 +44,11 @@ from strictdoc.helpers.timing import (
     measure_performance_loop,
     timing_decorator,
 )
+from strictdoc.html.html_templates import (
+    HTMLTemplates,
+    NormalHTMLTemplates,
+)
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 # The page generators and MarkupRenderer are imported in the methods that
 # write the pages. Together with docutils, pygments, and PIL, they take about
@@ -56,7 +56,7 @@ from strictdoc.helpers.timing import (
 
 # The modules that export_single_document() imports.
 DOCUMENT_PAGE_GENERATOR_MODULES = (
-    "strictdoc.export.html.renderers.markup_renderer",
+    "strictdoc.html.renderers.markup_renderer",
     "strictdoc.features.deep_trace.generator",
     "strictdoc.features.document.generator",
     "strictdoc.features.html2pdf.generator",
@@ -468,9 +468,6 @@ class HTMLGenerator:
         specific_documents: Optional[Tuple[DocumentType, ...]] = None,
     ) -> SDocDocument:
         # See the comment at the imports.
-        from strictdoc.export.html.renderers.markup_renderer import (  # noqa: PLC0415
-            MarkupRenderer,
-        )
         from strictdoc.features.deep_trace.generator import (  # noqa: PLC0415
             DocumentDeepTraceHTMLGenerator,
         )
@@ -485,6 +482,9 @@ class HTMLGenerator:
         )
         from strictdoc.features.trace.generator import (  # noqa: PLC0415
             DocumentTraceHTMLGenerator,
+        )
+        from strictdoc.html.renderers.markup_renderer import (  # noqa: PLC0415
+            MarkupRenderer,
         )
 
         if document.config.layout == "Website":

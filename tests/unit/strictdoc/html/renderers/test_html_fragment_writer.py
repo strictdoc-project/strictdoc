@@ -1,4 +1,4 @@
-from strictdoc.export.html.renderers.html_fragment_writer import (
+from strictdoc.html.renderers.html_fragment_writer import (
     HTMLFragmentWriter,
 )
 

@@ -18,9 +18,9 @@ from markupsafe import Markup
 
 from strictdoc import environment
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.jinja.assert_extension import AssertExtension
 from strictdoc.helpers.file_modification_time import get_file_modification_time
 from strictdoc.helpers.timing import measure_performance
+from strictdoc.html.jinja.assert_extension import AssertExtension
 
 # The size of the cache of loaded templates in each Jinja environment. -1
 # means no limit: Jinja then uses a plain dict.

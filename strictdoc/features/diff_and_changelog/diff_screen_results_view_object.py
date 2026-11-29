@@ -15,8 +15,6 @@ from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.document_tree_iterator import DocumentTreeIterator
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.export.html.html_templates import JinjaEnvironment
-from strictdoc.export.html.renderers.link_renderer import LinkRenderer
 from strictdoc.features.diff_and_changelog.change_container import (
     ChangeContainer,
 )
@@ -25,6 +23,8 @@ from strictdoc.features.diff_and_changelog.project_diff_analyzer import (
     ProjectTreeDiffStats,
 )
 from strictdoc.helpers.cast import assert_cast
+from strictdoc.html.html_templates import JinjaEnvironment
+from strictdoc.html.renderers.link_renderer import LinkRenderer
 
 
 @dataclass

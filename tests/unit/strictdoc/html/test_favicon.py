@@ -4,11 +4,11 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from strictdoc import environment as strictdoc_environment
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_generator import (
+from strictdoc.html.html_generator import (
     HTMLGenerator,
     render_favicon_svg,
 )
-from strictdoc.export.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_templates import NormalHTMLTemplates
 
 
 def _project_config(

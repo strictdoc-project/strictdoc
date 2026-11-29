@@ -692,14 +692,14 @@ class ProjectConfig:
         from strictdoc.backend.spdx.spdx_format import (  # noqa: PLC0415
             SPDXFormat,
         )
-        from strictdoc.export.html.html_format import (  # noqa: PLC0415
-            HTMLFormat,
-        )
         from strictdoc.features.doxygen.doxygen_format import (  # noqa: PLC0415
             DoxygenFormat,
         )
         from strictdoc.features.html2pdf.html2pdf_format import (  # noqa: PLC0415
             HTML2PDFFormat,
+        )
+        from strictdoc.html.html_format import (  # noqa: PLC0415
+            HTMLFormat,
         )
 
         return [

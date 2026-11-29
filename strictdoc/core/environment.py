@@ -6,7 +6,7 @@ from typing import List
 #
 # HTML templates.
 #
-HTML_TEMPLATES_DIR = os.path.join("strictdoc", "export", "html", "templates")
+HTML_TEMPLATES_DIR = os.path.join("strictdoc", "html", "templates")
 HTML_TEMPLATE_DIRS = [
     HTML_TEMPLATES_DIR,
     os.path.join("strictdoc", "features", "deep_trace", "templates"),
@@ -30,7 +30,7 @@ BINARY_HTML_TEMPLATES_DIR = os.path.join("templates", "html")
 #
 # HTML static files.
 #
-HTML_STATIC_DIR = os.path.join("strictdoc", "export", "html", "_static")
+HTML_STATIC_DIR = os.path.join("strictdoc", "html", "_static")
 HTML_STATIC_DIRS = [
     HTML_STATIC_DIR,
     os.path.join("strictdoc", "features", "deep_trace", "assets"),

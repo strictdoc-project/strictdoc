@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html import html_templates as html_templates_module
-from strictdoc.export.html.html_templates import (
+from strictdoc.html import html_templates as html_templates_module
+from strictdoc.html.html_templates import (
     CompiledHTMLTemplates,
     NormalHTMLTemplates,
 )

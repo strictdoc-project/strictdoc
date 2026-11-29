@@ -36,7 +36,6 @@ from strictdoc.backend.sdoc_source_code.models.source_file_info import (
 )
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.export.html.html_templates import JinjaEnvironment
 from strictdoc.features.source_file_view.view_data import (
     FieldData,
     FieldDataRenderer,
@@ -48,6 +47,7 @@ from strictdoc.features.source_file_view.view_data import (
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_system import file_open_read_utf8
+from strictdoc.html.html_templates import JinjaEnvironment
 
 
 @dataclass

@@ -45,9 +45,6 @@ class Test(E2ECase):
             form_edit_requirement.do_fill_in_field_statement(
                 "Requirement #2 statement."
             )
-            form_edit_requirement.do_fill_in_field_statement(
-                "Requirement #2 statement."
-            )
 
             form_edit_requirement.do_open_tab("Relations")
             requirement_parent_mid = (

@@ -211,7 +211,7 @@ def test_case_19_parentheses():
     assert path_filter.match("foo/tree(not_in_use).css")
 
 
-def test_case_20_file_with_double_wildcard():
+def test_case_20_file_without_wildcard():
     mask = ".DS_Store"
     path_filter = PathFilter([mask], positive_or_negative=False)
 

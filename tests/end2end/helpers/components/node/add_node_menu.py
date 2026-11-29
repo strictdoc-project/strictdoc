@@ -31,22 +31,10 @@ class AddNode_Menu:  # pylint: disable=invalid-name
             '//*[@data-testid="node-add-requirement-above-action"]'
         )
 
-    def assert_node_has_action_add_section_above(self) -> None:
-        self.test_case.assert_element_present(
-            f"{self.node_xpath}"
-            '//*[@data-testid="node-add-section-DEPRECATED-above-action"]'
-        )
-
     def assert_node_has_action_add_requirement_below(self) -> None:
         self.test_case.assert_element_present(
             f"{self.node_xpath}"
             '//*[@data-testid="node-add-requirement-below-action"]'
-        )
-
-    def assert_node_has_action_add_section_below(self) -> None:
-        self.test_case.assert_element_present(
-            f"{self.node_xpath}"
-            '//*[@data-testid="node-add-section-DEPRECATED-below-action"]'
         )
 
     def assert_node_has_action_add_requirement_child(self) -> None:

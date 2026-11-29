@@ -11,7 +11,7 @@ class Styles {
     const bodyElement = document.body;
 
     if (!headElement && !bodyElement) {
-      console.error('Check the structure of your document. We didn`t find HEAD and BODY tags. HTML2PDF4DOC expects valid HTML.');
+      console.error('Check the structure of your document. We didn`t find HEAD and BODY tags. Deep Trace expects valid HTML.');
       return
     };
 

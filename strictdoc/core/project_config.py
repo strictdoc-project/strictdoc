@@ -27,13 +27,17 @@ import toml
 from strictdoc import __version__, environment
 from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.commands.convert_config import ConvertCommandConfig
-from strictdoc.commands.export_config import ExportCommandConfig
-from strictdoc.commands.format_config import FormatCommandConfig
-from strictdoc.commands.manage_assets_config import ManageAssetsCommandConfig
-from strictdoc.commands.manage_autouid_config import ManageAutoUIDCommandConfig
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.export_config import ExportCommandConfig
+from strictdoc.cli.commands.format_config import FormatCommandConfig
+from strictdoc.cli.commands.manage_assets_config import (
+    ManageAssetsCommandConfig,
+)
+from strictdoc.cli.commands.manage_autouid_config import (
+    ManageAutoUIDCommandConfig,
+)
+from strictdoc.cli.commands.manage_new_config import ManageNewCommandConfig
+from strictdoc.cli.commands.server_config import ServerCommandConfig
 from strictdoc.core.environment import SDocRuntimeEnvironment
 from strictdoc.core.feature import Feature
 from strictdoc.core.plugin import StrictDocPlugin

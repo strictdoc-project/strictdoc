@@ -4,11 +4,11 @@ import sys
 from typing import List, Optional
 
 from strictdoc.cli.base_command import BaseCommand
-from strictdoc.commands._shared import (
+from strictdoc.cli.commands._shared import (
     _SilentArgumentParser,
     add_config_argument,
 )
-from strictdoc.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 

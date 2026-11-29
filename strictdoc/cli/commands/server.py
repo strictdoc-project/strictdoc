@@ -2,7 +2,7 @@ import argparse
 
 from strictdoc.cli.argument_int_range import IntRange
 from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 

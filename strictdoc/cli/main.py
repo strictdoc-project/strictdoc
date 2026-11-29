@@ -9,20 +9,20 @@ from strictdoc import environment
 from strictdoc.cli.cli_arg_parser import (
     SDocArgsParser,
 )
-from strictdoc.commands.about_command import AboutCommand
-from strictdoc.commands.convert import ConvertCommand
-from strictdoc.commands.export import ExportCommand
-from strictdoc.commands.format_command import FormatCommand
-from strictdoc.commands.launcher_command import (
+from strictdoc.cli.commands.about_command import AboutCommand
+from strictdoc.cli.commands.convert import ConvertCommand
+from strictdoc.cli.commands.export import ExportCommand
+from strictdoc.cli.commands.format_command import FormatCommand
+from strictdoc.cli.commands.launcher_command import (
     LauncherCommand,
     is_launcher_available,
 )
-from strictdoc.commands.manage_assets_command import ManageAssetsCommand
-from strictdoc.commands.manage_autouid_command import ManageAutoUIDCommand
-from strictdoc.commands.manage_new_command import ManageNewCommand
-from strictdoc.commands.new_command import NewCommand
-from strictdoc.commands.server import ServerCommand
-from strictdoc.commands.version_command import VersionCommand
+from strictdoc.cli.commands.manage_assets_command import ManageAssetsCommand
+from strictdoc.cli.commands.manage_autouid_command import ManageAutoUIDCommand
+from strictdoc.cli.commands.manage_new_command import ManageNewCommand
+from strictdoc.cli.commands.new_command import NewCommand
+from strictdoc.cli.commands.server import ServerCommand
+from strictdoc.cli.commands.version_command import VersionCommand
 from strictdoc.helpers.coverage import register_code_coverage_hook
 from strictdoc.helpers.exception import (
     ExceptionInfo,

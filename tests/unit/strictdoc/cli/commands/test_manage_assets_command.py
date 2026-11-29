@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from strictdoc.commands.manage_assets_command import ManageAssetsCommand
+from strictdoc.cli.commands.manage_assets_command import ManageAssetsCommand
 
 
 def test_cleanup_continues_after_deletion_error(

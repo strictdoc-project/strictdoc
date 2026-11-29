@@ -15,7 +15,9 @@ from strictdoc.backend.sdoc_source_code.models.source_file_info import (
 )
 from strictdoc.backend.sdoc_source_code.source_writer import SourceWriter
 from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.manage_autouid_config import ManageAutoUIDCommandConfig
+from strictdoc.cli.commands.manage_autouid_config import (
+    ManageAutoUIDCommandConfig,
+)
 from strictdoc.core.analyzers.document_stats import (
     DocumentStats,
     DocumentTreeStats,

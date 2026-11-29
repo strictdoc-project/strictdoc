@@ -4,7 +4,7 @@ from typing import List, cast
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.cli.base_command import CLIValidationError
-from strictdoc.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCommandConfig
 from strictdoc.core.format import Format
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.helpers.timing import timing_decorator

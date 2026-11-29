@@ -1,14 +1,14 @@
 import dataclasses
 import inspect
 
-from strictdoc.commands.convert_config import ConvertCommandConfig
-from strictdoc.commands.export_config import ExportCommandConfig
-from strictdoc.commands.format_config import FormatCommandConfig
-from strictdoc.commands.manage_autouid_config import (
+from strictdoc.cli.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.export_config import ExportCommandConfig
+from strictdoc.cli.commands.format_config import FormatCommandConfig
+from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCommandConfig,
 )
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.manage_new_config import ManageNewCommandConfig
+from strictdoc.cli.commands.server_config import ServerCommandConfig
 
 ALL_COMMAND_CONFIGS = [
     ConvertCommandConfig,

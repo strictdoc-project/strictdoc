@@ -10,7 +10,7 @@ from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
+from strictdoc.cli.commands.manage_new_config import ManageNewCommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.file_system.document_finder import DocumentFinder

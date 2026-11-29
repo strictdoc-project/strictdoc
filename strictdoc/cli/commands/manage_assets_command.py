@@ -8,7 +8,9 @@ from typing import Set
 from strictdoc.backend.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.backend.sdoc.writer import SDWriter
 from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.manage_assets_config import ManageAssetsCommandConfig
+from strictdoc.cli.commands.manage_assets_config import (
+    ManageAssetsCommandConfig,
+)
 from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.core.traceability_index import TraceabilityIndex

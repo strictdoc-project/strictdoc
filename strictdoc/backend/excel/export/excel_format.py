@@ -3,7 +3,7 @@ import os
 from typing import TYPE_CHECKING, List
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCommandConfig
 from strictdoc.core.format import ExportContext, Format
 from strictdoc.core.project_config import ProjectConfig
 

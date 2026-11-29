@@ -8,7 +8,7 @@ import shutil
 
 from fastapi.testclient import TestClient
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectFeature
 from strictdoc.server.app import create_app
 

@@ -15,7 +15,7 @@ from strictdoc.helpers.string import create_safe_document_file_name
 if TYPE_CHECKING:
     from strictdoc.backend.sdoc.models.document import SDocDocument
     from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-    from strictdoc.commands.convert_config import ConvertCommandConfig
+    from strictdoc.cli.commands.convert_config import ConvertCommandConfig
     from strictdoc.core.document_type import DocumentType
     from strictdoc.core.file_system.file_tree import File
     from strictdoc.core.project_config import ProjectConfig

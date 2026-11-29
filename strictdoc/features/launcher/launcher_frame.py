@@ -25,7 +25,7 @@ ICON = STRICTDOC_RES / "html" / "_static" / "favicon.ico"
 LOGO_PATH = str(LOGO)
 ICON_PATH = str(ICON)
 
-from strictdoc.commands.export import EXPORT_FORMATS
+from strictdoc.cli.commands.export import EXPORT_FORMATS
 from strictdoc.helpers.module import import_from_path
 
 if sys.platform == "win32":

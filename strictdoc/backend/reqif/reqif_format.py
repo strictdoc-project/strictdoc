@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING, List
 
 from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.commands._shared import (
+from strictdoc.cli.commands._shared import (
     _check_reqif_import_markup,
     _check_reqif_profile,
 )

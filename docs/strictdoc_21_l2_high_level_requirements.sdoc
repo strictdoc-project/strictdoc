@@ -1164,7 +1164,7 @@ RELATIONS:
   VALUE: strictdoc/core/analyzers/document_uid_analyzer.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/commands/manage_autouid_command.py
+  VALUE: strictdoc/cli/commands/manage_autouid_command.py
 
 [REQUIREMENT]
 MID: 956371b6a7824d0b91caa5603faeeae2

@@ -54,7 +54,7 @@ export. It also adapts to the browser/OS light/dark color scheme.
   `SDocRuntimeEnvironment.is_development_mode` in
   `strictdoc/cli/main.py`. `invoke server`'s dev task (`tasks.py`) passes
   both `--debug --development`. Every command's `*CommandConfig` class
-  (`strictdoc/commands/*_config.py`) declares a `development: bool =
+  (`strictdoc/cli/commands/*_config.py`) declares a `development: bool =
   False` field alongside its existing `debug: bool` one, because
   `--development` is a top-level argparse flag and every command
   constructs its config via `SomeCommandConfig(**vars(args))`.

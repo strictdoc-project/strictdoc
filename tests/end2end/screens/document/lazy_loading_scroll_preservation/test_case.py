@@ -980,7 +980,19 @@ class Test(E2ECase):
                 """
             )
 
-            self.assert_text("Created Before Explicit Navigation")
+            # Wait for the created node, not only for its title. This test
+            # only clicks submit, so the form stays open until the create
+            # response is applied. The title field of the form is
+            # contenteditable, so the title is page text in the old DOM, and
+            # assert_text() would pass before the response is applied.
+            # The response replaces the whole content and turns chunk 2 back
+            # into a placeholder, so REQ-025 is missing until chunk 2 loads
+            # again. The created node exists only in the new DOM. After it
+            # appears, the next check waits for REQ-025 in the new DOM, and
+            # the stability check measures the final state, not the old DOM.
+            screen_document.assert_xpath_contains(
+                "//sdoc-node", "Created Before Explicit Navigation"
+            )
             screen_document.assert_anchor_viewport_top_close(
                 MID_CHUNK_TARGET,
                 CONTENT_VIEWPORT_TOP,

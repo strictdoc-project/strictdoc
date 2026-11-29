@@ -1,5 +1,5 @@
 import html
-from typing import Any, Dict, Optional, Union
+from typing import Dict, Optional, Union
 
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile
@@ -29,7 +29,9 @@ class LinkRenderer:
         # node on one page. In a 16 s export of the StrictDoc documentation
         # (StrictDoc 0.32.2), about 80% of the calls were cache hits, and the
         # cache saved about 0.1 s.
-        self.local_anchor_cache: Dict[Any, str] = {}
+        self.local_anchor_cache: Dict[
+            Union[Anchor, SDocNode, SDocDocument], str
+        ] = {}
         # render_node_link() and render_requirement_link_from_source_file() do
         # not cache their results. An earlier req_link_cache saved about 6 ms
         # in the same export. Only 16% of the calls were cache hits, and a
@@ -57,11 +59,11 @@ class LinkRenderer:
     ) -> str:
         if node in self.local_anchor_cache:
             return self.local_anchor_cache[node]
-        if isinstance(node, Anchor):
-            return f"{self._string_to_link(node.value)}"
 
         local_anchor: str
-        if node.reserved_uid is not None and len(node.reserved_uid) > 0:
+        if isinstance(node, Anchor):
+            local_anchor = self._string_to_link(node.value)
+        elif node.reserved_uid is not None and len(node.reserved_uid) > 0:
             # UID is unique enough.
             local_anchor = self._string_to_link(node.reserved_uid)
         else:

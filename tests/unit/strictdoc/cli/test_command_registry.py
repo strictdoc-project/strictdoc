@@ -18,4 +18,4 @@ def test_command_registry_includes_launcher_when_tkinter_is_available(
 
     command_registry = main.create_command_registry()
 
-    assert command_registry["launcher"] is main.LauncherCommand
+    assert command_registry["launcher"] is main.LauncherCLICommand

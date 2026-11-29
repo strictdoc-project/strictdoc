@@ -27,13 +27,17 @@ import toml
 from strictdoc import __version__, environment
 from strictdoc.backend.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.backend.sdoc.constants import SDocMarkup
-from strictdoc.commands.convert_config import ConvertCommandConfig
-from strictdoc.commands.export_config import ExportCommandConfig
-from strictdoc.commands.format_config import FormatCommandConfig
-from strictdoc.commands.manage_assets_config import ManageAssetsCommandConfig
-from strictdoc.commands.manage_autouid_config import ManageAutoUIDCommandConfig
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
+from strictdoc.cli.commands.export_config import ExportCLICommandConfig
+from strictdoc.cli.commands.format_config import FormatCLICommandConfig
+from strictdoc.cli.commands.manage_assets_config import (
+    ManageAssetsCLICommandConfig,
+)
+from strictdoc.cli.commands.manage_autouid_config import (
+    ManageAutoUIDCLICommandConfig,
+)
+from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.environment import SDocRuntimeEnvironment
 from strictdoc.core.feature import Feature
 from strictdoc.core.plugin import StrictDocPlugin
@@ -779,7 +783,7 @@ class ProjectConfig:
 
     # Some server command settings can override the project config settings.
     def integrate_server_config(
-        self, server_config: ServerCommandConfig
+        self, server_config: ServerCLICommandConfig
     ) -> None:
         self.is_running_on_server = True
         self.watch_enabled = server_config.watch
@@ -821,7 +825,7 @@ class ProjectConfig:
         self.export_included_documents = True
 
     def integrate_export_config(
-        self, export_config: ExportCommandConfig
+        self, export_config: ExportCLICommandConfig
     ) -> None:
         if export_config.project_title is not None:
             self.project_title = export_config.project_title
@@ -1265,7 +1269,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_export_config(
         cls,
-        export_config: ExportCommandConfig,
+        export_config: ExportCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = export_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1278,7 +1282,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_server_config(
         cls,
-        server_config: ServerCommandConfig,
+        server_config: ServerCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = server_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1291,7 +1295,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_convert_config(
         cls,
-        convert_config: ConvertCommandConfig,
+        convert_config: ConvertCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = convert_config.get_path_to_config()
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
@@ -1304,7 +1308,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_autouid_config(
         cls,
-        manage_autouid_config: ManageAutoUIDCommandConfig,
+        manage_autouid_config: ManageAutoUIDCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = manage_autouid_config.get_path_to_config()
 
@@ -1334,7 +1338,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_format_config(
         cls,
-        format_config: FormatCommandConfig,
+        format_config: FormatCLICommandConfig,
     ) -> "ProjectConfig":
         path_to_config = format_config.get_path_to_config()
 
@@ -1358,7 +1362,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_new_config(
         cls,
-        manage_new_config: ManageNewCommandConfig,
+        manage_new_config: ManageNewCLICommandConfig,
     ) -> "ProjectConfig":
         path_to_config = manage_new_config.get_path_to_config()
 
@@ -1382,7 +1386,7 @@ class ProjectConfigLoader:
     @classmethod
     def load_using_manage_assets_config(
         cls,
-        manage_assets_config: ManageAssetsCommandConfig,
+        manage_assets_config: ManageAssetsCLICommandConfig,
     ) -> ProjectConfig:
         path_to_config = manage_assets_config.get_path_to_config()
 

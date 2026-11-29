@@ -14,8 +14,10 @@ from strictdoc.backend.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.backend.sdoc_source_code.source_writer import SourceWriter
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.manage_autouid_config import ManageAutoUIDCommandConfig
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands.manage_autouid_config import (
+    ManageAutoUIDCLICommandConfig,
+)
 from strictdoc.core.analyzers.document_stats import (
     DocumentStats,
     DocumentTreeStats,
@@ -50,7 +52,7 @@ def generate_code_hash(
     return bytes(get_sha256(hash_input), encoding="utf8")
 
 
-class ManageAutoUIDCommand(BaseCommand):
+class ManageAutoUIDCLICommand(BaseCLICommand):
     HELP = "Generates missing requirements UIDs automatically."
     DETAILED_HELP = """\
 This command generates missing requirement UID automatically.
@@ -84,8 +86,8 @@ the document's PREFIX (if provided or "REQ-" by default).
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: ManageAutoUIDCommandConfig = ManageAutoUIDCommandConfig(
-            **vars(args)
+        self.config: ManageAutoUIDCLICommandConfig = (
+            ManageAutoUIDCLICommandConfig(**vars(args))
         )
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
@@ -93,7 +95,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         @relation(SDOC-SRS-85, scope=function)
         """
 
-        manage_config: ManageAutoUIDCommandConfig = self.config
+        manage_config: ManageAutoUIDCLICommandConfig = self.config
         try:
             manage_config.validate()
         except CLIValidationError as exception_:
@@ -171,7 +173,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         for (
             trace_info_
         ) in traceability_index.get_file_traceability_index().trace_infos:
-            ManageAutoUIDCommand._rewrite_source_file(
+            ManageAutoUIDCLICommand._rewrite_source_file(
                 trace_info_,
                 project_config,
                 traceability_index=traceability_index,

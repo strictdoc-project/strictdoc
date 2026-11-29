@@ -322,7 +322,7 @@ freshly generated state on the next run.
 
 Note: the refusal of `strictdoc new` to overwrite existing project files
 is that command's own, native behavior (see
-`strictdoc/commands/new_command.py`), not something specific to
+`strictdoc/cli/commands/new_command.py`), not something specific to
 screencasts; `manual_scenarios.py` simply avoids triggering it by
 skipping the call entirely once its target directory is already
 populated (in `--edit` mode only — the read-only copy is always rebuilt

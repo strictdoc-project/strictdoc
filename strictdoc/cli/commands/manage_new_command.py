@@ -9,8 +9,8 @@ from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.backend.sdoc.models.grammar_element import GrammarElement
 from strictdoc.backend.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.backend.sdoc.writer import SDWriter
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.manage_new_config import ManageNewCommandConfig
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.file_system.document_finder import DocumentFinder
@@ -22,7 +22,7 @@ from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ManageNewCommand(BaseCommand):
+class ManageNewCLICommand(BaseCLICommand):
     HELP = "Creates a new node with a unique MID/UID."
     DETAILED_HELP = """\
 This command creates a new node with a unique MID and UID in the specified
@@ -80,10 +80,10 @@ added to that document's root level.
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config = ManageNewCommandConfig(**vars(args))
+        self.config = ManageNewCLICommandConfig(**vars(args))
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
-        manage_config: ManageNewCommandConfig = self.config
+        manage_config: ManageNewCLICommandConfig = self.config
         try:
             manage_config.validate()
         except CLIValidationError as exc:
@@ -139,7 +139,7 @@ added to that document's root level.
         parent: Union[SDocDocument, SDocNode]
 
         if parent_uid_or_mid is not None:
-            parent = ManageNewCommand._find_parent(
+            parent = ManageNewCLICommand._find_parent(
                 traceability_index, parent_uid_or_mid
             )
             # When --document-path is also given, validate that the parent
@@ -161,7 +161,7 @@ added to that document's root level.
                     )
                     sys.exit(1)
         elif document_path_abs is not None:
-            parent = ManageNewCommand._find_document_by_path(
+            parent = ManageNewCLICommand._find_document_by_path(
                 traceability_index, document_path_abs, document_path
             )
         else:

@@ -1,13 +1,13 @@
 import argparse
 
 from strictdoc.cli.argument_int_range import IntRange
-from strictdoc.cli.base_command import BaseCommand, CLIValidationError
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
 from strictdoc.helpers.parallelizer import Parallelizer
 
 
-class ServerCommand(BaseCommand):
+class ServerCLICommand(BaseCLICommand):
     HELP = "Run StrictDoc web server."
     DETAILED_HELP = HELP
 
@@ -52,7 +52,9 @@ class ServerCommand(BaseCommand):
 
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
-        self.config: ServerCommandConfig = ServerCommandConfig(**vars(args))
+        self.config: ServerCLICommandConfig = ServerCLICommandConfig(
+            **vars(args)
+        )
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
         server_config = self.config

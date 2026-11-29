@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from strictdoc.commands.manage_assets_command import ManageAssetsCommand
+from strictdoc.cli.commands.manage_assets_command import ManageAssetsCLICommand
 
 
 def test_cleanup_continues_after_deletion_error(
@@ -25,7 +25,7 @@ def test_cleanup_continues_after_deletion_error(
         original_remove(path)
 
     monkeypatch.setattr("os.remove", remove_with_one_failure)
-    command = ManageAssetsCommand.__new__(ManageAssetsCommand)
+    command = ManageAssetsCLICommand.__new__(ManageAssetsCLICommand)
 
     command._delete_unused_assets(
         [str(first_asset), str(failed_asset), str(last_asset)]

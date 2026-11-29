@@ -3,7 +3,7 @@ import os
 from typing import TYPE_CHECKING, List
 
 from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.commands.convert_config import ConvertCommandConfig
+from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
 from strictdoc.core.format import ExportContext, Format
 from strictdoc.core.project_config import ProjectConfig
 
@@ -107,6 +107,6 @@ class ExcelFormat(Format):
     def import_output_filename_stem(
         self,
         document: SDocDocument,  # noqa: ARG002
-        convert_config: ConvertCommandConfig,
+        convert_config: ConvertCLICommandConfig,
     ) -> str:
         return os.path.splitext(os.path.basename(convert_config.input_path))[0]

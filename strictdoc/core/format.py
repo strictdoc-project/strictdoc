@@ -15,7 +15,7 @@ from strictdoc.helpers.string import create_safe_document_file_name
 if TYPE_CHECKING:
     from strictdoc.backend.sdoc.models.document import SDocDocument
     from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-    from strictdoc.commands.convert_config import ConvertCommandConfig
+    from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
     from strictdoc.core.document_type import DocumentType
     from strictdoc.core.file_system.file_tree import File
     from strictdoc.core.project_config import ProjectConfig
@@ -187,7 +187,7 @@ class Format(ABC):
     def import_output_filename_stem(
         self,
         document: "SDocDocument",
-        convert_config: "ConvertCommandConfig",  # noqa: ARG002
+        convert_config: "ConvertCLICommandConfig",  # noqa: ARG002
     ) -> str:
         return create_safe_document_file_name(document.reserved_title)
 
@@ -198,7 +198,7 @@ class Format(ABC):
         (e.g. ExcelFormat adds --excel-parser, ReqIFFormat adds
         --reqif-profile/--reqif-enable-mid/--reqif-import-markup). A custom
         Format registered via the project config can add its own flags here
-        without touching ConvertCommand/ConvertCommandConfig at all -- the
+        without touching ConvertCLICommand/ConvertCLICommandConfig at all -- the
         only thing shared across formats is input_path/output_path/
         --input-format/--output-format/--config. Default: no extra flags.
         """

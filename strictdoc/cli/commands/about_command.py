@@ -5,12 +5,12 @@
 import argparse
 
 import strictdoc
-from strictdoc.cli.base_command import BaseCommand
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.timing import SimpleNominalExit
 
 
-class AboutCommand(BaseCommand):
+class AboutCLICommand(BaseCLICommand):
     HELP = "About StrictDoc."
     DETAILED_HELP = HELP
 

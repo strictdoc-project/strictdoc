@@ -6,7 +6,7 @@ from strictdoc.helpers.auto_described import auto_described
 
 
 @auto_described
-class ExportCommandConfig:
+class ExportCLICommandConfig:
     def __init__(
         self,
         *,

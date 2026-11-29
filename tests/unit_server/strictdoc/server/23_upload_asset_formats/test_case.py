@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from httpx import Response
 
-from strictdoc.commands.server_config import ServerCommandConfig
+from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
 from strictdoc.server.app import create_app
 
@@ -21,7 +21,7 @@ def test_upload_asset_endpoint(tmp_path: Path) -> None:
         PATH_TO_THIS_TEST_FOLDER / "document.sdoc",
         input_path / "document.sdoc",
     )
-    server_config = ServerCommandConfig(
+    server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
         input_path=str(input_path),

@@ -8,7 +8,7 @@ class CLIValidationError(Exception):
     pass
 
 
-class BaseCommand(ABC):
+class BaseCLICommand(ABC):
     """Abstract base class for all StrictDoc CLI commands."""
 
     @classmethod

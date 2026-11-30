@@ -50,6 +50,96 @@ releases:
 <<<
 
 [[SECTION]]
+MID: b4affaffa958417e93e400e695badeed
+TITLE: 0.32.3 (2026-11-30)
+
+[TEXT]
+MID: 509ac97a6e5e48899c263ce41f5d3275
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) An HTML export without changes is faster and uses less memory. On the
+StrictDoc documentation, such an export takes 0.6 s instead of 3.2 s. The peak
+memory drops from 188 MB to 73 MB. StrictDoc now:
+
+- reads the cached documents in its own process, without worker processes
+- reuses the cached file list of each folder if the modification time of the
+  folder did not change
+- skips the project map, the traceability matrix, and the source coverage page
+  if no input changed
+- loads the search index of a cached document only if a document changed
+- imports the HTML page generators and builds the SDoc parsers only on first
+  use.
+
+2\) A full HTML export is faster. On the StrictDoc documentation with an empty
+cache, a full export takes 13 s instead of 37 s on a 12-core machine. StrictDoc
+now:
+
+- renders the source file pages in worker processes
+- builds the parser of the source code markers once per set of custom tags,
+  instead of once per source comment
+- builds the grammar of the source file reader once, instead of once per source
+  file
+- matches the include and exclude path masks faster, in particular the masks
+  with ``**``
+- renders the source coverage page about three times faster.
+
+The cache of the parsed source files also takes less than half the disk space.
+On the StrictDoc documentation, this cache takes 6.7 MB instead of 16 MB.
+
+3\) A small project exports faster. On a project with one document, an HTML
+export takes 285 ms instead of 520 ms. StrictDoc now stores the compiled Jinja
+templates in the Jinja bytecode cache, which all projects of a user share.
+Before, a project with one or two documents compiled the templates again in
+each run. A project with three or more documents compiled the templates into
+its own cache folder. The Jinja bytecode cache is a folder of the current user
+in the temporary folder of the system.
+
+StrictDoc now requires Jinja 3.1.2 or newer. Jinja 3.1.2 fixed the race
+conditions of the bytecode cache.
+
+4\) Fixed: the ``server`` command generates the static search index file only
+if the file is missing or the documents changed after the last generation.
+Before, the server generated the file again for each request that did not get
+the HTTP status 304. On the StrictDoc documentation, each generation blocked all
+other requests for about 0.3 s. Each generation also changed the ETag of
+the file. As a result, the ETag in the browser cache never matched. The next
+request then generated the file again.
+
+5\) Several Python modules of StrictDoc have new paths. Python code that
+imports these modules, for example a custom format, may need an update:
+
+- ``strictdoc.backend`` is now ``strictdoc.formats``. An import from
+  ``strictdoc.backend`` still works and prints a deprecation warning.
+- ``strictdoc.export.html`` is now ``strictdoc.html``. An import of
+  ``HTMLTemplates`` or ``LinkRenderer`` from the old path still works and
+  prints a deprecation warning. The project statistics modules in
+  ``strictdoc.export.html.generators`` also still work. Other imports from
+  ``strictdoc.export.html`` need the new path.
+- ``strictdoc.commands`` is now ``strictdoc.cli.commands``. The CLI command
+  classes have the suffix ``CLICommand``, for example ``ExportCLICommand`` and
+  ``BaseCLICommand``. The config classes of the CLI commands have the suffix
+  ``CLICommandConfig``, for example ``ExportCLICommandConfig``. The old paths
+  and class names have no deprecation alias.
+- ``HTMLTemplates.create()`` no longer takes arguments. The classes
+  ``CompiledHTMLTemplates`` and ``NormalHTMLTemplates`` no longer exist.
+
+6\) Fixed: wrong texts in the CLI help, in error messages, and in a page title:
+
+- ``strictdoc --help`` showed "Print the version of StrictDoc." for the
+  ``export`` command.
+- The help text of the ``export`` option ``--reqif-profile`` described the
+  ``--formats`` option.
+- The help text of the ``--config`` option named only the TOML config file.
+  The help text now names ``strictdoc_config.py`` as the preferred config file.
+- The error that blocks the removal of a node with relations said "Cannot
+  remove document" instead of "Cannot remove node".
+- The page title of the Nestor screen was "Project index".
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 47316fcefedf4760b658efaee7230ef5
 TITLE: 0.32.2 (2026-11-26)
 

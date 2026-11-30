@@ -129,7 +129,7 @@ class SDocDocumentIterator:
                     yield from self.all_node_content(
                         subnode_,
                         print_fragments=print_fragments,
-                        level_stack=level_stack + (current_number,),
+                        level_stack=(*level_stack, current_number),
                         custom_level=custom_level
                         or subnode_.ng_resolved_custom_level is not None,
                         update_levels=update_levels,
@@ -172,7 +172,7 @@ class SDocDocumentIterator:
                         ),
                     ),
                     print_fragments=print_fragments,
-                    level_stack=level_stack + (current_number,),
+                    level_stack=(*level_stack, current_number),
                     custom_level=custom_level
                     or subnode_.ng_resolved_custom_level is not None,
                     update_levels=update_levels,

@@ -209,7 +209,7 @@ class JSONGenerator:
                 if subnode_.ng_resolved_custom_level is None:
                     current_number += 1
                 document_subnode_dict: Dict[str, Any] = cls._write_node(
-                    subnode_, document, level_stack + (current_number,)
+                    subnode_, document, (*level_stack, current_number)
                 )
                 node_dict[JSONKey.NODES].append(document_subnode_dict)
 
@@ -279,7 +279,7 @@ class JSONGenerator:
                     current_number += 1
 
                 section_subnode_dict: Dict[str, Any] = cls._write_node(
-                    subnode_, document, level_stack + (current_number,)
+                    subnode_, document, (*level_stack, current_number)
                 )
                 node_dict[JSONKey.NODES].append(section_subnode_dict)
 

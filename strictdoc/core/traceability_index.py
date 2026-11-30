@@ -1478,9 +1478,10 @@ class TraceabilityIndex:
             if not isinstance(document_node_, SDocNode):
                 continue
 
-            nodes_with_incoming_links = [
-                document_node_
-            ] + document_node_.get_anchors()
+            nodes_with_incoming_links: List[Union[SDocNode, Anchor]] = [
+                document_node_,
+                *document_node_.get_anchors(),
+            ]
             for node_ in nodes_with_incoming_links:
                 try:
                     self.validate_can_remove_node(node=node_)

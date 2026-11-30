@@ -6,6 +6,7 @@ from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
     SingleValidationError,
 )
+from strictdoc.formats.sdoc.models.anchor import Anchor
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.model import (
     SDocDocumentIF,
@@ -38,9 +39,10 @@ class DeleteRequirementCommand:
         ):
             if not isinstance(document_node_, SDocNode):
                 continue
-            nodes_with_incoming_links = [
-                document_node_
-            ] + document_node_.get_anchors()
+            nodes_with_incoming_links: List[Union[SDocNode, Anchor]] = [
+                document_node_,
+                *document_node_.get_anchors(),
+            ]
             for node_ in nodes_with_incoming_links:
                 try:
                     self.traceability_index.validate_can_remove_node(node=node_)

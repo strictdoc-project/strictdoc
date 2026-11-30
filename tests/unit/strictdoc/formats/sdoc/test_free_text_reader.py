@@ -16,9 +16,12 @@ Modified statement.
     reader = SDFreeTextReader()
     with pytest.raises(TextXSyntaxError) as exc_info:
         reader.read(free_text_input)
-    assert """\
+    assert (
+        str(exc_info.value)
+        == """\
 None:3:13: Expected ', ' or '\\](\\Z|\\r?\\n)' => 'NCHOR: AD1*]!!!GARBAG'\
-""" == str(exc_info.value)
+"""
+    )
 
 
 def test_002_anchor_without_newline_before():

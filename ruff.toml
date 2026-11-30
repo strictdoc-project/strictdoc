@@ -54,6 +54,9 @@ select = [
   "RUF022",
   # "S",
   # "SIM",
+  # Put the constant on the right side of a comparison. The other SIM rules
+  # stay disabled.
+  "SIM300",
   # "SLF",
  "T20",
   # "TCH",

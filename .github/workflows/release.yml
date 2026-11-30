@@ -45,7 +45,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # PyInstaller bundles the shared libraries of the build machine. The
+          # oldest Ubuntu runner keeps the required glibc version low.
+          - os: ubuntu-22.04
             binary: strictdoc/strictdoc
           - os: macos-latest
             binary: strictdoc/strictdoc

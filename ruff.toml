@@ -35,6 +35,8 @@ select = [
   # "PIE",
   # Remove unnecessary pass and ... statements.
   "PIE790",
+  # Omit the default start argument 0 in range calls.
+  "PIE808",
   # Call startswith or endswith once with a tuple of values.
   "PIE810",
   # The other PIE rules stay disabled.

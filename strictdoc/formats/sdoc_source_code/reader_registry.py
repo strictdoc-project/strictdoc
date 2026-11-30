@@ -50,14 +50,7 @@ class SourceCodeReaderRegistry:
             )
 
             return SourceFileTraceabilityReader_Python()
-        if (
-            path_to_file.endswith(".c")
-            or path_to_file.endswith(".cc")
-            or path_to_file.endswith(".h")
-            or path_to_file.endswith(".hh")
-            or path_to_file.endswith(".hpp")
-            or path_to_file.endswith(".cpp")
-        ):
+        if path_to_file.endswith((".c", ".cc", ".h", ".hh", ".hpp", ".cpp")):
             from strictdoc.formats.sdoc_source_code.reader_c import (  # noqa: PLC0415
                 SourceFileTraceabilityReader_C,
             )

@@ -33,9 +33,11 @@ select = [
   # "N",
   "PGH",
   # "PIE",
-  # Remove unnecessary pass and ... statements. The other PIE rules stay
-  # disabled.
+  # Remove unnecessary pass and ... statements.
   "PIE790",
+  # Call startswith or endswith once with a tuple of values.
+  "PIE810",
+  # The other PIE rules stay disabled.
   "PL",  # Pylint
   # "PT",  # pytest
   # "PTH",

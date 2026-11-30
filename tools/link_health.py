@@ -48,7 +48,7 @@ class Parallelizer:
                 target=Parallelizer._run,
                 args=(self.input_queue, self.output_queue),
             )
-            for _ in range(0, multiprocessing.cpu_count())
+            for _ in range(multiprocessing.cpu_count())
         ]
 
         for process in self.processes:

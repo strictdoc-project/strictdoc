@@ -450,7 +450,7 @@ class SDocDocument(SDocDocumentIF):
                             node.reserved_mid.get_string_value()
                         )
 
-                        for i in range(0, len(token)):
+                        for i in range(len(token)):
                             token_incremental = token[: i + 1]
                             document_index[token_incremental].add(
                                 node.reserved_mid

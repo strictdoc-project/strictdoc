@@ -180,10 +180,11 @@
       requestIsPending = true;
       treeRoot.setAttribute('aria-busy', 'true');
 
+      const movedNodeMid = treeRoot.getAttribute(
+        'data-js-move-node-tree-moved-node-mid'
+      );
       const requestParameters = new URLSearchParams({
-        moved_node_mid: treeRoot.getAttribute(
-          'data-js-move-node-tree-moved-node-mid'
-        ),
+        moved_node_mid: movedNodeMid,
         target_mid: targetRow.getAttribute(TARGET_MID_ATTRIBUTE),
         whereto: placement,
         context_document_mid: treeRoot.getAttribute(
@@ -203,7 +204,20 @@
         // Validation failures use HTTP 422 but still return a Turbo stream
         // for the modal, so every completed response body must be rendered.
         .then((response) => response.text())
-        .then((responseHtml) => Turbo.renderStreamMessage(responseHtml))
+        .then((responseHtml) => {
+          const renderResponse = () => Turbo.renderStreamMessage(responseHtml);
+          // A successful move replaces the document content. Tell the
+          // viewport controller which node leaves its place, so the screen
+          // stays still as after a delete instead of following the node to
+          // its new place.
+          const renderNodeMoveResponse =
+            window.StrictDoc.contentViewport?.renderNodeMoveResponse;
+          if (renderNodeMoveResponse) {
+            renderNodeMoveResponse(movedNodeMid, renderResponse);
+          } else {
+            renderResponse();
+          }
+        })
         .catch(() => {
           statusElement.textContent = 'The node could not be moved.';
           requestIsPending = false;

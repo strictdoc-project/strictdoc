@@ -36,8 +36,11 @@
 //   put a surviving visible candidate back where it was. Create puts the new
 //   node at the top of the viewport. Deleting a visible node puts the next
 //   node where the deleted node started; if there is no next node, the previous
-//   node's bottom is placed there instead. The exact position is applied again
-//   when related chunks load or change height.
+//   node's bottom is placed there instead. Moving the node closest to the
+//   viewport top is handled like deleting it: for the viewport, the node
+//   leaves, the node after it goes to the viewport top, and the place where
+//   the moved node appears again does not matter. The exact position is
+//   applied again when related chunks load or change height.
 //
 // CANCELLING STALE WORK
 // Explicit navigation or a newer full-document replacement cancels restore
@@ -127,6 +130,10 @@
   // Delete confirmation happens before the server response. Retain the chosen
   // surviving boundary until the replacement stream captures it.
   let pendingDeleteBoundary = null;
+  // The node of a move request, set only while that request's response is
+  // rendered. The boundary itself is computed when the replacement stream is
+  // rendered, because only then the new node order is known.
+  let pendingMovedNodeId = null;
   // ResizeObserver can report several nodes in one delivery. This temporarily
   // holds the one current lock that will compensate the combined layout pass.
   let pendingResizeLock = null;
@@ -843,8 +850,9 @@
   // chunk and a non-chunked document contribute the rendered `article-<MID>`
   // frames in DOM order. Loaded lazy frames normally retain their MID index;
   // if one does not, its rendered node frames provide the same local order.
-  function nodeIdsInDocumentOrder() {
-    const root = contentRoot();
+  // The container is the current content viewport by default; a move passes
+  // the replacement content as well to read the node order after the move.
+  function nodeIdsInDocumentOrder(root = contentRoot()) {
     if (!root) return [];
 
     // Read only frames that contain a document node directly. Forms and other
@@ -916,6 +924,122 @@
       };
     }
     return null;
+  }
+
+  // --- Remembering the result of a move operation ---
+
+  // Return the MIDs that leave their place together with a moved node: the
+  // node itself and its descendants. The document DOM is flat, so a section's
+  // descendants are the nodes that follow it. Compare the order before and
+  // after the move: the moved nodes stay together in both orders, while the
+  // node after them in the old order stays behind. When the node went to
+  // another document, the moved nodes are the ones missing after the move.
+  // Return null when the node keeps its place in the order, for example when
+  // the request did not change the document.
+  function movedNodeRange(nodeIds, newNodeIds, nodeId) {
+    const movedNodeIndex = nodeIds.indexOf(nodeId);
+    if (movedNodeIndex < 0) return null;
+
+    const newMovedNodeIndex = newNodeIds.indexOf(nodeId);
+    let endIndex = movedNodeIndex + 1;
+    if (newMovedNodeIndex < 0) {
+      const newNodeIdSet = new Set(newNodeIds);
+      while (
+        endIndex < nodeIds.length &&
+        !newNodeIdSet.has(nodeIds[endIndex])
+      ) {
+        endIndex += 1;
+      }
+      return { startIndex: movedNodeIndex, endIndex };
+    }
+
+    // The same previous node in both orders means the node did not move.
+    if (
+      newNodeIds[newMovedNodeIndex - 1] === nodeIds[movedNodeIndex - 1]
+    ) {
+      return null;
+    }
+    while (
+      endIndex < nodeIds.length &&
+      nodeIds[endIndex] ===
+        newNodeIds[newMovedNodeIndex + endIndex - movedNodeIndex]
+    ) {
+      endIndex += 1;
+    }
+    return { startIndex: movedNodeIndex, endIndex };
+  }
+
+  // Keep the viewport still when a move takes away the node that the
+  // viewport is anchored to: the candidate closest to the viewport top.
+  // Ordinary restoration would put that node back at its viewport offset and
+  // so follow it to its new place. For the viewport, the anchor is deleted
+  // instead, and where it appears again does not matter:
+  // - The node after the moved nodes goes to the viewport top.
+  // - At the start of the document, the anchor is below the viewport top,
+  //   because the document title above it has no anchor. Nothing above the
+  //   anchor can change, so the scroll position stays as it is.
+  // - At the end of the document, no node follows the moved nodes, so the
+  //   viewport shows the end of the document.
+  // When the anchor does not move, return null: ordinary restoration keeps
+  // the anchor in place, and a moved node below it just leaves the viewport.
+  function captureMoveBoundary(nodeId, replacementContent) {
+    const root = contentRoot();
+    if (!root || !replacementContent) return null;
+
+    const nodeIds = nodeIdsInDocumentOrder(root);
+    const movedRange = movedNodeRange(
+      nodeIds,
+      nodeIdsInDocumentOrder(replacementContent),
+      nodeId
+    );
+    if (!movedRange) return null;
+
+    const anchor = captureViewportAnchor()?.candidates[0];
+    const anchorNodeId = anchor?.nodeFrameId?.slice(
+      NODE_FRAME_ID_PREFIX.length
+    );
+    const anchorIndex = nodeIds.indexOf(anchorNodeId);
+    if (
+      anchorIndex < movedRange.startIndex ||
+      anchorIndex >= movedRange.endIndex
+    ) {
+      return null;
+    }
+
+    // No target and no candidates: restoration leaves scrollTop unchanged.
+    if (anchor.offsetTop > VIEWPORT_EDGE_TOLERANCE) {
+      return { target: null, candidates: [] };
+    }
+
+    const nextNodeId = nodeIds[movedRange.endIndex];
+    if (nextNodeId) {
+      return {
+        target: {
+          type: "nodeBoundary",
+          frameId: `${NODE_FRAME_ID_PREFIX}${nextNodeId}`,
+          edge: "top",
+          offsetTop: 0,
+        },
+        candidates: [],
+      };
+    }
+    // The node before the moved nodes is now the last one. Ask for its bottom
+    // at the viewport top: the document cannot scroll that far, so the
+    // browser stops at the end of the document, including the space below
+    // the last node.
+    const previousNodeId = nodeIds[movedRange.startIndex - 1];
+    if (previousNodeId) {
+      return {
+        target: {
+          type: "nodeBoundary",
+          frameId: `${NODE_FRAME_ID_PREFIX}${previousNodeId}`,
+          edge: "bottom",
+          offsetTop: 0,
+        },
+        candidates: [],
+      };
+    }
+    return { target: null, candidates: [] };
   }
 
   // --- Invalidating delayed work after user navigation ---
@@ -998,6 +1122,23 @@
     return advanceGeneration();
   }
 
+  // Render the response of a move request while the controller knows which
+  // node moves, so that its full replacement keeps the viewport still, as
+  // after a delete. The node is known only during this call: a response
+  // without a full replacement, such as "no change" or an error, must not
+  // leave it for a later, unrelated replacement, which would then take that
+  // node for a moved one. This relies on Turbo: renderStreamMessage()
+  // dispatches before-stream-render synchronously for every stream in the
+  // response, and only then waits for a frame to apply the actions.
+  function renderNodeMoveResponse(nodeId, render) {
+    pendingMovedNodeId = nodeId || null;
+    try {
+      render();
+    } finally {
+      pendingMovedNodeId = null;
+    }
+  }
+
   // --- Lazy chunk state helpers ---
 
   // Finish or replace a chunk's pre-render lifecycle in one place. Remove it
@@ -1057,7 +1198,9 @@
 
   // Immediately before Turbo removes the current document DOM, choose the one
   // semantic result that owns the replacement. A visible delete boundary has
-  // priority; otherwise creation supplies an exact new-node target, and other
+  // priority; then a move that takes away the node closest to the viewport
+  // top supplies the same kind of boundary;
+  // otherwise creation supplies an exact new-node target, and other
   // operations preserve the current reading candidates. Capturing at this last
   // pre-render event avoids saving a position that became stale while the
   // server request was in flight.
@@ -1073,8 +1216,18 @@
     const restoreGeneration = advanceGeneration();
     const createTarget = pendingCreateTarget;
     pendingCreateTarget = null;
+    const movedNodeId = pendingMovedNodeId;
+    pendingMovedNodeId = null;
+    // The stream template already holds the content after the move, so the
+    // new node order can be read before Turbo renders it.
     const snapshot =
-      pendingDeleteBoundary || captureViewportAnchor(createTarget);
+      pendingDeleteBoundary ||
+      (movedNodeId &&
+        captureMoveBoundary(
+          movedNodeId,
+          event.target.templateElement.content
+        )) ||
+      captureViewportAnchor(createTarget);
     pendingDeleteBoundary = null;
     if (!snapshot) return;
     activeViewportLock = {
@@ -1321,11 +1474,13 @@
     });
     document.addEventListener("keydown", handleScrollingKey);
 
-    // Other document scripts use these hooks to mark intentional navigation,
-    // capture a position, restore it, or move an element to a saved offset.
+    // Other document scripts use these hooks to mark intentional navigation
+    // or a node move, capture a position, restore it, or move an element to a
+    // saved offset.
     strictDoc.contentViewport = strictDoc.contentViewport || {};
     strictDoc.contentViewport.beginExplicitNavigation =
       beginExplicitNavigation;
+    strictDoc.contentViewport.renderNodeMoveResponse = renderNodeMoveResponse;
     strictDoc.contentViewport.capture = captureViewportAnchor;
     strictDoc.contentViewport.invalidate = invalidateViewport;
     strictDoc.contentViewport.restore = restoreViewportAnchor;

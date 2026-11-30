@@ -49,10 +49,12 @@ class HTMLTemplates:
     bytecode cache keeps the compiled templates on disk, so that later runs
     only load them:
 
-    - The cache is the default folder of Jinja: a folder of the current user
-      in the temporary folder of the system. On POSIX systems, Jinja creates
-      the folder with mode 0700 and refuses a folder that another user owns.
-      The cache holds compiled code, so other users must not write to it.
+    - The cache is the default folder of Jinja. On POSIX systems, this is a
+      folder of the current user in the temporary folder of the system:
+      Jinja creates it with mode 0700 and refuses a folder that another user
+      owns. On Windows, the temporary folder belongs to the user, and Jinja
+      uses it directly. The cache holds compiled code, so other users must
+      not write to it.
     - The cache key is the path to the template file, and Jinja compares a
       checksum of the template source on every load. As a result, all
       StrictDoc runs of a user share the cache, for all projects and output

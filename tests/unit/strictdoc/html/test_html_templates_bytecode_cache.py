@@ -3,6 +3,7 @@ HTMLTemplates keep the compiled Jinja templates in the Jinja bytecode cache,
 so that a later run loads a template instead of compiling it again.
 """
 
+import glob
 import os
 import tempfile
 from pathlib import Path
@@ -33,7 +34,9 @@ def _bytecode_cache(environment: Environment) -> FileSystemBytecodeCache:
 
 
 def _cache_files(environment: Environment) -> List[str]:
-    return os.listdir(_bytecode_cache(environment).directory)
+    return glob.glob(
+        os.path.join(_bytecode_cache(environment).directory, "__jinja2_*.cache")
+    )
 
 
 def test_01_templates_use_the_default_cache_folder_of_jinja(
@@ -43,7 +46,14 @@ def test_01_templates_use_the_default_cache_folder_of_jinja(
 
     cache_folder = Path(_bytecode_cache(environment).directory)
 
-    assert cache_folder.parent == temporary_folder
+    if os.name == "nt":
+        # On Windows, the temporary folder belongs to the user, and Jinja
+        # uses it directly.
+        assert cache_folder == temporary_folder
+    else:
+        # On POSIX systems, Jinja creates a folder of the user in the
+        # temporary folder.
+        assert cache_folder.parent == temporary_folder
 
 
 def test_02_a_used_template_is_stored_in_the_cache(

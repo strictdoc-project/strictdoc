@@ -1,7 +1,8 @@
 """
 Print the files of the Jinja bytecode cache in the given temporary folder,
-with their modification times. Jinja names the cache folder
-_jinja2-cache-<uid> on POSIX systems and _jinja2-cache on Windows.
+with their modification times. On POSIX systems, Jinja stores the files in
+the folder _jinja2-cache-<uid> in the temporary folder. On Windows, Jinja
+stores them in the temporary folder itself.
 """
 
 import glob
@@ -10,7 +11,8 @@ import sys
 
 temporary_folder = sys.argv[1]
 cache_files = sorted(
-    glob.glob(
+    glob.glob(os.path.join(temporary_folder, "__jinja2_*.cache"))
+    + glob.glob(
         os.path.join(temporary_folder, "_jinja2-cache*", "__jinja2_*.cache")
     )
 )

@@ -15,9 +15,7 @@ class BaseCLICommand(ABC):
     @abstractmethod
     def add_arguments(cls, parser: argparse.ArgumentParser) -> None:
         """Add command-specific arguments to the parser."""
-        pass
 
     @abstractmethod
     def run(self, parallelizer: Parallelizer) -> None:
         """Execute the command."""
-        pass

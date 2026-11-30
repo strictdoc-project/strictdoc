@@ -33,6 +33,9 @@ select = [
   # "N",
   "PGH",
   # "PIE",
+  # Remove unnecessary pass and ... statements. The other PIE rules stay
+  # disabled.
+  "PIE790",
   "PL",  # Pylint
   # "PT",  # pytest
   # "PTH",

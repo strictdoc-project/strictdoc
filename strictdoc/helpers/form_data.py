@@ -112,7 +112,7 @@ def parse_form_data(
             except ValueError:
                 continue
 
-        components = [match_groups[0]] + strings
+        components = [match_groups[0], *strings]
 
         _set_value_by_key_path(result_dict, components, value)
 

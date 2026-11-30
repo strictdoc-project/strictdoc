@@ -165,7 +165,7 @@ class SDReader:
                 [
                     DocumentGrammar.create_default_section_element(
                         grammar, enable_mid=sdoc.config.enable_mid or False
-                    )
+                    ),
+                    *grammar.elements,
                 ]
-                + grammar.elements
             )

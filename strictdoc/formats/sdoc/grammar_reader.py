@@ -39,7 +39,7 @@ class SDocGrammarReader:
             if SDocGrammarReader._meta_model is None:
                 SDocGrammarReader._meta_model = metamodel_from_str(
                     SDocGrammarBuilder.create_grammar_grammar(),
-                    classes=GRAMMAR_MODELS + [DocumentGrammarWrapper],
+                    classes=[*GRAMMAR_MODELS, DocumentGrammarWrapper],
                     use_regexp_group=True,
                 )
             return SDocGrammarReader._meta_model

@@ -1775,7 +1775,7 @@ class SDMarkdownReader:
         line_ending = first_line[len(first_line_text) :]
         inline_value = statement_match.group(1).strip()
         if len(inline_value) > 0:
-            lines = [inline_value + line_ending] + lines[1:]
+            lines = [inline_value + line_ending, *lines[1:]]
         else:
             skip_idx = 1
             while skip_idx < len(lines) and SDMarkdownReader._is_empty_line(

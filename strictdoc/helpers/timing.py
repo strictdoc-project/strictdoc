@@ -23,8 +23,6 @@ class SimpleNominalExit(Exception):
     not need the performance result (total execution time) to be printed.
     """
 
-    pass
-
 
 def timing_decorator(name: str) -> Callable[[Callable[P, R]], Callable[P, R]]:
     def timing_internal(func: Callable[P, R]) -> Callable[P, R]:

@@ -139,7 +139,7 @@ def test_03_class_lines_and_byte_ranges() -> None:
     for item_ in result.items:
         text = SOURCE[item_.byte_begin : item_.byte_end]
         # A declaration in a component list ends at its comma.
-        assert text.endswith(b";") or text.endswith(b","), item_.name
+        assert text.endswith((b";", b",")), item_.name
         assert SOURCE.count(b"\n", 0, item_.byte_begin) + 1 == (
             item_.line_begin
         ), item_.name

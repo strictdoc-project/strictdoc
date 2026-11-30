@@ -209,13 +209,13 @@ class ResponseData:
 
     def get_error_message(self):
         if self.payload is not None:
-            return f"{self.status.value} {str(self.payload)}"
+            return f"{self.status.value} {self.payload!s}"
         return str(self.status.value)
 
     def get_error_message_with_link(self):
         if self.payload is not None:
-            return f"{self.status.value} {self.payload} {str(self.link)}"
-        return f"{self.status.value} {str(self.link)}"
+            return f"{self.status.value} {self.payload} {self.link!s}"
+        return f"{self.status.value} {self.link!s}"
 
     def promote_to_expected(self):
         self.expected = True

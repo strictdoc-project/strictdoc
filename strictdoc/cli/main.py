@@ -74,7 +74,7 @@ def _main() -> None:
     try:
         parser = SDocArgsParser.create_sdoc_args_parser(COMMAND_REGISTRY)
     except Exception as exception_:
-        print(f"error: {str(exception_)}", flush=True)  # noqa: T201
+        print(f"error: {exception_!s}", flush=True)  # noqa: T201
         sys.exit(1)
 
     if parser.is_debug_mode():

@@ -39,6 +39,8 @@ select = [
   "Q",  # Quotes
   # "RET",
   # "RUF",
+  # Use conversion flags such as !s and !r in f-strings.
+  "RUF010",
   # Keep __all__ sorted. The other RUF rules stay disabled.
   "RUF022",
   # "S",

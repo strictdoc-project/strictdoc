@@ -301,6 +301,41 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
 
         assert len(measured_tops) > 0
 
+    def assert_content_viewport_scrolled_to_end(
+        self,
+        *,
+        tolerance: float = 2,
+        timeout: int = 20,
+    ) -> None:
+        last_gap: list[float | None] = [None]
+
+        def _scrolled_to_end(_) -> bool:
+            gap = self.test_case.execute_script(
+                """
+                const container = document.querySelector(
+                    '[js-toc_highlighting-content_root]'
+                );
+                if (!container) return null;
+                return (
+                    container.scrollHeight -
+                    container.clientHeight -
+                    container.scrollTop
+                );
+                """
+            )
+            last_gap[0] = gap
+            return gap is not None and gap <= tolerance
+
+        try:
+            WebDriverWait(self.test_case.driver, timeout).until(
+                _scrolled_to_end
+            )
+        except TimeoutException as exception:
+            raise TimeoutException(
+                "Content viewport did not scroll to the end of the document; "
+                f"last distance to the end was {last_gap[0]}px."
+            ) from exception
+
     def assert_node_containing_text_viewport_top_close(
         self,
         text: str,

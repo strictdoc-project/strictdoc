@@ -2,6 +2,93 @@
 TITLE: Document One
 
 [REQUIREMENT]
+UID: REQ-005
+TITLE: Moved requirement
+STATEMENT: Statement for requirement number 5.
+
+[[SECTION]]
+UID: SECT-MOVED
+TITLE: Moved section
+
+[REQUIREMENT]
+UID: REQ-101
+TITLE: Child requirement one
+STATEMENT: Statement for requirement number 101.
+
+[REQUIREMENT]
+UID: REQ-102
+TITLE: Child requirement two
+STATEMENT: Statement for requirement number 102.
+
+[[/SECTION]]
+
+[[SECTION]]
+UID: SECT-END
+TITLE: End section
+
+[REQUIREMENT]
+UID: REQ-201
+TITLE: End child requirement 01
+STATEMENT: Statement for requirement number 201.
+
+[REQUIREMENT]
+UID: REQ-202
+TITLE: End child requirement 02
+STATEMENT: Statement for requirement number 202.
+
+[REQUIREMENT]
+UID: REQ-203
+TITLE: End child requirement 03
+STATEMENT: Statement for requirement number 203.
+
+[REQUIREMENT]
+UID: REQ-204
+TITLE: End child requirement 04
+STATEMENT: Statement for requirement number 204.
+
+[REQUIREMENT]
+UID: REQ-205
+TITLE: End child requirement 05
+STATEMENT: Statement for requirement number 205.
+
+[REQUIREMENT]
+UID: REQ-206
+TITLE: End child requirement 06
+STATEMENT: Statement for requirement number 206.
+
+[REQUIREMENT]
+UID: REQ-207
+TITLE: End child requirement 07
+STATEMENT: Statement for requirement number 207.
+
+[REQUIREMENT]
+UID: REQ-208
+TITLE: End child requirement 08
+STATEMENT: Statement for requirement number 208.
+
+[REQUIREMENT]
+UID: REQ-209
+TITLE: End child requirement 09
+STATEMENT: Statement for requirement number 209.
+
+[REQUIREMENT]
+UID: REQ-210
+TITLE: End child requirement 10
+STATEMENT: Statement for requirement number 210.
+
+[REQUIREMENT]
+UID: REQ-211
+TITLE: End child requirement 11
+STATEMENT: Statement for requirement number 211.
+
+[REQUIREMENT]
+UID: REQ-212
+TITLE: End child requirement 12
+STATEMENT: Statement for requirement number 212.
+
+[[/SECTION]]
+
+[REQUIREMENT]
 UID: REQ-002
 TITLE: Filler requirement 02
 STATEMENT: Statement for requirement number 2.
@@ -17,13 +104,8 @@ TITLE: Filler requirement 04
 STATEMENT: Statement for requirement number 4.
 
 [REQUIREMENT]
-UID: REQ-005
-TITLE: Filler requirement 05
-STATEMENT: Statement for requirement number 5.
-
-[REQUIREMENT]
 UID: REQ-006
-TITLE: Filler requirement 06
+TITLE: Next requirement
 STATEMENT: Statement for requirement number 6.
 
 [REQUIREMENT]
@@ -48,12 +130,12 @@ STATEMENT: Statement for requirement number 10.
 
 [REQUIREMENT]
 UID: REQ-011
-TITLE: Filler requirement 11
+TITLE: Next after section
 STATEMENT: Statement for requirement number 11.
 
 [REQUIREMENT]
 UID: REQ-012
-TITLE: Witness requirement
+TITLE: Filler requirement 12
 STATEMENT: Statement for requirement number 12.
 
 [REQUIREMENT]
@@ -70,6 +152,31 @@ STATEMENT: Statement for requirement number 14.
 UID: REQ-015
 TITLE: Filler requirement 15
 STATEMENT: Statement for requirement number 15.
+
+[REQUIREMENT]
+UID: REQ-016
+TITLE: Filler requirement 16
+STATEMENT: Statement for requirement number 16.
+
+[REQUIREMENT]
+UID: REQ-017
+TITLE: Filler requirement 17
+STATEMENT: Statement for requirement number 17.
+
+[REQUIREMENT]
+UID: REQ-018
+TITLE: Filler requirement 18
+STATEMENT: Statement for requirement number 18.
+
+[REQUIREMENT]
+UID: REQ-019
+TITLE: Filler requirement 19
+STATEMENT: Statement for requirement number 19.
+
+[REQUIREMENT]
+UID: REQ-020
+TITLE: Filler requirement 20
+STATEMENT: Statement for requirement number 20.
 
 [REQUIREMENT]
 UID: REQ-001

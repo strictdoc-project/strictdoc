@@ -50,6 +50,30 @@ releases:
 <<<
 
 [[SECTION]]
+MID: 4df75f2eab7048688b1363a50ac7c50b
+TITLE: 0.32.4 (2026-11-30)
+
+[TEXT]
+MID: 97be812f47ed4b5bad7ec36711eebcae
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) Fixed: the Linux binary of StrictDoc starts on older Linux distributions
+again. The release workflow now builds the Linux binary on Ubuntu 22.04. The
+binary needs glibc 2.35 or newer. It runs on Ubuntu 22.04, Ubuntu 24.04, and
+Debian 12. Before, the release workflow built the binary on Ubuntu 26.04. As a
+result, the binary needed glibc 2.38 to start and glibc 2.42 for the
+``launcher`` command.
+
+2\) Fixed: the DOCUMENT screen keeps the viewport in place after a user moves
+the top node of the viewport. The node after the moved node takes its place.
+Before, the viewport followed the moved node to its new location. The "Go to
+new location" link in the move dialog opens the new location of the node.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: b4affaffa958417e93e400e695badeed
 TITLE: 0.32.3 (2026-11-30)
 

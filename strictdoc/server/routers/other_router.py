@@ -6,7 +6,6 @@ import os
 import urllib
 from contextlib import ExitStack
 from copy import deepcopy
-from datetime import datetime
 from typing import Optional
 
 from fastapi import APIRouter
@@ -46,11 +45,7 @@ def create_other_router(
 ) -> APIRouter:
     router = APIRouter()
 
-    html_templates = HTMLTemplates.create(
-        project_config=project_config,
-        enable_caching=False,
-        strictdoc_last_update=datetime.today(),
-    )
+    html_templates = HTMLTemplates.create()
 
     @router.get("/diff")
     def get_git_diff(

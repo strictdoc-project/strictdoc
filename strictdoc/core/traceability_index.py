@@ -94,29 +94,6 @@ class TraceabilityIndex:
     def document_iterators(self) -> Dict[SDocDocument, SDocDocumentIterator]:
         return self._document_iterators
 
-    def is_small_project(self) -> bool:
-        """
-        Check if project is small to control feature availability.
-
-        This method helps to decide if StrictDoc will precompile Jinja templates
-        to Python files or not. Precompilation may take half a second time, so
-        it is only worth doing it when a project is relatively large.
-
-        Below, making some assumptions about what makes a small or larger
-        project.
-        """
-        if len(self.document_tree.document_list) >= 3:
-            return False
-        for document_ in self.document_tree.document_list:
-            if len(document_.section_contents) > 5:
-                return False
-        return (
-            self.graph_database.get_count(
-                link_type=GraphLinkType.NODE_TO_PARENT_NODES
-            )
-            <= 10
-        )
-
     def is_up_to_date(self) -> bool:
         """
         True when no document in the tree needs regeneration, per the

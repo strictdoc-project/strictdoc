@@ -1,17 +1,27 @@
 #
-# NOTE: Precompilation of Jinja templates is enabled when a document tree is
-# large enough. This test SDoc file contains 10+ requirements to become a large
-# enough tree.
+# StrictDoc keeps the compiled Jinja templates in the Jinja bytecode cache.
+# Jinja creates the cache folder in the temporary folder of the system. The
+# test sets TMPDIR, so that the cache folder is local to the test.
 #
 # @relation(SDOC-SRS-5, scope=file)
 #
 
-RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
-CHECK: Compile Jinja templates {{.*}}s
+RUN: %mkdir %T/tmp
+RUN: %rm %T/tmp
+
+RUN: env TMPDIR=%T/tmp %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
 CHECK: Export completed.
 
-RUN: rm -rf Output/html
+RUN: python %S/list_jinja_cache.py %T/tmp > %T/cache_after_first_export.txt
+RUN: %cat %T/cache_after_first_export.txt | filecheck %s --dump-input=fail --check-prefix=CHECK-CACHE
+CHECK-CACHE: Jinja bytecode cache files: {{[1-9][0-9]*}}
 
-RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail --check-prefix=CHECK-SECOND
-CHECK-SECOND-NOT: Compile Jinja templates {{.*}}s
+RUN: %rm %T/html
+
+RUN: env TMPDIR=%T/tmp %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail --check-prefix=CHECK-SECOND
 CHECK-SECOND: Export completed.
+
+# The second export loads the compiled templates from the cache. It does not
+# compile and write them again.
+RUN: python %S/list_jinja_cache.py %T/tmp > %T/cache_after_second_export.txt
+RUN: %diff %T/cache_after_first_export.txt %T/cache_after_second_export.txt

@@ -8,7 +8,7 @@ from strictdoc.html.html_generator import (
     HTMLGenerator,
     render_favicon_svg,
 )
-from strictdoc.html.html_templates import NormalHTMLTemplates
+from strictdoc.html.html_templates import HTMLTemplates
 
 
 def _project_config(
@@ -128,7 +128,7 @@ def test_render_favicon_svg_wires_resolved_variant_into_the_template():
     project_config = _project_config(
         is_development_mode=True, is_test_env=False
     )
-    svg = render_favicon_svg(project_config, NormalHTMLTemplates())
+    svg = render_favicon_svg(project_config, HTMLTemplates())
     assert 'data-testid="dev-favicon"' in svg
 
 
@@ -151,7 +151,7 @@ def test_export_strictdoc_assets_copies_custom_favicon_for_default_variant(
 
     HTMLGenerator.export_strictdoc_assets(
         project_config=project_config,
-        html_templates=NormalHTMLTemplates(),
+        html_templates=HTMLTemplates(),
         export_output_html_root=str(output_root),
     )
 
@@ -174,7 +174,7 @@ def test_export_assets_uses_custom_favicon_for_dev_variant_too(tmp_path):
 
     HTMLGenerator.export_strictdoc_assets(
         project_config=project_config,
-        html_templates=NormalHTMLTemplates(),
+        html_templates=HTMLTemplates(),
         export_output_html_root=str(output_root),
     )
 

@@ -3410,7 +3410,7 @@ requires-dist = [
     { name = "html2pdf4doc", specifier = "==0.1.0" },
     { name = "html5lib", specifier = ">=1.1" },
     { name = "invoke", marker = "extra == 'development'", specifier = ">=1.4.1" },
-    { name = "jinja2", specifier = ">=2.11.2" },
+    { name = "jinja2", specifier = ">=3.1.2" },
     { name = "lark", specifier = ">=1.2.2" },
     { name = "markdown-it-py", specifier = "==4.*,>=4.0.0" },
     { name = "nuitka", marker = "extra == 'nuitka'" },

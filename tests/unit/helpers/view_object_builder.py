@@ -1,4 +1,3 @@
-from datetime import datetime
 from typing import Optional
 
 from strictdoc.core.document_tree import DocumentTree
@@ -47,11 +46,7 @@ def create_document_screen_view_object(
     )
 
     link_renderer = LinkRenderer(root_path="", static_path="_static")
-    html_templates = HTMLTemplates.create(
-        project_config=project_config,
-        enable_caching=False,
-        strictdoc_last_update=datetime.today(),
-    )
+    html_templates = HTMLTemplates.create()
     markup_renderer = MarkupRenderer.create(
         markup=document.config.get_markup(),
         traceability_index=traceability_index,

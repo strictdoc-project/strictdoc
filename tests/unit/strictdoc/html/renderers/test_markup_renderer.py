@@ -30,11 +30,7 @@ def test_01_uses_markdown_fragment_writer_for_markdown_markup():
         project_config=document_builder.project_config,
     )
 
-    html_templates = HTMLTemplates.create(
-        project_config=document_builder.project_config,
-        enable_caching=False,
-        strictdoc_last_update=traceability_index.strictdoc_last_update,
-    )
+    html_templates = HTMLTemplates.create()
     link_renderer = LinkRenderer(root_path="", static_path="_static")
 
     markup_renderer = MarkupRenderer.create(
@@ -68,11 +64,7 @@ def test_02_anchor_render_starts_new_block():
         project_config=document_builder.project_config,
     )
 
-    html_templates = HTMLTemplates.create(
-        project_config=document_builder.project_config,
-        enable_caching=False,
-        strictdoc_last_update=traceability_index.strictdoc_last_update,
-    )
+    html_templates = HTMLTemplates.create()
     link_renderer = LinkRenderer(root_path="", static_path="_static")
 
     markup_renderer = MarkupRenderer.create(

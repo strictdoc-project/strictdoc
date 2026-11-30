@@ -59,7 +59,7 @@ dependencies = [
     "textx >= 4.0.0, == 4.*",
     "lark >= 1.2.2",
 
-    "jinja2 >= 2.11.2",
+    "jinja2 >= 3.1.2",
     # Reading project config from strictdoc.toml file.
     "toml",
 

@@ -2,7 +2,7 @@ from typing import Tuple
 
 
 def get_shard(total: int, shards: int, shard: int) -> Tuple[int, int]:
-    assert 0 < total, total
+    assert total > 0, total
     assert 0 < shard <= shards, (shard, shards)
     assert shards <= total, (shards, total)
 

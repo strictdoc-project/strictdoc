@@ -237,9 +237,12 @@ def test__90__error_handling__empty_xml():
             _ = JUnitXMLReader.read_from_string(
                 source_input, doc_file, project_config
             )
-        assert """\
+        assert (
+            str(exc_info.value)
+            == """\
 Document is empty, line 1, column 1 (<string>, line 1)\
-""" == str(exc_info.value)
+"""
+        )
 
 
 def _read_ctest_source(source_input: str) -> SDocDocument:

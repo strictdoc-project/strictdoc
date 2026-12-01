@@ -1,0 +1,13 @@
+#
+# Without a SingleChoice field, the choice statistics screen shows a note
+# instead of a table.
+#
+# @relation(SDOC-SRS-219, scope=file)
+#
+
+RUN: %strictdoc export %S --output-dir %T | filecheck %s
+CHECK: Export completed.
+
+RUN: %cat "%T/html/choice_statistics.html" | filecheck %s --check-prefix CHECK-HTML
+CHECK-HTML: data-testid="choice-statistics-empty"
+CHECK-HTML-NOT: data-testid="choice-statistics-field"

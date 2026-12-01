@@ -48,6 +48,12 @@
 
   const UID_FIELD = 'UID';
 
+  // A SingleChoice field with at most this number of options gets a button
+  // for each option next to its value on the DOCUMENT screen. A click on a
+  // button changes the value without opening the edit form. A field with
+  // more options keeps only the dropdown of the edit form.
+  const QUICK_CHOICE_MAX_OPTIONS = 5;
+
   const NOT_DELETABLE_MESSAGES = {
     has_child_nodes: 'Deleting is not available for nodes that contain other nodes',
     has_incoming_links: 'Deleting is not available for nodes that other nodes refer to with a LINK',
@@ -1217,6 +1223,93 @@
   }
 
   //
+  // Quick choice buttons of SingleChoice fields.
+  //
+
+  // The displayed field of a node, without the fields of its child nodes.
+  function displayedField(nodeElement, fieldName) {
+    return (
+      Array.from(nodeElement.querySelectorAll('sdoc-node-field')).find(
+        (field_) => field_.dataset.fieldLabel === fieldName && field_.closest('sdoc-node') === nodeElement,
+      ) || null
+    );
+  }
+
+  function hasQuickChoices(grammarField) {
+    return (
+      grammarField.type === 'SingleChoice' &&
+      Array.isArray(grammarField.options) &&
+      grammarField.options.length <= QUICK_CHOICE_MAX_OPTIONS &&
+      !READ_ONLY_FIELDS.has(grammarField.title)
+    );
+  }
+
+  // Stores the new value of a field like the edit form does. The other
+  // changes of the node stay as they are. The field changes keep the order
+  // of the grammar fields.
+  function saveQuickChoice(node, element, fieldName, originalValue, newValue) {
+    if (isFormOpen()) return Promise.resolve();
+    const change = documentChanges.get(changeKey(node));
+    if (change && change.op === 'delete_node') return Promise.resolve();
+    const fieldOrder = element.fields.map((field_) => field_.title);
+    const changedFields = (change ? change.fields : []).filter(
+      (field_) => !(field_.name === fieldName && field_.index === 0),
+    );
+    if (newValue !== originalValue) {
+      changedFields.push({ name: fieldName, index: 0, old_value: originalValue, new_value: newValue });
+    }
+    changedFields.sort((lhs_, rhs_) => fieldOrder.indexOf(lhs_.name) - fieldOrder.indexOf(rhs_.name));
+    return saveUpdateChange(node, changedFields, change ? change.relations || [] : []).then(refreshAll);
+  }
+
+  // Shows a button for each option of a SingleChoice field, except the
+  // current value: the stored change, or the source value. A node marked for
+  // deletion shows no buttons.
+  function renderQuickChoices(nodeElement, node, change) {
+    nodeElement
+      .querySelectorAll('sdoc-static-editing-quick-choices')
+      .forEach((buttons_) => {
+        if (buttons_.closest('sdoc-node') !== nodeElement) return;
+        buttons_.parentElement.removeAttribute('data-static-editing-quick-choices');
+        buttons_.remove();
+      });
+    if (change && change.op === 'delete_node') return;
+    const element = elementsByTag.get(node.node_type);
+    if (!element) return;
+    const instances = originalFieldInstances(node);
+    const fieldChanges = change ? change.fields : [];
+    element.fields.filter(hasQuickChoices).forEach((grammarField_) => {
+      const originalInstances = instances.get(grammarField_.title) || [];
+      if (originalInstances.length !== 1) return;
+      const field = displayedField(nodeElement, grammarField_.title);
+      if (field === null) return;
+      const originalValue = originalInstances[0];
+      const edited = fieldChanges.find(
+        (fieldChange_) => fieldChange_.name === grammarField_.title && fieldChange_.index === 0,
+      );
+      const currentValue = edited ? edited.new_value : originalValue;
+      const buttons = grammarField_.options
+        .filter((option_) => option_ !== currentValue)
+        .map((option_) => {
+          const button = createButton(
+            `node-quick-choice-${grammarField_.title}-${option_}`,
+            option_,
+            `Set ${grammarField_.title} to ${option_}`,
+          );
+          button.addEventListener('click', () =>
+            saveQuickChoice(node, element, grammarField_.title, originalValue, option_),
+          );
+          return button;
+        });
+      if (buttons.length === 0) return;
+      field.setAttribute('data-static-editing-quick-choices', '');
+      field.append(
+        createElement('sdoc-static-editing-quick-choices', { 'data-field': grammarField_.title }, buttons),
+      );
+    });
+  }
+
+  //
   // The node state: edit button, change marker, and preview.
   //
 
@@ -1225,6 +1318,7 @@
     renderNewNodes(nodeElement, node);
     renderDeleteButton(node);
     const change = documentChanges.get(changeKey(node));
+    renderQuickChoices(nodeElement, node, change);
     if (!change) {
       nodeElement.removeAttribute('data-static-editing-modified');
       nodeElement.removeAttribute('data-static-editing-deleted');

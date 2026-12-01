@@ -7,6 +7,33 @@ sdoc-node[data-static-editing-modified] {
   box-shadow: inset 3px 0 0 var(--color-action);
 }
 
+/* The value of a SingleChoice field on the left, its quick choice buttons on the right. */
+sdoc-node-field[data-static-editing-quick-choices] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--base-rhythm) * 2);
+}
+
+sdoc-node-field[data-static-editing-quick-choices] > sdoc-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+sdoc-static-editing-quick-choices {
+  flex: 0 0 auto;
+  max-width: 70%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--base-rhythm);
+}
+
+sdoc-static-editing-quick-choices .action_button {
+  padding: 2px var(--base-rhythm);
+  font-size: .85em;
+}
+
 sdoc-static-editing-preview {
   display: block;
   margin-top: calc(var(--base-rhythm) * 2);

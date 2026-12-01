@@ -1647,9 +1647,7 @@ class ProjectConfigLoader:
                             path=source_node_path,
                             uid=source_node_item["uid"],
                             node_type=source_node_item["node_type"],
-                            sdoc_to_source_map=source_node_item["map"]
-                            if "map" in source_node_item
-                            else {},
+                            sdoc_to_source_map=source_node_item.get("map", {}),
                         )
                     )
 

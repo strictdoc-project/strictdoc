@@ -760,7 +760,7 @@ class ProjectConfig:
 
     def get_feature(self, handle: str) -> Optional[Feature]:
         for feature in self.get_features():
-            if feature.HANDLE == handle:
+            if handle == feature.HANDLE:
                 return feature
         return None
 

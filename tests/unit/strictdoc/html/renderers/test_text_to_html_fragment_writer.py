@@ -17,7 +17,7 @@ def test_01_escapes_html_tags():
 """.strip()
 
     html_output = TextToHtmlWriter.write(text_input)
-    assert "&lt;a href=&#34;url&#34;&gt;link&lt;/a&gt;" == html_output
+    assert html_output == "&lt;a href=&#34;url&#34;&gt;link&lt;/a&gt;"
 
 
 def test_02_replaces_newlines_with_br():
@@ -27,4 +27,4 @@ Line2
 """.lstrip()
 
     html_output = TextToHtmlWriter.write(text_input)
-    assert "Line1<br/>\nLine2<br/>\n" == html_output
+    assert html_output == "Line1<br/>\nLine2<br/>\n"

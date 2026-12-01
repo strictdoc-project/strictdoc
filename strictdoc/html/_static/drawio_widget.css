@@ -96,7 +96,7 @@ sdoc-modal[context="drawio"] {
   border: 0;
 }
 
-/* Diagram references recognized in a field, painted with the CSS Custom
+/* Image references recognized in a field, painted with the CSS Custom
    Highlight API, in the colors of the tables of the table editor. */
 
 ::highlight(sdoc-drawio) {

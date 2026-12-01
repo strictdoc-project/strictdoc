@@ -65,6 +65,9 @@
 // - blockAt(field, line): returns the block {start, end, ...} that holds
 // the line, or null. The edit button shows next to the block.
 // - editTitle: the title of the edit button.
+// - editButton(field, block): optional. Returns {icon, title} for the
+// edit button of this block, or null for the pencil icon and editTitle.
+// `icon` names an icon in the #template-field-widgets-icons template.
 // - edit(field, block): edits a block returned by blockAt().
 // - activate(field, block): called on every caret move with the block
 // that holds the caret, or with null. Also called with null when the field
@@ -446,11 +449,15 @@
     }
 
     button.dataset.mode = found ? 'edit' : 'insert';
-    // The edit button shows the pencil icon; without the icon template, a
-    // pencil character.
-    if (found) button.replaceChildren(icon('edit') ?? '✎');
+    // The edit button shows the pencil icon, or the icon of the widget's
+    // editButton(); without the icon template, a pencil character.
+    const edit = found && (found.widget.editButton?.(field, found.block) ?? {
+      icon: 'edit',
+      title: found.widget.editTitle
+    });
+    if (found) button.replaceChildren(icon(edit.icon) ?? '✎');
     else button.textContent = '+';
-    button.title = found ? found.widget.editTitle : 'Insert';
+    button.title = found ? edit.title : 'Insert';
     button.setAttribute('aria-label', button.title);
     const top = found ?
       lineTop(field, state, found.block.start, null) :

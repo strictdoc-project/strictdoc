@@ -17,6 +17,7 @@ from tests.end2end.server import SDocTestServer
 
 # RST: the document has MIDs, so a new diagram goes into _assets/<MID>/.
 # The shared diagram has only a PNG file, outside the folder of the node.
+# The ordinary image shot.svg is 40 x 20 pixels.
 #
 # Markdown: the document has no MIDs, so a new diagram goes into the folder
 # named by the UID of the node.
@@ -56,9 +57,9 @@ class Test(E2ECase):
                 form.assert_on_form()
                 widget = DrawioWidget(self, "STATEMENT")
 
-                # The diagram reference is highlighted. The reference that
+                # The image references are highlighted. The reference that
                 # holds the caret has the stronger highlight.
-                widget.assert_highlighted_diagrams(1)
+                widget.assert_highlighted_diagrams(2)
                 widget.do_place_caret_after("Intro.")
                 widget.assert_active_diagram(None)
 
@@ -91,7 +92,7 @@ class Test(E2ECase):
                 widget.do_type_name("flow")
                 widget.do_draw_and_save("flow v1")
                 widget.assert_modal_closed()
-                widget.assert_highlighted_diagrams(2)
+                widget.assert_highlighted_diagrams(3)
                 widget.assert_field_text(
                     "Intro.\n"
                     "\n"
@@ -99,6 +100,9 @@ class Test(E2ECase):
                     "\n"
                     ".. image:: _assets/shared.drawio.png\n"
                     "   :alt: Shared diagram\n"
+                    "\n"
+                    ".. image:: _assets/shot.svg\n"
+                    "   :alt: Shot\n"
                 )
                 node_folder = os.path.join(sandbox, "_assets", RST_NODE_MID)
                 assert (
@@ -132,6 +136,44 @@ class Test(E2ECase):
                 widget.assert_file_name("flow.drawio.*")
                 widget.assert_loaded_diagram('<svg content="flow v1"/>')
                 widget.do_exit_editor()
+
+                # An ordinary image: the editor gets a new diagram with the
+                # image as a locked shape at its natural size. Save writes
+                # the diagram next to the image, under the name of the
+                # image, and the reference names the diagram and keeps its
+                # option. The image file stays.
+                widget.do_place_caret_after(":alt: Shot")
+                widget.assert_edit_button_title("Draw on image")
+                widget.do_open_editor_for_diagram_after(":alt: Shot")
+                widget.assert_name("shot")
+                widget.assert_loaded_diagram_contains(
+                    [
+                        "shape=image;image=data:image/svg+xml,",
+                        "locked=1",
+                        'width="40" height="20"',
+                    ]
+                )
+                widget.do_draw_and_save("shot v1")
+                widget.assert_modal_closed()
+                widget.assert_field_text(
+                    "Intro.\n"
+                    "\n"
+                    f".. image:: ./_assets/{RST_NODE_MID}/flow.drawio.*\n"
+                    "\n"
+                    ".. image:: _assets/shared.drawio.png\n"
+                    "   :alt: Shared diagram\n"
+                    "\n"
+                    ".. image:: _assets/shot.drawio.*\n"
+                    "   :alt: Shot\n"
+                )
+                assert (
+                    read(os.path.join(sandbox, "_assets/shot.drawio.svg"))
+                    == '<svg content="shot v1"/>'
+                )
+                assert os.path.isfile(os.path.join(sandbox, "_assets/shot.svg"))
+                # Now the reference is a diagram.
+                widget.do_place_caret_after(":alt: Shot")
+                widget.assert_edit_button_title("Edit diagram")
 
                 # The page shows the SVG file of the wildcard reference.
                 # Docutils writes an SVG image as <object>.

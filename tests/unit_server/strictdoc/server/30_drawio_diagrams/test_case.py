@@ -25,6 +25,7 @@ def test_drawio_endpoints(tmp_path: Path) -> None:
         input_path / "document.sdoc",
     )
     (input_path / "_assets" / "shared.drawio.png").write_bytes(b"old png")
+    (input_path / "_assets" / "screen shot.png").write_bytes(b"screenshot")
     (tmp_path / "outside.drawio.svg").write_bytes(b"<svg/>")
 
     server_config = ServerCLICommandConfig(
@@ -46,12 +47,15 @@ def test_drawio_endpoints(tmp_path: Path) -> None:
         *,
         name: Optional[str] = None,
         path: Optional[str] = None,
+        next_to: Optional[str] = None,
     ) -> Response:
         data = {"node_mid": NODE_MID, "document_mid": DOCUMENT_MID}
         if name is not None:
             data["name"] = name
         if path is not None:
             data["path"] = path
+        if next_to is not None:
+            data["next_to"] = next_to
         return client.post(
             "/actions/drawio/save",
             data=data,
@@ -67,10 +71,11 @@ def test_drawio_endpoints(tmp_path: Path) -> None:
             params={"node_mid": NODE_MID, "path": path},
         )
 
-    def new_name() -> str:
-        response = client.get(
-            "/actions/drawio/new_name", params={"node_mid": NODE_MID}
-        )
+    def new_name(next_to: Optional[str] = None) -> str:
+        params = {"node_mid": NODE_MID}
+        if next_to is not None:
+            params["next_to"] = next_to
+        response = client.get("/actions/drawio/new_name", params=params)
         assert response.status_code == 200
         return response.json()["name"]
 
@@ -122,14 +127,45 @@ def test_drawio_endpoints(tmp_path: Path) -> None:
     assert (input_path / "_assets" / "shared.drawio.png").read_bytes() == PNG
     assert (input_path / "_assets" / "shared.drawio.svg").read_bytes() == SVG
 
-    # A reference outside an assets folder or to another file is rejected.
-    for bad_path_ in (
-        "../outside.drawio.svg",
-        "document.drawio.svg",
-        "_assets/picture.png",
-    ):
+    # A reference outside an assets folder is rejected.
+    for bad_path_ in ("../outside.drawio.svg", "document.drawio.svg"):
         assert open_diagram(bad_path_).status_code == 400
         assert save(path=bad_path_).status_code == 400
     assert (tmp_path / "outside.drawio.svg").read_bytes() == b"<svg/>"
+    # An ordinary image is never overwritten in place.
+    assert save(path="_assets/picture.png").status_code == 400
 
     assert open_diagram("_assets/missing.drawio.svg").status_code == 404
+
+    # Drawing on an ordinary image: the editor gets the image, and the new
+    # diagram goes next to the image, under the name of the image.
+    response = open_diagram("_assets/screen shot.png")
+    assert response.json() == {
+        "data": "data:image/png;base64,"
+        + base64.b64encode(b"screenshot").decode()
+    }
+    assert new_name(next_to="_assets/screen shot.png") == "screen_shot"
+    response = save(name="screen_shot", next_to="_assets/screen shot.png")
+    assert response.status_code == 200
+    assert response.json() == {"path": "_assets/screen_shot.drawio"}
+    assert (input_path / "_assets" / "screen_shot.drawio.svg").read_bytes() == (
+        SVG
+    )
+    assert (input_path / "_assets" / "screen shot.png").read_bytes() == (
+        b"screenshot"
+    )
+    assert new_name(next_to="_assets/screen shot.png") == "screen_shot-2"
+    assert (
+        save(name="screen_shot", next_to="_assets/screen shot.png").status_code
+        == 409
+    )
+
+    # Only an ordinary image of the project can be drawn on.
+    for bad_image_ in (
+        "_assets/shared.drawio.svg",
+        "_assets/notes.txt",
+        "../outside.png",
+    ):
+        assert save(name="drawing", next_to=bad_image_).status_code == 400, (
+            bad_image_
+        )

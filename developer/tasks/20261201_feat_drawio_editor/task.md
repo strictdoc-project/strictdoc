@@ -14,7 +14,8 @@ editor (see [Field widgets](../20261112_feat-field-widgets/task.md)):
 
 | Caret position | Field button | Click |
 |---|---|---|
-| In the image reference of a diagram | Edit (pencil icon), next to the first line of the reference | Opens the diagram in the draw.io editor. |
+| In the image reference of a diagram | Edit diagram (pencil icon), next to the first line of the reference | Opens the diagram in the draw.io editor. |
+| In the reference of an ordinary image | Draw on image (image with a pencil), next to the first line of the reference | Opens a new diagram with the image, see Ordinary images. |
 | On a blank line | Insert (`+`), Diagram item of the insert menu | Opens the draw.io editor with an empty diagram. |
 
 The image reference is the markup that shows the image:
@@ -88,18 +89,37 @@ tool. The editor opens the file that exists. On save, the editor writes
 this file and adds the missing file next to it. The reference in the field
 stays as it was.
 
-### Diagram references
+### Image references
 
-The widget finds diagrams by the file name in the image reference. A
-reference is a diagram if its path ends with `.drawio.svg`,
-`.drawio.png`, or `.drawio.*`. The widget does not read the image files to
-find diagrams, so it recognizes them in the field text at once, the same
-way the table editor recognizes tables. Other image references get no
-edit button.
+The widget finds the image references in the field text. A reference is a
+diagram if its path ends with `.drawio.svg`, `.drawio.png`, or
+`.drawio.*`. Any other reference to an image of a supported format in the
+project is an ordinary image. An image from another site, such as
+`https://...`, and an RST wildcard of an ordinary image get no button. The
+widget does not read the image files to decide, so it recognizes the
+references in the field text at once, the same way the table editor
+recognizes tables.
 
-The field highlights each diagram reference, the same as the table editor
+The field highlights each image reference, the same as the table editor
 highlights the tables. The reference that holds the caret has a stronger
 highlight.
+
+### Ordinary images
+
+The user draws arrows and labels over an ordinary image, for example over
+a screenshot:
+
+- The editor opens a new diagram with the image as its only shape, at the
+  natural size of the image. The shape is locked, so it does not move
+  while the user draws. Arrange > Unlock in draw.io unlocks it.
+- The name input holds the name of the image, for example `screenshot`,
+  or `screenshot-2` if a diagram already has this name.
+- Save writes the diagram next to the image, as two files (see File
+  format). The reference names the diagram instead of the image and keeps
+  its other text, such as the RST options or the Markdown alt text. The
+  image file stays.
+- After the save, the reference is a diagram and gets the Edit diagram
+  button.
 
 ### Project feature
 
@@ -126,16 +146,6 @@ A local copy of the draw.io editor is a later stage (see Later).
 These parts belong to the feature, but come after the first version of
 the editor works:
 
-- Any image: every image reference gets a button, not only the file names
-  of the pattern. For an ordinary image, the button has another icon and
-  another title than the edit button of a diagram. The editor opens the image file. If the file
-  holds draw.io data, the user edits the diagram. Otherwise, the image is
-  a picture in a new diagram, and the user draws arrows and labels over
-  it, for example on a screenshot. The widget still finds the references
-  in the field text only and does not read the image files to decide.
-  To decide at that stage: where the result of an ordinary image goes,
-  for example a new `<name>.drawio.svg` next to the original image, with
-  the reference changed to it.
 - Local editor: the StrictDoc server serves a local copy of the draw.io
   web app that the user provides. The draw.io web app is large, so the
   user decides if the project needs it. The cost of this option is
@@ -209,9 +219,9 @@ when the DRAWIO feature is off.
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /actions/drawio/new_name` | A name `diagram-<number>` that no diagram in the folder of the node uses. |
-| `GET /actions/drawio/open` | The file of a diagram as a data URI. When both files exist, the SVG file. |
-| `POST /actions/drawio/save` | Writes both files. With `path`, in place. With `name`, a new diagram in the folder of the node. |
+| `GET /actions/drawio/new_name` | A name `diagram-<number>` that no diagram in the folder of the node uses. With `next_to`, the name of the ordinary image, free in the folder of the image. |
+| `GET /actions/drawio/open` | The file of a diagram as a data URI. When both files exist, the SVG file. For an ordinary image, the image. |
+| `POST /actions/drawio/save` | Writes both files. With `path`, in place. With `name`, a new diagram in the folder of the node, or, with `next_to`, next to the ordinary image. |
 
 The widget sends the MID of the node whose field holds the reference: the
 node form has `requirement_mid`, the table view cell form has `node_mid`.
@@ -225,8 +235,11 @@ Paths and names:
 
 - `get_drawio_diagram_stem()` accepts only a path that ends with
   `.drawio.svg`, `.drawio.png`, or `.drawio.*`.
-- Both files of a reference must be inside an assets folder that the asset
-  manager tracks. The server rejects any other path, for example one with
+- An ordinary image (`resolve_drawio_image_path()`) is a file of a
+  supported format (`SUPPORTED_IMAGE_FORMATS`) that is not a diagram. The
+  server never writes it.
+- Both files of a reference, and an ordinary image, must be inside an
+  assets folder that the asset manager tracks. The server rejects any other path, for example one with
   `..` that leads out. The server reads and writes only such files.
 - A new diagram goes into the folder of the node, the same folder that the
   image upload uses (`resolve_uploaded_asset_subfolder()`): `_assets/<MID>`,
@@ -243,13 +256,36 @@ The free name depends on the files in the folder of the node, which only
 the server knows. Another tab can take the name before the save, so the
 save checks the name again.
 
+### Ordinary image editing
+
+The widget builds the diagram for an ordinary image itself
+(`imageDiagram()`), so the result does not depend on how draw.io treats a
+file without diagram data. The diagram has one shape with the style
+`shape=image;image=data:<type>,<base64>;...;locked=1;`. draw.io separates
+the style values with `;`, so the image goes in as `data:<type>,<base64>`,
+the form that draw.io itself writes. The size comes from the image, which
+the widget loads in an `Image` element; an image that the browser cannot
+read gets 400 x 300 pixels.
+
+The Draw on image button is a field button with another icon and title.
+`field_widgets.js` has an optional widget hook for it,
+`editButton(field, block)`: it returns `{icon, title}` for the edit
+button of the block, or null for the pencil icon and `editTitle`. The
+icon `draw-on-image` is in `components/field_widgets/icons.jinja`.
+
+After the save, the widget writes the new path into the first line of the
+reference with `replaceLines()`. The other lines, such as the RST
+options, stay.
+
 ### Highlighting
 
 The widget paints the references with the CSS Custom Highlight API, the
 same as the table editor: `::highlight(sdoc-drawio)` for every reference
 and `::highlight(sdoc-drawio-active)` for the reference that holds the
 caret, in the colors of the tables. `scan()` and `forget()` update the
-first highlight, `activate()` the second one. On a focus loss,
+first highlight, `activate()` the second one. Ordinary images are highlighted the same as
+diagrams: the highlight shows every reference that has a button. On a
+focus loss,
 `activate()` gets null, so the stronger highlight goes away.
 
 ### Modal
@@ -281,7 +317,8 @@ shows in a small modal with a Close button.
 
 - `tests/unit_server/strictdoc/server/30_drawio_diagrams/`: the three
   endpoints: new diagrams, the name check, a diagram outside the folder of
-  the node with only a PNG file, and the paths that the server rejects.
+  the node with only a PNG file, drawing on an ordinary image, and the
+  paths that the server rejects.
   `04_http_412_for_non_activated_features` checks 412.
 - `tests/unit/strictdoc/core/test_project_config.py`: `drawio_url`.
 - End-to-end tests use a test double of the draw.io editor,
@@ -290,6 +327,7 @@ shows in a small modal with a Close button.
   StrictDoc, the same as the real editor. The page object is
   `tests/end2end/helpers/components/drawio_widget.py`.
   - `screens/document/field_widgets/drawio_diagrams/`: RST and Markdown,
-    edit and insert, a name that a file already uses, the rendered SVG.
+    edit and insert, a name that a file already uses, drawing on an
+    ordinary image, the highlights, the rendered SVG.
   - `screens/table/view_table_edit/edit_table_cell_statement_drawio_widget/`:
     the table view, Escape, and a node without MID and UID.

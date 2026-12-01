@@ -22,8 +22,9 @@
       window.parent.postMessage(JSON.stringify(message), '*');
     }
 
-    // The text of a data URI.
+    // The text of a data URI, or the diagram XML as it is.
     function dataUriText(uri) {
+      if (!uri.startsWith('data:')) return uri;
       const comma = uri.indexOf(',');
       const body = uri.slice(comma + 1);
       return uri.slice(0, comma).endsWith(';base64') ? atob(body) : decodeURIComponent(body);

@@ -8,17 +8,23 @@
 // A diagram is an image with the draw.io diagram embedded in it, stored as
 // two files with one name: <name>.drawio.svg and <name>.drawio.png. The
 // browser shows the files as images, and draw.io opens them as diagrams.
-// The widget finds the diagrams in the field text by the file name of an
-// image reference (see findDiagrams()), so it does not read the image files
-// to decide.
+// The widget finds the image references in the field text (see
+// findImages()). A reference is a diagram by the file name of the image, so
+// the widget does not read the image files to decide.
 //
-// - Edit: the server reads the file of the diagram, the editor loads it,
-// and Save writes both files in place. The field text stays as it is.
+// - Edit a diagram: the server reads the file of the diagram, the editor
+// loads it, and Save writes both files in place. The field text stays as
+// it is.
+// - Draw on an ordinary image, such as a screenshot: the widget builds a
+// new diagram with the image as a locked bottom shape (see
+// imageDiagram()). Save writes the diagram next to the image, under the
+// name from the modal header, and the reference names the diagram
+// instead of the image. The image file stays.
 // - Insert: the modal header has a name input with a free name from the
 // server. Save writes both files into the folder of the node, and the
-// widget inserts the image reference as a block. A new diagram never
-// overwrites a file: the save fails, the modal shows the error, and the
-// drawing stays in the editor.
+// widget inserts the image reference as a block.
+// A new diagram never overwrites a file: the save fails, the modal shows
+// the error, and the drawing stays in the editor.
 //
 // draw.io embed mode: the editor runs in an iframe and talks to this page
 // with postMessage and the JSON protocol (see
@@ -52,12 +58,17 @@
   const SAVE_URL = '/actions/drawio/save';
 
   //
-  // Diagram references.
+  // Image references.
   //
 
   // A path that names a diagram: <name>.drawio.svg, <name>.drawio.png, or
   // the RST wildcard <name>.drawio.* (see SDOC-LLR-216).
   const DIAGRAM_PATH = /\.drawio\.(svg|png|\*)$/;
+
+  // A path that names an ordinary image of a supported format
+  // (strictdoc/core/image_formats.py), in the project. An image from
+  // another site is not a file of the project.
+  const IMAGE_PATH = /^(?![a-z][a-z\d+.-]*:)[^?#]*\.(svg|png|gif|jpe?g|webp|avif)$/i;
 
   // An RST image or figure directive, and its option lines, such as
   // ":alt:". The options are part of the block, so the edit button shows on
@@ -68,24 +79,29 @@
   // A Markdown image alone on its line, with an optional title.
   const MARKDOWN_IMAGE = /^\s*!\[[^\]]*\]\(\s*([^)\s]+)(?:\s+"[^"]*")?\s*\)\s*$/;
 
-  // Returns the diagram references of the field: {start, end, path}.
-  function findDiagrams(lines, markup) {
-    const diagrams = [];
+  // Returns the image references of the field: {start, end, path,
+  // diagram}. `diagram` is true for a draw.io diagram, false for an
+  // ordinary image.
+  function findImages(lines, markup) {
+    const images = [];
     for (let line = 0; line < lines.length; line++) {
       const match = (markup === 'RST' ? RST_IMAGE : MARKDOWN_IMAGE).exec(lines[line]);
-      if (!match || !DIAGRAM_PATH.test(match[1])) continue;
+      if (!match) continue;
+      const diagram = DIAGRAM_PATH.test(match[1]);
+      if (!diagram && !IMAGE_PATH.test(match[1])) continue;
       let end = line;
       if (markup === 'RST') {
         while (end + 1 < lines.length && RST_OPTION.test(lines[end + 1])) end++;
       }
-      diagrams.push({
+      images.push({
         start: line,
         end,
-        path: match[1]
+        path: match[1],
+        diagram
       });
       line = end;
     }
-    return diagrams;
+    return images;
   }
 
   // The reference of a new diagram. `path` has no extension (see the save
@@ -131,10 +147,11 @@
     return new URLSearchParams(nodeParams(params)).toString();
   }
 
-  function saveBody(node, blobs, key, value) {
+  // `fields`: the save parameters, such as {path} or {name}.
+  function saveBody(node, blobs, fields) {
     const body = new FormData();
-    nodeParams(node).forEach(([param, paramValue]) => body.append(param, paramValue));
-    body.append(key, value);
+    nodeParams(node).forEach(([param, value]) => body.append(param, value));
+    Object.entries(fields).forEach(([param, value]) => body.append(param, value));
     body.append('svg', blobs.svg, 'diagram.svg');
     body.append('png', blobs.png, 'diagram.png');
     return body;
@@ -151,6 +168,39 @@
     return new Blob([bytes], {
       type
     });
+  }
+
+  // The size of the image in pixels. An image that the browser cannot
+  // read gets a default size, and the user resizes it in the editor.
+  function imageSize(uri) {
+    return new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve({
+        width: image.naturalWidth || 400,
+        height: image.naturalHeight || 300,
+      });
+      image.onerror = () => resolve({
+        width: 400,
+        height: 300
+      });
+      image.src = uri;
+    });
+  }
+
+  // A new diagram with the image as its only shape, at the natural size of
+  // the image. The shape is locked, so it does not move while the user
+  // draws over it. Arrange > Unlock in draw.io unlocks it. The style
+  // separates its values with ";", so the image goes into the style as
+  // "data:<type>,<base64>", the form that draw.io itself writes.
+  function imageDiagram(uri, size) {
+    const type = uri.slice(5, uri.indexOf(';'));
+    const base64 = uri.slice(uri.indexOf(',') + 1);
+    const style = `shape=image;image=data:${type},${base64};imageAspect=0;aspect=fixed;locked=1;`;
+    return '<mxfile><diagram name="Page-1"><mxGraphModel><root>' +
+      '<mxCell id="0"/><mxCell id="1" parent="0"/>' +
+      `<mxCell id="image" style="${style}" vertex="1" parent="1">` +
+      `<mxGeometry x="0" y="0" width="${size.width}" height="${size.height}" as="geometry"/>` +
+      '</mxCell></root></mxGraphModel></diagram></mxfile>';
   }
 
   //
@@ -346,26 +396,26 @@
   // Widget.
   //
 
-  // field -> the diagram references of the field.
-  const fieldDiagrams = new Map();
+  // field -> the image references of the field (see findImages()).
+  const fieldImages = new Map();
 
-  // The diagram references in the fields, and the one that holds the caret,
+  // The image references in the fields, and the one that holds the caret,
   // painted with the CSS Custom Highlight API, the same as the tables of
   // table_editor.js (see drawio_widget.css).
-  const HIGHLIGHT_DIAGRAM = 'sdoc-drawio';
-  const HIGHLIGHT_ACTIVE_DIAGRAM = 'sdoc-drawio-active';
+  const HIGHLIGHT_IMAGE = 'sdoc-drawio';
+  const HIGHLIGHT_ACTIVE_IMAGE = 'sdoc-drawio-active';
   const HAS_HIGHLIGHTS = typeof CSS !== 'undefined' && 'highlights' in CSS;
 
   function updateHighlights() {
     if (!HAS_HIGHLIGHTS) return;
     const ranges = [];
-    for (const [field, diagrams] of fieldDiagrams) {
-      for (const diagram of diagrams) {
-        const range = fieldWidgets.lineRange(field, diagram.start, diagram.end);
+    for (const [field, images] of fieldImages) {
+      for (const image of images) {
+        const range = fieldWidgets.lineRange(field, image.start, image.end);
         if (range) ranges.push(range);
       }
     }
-    CSS.highlights.set(HIGHLIGHT_DIAGRAM, new Highlight(...ranges));
+    CSS.highlights.set(HIGHLIGHT_IMAGE, new Highlight(...ranges));
   }
 
   // A modal with a message, for an error before the editor opens.
@@ -391,6 +441,74 @@
     button.focus();
   }
 
+  function markupOf(field) {
+    return field.closest('form').querySelector('[name="document_markup"]').value;
+  }
+
+  async function editDiagram(field, diagram) {
+    const node = nodeOf(field);
+    let opened;
+    try {
+      opened = await request(`${OPEN_URL}?${query({...node, path: diagram.path})}`);
+    } catch (exception) {
+      openErrorModal(exception.message);
+      return;
+    }
+    openEditor({
+      title: 'Edit diagram',
+      name: null,
+      fileName: diagram.path.split('/').pop(),
+      data: opened.data,
+      onSave: async (blobs) => {
+        await request(SAVE_URL, {
+          method: 'POST',
+          body: saveBody(node, blobs, {
+            path: diagram.path
+          }),
+        });
+      },
+    });
+  }
+
+  async function drawOnImage(field, image) {
+    const node = nodeOf(field);
+    let opened;
+    let suggested;
+    try {
+      [opened, suggested] = await Promise.all([
+        request(`${OPEN_URL}?${query({...node, path: image.path})}`),
+        request(`${NEW_NAME_URL}?${query({...node, next_to: image.path})}`),
+      ]);
+    } catch (exception) {
+      openErrorModal(exception.message);
+      return;
+    }
+    const size = await imageSize(opened.data);
+    openEditor({
+      title: 'Draw on image',
+      name: suggested.name,
+      fileName: null,
+      data: imageDiagram(opened.data, size),
+      onSave: async (blobs, name) => {
+        const saved = await request(SAVE_URL, {
+          method: 'POST',
+          body: saveBody(node, blobs, {
+            name,
+            next_to: image.path
+          }),
+        });
+        if (!field.isConnected) return;
+        // The reference keeps its other text, such as the RST options or
+        // the Markdown alt text, and names the diagram.
+        const path = markupOf(field) === 'RST' ? `${saved.path}.*` : `${saved.path}.svg`;
+        const line = field.innerText.split('\n')[image.start];
+        fieldWidgets.replaceLines(field, image.start, image.start, [
+          line.replace(image.path, path),
+        ]);
+      },
+    });
+  }
+
   fieldWidgets.register({
     id: 'drawio',
     label: 'Diagram',
@@ -400,51 +518,40 @@
       'Markdown'),
 
     scan(field, lines, markup) {
-      fieldDiagrams.set(field, nodeOf(field) ? findDiagrams(lines, markup) : []);
+      fieldImages.set(field, nodeOf(field) ? findImages(lines, markup) : []);
       updateHighlights();
     },
 
     forget(field) {
-      fieldDiagrams.delete(field);
+      fieldImages.delete(field);
       updateHighlights();
     },
 
-    activate(field, diagram) {
+    activate(field, image) {
       if (!HAS_HIGHLIGHTS) return;
-      const range = diagram && fieldWidgets.lineRange(field, diagram.start, diagram.end);
+      const range = image && fieldWidgets.lineRange(field, image.start, image.end);
       CSS.highlights.set(
-        HIGHLIGHT_ACTIVE_DIAGRAM,
+        HIGHLIGHT_ACTIVE_IMAGE,
         range ? new Highlight(range) : new Highlight(),
       );
     },
 
     blockAt(field, line) {
-      return fieldDiagrams.get(field)?.find(
-        (diagram) => line >= diagram.start && line <= diagram.end,
+      return fieldImages.get(field)?.find(
+        (image) => line >= image.start && line <= image.end,
       ) ?? null;
     },
 
-    async edit(field, diagram) {
-      const node = nodeOf(field);
-      let opened;
-      try {
-        opened = await request(`${OPEN_URL}?${query({...node, path: diagram.path})}`);
-      } catch (exception) {
-        openErrorModal(exception.message);
-        return;
-      }
-      openEditor({
-        title: 'Edit diagram',
-        name: null,
-        fileName: diagram.path.split('/').pop(),
-        data: opened.data,
-        onSave: async (blobs) => {
-          await request(SAVE_URL, {
-            method: 'POST',
-            body: saveBody(node, blobs, 'path', diagram.path),
-          });
-        },
-      });
+    editButton(field, image) {
+      return image.diagram ? null : {
+        icon: 'draw-on-image',
+        title: 'Draw on image'
+      };
+    },
+
+    edit(field, image) {
+      if (image.diagram) editDiagram(field, image);
+      else drawOnImage(field, image);
     },
 
     async insert(field, line) {
@@ -453,7 +560,7 @@
         openErrorModal('Diagrams can be added only to the fields of a node.');
         return;
       }
-      const markup = field.closest('form').querySelector('[name="document_markup"]').value;
+      const markup = markupOf(field);
       let suggested;
       try {
         suggested = await request(`${NEW_NAME_URL}?${query(node)}`);
@@ -469,7 +576,9 @@
         onSave: async (blobs, name) => {
           const saved = await request(SAVE_URL, {
             method: 'POST',
-            body: saveBody(node, blobs, 'name', name),
+            body: saveBody(node, blobs, {
+              name
+            }),
           });
           if (!field.isConnected) return;
           fieldWidgets.insertBlock(field, line, [diagramReference(markup, saved

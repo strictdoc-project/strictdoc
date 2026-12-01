@@ -67,6 +67,15 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
             )
         )
 
+    def assert_edit_button_title(self, title: str) -> None:
+        """
+        "Edit diagram" for a diagram, "Draw on image" for an ordinary image.
+        """
+        self.test_case.assert_element(
+            f"{self.button_xpath}[@data-mode='edit'][@title='{title}']",
+            by=By.XPATH,
+        )
+
     def do_open_editor_for_diagram_after(self, text: str) -> None:
         self.do_place_caret_after(text)
         self.assert_button("edit")
@@ -117,6 +126,11 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
         """
         with self.test_case.frame_switch(self.FRAME):
             self.test_case.assert_exact_text(text, self.LOADED)
+
+    def assert_loaded_diagram_contains(self, texts: List[str]) -> None:
+        with self.test_case.frame_switch(self.FRAME):
+            for text_ in texts:
+                self.test_case.assert_text(text_, self.LOADED)
 
     def do_draw_and_save(self, content: str) -> None:
         """

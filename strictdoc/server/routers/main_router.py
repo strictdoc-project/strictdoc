@@ -3,6 +3,7 @@ import base64
 import copy
 import datetime
 import os
+import posixpath
 import re
 import types
 import uuid
@@ -295,14 +296,18 @@ def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
     return reference_path.rsplit(".", 1)[0]
 
 
-def find_free_drawio_name(folder: str) -> str:
+def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
     """
-    Returns the first name "diagram-<number>" that no diagram file in the
-    folder uses.
+    Returns the first name that no diagram file in the folder uses:
+    "diagram-<number>" for a new diagram, or `base`, then "<base>-<number>",
+    for a diagram drawn on the image named `base`.
     """
     number = 1
     while True:
-        name = f"diagram-{number}"
+        if base is None:
+            name = f"diagram-{number}"
+        else:
+            name = base if number == 1 else f"{base}-{number}"
         if not any(
             os.path.exists(os.path.join(folder, f"{name}.drawio{extension_}"))
             for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
@@ -3061,24 +3066,49 @@ def create_main_router(
             raise HTTPException(
                 status_code=400, detail="The path is not a draw.io diagram."
             )
+        svg_path, png_path = (
+            resolve_drawio_asset_path(document, stem + extension_)
+            for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
+        )
+        return svg_path, png_path
+
+    def resolve_drawio_asset_path(
+        document: SDocDocument, reference_path: str
+    ) -> str:
+        """
+        Returns the full path of a file that a reference in the document
+        names. The file must be inside an assets folder of the project.
+        """
         assert document.meta is not None
         document_dir = os.path.dirname(document.meta.input_doc_full_path)
-        full_stem = os.path.normpath(os.path.join(document_dir, stem))
-        paths = [
-            full_stem + extension_ for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
-        ]
+        path = os.path.normpath(os.path.join(document_dir, reference_path))
         asset_manager = export_action.traceability_index.asset_manager
         assert asset_manager is not None
-        for path_ in paths:
-            if not any(
-                is_path_in_directory(path_, asset_dir_.full_path)
-                for asset_dir_ in asset_manager.iterate()
-            ):
-                raise HTTPException(
-                    status_code=400,
-                    detail="The diagram must be inside an assets folder.",
-                )
-        return paths[0], paths[1]
+        if not any(
+            is_path_in_directory(path, asset_dir_.full_path)
+            for asset_dir_ in asset_manager.iterate()
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="The image must be inside an assets folder.",
+            )
+        return path
+
+    def resolve_drawio_image_path(
+        document: SDocDocument, reference_path: str
+    ) -> str:
+        """
+        Returns the full path of an ordinary image to draw on. The image is
+        a file of a supported format in an assets folder.
+        """
+        if (
+            Path(reference_path).suffix.lower() not in SUPPORTED_IMAGE_FORMATS
+            or get_drawio_diagram_stem(reference_path) is not None
+        ):
+            raise HTTPException(
+                status_code=400, detail="The path is not an ordinary image."
+            )
+        return resolve_drawio_asset_path(document, reference_path)
 
     def resolve_drawio_node_folder(
         node: Optional[SDocNode], document: SDocDocument, node_mid: str
@@ -3146,13 +3176,30 @@ def create_main_router(
 
     @read_router.get("/actions/drawio/new_name", response_class=JSONResponse)
     def drawio_new_name(
-        node_mid: str, document_mid: Optional[str] = None
+        node_mid: str,
+        document_mid: Optional[str] = None,
+        next_to: Optional[str] = None,
     ) -> JSONResponse:
         """
-        Returns a name that no diagram in the folder of the node uses.
+        Returns a name for a new diagram that no diagram in its folder uses.
+        A new diagram goes into the folder of the node. With `next_to`, the
+        diagram is drawn on this ordinary image and goes next to it, under
+        the name of the image.
         """
         check_drawio_activated()
         node, document = find_drawio_node_and_document(node_mid, document_mid)
+        if next_to is not None:
+            image_path = resolve_drawio_image_path(document, next_to)
+            base: Optional[str] = Path(image_path).stem.replace(" ", "_")
+            if base is not None and DRAWIO_NAME_PATTERN.match(base) is None:
+                base = None
+            return JSONResponse(
+                content={
+                    "name": find_free_drawio_name(
+                        os.path.dirname(image_path), base
+                    )
+                }
+            )
         _, node_folder, _ = resolve_drawio_node_folder(node, document, node_mid)
         return JSONResponse(
             content={"name": find_free_drawio_name(node_folder)}
@@ -3164,10 +3211,26 @@ def create_main_router(
     ) -> JSONResponse:
         """
         Returns the file of a diagram as a data URI that the draw.io editor
-        loads. When both files exist, the SVG file is the diagram.
+        loads. When both files exist, the SVG file is the diagram. For an
+        ordinary image, returns the image, which the widget puts into a new
+        diagram.
         """
         check_drawio_activated()
         _, document = find_drawio_node_and_document(node_mid, document_mid)
+        if get_drawio_diagram_stem(path) is None:
+            image_path = resolve_drawio_image_path(document, path)
+            if not os.path.isfile(image_path):
+                raise HTTPException(
+                    status_code=404, detail="The image is not found."
+                )
+            content_type = SUPPORTED_IMAGE_FORMATS[
+                Path(image_path).suffix.lower()
+            ]
+            with open(image_path, "rb") as image_file:
+                data = base64.b64encode(image_file.read()).decode("ascii")
+            return JSONResponse(
+                content={"data": f"data:{content_type};base64,{data}"}
+            )
         for path_, content_type_ in zip(
             resolve_drawio_diagram_paths(document, path),
             ("image/svg+xml", "image/png"),
@@ -3188,6 +3251,7 @@ def create_main_router(
         document_mid: Optional[str] = Form(None),
         name: Optional[str] = Form(None),
         path: Optional[str] = Form(None),
+        next_to: Optional[str] = Form(None),
     ) -> JSONResponse:
         """
         Writes both files of a diagram.
@@ -3195,8 +3259,10 @@ def create_main_router(
         - With `path`, the diagram exists: the files are written in place,
           and a missing file is added.
         - With `name`, the diagram is new: the files go into the folder of
-          the node. A new diagram never overwrites a file. The response has
-          the path of the diagram without the extension, for the reference.
+          the node, or, with `next_to`, next to the ordinary image that the
+          diagram is drawn on. A new diagram never overwrites a file. The
+          response has the path of the diagram without the extension, for
+          the reference.
         """
         check_drawio_activated()
         node, document = find_drawio_node_and_document(node_mid, document_mid)
@@ -3226,11 +3292,18 @@ def create_main_router(
                         "'_', '-', and '.', and cannot start with '.'."
                     ),
                 )
-            assets_folder, node_folder, reference_folder = (
-                resolve_drawio_node_folder(node, document, node_mid)
-            )
+            if next_to is not None:
+                # The folder of the image is an assets folder already.
+                diagram_folder = os.path.dirname(
+                    resolve_drawio_image_path(document, next_to)
+                )
+                reference_folder = posixpath.dirname(next_to)
+            else:
+                assets_folder, diagram_folder, reference_folder = (
+                    resolve_drawio_node_folder(node, document, node_mid)
+                )
             svg_path, png_path = (
-                os.path.join(node_folder, f"{name}.drawio{extension_}")
+                os.path.join(diagram_folder, f"{name}.drawio{extension_}")
                 for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
             )
             if os.path.exists(svg_path) or os.path.exists(png_path):
@@ -3238,9 +3311,14 @@ def create_main_router(
                     status_code=409,
                     detail=f"A diagram with the name {name} already exists.",
                 )
-            os.makedirs(node_folder, exist_ok=True)
-            track_drawio_assets_folder(assets_folder)
-            reference_path = f"{reference_folder}/{name}.drawio"
+            if next_to is None:
+                os.makedirs(diagram_folder, exist_ok=True)
+                track_drawio_assets_folder(assets_folder)
+            reference_path = (
+                f"{reference_folder}/{name}.drawio"
+                if len(reference_folder) > 0
+                else f"{name}.drawio"
+            )
         else:
             raise HTTPException(
                 status_code=400, detail="Either a name or a path is required."

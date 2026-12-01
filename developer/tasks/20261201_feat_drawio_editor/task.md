@@ -32,11 +32,12 @@ Save in the draw.io editor:
   Every node that shows the diagram shows the new version.
 - closes the modal.
 
-Exit in the draw.io editor closes the modal. The field and the files stay
-as they were.
+Exit in the draw.io editor or Close in the modal header closes the modal.
+The field and the files stay as they were. Escape does not close the
+modal, so a key press cannot lose a drawing.
 
 The widget works in fields with RST or Markdown markup, the same as the
-other field widgets. HTML markup comes later (see Later).
+other field widgets. Fields with HTML markup have no diagram widget.
 
 The widget works in server mode only. The static HTML export shows the
 diagram as an ordinary image. draw.io is not needed to view the documents.
@@ -96,6 +97,10 @@ find diagrams, so it recognizes them in the field text at once, the same
 way the table editor recognizes tables. Other image references get no
 edit button.
 
+The field highlights each diagram reference, the same as the table editor
+highlights the tables. The reference that holds the caret has a stronger
+highlight.
+
 ### Project feature
 
 The diagram editor is a project feature, `DRAWIO`. It is off by default.
@@ -121,8 +126,9 @@ A local copy of the draw.io editor is a later stage (see Later).
 These parts belong to the feature, but come after the first version of
 the editor works:
 
-- Any image: every image reference gets the edit button, not only the
-  file names of the pattern. The editor opens the image file. If the file
+- Any image: every image reference gets a button, not only the file names
+  of the pattern. For an ordinary image, the button has another icon and
+  another title than the edit button of a diagram. The editor opens the image file. If the file
   holds draw.io data, the user edits the diagram. Otherwise, the image is
   a picture in a new diagram, and the user draws arrows and labels over
   it, for example on a screenshot. The widget still finds the references
@@ -130,10 +136,6 @@ the editor works:
   To decide at that stage: where the result of an ordinary image goes,
   for example a new `<name>.drawio.svg` next to the original image, with
   the reference changed to it.
-- HTML markup: the widget also works with `<img src="...">` in fields
-  with HTML markup. The field widgets do not work with HTML markup yet,
-  so this part first needs a change in `field_widgets.js`, a component
-  that all widgets share.
 - Local editor: the StrictDoc server serves a local copy of the draw.io
   web app that the user provides. The draw.io web app is large, so the
   user decides if the project needs it. The cost of this option is
@@ -159,8 +161,10 @@ handling.
 The widget is a client-side script, `drawio_widget.js`, with
 `drawio_widget.css`. The script registers with
 `StrictDoc.fieldWidgets.register()` and implements `supports()`,
-`scan()`, `blockAt()`, `edit()`, and `insert()`. The screens load both
-files in server mode only.
+`scan()`, `forget()`, `blockAt()`, `edit()`, and `insert()`. The screens
+load both files only when `ProjectConfig.is_activated_drawio()` is true:
+the DRAWIO feature is on and StrictDoc runs as a server. The script tag
+gives the editor address in `data-drawio-url`.
 
 ### draw.io embed mode
 
@@ -174,7 +178,6 @@ Editor URL parameters:
 - `spin=1`: a loading spinner until the host sends the diagram
 - `noSaveBtn=1`: one Save and Exit button instead of Save
 - `libraries=1`: shape libraries in the left panel
-- `lang`, `ui`, `dark`: language and theme of the editor
 - `stealth=1`: turns off the features that need external web services,
   such as PDF export.
 
@@ -186,11 +189,12 @@ Message flow:
    diagram data embedded in a PNG or SVG. For a new diagram, `xml` is
    empty.
 3. Save and Exit: the editor sends `{event: 'save', xml, exit: true}`.
-4. The widget sends `{action: 'export', format}` for each file that it
-   stores: `xmlsvg` for the SVG and `xmlpng` for the PNG. Both formats
-   embed the diagram data. The editor answers
+4. The widget asks for two exports, one after the other:
+   `{action: 'export', format: 'xmlsvg'}`, then `format: 'xmlpng'`. Both
+   formats embed the diagram data. The editor answers each with
    `{event: 'export', data}`, where `data` is a data URI of the image.
-5. The widget stores the files (see Storage) and writes the reference.
+5. The widget sends both files to the server (see Server) and, for a new
+   diagram, writes the reference.
 6. Exit: the editor sends `{event: 'exit', modified}`, and the widget
    closes the modal.
 
@@ -198,58 +202,88 @@ The widget accepts a message only if `event.source` is the iframe window
 and `event.origin` is the origin of the editor URL. The widget sends its
 messages to that origin, not to `*`.
 
-### Storage
+### Server
 
-A new diagram goes through the existing `/actions/document/upload_asset`
-endpoint (SDOC-LLR-215). The endpoint:
+Three endpoints in `main_router.py` serve the widget. Each returns 412
+when the DRAWIO feature is off.
 
-- accepts SVG and PNG, so `<name>.drawio.svg` and `<name>.drawio.png`
-  pass the format check
-- takes both files in one request. For an SVG and a PNG with the same
-  stem, the endpoint returns the RST wildcard path `<name>.drawio.*`
-- writes the file into the folder of the node, `_assets/<MID or UID>/`,
-  and overwrites a file with the same name. A new diagram must not
-  overwrite a file, so the endpoint needs a mode that rejects an existing
-  name, and the widget uses this mode.
-- copies the file to the output folder, so the server shows the new image
-  at once
-- rejects an upload for a new node of a document without MIDs, until the
-  user saves the node.
+| Endpoint | Purpose |
+|---|---|
+| `GET /actions/drawio/new_name` | A name `diagram-<number>` that no diagram in the folder of the node uses. |
+| `GET /actions/drawio/open` | The file of a diagram as a data URI. When both files exist, the SVG file. |
+| `POST /actions/drawio/save` | Writes both files. With `path`, in place. With `name`, a new diagram in the folder of the node. |
 
-An existing diagram is overwritten at the path of its reference. The
-upload endpoint writes only into the folder of the node, so the server
-needs a way to write a file at a given asset path: a new endpoint or a new
-parameter of the upload endpoint. The server:
+The widget sends the MID of the node whose field holds the reference: the
+node form has `requirement_mid`, the table view cell form has `node_mid`.
+The server finds the document of the node, because a reference path is
+relative to the document file. As a result, the widget works the same on
+both screens, although their page URLs differ. A new node of the node form
+is not in the index yet, so the widget also sends `document_mid` of the
+form.
 
-- resolves the reference path against the folder of the document
-- writes only inside an `_assets` folder that the asset manager tracks,
-  and rejects any other path, for example one with `..` that leads out
-- applies the same format check and the same read-only (autogen) check as
-  the upload endpoint
-- copies the files to the output folder, so the server shows the new image
-  at once.
+Paths and names:
 
-The free name for a new diagram depends on the files in the folder of the
-node, which only the server knows. The widget asks the server for the
-name when the modal opens. Another tab can take the name before the
-save, so the check on save stays.
+- `get_drawio_diagram_stem()` accepts only a path that ends with
+  `.drawio.svg`, `.drawio.png`, or `.drawio.*`.
+- Both files of a reference must be inside an assets folder that the asset
+  manager tracks. The server rejects any other path, for example one with
+  `..` that leads out. The server reads and writes only such files.
+- A new diagram goes into the folder of the node, the same folder that the
+  image upload uses (`resolve_uploaded_asset_subfolder()`): `_assets/<MID>`,
+  `_assets/<UID>`, or `_assets`. For a new node of a document without MIDs,
+  the server asks the user to save the node first, the same as the upload.
+- A name can hold letters, digits, `_`, `-`, and `.`, and cannot start
+  with `.`. The server replaces spaces with underscores. A name that a
+  file already uses gives 409.
+- Autogenerated (read-only) documents and nodes give 400.
+- After a write, the server copies the project assets to the output
+  folder, so the page shows the new image at once.
 
-The modal keeps the iframe open until the files are stored. The `save`
-event of draw.io has `exit: true`, but the widget removes the iframe
-itself, only after a successful save. As a result, a failed save keeps the
-drawing.
+The free name depends on the files in the folder of the node, which only
+the server knows. Another tab can take the name before the save, so the
+save checks the name again.
 
-To edit an existing diagram, the widget fetches the image from the server.
-The reference path is relative to the document, so the widget resolves it
-against the URL of the document page.
+### Highlighting
+
+The widget paints the references with the CSS Custom Highlight API, the
+same as the table editor: `::highlight(sdoc-drawio)` for every reference
+and `::highlight(sdoc-drawio-active)` for the reference that holds the
+caret, in the colors of the tables. `scan()` and `forget()` update the
+first highlight, `activate()` the second one. On a focus loss,
+`activate()` gets null, so the stronger highlight goes away.
 
 ### Modal
 
-The modal uses the `sdoc-backdrop` / `sdoc-modal` markup of the table
-editor and goes into `#modal`. The iframe fills the modal. Keys and clicks
-inside the iframe do not reach the host page. As a result, Escape and
-Cancel of `modal.js` work only outside the iframe, and the draw.io Exit
-button closes the editor.
+The modal is a `[data-js-modal]` backdrop with `sdoc-modal` in `#modal`,
+the same markup as the table editor. In the table view,
+`table_view_edit.js` ignores the events inside it. The iframe fills the
+modal.
 
-In the table view, `table_view_edit.js` ignores events inside
-`[data-js-modal]`, the same as for the table editor.
+Keys and clicks inside the iframe do not reach the host page. Escape in
+the header could close the modal through `modal.js` and lose the drawing,
+so the backdrop stops Escape. The Exit button of draw.io and the Close
+button of the header close the modal.
+
+The widget removes the iframe itself, and only after a successful save,
+although the `save` event of draw.io has `exit: true`. As a result, a
+failed save keeps the drawing.
+
+An error before the editor opens, for example from `new_name` or `open`,
+shows in a small modal with a Close button.
+
+### Tests
+
+- `tests/unit_server/strictdoc/server/30_drawio_diagrams/`: the three
+  endpoints: new diagrams, the name check, a diagram outside the folder of
+  the node with only a PNG file, and the paths that the server rejects.
+  `04_http_412_for_non_activated_features` checks 412.
+- `tests/unit/strictdoc/core/test_project_config.py`: `drawio_url`.
+- End-to-end tests use a test double of the draw.io editor,
+  `tests/end2end/helpers/drawio/fake_drawio/index.html`. It speaks the same
+  protocol and runs on its own port, so it has another origin than
+  StrictDoc, the same as the real editor. The page object is
+  `tests/end2end/helpers/components/drawio_widget.py`.
+  - `screens/document/field_widgets/drawio_diagrams/`: RST and Markdown,
+    edit and insert, a name that a file already uses, the rendered SVG.
+  - `screens/table/view_table_edit/edit_table_cell_statement_drawio_widget/`:
+    the table view, Escape, and a node without MID and UID.

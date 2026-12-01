@@ -49,3 +49,9 @@ def test(project_config: ProjectConfig):
 
     response = client.get("/diff")
     assert response.status_code == 412
+
+    response = client.get(
+        "/actions/drawio/new_name",
+        params={"node_mid": "0a4f7c1e2b3d4e5f8a9b0c1d2e3f4a5b"},
+    )
+    assert response.status_code == 412

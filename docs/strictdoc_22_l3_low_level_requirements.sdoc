@@ -1504,9 +1504,10 @@ STATUS: Active
 TITLE: Address of the draw.io editor
 STATEMENT: >>>
 The diagram editor shall load the draw.io editor from the ``drawio_url`` option
-of the project configuration, or from ``https://embed.diagrams.net`` when the
-option is not set. A ``drawio_url`` that is not an http or https URL shall be a
-configuration error.
+of the project configuration, from the local draw.io editor (see
+[LINK: SDOC-LLR-233]), or from ``https://embed.diagrams.net`` when neither is
+set. A ``drawio_url`` that is not an http or https URL shall be a configuration
+error.
 
 Until the draw.io editor is ready, the modal shall show a loading message that
 names the host of the editor. If the editor is not ready after 15 seconds, the
@@ -1516,6 +1517,43 @@ RATIONALE: >>>
 A project can use a self-hosted draw.io editor, for example in a company
 network. Over a slow connection, the editor takes long to load, and the user
 sees what is happening.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SDOC-SRS-214
+
+[REQUIREMENT]
+MID: ac2a68ffecfe4f1ea2f3f7cd3244342b
+UID: SDOC-LLR-233
+STATUS: Active
+TITLE: Local draw.io editor
+STATEMENT: >>>
+Where ``drawio_editor="local"`` or ``drawio_path`` is set in the project
+configuration, the StrictDoc web server shall serve the draw.io editor itself
+under ``/drawio``:
+
+1. With ``drawio_path``, the server shall serve the given folder, or unpack the
+   given ``draw.war`` file into the StrictDoc cache once.
+2. Without ``drawio_path``, StrictDoc shall download ``draw.war`` of the
+   draw.io version that StrictDoc pins, check its SHA-256 checksum, and unpack
+   it into the StrictDoc cache once.
+3. The server shall not unpack the ``WEB-INF`` and ``META-INF`` folders of
+   ``draw.war``.
+4. If the download or the checksum check fails, the server shall start without
+   the draw.io editor and print the error with the advice to use
+   ``drawio_path``.
+5. A ``drawio_path`` folder inside the project shall not be read as documents
+   or source files of the project.
+
+``drawio_url`` together with a local editor shall be a configuration error.
+<<<
+RATIONALE: >>>
+A local editor works without the internet and without the public draw.io
+server. StrictDoc does not ship the editor in its package, because the draw.io
+web app takes about 145 MB. The pinned version is the version that the diagram
+editor is tested with, and the checksum makes sure that the server serves
+exactly this file. The folders of ``draw.war`` for a Java server are not needed
+in embed mode.
 <<<
 RELATIONS:
 - TYPE: Parent

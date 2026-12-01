@@ -6031,8 +6031,15 @@ press cannot lose a drawing.
 
 By default, the editor loads the public draw.io editor from
 ``https://embed.diagrams.net``, which needs an internet connection. The diagram
-data stays in the browser and the StrictDoc server. To use another draw.io
-editor, for example one hosted in a company network, set its address:
+data stays in the browser and the StrictDoc server. The project configuration
+can choose another source:
+
+- ``drawio_url``: the address of another draw.io editor, for example one hosted
+  in a company network.
+- ``drawio_editor="local"``: StrictDoc downloads the draw.io editor once and
+  serves it itself. The editor then works without the internet.
+- ``drawio_path``: StrictDoc serves a draw.io editor that you provide, for a
+  network without access to GitHub.
 
 .. code:: python
 
@@ -6040,6 +6047,36 @@ editor, for example one hosted in a company network, set its address:
         project_features=["DRAWIO"],
         drawio_url="https://drawio.example.com/",
     )
+
+With ``drawio_editor="local"``, StrictDoc downloads the ``draw.war`` file of
+the draw.io version that it is tested with from the draw.io releases on GitHub,
+about 51 MB, on the first start of the server. StrictDoc checks the checksum of
+the file and unpacks it into its cache, about 145 MB. The next starts use the
+unpacked copy. If the download fails, the server starts without the diagram
+editor and prints the error.
+
+.. code:: python
+
+    config = ProjectConfig(
+        project_features=["DRAWIO"],
+        drawio_editor="local",
+    )
+
+With ``drawio_path``, download ``draw.war`` from
+https://github.com/jgraph/drawio/releases yourself, put it into the project or
+another folder, and give its path. The path can also name a folder unpacked
+from ``draw.war``. StrictDoc does not read the files of such a folder as
+documents.
+
+.. code:: python
+
+    config = ProjectConfig(
+        project_features=["DRAWIO"],
+        drawio_path="tools/draw.war",
+    )
+
+``drawio_url`` cannot be used together with ``drawio_editor="local"`` or
+``drawio_path``.
 
 The diagram editor works only with the StrictDoc web server. The static HTML
 export shows the diagrams as ordinary images.

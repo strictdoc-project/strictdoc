@@ -42,6 +42,11 @@
   // The address of the draw.io editor from the project config (drawio_url).
   const EDITOR_URL = document.currentScript.dataset.drawioUrl;
 
+  // The editor can take long to load, for example over a slow connection.
+  // After this many milliseconds without the "init" message, the loading
+  // message asks the user to check the connection.
+  const SLOW_LOADING_DELAY = 15000;
+
   const NEW_NAME_URL = '/actions/drawio/new_name';
   const OPEN_URL = '/actions/drawio/open';
   const SAVE_URL = '/actions/drawio/save';
@@ -228,7 +233,21 @@
     const frame = createElement('iframe', 'drawio-frame', 'drawio-frame');
     frame.title = 'draw.io editor';
     frame.src = editorUrl.toString();
-    content.append(frame);
+
+    // Until the editor sends "init", the iframe is blank or shows only the
+    // splash screen of draw.io, so the modal shows its own message over it.
+    const loading = createElement('div', 'drawio-loading', 'drawio-loading');
+    const loadingText = createElement('div');
+    loadingText.textContent = `Loading the draw.io editor from ${editorUrl.host}...`;
+    const slowText = createElement('div', 'drawio-loading-slow', 'drawio-loading-slow');
+    slowText.textContent = `This takes long. Check the connection to ${editorUrl.host}.`;
+    slowText.hidden = true;
+    loading.append(createElement('div', 'drawio-spinner'), loadingText, slowText);
+    const slowTimer = setTimeout(() => {
+      slowText.hidden = false;
+    }, SLOW_LOADING_DELAY);
+
+    content.append(frame, loading);
 
     modal.append(header, error, content);
     backdrop.append(modal);
@@ -243,6 +262,7 @@
     }
 
     function close() {
+      clearTimeout(slowTimer);
       window.removeEventListener('message', onMessage);
       backdrop.remove();
     }
@@ -275,6 +295,8 @@
       }
       switch (message.event) {
         case 'init':
+          clearTimeout(slowTimer);
+          loading.remove();
           post({
             action: 'load',
             xml: data,

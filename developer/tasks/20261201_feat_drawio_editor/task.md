@@ -264,6 +264,12 @@ the header could close the modal through `modal.js` and lose the drawing,
 so the backdrop stops Escape. The Exit button of draw.io and the Close
 button of the header close the modal.
 
+Until the editor sends `init`, the iframe is blank or shows only the
+splash screen of draw.io, for example over a slow connection. The modal
+covers the iframe with a loading message that names the host of the
+editor. If the editor takes longer than 15 seconds, the message asks the
+user to check the connection to that host.
+
 The widget removes the iframe itself, and only after a successful save,
 although the `save` event of draw.io has `exit: true`. As a result, a
 failed save keeps the drawing.

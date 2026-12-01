@@ -53,7 +53,40 @@ sdoc-modal[context="drawio"] {
 }
 
 .drawio-content {
+  position: relative;
   overflow: hidden;
+}
+
+/* Covers the iframe until the editor is ready. */
+.drawio-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base-rhythm) * 2);
+  background-color: var(--color-bg-contrast);
+  color: var(--color-fg-secondary);
+}
+
+.drawio-loading-slow {
+  color: var(--color-danger);
+}
+
+.drawio-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-fg-secondary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: drawio-spin 1s linear infinite;
+}
+
+@keyframes drawio-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .drawio-frame {

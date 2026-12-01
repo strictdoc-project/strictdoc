@@ -19,6 +19,7 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
     NAME_INPUT = f"{MODAL}//*[@data-testid='drawio-name-input']"
     FILE_NAME = f"{MODAL}//*[@data-testid='drawio-file-name']"
     ERROR = f"{MODAL}//*[@data-testid='drawio-error']"
+    LOADING = f"{MODAL}//*[@data-testid='drawio-loading']"
     CLOSE_BUTTON = f"{MODAL}//*[@data-testid='drawio-close']"
     FRAME = "[data-testid='drawio-frame']"
 
@@ -79,6 +80,8 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
 
     def assert_modal_open(self) -> None:
         self.test_case.assert_element(self.MODAL, by=By.XPATH)
+        # The loading message goes away when the editor is ready.
+        self.test_case.assert_element_absent(self.LOADING, by=By.XPATH)
 
     def assert_modal_closed(self) -> None:
         self.test_case.assert_element_absent(self.MODAL, by=By.XPATH)

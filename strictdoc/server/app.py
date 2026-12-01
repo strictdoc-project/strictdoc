@@ -13,9 +13,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
+from starlette.staticfiles import StaticFiles
 
 from strictdoc import __version__
-from strictdoc.core.project_config import ProjectConfig
+from strictdoc.core.project_config import (
+    DRAWIO_LOCAL_EDITOR_PREFIX,
+    ProjectConfig,
+    ProjectFeature,
+)
+from strictdoc.features.drawio.editor_app import prepare_drawio_editor_folder
 from strictdoc.helpers.coverage import register_code_coverage_hook
 from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.pickle import pickle_load
@@ -139,6 +145,17 @@ def create_app(*, project_config: ProjectConfig) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # The local draw.io editor (drawio_path). The mount goes before the
+    # routers: the last route of the main router matches every path.
+    if ProjectFeature.DRAWIO in project_config.project_features:
+        drawio_folder = prepare_drawio_editor_folder(project_config)
+        if drawio_folder is not None:
+            app.mount(
+                DRAWIO_LOCAL_EDITOR_PREFIX,
+                StaticFiles(directory=drawio_folder),
+                name="drawio",
+            )
 
     lock_manager = HierarchicalRWLockManager()
 

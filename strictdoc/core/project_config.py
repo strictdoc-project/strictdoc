@@ -8,6 +8,7 @@ import os
 import re
 import tempfile
 import types
+import zipfile
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -49,6 +50,7 @@ from strictdoc.helpers.md5 import get_md5
 from strictdoc.helpers.module import import_from_path
 from strictdoc.helpers.net import is_valid_host, is_valid_url
 from strictdoc.helpers.path_filter import validate_mask
+from strictdoc.helpers.paths import is_path_in_directory
 
 if TYPE_CHECKING:
     from strictdoc.core.format import Format
@@ -139,6 +141,13 @@ DEPRECATED_FEATURES: List[str] = [
 ]
 
 
+# The StrictDoc server serves a local draw.io editor (drawio_editor="local"
+# or drawio_path) under this URL prefix.
+DRAWIO_LOCAL_EDITOR_PREFIX = "/drawio"
+DRAWIO_LOCAL_EDITOR_URL = f"{DRAWIO_LOCAL_EDITOR_PREFIX}/index.html"
+DRAWIO_EDITORS = ("online", "local")
+
+
 class ProjectConfigDefault:
     DEFAULT_PROJECT_TITLE = "Untitled Project"
     DEFAULT_DIR_FOR_SDOC_ASSETS = "_static"
@@ -158,6 +167,7 @@ class ProjectConfigDefault:
     DEFAULT_BUNDLE_DOCUMENT_COMMIT_DATE = "@GIT_COMMIT_DATETIME"
     DEFAULT_SECTION_BEHAVIOR = "[SECTION]"
     DEFAULT_DRAWIO_URL = "https://embed.diagrams.net"
+    DEFAULT_DRAWIO_EDITOR = "online"
 
 
 def resolve_favicon_variant(
@@ -248,6 +258,14 @@ class ProjectConfig:
         # in embed mode (the DRAWIO feature), for example a self-hosted
         # editor. Without it, the widget uses the public embed.diagrams.net.
         drawio_url: Optional[str] = None,
+        # "online" (the default) or "local". A local editor is served by the
+        # StrictDoc server. Without drawio_path, StrictDoc downloads the
+        # draw.io version that it pins (see editor_app.py).
+        drawio_editor: str = ProjectConfigDefault.DEFAULT_DRAWIO_EDITOR,
+        # A local copy of the draw.io editor that the user brings: the
+        # draw.war file of a draw.io release or the folder unpacked from it.
+        # Makes the editor local. Cannot be used together with drawio_url.
+        drawio_path: Optional[str] = None,
         user_plugin: Optional[StrictDocPlugin] = None,
         # Optional custom Python function for defining a node's UID prefix.
         custom_node_prefix_function: Optional[CustomNodePrefixFunction] = None,
@@ -560,6 +578,13 @@ class ProjectConfig:
         # Optional draw.io editor address, an http(s) URL. Validated in
         # validate_and_finalize().
         self.drawio_url: Optional[str] = drawio_url
+
+        self.drawio_editor: str = drawio_editor
+
+        # Optional local draw.io editor, project-relative or absolute.
+        # Validated and resolved to an absolute path in
+        # validate_and_finalize().
+        self.drawio_path: Optional[str] = drawio_path
 
         # Optional gcovr HTML report location: an http(s) URL or a file path.
         # A file path is validated and resolved to an absolute path in
@@ -1014,6 +1039,54 @@ class ProjectConfig:
             )
 
         #
+        # Validate the draw.io editor source.
+        #
+        if self.drawio_editor not in DRAWIO_EDITORS:
+            raise ValueError(
+                "config: drawio_editor: "
+                f"must be one of {', '.join(DRAWIO_EDITORS)}: "
+                f"{self.drawio_editor}."
+            )
+        if self.is_drawio_editor_local() and self.drawio_url is not None:
+            raise ValueError(
+                "config: drawio_url cannot be used together with a local "
+                "draw.io editor (drawio_editor or drawio_path)."
+            )
+        if (drawio_path := self.drawio_path) is not None:
+            if project_path is not None and not os.path.isabs(drawio_path):
+                drawio_path = os.path.join(project_path, drawio_path)
+            drawio_path = os.path.abspath(drawio_path)
+            if os.path.isdir(drawio_path):
+                if not os.path.isfile(os.path.join(drawio_path, "index.html")):
+                    raise ValueError(
+                        "config: drawio_path: "
+                        "the folder of the draw.io editor has no index.html: "
+                        f"{drawio_path}."
+                    )
+                # The editor folder has Markdown and JavaScript files of its
+                # own. Inside the project, they are not documents or source
+                # files of the project.
+                if project_path is not None and is_path_in_directory(
+                    drawio_path, project_path
+                ):
+                    editor_mask = (
+                        "/"
+                        + Path(
+                            os.path.relpath(drawio_path, project_path)
+                        ).as_posix()
+                        + "/"
+                    )
+                    self.exclude_doc_paths.append(editor_mask)
+                    self.exclude_source_paths.append(editor_mask)
+            elif not zipfile.is_zipfile(drawio_path):
+                raise ValueError(
+                    "config: drawio_path: "
+                    "must be the draw.war file of a draw.io release or the "
+                    f"folder unpacked from it: {drawio_path}."
+                )
+            self.drawio_path = drawio_path
+
+        #
         # Validate the gcovr HTML report path. A URL is used as-is.
         #
         if (
@@ -1196,10 +1269,15 @@ class ProjectConfig:
             and ProjectFeature.DRAWIO in self.project_features
         )
 
+    def is_drawio_editor_local(self) -> bool:
+        return self.drawio_editor == "local" or self.drawio_path is not None
+
     def get_drawio_url(self) -> str:
         """
-        @relation(SDOC-LLR-230, scope=function)
+        @relation(SDOC-LLR-230, SDOC-LLR-233, scope=function)
         """
+        if self.is_drawio_editor_local():
+            return DRAWIO_LOCAL_EDITOR_URL
         if self.drawio_url is not None:
             return self.drawio_url
         return ProjectConfigDefault.DEFAULT_DRAWIO_URL

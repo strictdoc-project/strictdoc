@@ -5,6 +5,21 @@ def path_to_posix_path(path: str) -> str:
     return path.replace("\\", "/")
 
 
+def is_path_in_directory(path: str, directory: str) -> bool:
+    """
+    Returns True if the path is the directory or inside it, after the
+    symbolic links and ".." are resolved.
+    """
+    real_directory = os.path.realpath(directory)
+    real_path = os.path.realpath(path)
+    try:
+        common_path = os.path.commonpath([real_directory, real_path])
+    except ValueError:
+        # On Windows, the paths can be on different drives.
+        return False
+    return common_path == real_directory
+
+
 def shorten_path(path: str) -> str:
     """
     Collapse a deep relative path down to its first and last segments, e.g.

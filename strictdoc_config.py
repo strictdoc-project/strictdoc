@@ -21,6 +21,7 @@ def create_config() -> ProjectConfig:
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
             "HTML2PDF",
             "DIFF",
+            "DRAWIO",
             "NESTOR",
         ],
         include_doc_paths=[

@@ -12,6 +12,7 @@ from strictdoc.core.project_config import (
     ProjectConfigDefault,
     ProjectFeature,
 )
+from strictdoc.features.drawio.editor_app import DRAWIO_VERSION
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 
@@ -65,6 +66,16 @@ class ProjectConfigurationViewObject:
             )
             return Markup(f"<b>ALL_FEATURES:</b><br/> {remaining_text}")
         return Markup(", ".join(active_features) if active_features else "None")
+
+    def drawio_editor_display(self) -> Union[str, Markup]:
+        if self.project_config.drawio_path is not None:
+            return self.render_path(
+                self.project_config.drawio_path,
+                "project-configuration-drawio-path",
+            )
+        if self.project_config.is_drawio_editor_local():
+            return f"Local copy of draw.io {DRAWIO_VERSION}"
+        return self.project_config.get_drawio_url()
 
     def render_screen(self) -> Markup:
         return self.jinja_environment.render_template_as_markup(

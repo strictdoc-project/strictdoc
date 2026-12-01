@@ -132,24 +132,37 @@ features.
 
 ### Editor source
 
-The project configuration option `drawio_url` holds the address of the
-draw.io editor. Without it, the widget uses `https://embed.diagrams.net`.
-The address can point to a self-hosted editor, for example the
-`jgraph/drawio` Docker container on the local machine or in a company
-network. Then the editor code does not come from the internet. StrictDoc
-does not ship the draw.io editor.
+The project configuration chooses where the editor comes from:
 
-A local copy of the draw.io editor is a later stage (see Later).
+| Configuration | Editor |
+|---|---|
+| nothing | The public editor `https://embed.diagrams.net`. Needs the internet every time. |
+| `drawio_url="<address>"` | The editor at this address, for example a self-hosted one in a company network. |
+| `drawio_editor="local"` | A local copy that StrictDoc downloads itself. Needs the internet once. |
+| `drawio_path="<file or folder>"` | A local copy that the user brings: the `draw.war` file of a draw.io release, or the folder unpacked from it. For networks without access to GitHub. |
 
-### Later
+`drawio_editor` is `"online"` (the default) or `"local"`. `drawio_path`
+makes the editor local, so `drawio_editor="local"` is optional with it.
+`drawio_url` cannot be used together with a local editor.
 
-These parts belong to the feature, but come after the first version of
-the editor works:
+A local editor works without the internet: the StrictDoc server serves
+it. StrictDoc does not ship the draw.io editor in its package, because the
+web app takes about 145 MB.
 
-- Local editor: the StrictDoc server serves a local copy of the draw.io
-  web app that the user provides. The draw.io web app is large, so the
-  user decides if the project needs it. The cost of this option is
-  estimated at the end of the task.
+`drawio_editor="local"`:
+
+- StrictDoc pins one version of draw.io, the version that the widget is
+  tested with, and the SHA-256 checksum of its `draw.war`. The user cannot
+  choose another version with this option: a newer draw.io could break the
+  widget, and StrictDoc could not check the file. Another version goes
+  through `drawio_path`.
+- On the first server start, StrictDoc downloads `draw.war` of the pinned
+  version from the releases of `jgraph/drawio` on GitHub, checks the
+  checksum, and unpacks the file. The console shows the download. The
+  next starts use the unpacked copy.
+- If the download or the check fails, the server still starts. The
+  console says what happened and how to use `drawio_path` instead. The
+  diagram editor does not work until then.
 
 ## WHY
 
@@ -283,10 +296,41 @@ The widget paints the references with the CSS Custom Highlight API, the
 same as the table editor: `::highlight(sdoc-drawio)` for every reference
 and `::highlight(sdoc-drawio-active)` for the reference that holds the
 caret, in the colors of the tables. `scan()` and `forget()` update the
-first highlight, `activate()` the second one. Ordinary images are highlighted the same as
-diagrams: the highlight shows every reference that has a button. On a
-focus loss,
-`activate()` gets null, so the stronger highlight goes away.
+first highlight, `activate()` the second one. Ordinary images are
+highlighted the same as diagrams: the highlight shows every reference that
+has a button. On a focus loss, `activate()` gets null, so the stronger
+highlight goes away.
+
+### Local editor
+
+`draw.war` is a ZIP archive: the static files of the draw.io web app plus
+`WEB-INF` and `META-INF` for a Java server, which the editor in embed mode
+does not need. The static files alone run the full embed protocol and make
+no requests to other hosts.
+
+- `ProjectConfig.validate_and_finalize()` resolves `drawio_path` against
+  the project folder and checks it: a folder with `index.html`, or a ZIP
+  file. A folder inside the project goes into `exclude_doc_paths` and
+  `exclude_source_paths`: its Markdown and JavaScript files are not
+  documents or source files of the project.
+- With `drawio_editor="local"` and no `drawio_path`,
+  `features/drawio/editor_app.py` downloads `draw.war` of the pinned
+  version (`DRAWIO_VERSION`) into the StrictDoc cache once and checks
+  `DRAWIO_WAR_SHA256`, the digest that GitHub shows for the file. A failed
+  download or check leaves no file and prints an error with the
+  `drawio_path` advice. `create_app()` then mounts nothing.
+- `features/drawio/editor_app.py` returns the folder to serve. A folder is
+  served as it is. A `draw.war` is unpacked into the StrictDoc cache
+  without `WEB-INF` and `META-INF`. The cache folder depends on the path,
+  the size, and the modification time of the file, so a server start
+  reuses it, and a new `draw.war` is unpacked again. Unpacking a new copy
+  removes the old ones. A marker file, written last, tells a complete
+  copy from an interrupted one.
+- `create_app()` mounts the folder at `/drawio` before the routers, because
+  the last route of the main router matches every path.
+- `get_drawio_url()` gives `/drawio/index.html`. The widget resolves the
+  address against the page address, so the editor has the origin of
+  StrictDoc.
 
 ### Modal
 
@@ -320,7 +364,12 @@ shows in a small modal with a Close button.
   the node with only a PNG file, drawing on an ordinary image, and the
   paths that the server rejects.
   `04_http_412_for_non_activated_features` checks 412.
-- `tests/unit/strictdoc/core/test_project_config.py`: `drawio_url`.
+- `tests/unit/strictdoc/core/test_project_config.py`: `drawio_url` and
+  `drawio_path`.
+- `tests/unit/strictdoc/features/drawio/test_editor_app.py`: a folder, a
+  `draw.war` that is unpacked once, without the server parts, and again
+  when the file changes, and the download from a local HTTP server: once,
+  a wrong checksum, and a server that does not answer.
 - End-to-end tests use a test double of the draw.io editor,
   `tests/end2end/helpers/drawio/fake_drawio/index.html`. It speaks the same
   protocol and runs on its own port, so it has another origin than
@@ -330,4 +379,5 @@ shows in a small modal with a Close button.
     edit and insert, a name that a file already uses, drawing on an
     ordinary image, the highlights, the rendered SVG.
   - `screens/table/view_table_edit/edit_table_cell_statement_drawio_widget/`:
-    the table view, Escape, and a node without MID and UID.
+    the table view, Escape, and a node without MID and UID. The test double
+    comes from `drawio_path`, so the StrictDoc server serves it.

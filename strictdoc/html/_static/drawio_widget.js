@@ -45,7 +45,9 @@
 
   const fieldWidgets = window.StrictDoc.fieldWidgets;
 
-  // The address of the draw.io editor from the project config (drawio_url).
+  // The address of the draw.io editor from the project config: drawio_url,
+  // or the path of the local editor that the StrictDoc server serves
+  // (drawio_path). A path is resolved against the page address.
   const EDITOR_URL = document.currentScript.dataset.drawioUrl;
 
   // The editor can take long to load, for example over a slow connection.
@@ -233,7 +235,7 @@
     data,
     onSave
   }) {
-    const editorUrl = new URL(EDITOR_URL);
+    const editorUrl = new URL(EDITOR_URL, window.location.href);
     const editorOrigin = editorUrl.origin;
     for (const [key, value] of Object.entries({
         embed: '1',

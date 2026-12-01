@@ -34,7 +34,7 @@
               {"Key": "Grammar aliases", "Value": view_object.project_config.grammars},
               {"Key": "Custom CSS path", "Value": view_object.render_path(view_object.project_config.custom_css_path, "project-configuration-custom-css-path") if view_object.project_config.custom_css_path else "None"},
               {"Key": "Favicon path", "Value": view_object.render_path(view_object.project_config.favicon_path, "project-configuration-favicon-path") if view_object.project_config.favicon_path else "None"},
-              {"Key": "draw.io editor URL", "Value": view_object.project_config.get_drawio_url()},
+              {"Key": "draw.io editor", "Value": view_object.drawio_editor_display()},
             ] %}
               {% include "components/table_key_value/index.jinja" %}
             {% endfor %}

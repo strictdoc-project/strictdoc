@@ -117,16 +117,16 @@ class JSONGenerator:
                 document_dict[JSONKey.OPTIONS] = {}
 
                 if enable_mid is not None:
-                    document_dict[JSONKey.OPTIONS]["ENABLE_MID"] = (
-                        True if enable_mid else False
+                    document_dict[JSONKey.OPTIONS]["ENABLE_MID"] = bool(
+                        enable_mid
                     )
 
                 if markup is not None:
                     document_dict[JSONKey.OPTIONS]["MARKUP"] = markup
 
                 if auto_levels_specified:
-                    document_dict[JSONKey.OPTIONS]["AUTO_LEVELS"] = (
-                        True if document_config.auto_levels else False
+                    document_dict[JSONKey.OPTIONS]["AUTO_LEVELS"] = bool(
+                        document_config.auto_levels
                     )
 
                 if requirement_style is not None:

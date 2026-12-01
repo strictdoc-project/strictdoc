@@ -64,6 +64,8 @@ select = [
   # Put the constant on the right side of a comparison. The other SIM rules
   # stay disabled.
   "SIM300",
+  # Use dict.get(key, default) instead of an if block or a ternary.
+  "SIM401",
   # "SLF",
  "T20",
   # "TCH",

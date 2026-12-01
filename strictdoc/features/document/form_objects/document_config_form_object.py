@@ -103,9 +103,7 @@ class DocumentConfigFormObject(ErrorObject):
             else {}
         )
 
-        document_title: str = (
-            config_fields["TITLE"] if "TITLE" in config_fields else ""
-        )
+        document_title: str = config_fields.get("TITLE", "")
         document_title = sanitize_html_form_field(
             document_title, multiline=False
         )

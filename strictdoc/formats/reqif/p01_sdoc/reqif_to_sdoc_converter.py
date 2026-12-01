@@ -274,25 +274,11 @@ class P01_ReqIFToSDocConverter:
             sdoc_field_human_title = (
                 field_name if field_name != sdoc_safe_field_name else None
             )
-            if attribute.attribute_type == SpecObjectAttributeType.STRING:
-                fields.append(
-                    GrammarElementFieldString(
-                        parent=None,
-                        title=sdoc_safe_field_name,
-                        human_title=sdoc_field_human_title,
-                        required="False",
-                    )
-                )
-            elif attribute.attribute_type == SpecObjectAttributeType.INTEGER:
-                fields.append(
-                    GrammarElementFieldString(
-                        parent=None,
-                        title=sdoc_safe_field_name,
-                        human_title=sdoc_field_human_title,
-                        required="False",
-                    )
-                )
-            elif attribute.attribute_type == SpecObjectAttributeType.XHTML:
+            if attribute.attribute_type in (
+                SpecObjectAttributeType.STRING,
+                SpecObjectAttributeType.INTEGER,
+                SpecObjectAttributeType.XHTML,
+            ):
                 fields.append(
                     GrammarElementFieldString(
                         parent=None,

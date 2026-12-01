@@ -341,7 +341,7 @@ class StrictDocLauncher(tk.Tk):
 
             return _open_help
 
-        for name in self.help_links.keys():
+        for name in self.help_links:
             menu.add_command(
                 label=name,
                 command=_build_open_help_callback(name),

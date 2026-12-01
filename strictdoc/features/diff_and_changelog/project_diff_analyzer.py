@@ -154,7 +154,7 @@ class ProjectTreeDiffStats:
                     ):
                         candidate_requirements[other_requirement_] = 0
 
-            for candidate_requirement_ in candidate_requirements.keys():
+            for candidate_requirement_ in candidate_requirements:
                 candidate_requirements[candidate_requirement_] = (
                     calculate_similarity(requirement, candidate_requirement_)
                 )
@@ -701,7 +701,7 @@ class ChangeStats:
         )
 
         if len(changed_fields) == 0 or len(changed_other_fields) == 0:
-            for changed_field_ in changed_fields.keys():
+            for changed_field_ in changed_fields:
                 changes.append(
                     RequirementFieldChange(
                         field_name="COMMENT",
@@ -711,7 +711,7 @@ class ChangeStats:
                         right_diff=None,
                     )
                 )
-            for changed_other_field_ in changed_other_fields.keys():
+            for changed_other_field_ in changed_other_fields:
                 changes.append(
                     RequirementFieldChange(
                         field_name="COMMENT",

@@ -54,6 +54,9 @@ select = [
   "RUF022",
   # "S",
   # "SIM",
+  # Use key in dict instead of key in dict.keys().
+  "SIM118",
+  # The other SIM rules stay disabled.
   # Put the constant on the right side of a comparison. The other SIM rules
   # stay disabled.
   "SIM300",

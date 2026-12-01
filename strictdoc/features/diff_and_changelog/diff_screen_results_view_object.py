@@ -114,13 +114,13 @@ class DiffScreenResultsViewObject:
         for document_ in self.document_tree_lhs.document_list:
             document_grammar = assert_cast(document_.grammar, DocumentGrammar)
 
-            for node_type_ in document_grammar.elements_by_type.keys():
+            for node_type_ in document_grammar.elements_by_type:
                 node_types.add(node_type_)
 
         for document_ in self.document_tree_rhs.document_list:
             document_grammar = assert_cast(document_.grammar, DocumentGrammar)
 
-            for node_type_ in document_grammar.elements_by_type.keys():
+            for node_type_ in document_grammar.elements_by_type:
                 node_types.add(node_type_)
 
         priority_order = {"SECTION": 0, "TEXT": 1, "REQUIREMENT": 2}

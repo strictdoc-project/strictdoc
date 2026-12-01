@@ -247,9 +247,16 @@ def test_use_case_when_interrupted_with_sigterm():
                 POOL_SIZED_ITEMS, child_that_sigterms_itself_and_hangs
             )
 
+        # ProcessPoolExecutor reports a dead worker with one of two messages,
+        # depending on timing. If the pool breaks after run_parallel() has
+        # submitted all tasks, future.result() raises the first message. If
+        # the pool breaks while run_parallel() is still submitting tasks, the
+        # next submit() raises the second message. Both mean that a worker
+        # process died and the pool is broken.
         assert exc_info.type is BrokenProcessPool
-        assert exc_info.value.args[0] == (
-            "A process in the process pool was terminated abruptly while the future was running or pending."
+        assert exc_info.value.args[0] in (
+            "A process in the process pool was terminated abruptly while the future was running or pending.",
+            "A child process terminated abruptly, the process pool is not usable anymore",
         )
     finally:
         parallelizer.shutdown()

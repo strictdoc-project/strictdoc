@@ -318,15 +318,19 @@ def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
         number += 1
 
 
-def is_path_in_directory(path: str, directory: str) -> bool:
-    real_directory = os.path.realpath(directory)
+def resolve_path_in_directory(path: str, directory: str) -> Optional[str]:
+    """
+    Returns the path with the symbolic links and ".." resolved if it is
+    inside the directory, or None. A path from a request can contain ".." or
+    a link that leads out of the directory.
+
+    The check is a prefix check of the resolved path, the form that static
+    analysis (CodeQL) recognizes as a check of a path from a request.
+    """
     real_path = os.path.realpath(path)
-    try:
-        common_path = os.path.commonpath([real_directory, real_path])
-    except ValueError:
-        # On Windows, the paths can be on different drives.
-        return False
-    return common_path == real_directory
+    if real_path.startswith(os.path.realpath(directory) + os.sep):
+        return real_path
+    return None
 
 
 def resolve_path_in_output_root(
@@ -3083,18 +3087,19 @@ def create_main_router(
         """
         assert document.meta is not None
         document_dir = os.path.dirname(document.meta.input_doc_full_path)
-        path = os.path.normpath(os.path.join(document_dir, reference_path))
+        path = os.path.join(document_dir, reference_path)
         asset_manager = export_action.traceability_index.asset_manager
         assert asset_manager is not None
-        if not any(
-            is_path_in_directory(path, asset_dir_.full_path)
-            for asset_dir_ in asset_manager.iterate()
-        ):
-            raise HTTPException(
-                status_code=400,
-                detail="The image must be inside an assets folder.",
+        for asset_dir_ in asset_manager.iterate():
+            resolved_path = resolve_path_in_directory(
+                path, asset_dir_.full_path
             )
-        return path
+            if resolved_path is not None:
+                return resolved_path
+        raise HTTPException(
+            status_code=400,
+            detail="The image must be inside an assets folder.",
+        )
 
     def resolve_drawio_image_path(
         document: SDocDocument, reference_path: str
@@ -3147,8 +3152,12 @@ def create_main_router(
                 document.meta.input_doc_assets_dir_rel_path.relative_path,
             )
         )
-        node_folder = os.path.join(assets_folder, subfolder_name)
-        if not is_path_in_directory(node_folder, assets_folder):
+        node_folder: Optional[str] = assets_folder
+        if len(subfolder_name) > 0:
+            node_folder = resolve_path_in_directory(
+                os.path.join(assets_folder, subfolder_name), assets_folder
+            )
+        if node_folder is None:
             raise HTTPException(status_code=400, detail="not allowed")
         reference_folder = (
             f"./_assets/{subfolder_name}"
@@ -3310,10 +3319,16 @@ def create_main_router(
                 assets_folder, diagram_folder, reference_folder = (
                     resolve_drawio_node_folder(node, document, node_mid)
                 )
-            svg_path, png_path = (
-                os.path.join(diagram_folder, f"{name}.drawio{extension_}")
+            new_svg_path, new_png_path = (
+                resolve_path_in_directory(
+                    os.path.join(diagram_folder, f"{name}.drawio{extension_}"),
+                    diagram_folder,
+                )
                 for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
             )
+            if new_svg_path is None or new_png_path is None:
+                raise HTTPException(status_code=400, detail="not allowed")
+            svg_path, png_path = new_svg_path, new_png_path
             if os.path.exists(svg_path) or os.path.exists(png_path):
                 raise HTTPException(
                     status_code=409,

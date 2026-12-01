@@ -58,6 +58,8 @@ select = [
   "SIM114",
   # Use key in dict instead of key in dict.keys().
   "SIM118",
+  # Use bool(x) instead of True if x else False.
+  "SIM210",
   # The other SIM rules stay disabled.
   # Put the constant on the right side of a comparison. The other SIM rules
   # stay disabled.

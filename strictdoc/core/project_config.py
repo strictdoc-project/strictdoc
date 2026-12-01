@@ -1197,6 +1197,9 @@ class ProjectConfig:
         )
 
     def get_drawio_url(self) -> str:
+        """
+        @relation(SDOC-LLR-230, scope=function)
+        """
         if self.drawio_url is not None:
             return self.drawio_url
         return ProjectConfigDefault.DEFAULT_DRAWIO_URL

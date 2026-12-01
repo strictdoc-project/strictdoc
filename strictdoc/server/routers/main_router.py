@@ -290,6 +290,8 @@ def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
     Returns the reference path without the last extension, for example
     "_assets/flow.drawio" for "_assets/flow.drawio.*", or None if the path
     is not a diagram reference.
+
+    @relation(SDOC-LLR-227, scope=function)
     """
     if DRAWIO_REFERENCE_PATTERN.search(reference_path) is None:
         return None
@@ -3185,6 +3187,8 @@ def create_main_router(
         A new diagram goes into the folder of the node. With `next_to`, the
         diagram is drawn on this ordinary image and goes next to it, under
         the name of the image.
+
+        @relation(SDOC-LLR-231, SDOC-LLR-232, scope=function)
         """
         check_drawio_activated()
         node, document = find_drawio_node_and_document(node_mid, document_mid)
@@ -3214,6 +3218,8 @@ def create_main_router(
         loads. When both files exist, the SVG file is the diagram. For an
         ordinary image, returns the image, which the widget puts into a new
         diagram.
+
+        @relation(SDOC-LLR-231, scope=function)
         """
         check_drawio_activated()
         _, document = find_drawio_node_and_document(node_mid, document_mid)
@@ -3263,6 +3269,8 @@ def create_main_router(
           diagram is drawn on. A new diagram never overwrites a file. The
           response has the path of the diagram without the extension, for
           the reference.
+
+        @relation(SDOC-LLR-231, scope=function)
         """
         check_drawio_activated()
         node, document = find_drawio_node_and_document(node_mid, document_mid)

@@ -176,6 +176,7 @@ A widget is an object with these members:
 | `capturesInput(field)` | no | True if the text at the caret belongs to the widget, for example the query of an unfinished tag. Then a typed `/` does not open the insert menu. |
 | `blockAt(field, line)` | no | Returns the block `{start, end, ...}` that holds the line, or null. |
 | `editTitle` | no | Title of the edit button. |
+| `editButton(field, block)` | no | Returns `{icon, title}` for the edit button of this block, or null for the pencil icon and `editTitle`. `icon` names an icon in `components/field_widgets/icons.jinja`. The diagram widget uses it for the Draw on image button of an ordinary image. |
 | `edit(field, block)` | no | Edits a block from `blockAt()`. |
 | `activate(field, block)` | no | Called on every caret move with the block that holds the caret, or null. Also called with null when the field loses focus. |
 | `extraAction(field, block)` | no | Returns `{icon, title, run}` for a second button under the edit button, or null. `icon` names an icon in `components/field_widgets/icons.jinja`. The button calls `run()`. The table widget uses it for the Format table button (icon `format`, a wrench). |

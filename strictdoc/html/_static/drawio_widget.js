@@ -1,4 +1,4 @@
-// @relation(SDOC-SRS-208, scope=file)
+// @relation(SDOC-SRS-208, SDOC-SRS-214, scope=file)
 //
 // Diagram widget: the "drawio" widget of field_widgets.js. It opens the
 // draw.io editor in a modal, so the user creates or edits a diagram inside
@@ -82,6 +82,7 @@
   // Returns the image references of the field: {start, end, path,
   // diagram}. `diagram` is true for a draw.io diagram, false for an
   // ordinary image.
+  // @relation(SDOC-LLR-228, scope=function)
   function findImages(lines, markup) {
     const images = [];
     for (let line = 0; line < lines.length; line++) {
@@ -106,6 +107,7 @@
 
   // The reference of a new diagram. `path` has no extension (see the save
   // endpoint). Markdown has no wildcard, so it names the SVG file.
+  // @relation(SDOC-LLR-227, scope=function)
   function diagramReference(markup, path) {
     return markup === 'RST' ? `.. image:: ${path}.*` : `![](${path}.svg)`;
   }
@@ -192,6 +194,7 @@
   // draws over it. Arrange > Unlock in draw.io unlocks it. The style
   // separates its values with ";", so the image goes into the style as
   // "data:<type>,<base64>", the form that draw.io itself writes.
+  // @relation(SDOC-LLR-232, scope=function)
   function imageDiagram(uri, size) {
     const type = uri.slice(5, uri.indexOf(';'));
     const base64 = uri.slice(uri.indexOf(',') + 1);
@@ -222,6 +225,7 @@
   // - data: the diagram file as a data URI, or '' for a new diagram.
   // - onSave(blobs, name): stores the files, {svg, png}. Throws an Error to
   // keep the modal open and show its message.
+  // @relation(SDOC-LLR-229, SDOC-LLR-230, scope=function)
   function openEditor({
     title,
     name,
@@ -470,6 +474,7 @@
     });
   }
 
+  // @relation(SDOC-LLR-232, scope=function)
   async function drawOnImage(field, image) {
     const node = nodeOf(field);
     let opened;

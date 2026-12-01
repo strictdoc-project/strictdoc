@@ -1216,6 +1216,32 @@ RELATIONS:
 - TYPE: File
   VALUE: strictdoc/html/_static/table_editor.js
 
+[REQUIREMENT]
+MID: dc965b1181404f2cbbcf69a19a2ae437
+UID: SDOC-SRS-214
+STATUS: Active
+TITLE: Diagram editor
+STATEMENT: >>>
+Where the DRAWIO project feature is activated, StrictDoc's web interface shall
+provide the draw.io diagram editor in multiline text fields with RST or
+Markdown markup. The editor shall create a new diagram, edit an existing
+diagram, and draw on an ordinary image of the project.
+<<<
+RATIONALE: >>>
+A diagram in a document is an image file. Without an editor in the field, the
+user edits the diagram in a separate application, exports the image again, and
+puts it into the assets folder by hand. A draw.io image with embedded diagram
+data is the image and its source in one file, so the image and its source
+cannot drift apart.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SDOC-SSS-63
+- TYPE: Parent
+  VALUE: SDOC-SSS-80
+- TYPE: File
+  VALUE: strictdoc/html/_static/drawio_widget.js
+
 [[/SECTION]]
 
 [[SECTION]]

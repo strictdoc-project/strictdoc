@@ -5940,6 +5940,114 @@ StrictDoc's own documentation. Several questions still remain to be answered:
 [[/SECTION]]
 
 [[SECTION]]
+MID: dda985df58304ee591086108ae15cd17
+UID: SECTION-UG-drawio-diagram-editor
+TITLE: draw.io diagram editor
+
+[TEXT]
+MID: 1bd0d0fcee7d46209eb3b15f195507c4
+STATEMENT: >>>
+In the Web UI, multiline fields with RST or Markdown markup have a diagram
+editor. The editor opens the `draw.io <https://www.drawio.com>`_ editor in a
+modal window. You can create a diagram, edit a diagram, or draw on an image of
+the project, for example add arrows and labels to a screenshot.
+
+The feature can be activated as follows:
+
+.. code:: python
+
+    from strictdoc.core.project_config import ProjectConfig
+
+
+    def create_config() -> ProjectConfig:
+        config = ProjectConfig(
+            project_title="My project",
+            project_features=[
+                "DRAWIO"
+            ],
+        )
+        return config
+
+**Diagram files**
+
+A diagram is an image with the draw.io diagram embedded in it. The browser shows
+the file as an image, and draw.io opens the same file as an editable diagram.
+The editor saves a diagram as two files with one name:
+
+- ``<name>.drawio.svg``: the main file.
+- ``<name>.drawio.png``: a copy for outputs that cannot show SVG, such as
+  LaTeX.
+
+Both files hold the diagram data, so you can also edit either file in the
+draw.io desktop application. On each save, the editor writes both files. A
+diagram with only one of the files gets the missing file on the next save.
+
+**Highlights in the field**
+
+The field highlights each image reference that the editor can open: the
+diagrams and the other images of the project. The reference that holds the
+caret has a stronger highlight.
+
+**Creating a diagram**
+
+Open the insert menu on an empty line and select **Diagram**. The header of the
+modal has the name of the new diagram, which you can change. The editor saves
+the diagram into the assets folder of the node, the same folder as uploaded
+images, and inserts a reference:
+
+- RST: ``.. image:: ./_assets/<node folder>/<name>.drawio.*``. The wildcard
+  lets each output take its format, see "Wildcard image paths for RST/Sphinx
+  export".
+- Markdown: ``![](./_assets/<node folder>/<name>.drawio.svg)``.
+
+A new diagram never overwrites a file. If the name is taken, the modal shows an
+error, and the drawing stays in the editor.
+
+**Editing a diagram**
+
+When the caret is in an image reference whose path ends with ``.drawio.svg``,
+``.drawio.png``, or ``.drawio.*``, the **Edit diagram** button next to the field
+opens the diagram. Saving writes the files in place, and the reference stays as
+it is. A diagram that several nodes show changes for all of them.
+
+**Drawing on an image**
+
+For any other image of the project, the button is **Draw on image**. The editor
+opens a new diagram with the image as a locked shape, so the image does not move
+while you draw. To move or resize the image, unlock it in draw.io with
+**Arrange > Unlock**.
+
+When you save, the editor creates a new diagram next to the original image and
+names it after the image. The reference in the field changes to the new
+diagram. The original image file stays in its place, unchanged.
+
+**Closing the editor**
+
+To close the editor without saving, use the **Exit** button of draw.io or the
+**Close** button of the modal. The Escape key does not close the modal, so a key
+press cannot lose a drawing.
+
+**Where the draw.io editor comes from**
+
+By default, the editor loads the public draw.io editor from
+``https://embed.diagrams.net``, which needs an internet connection. The diagram
+data stays in the browser and the StrictDoc server. To use another draw.io
+editor, for example one hosted in a company network, set its address:
+
+.. code:: python
+
+    config = ProjectConfig(
+        project_features=["DRAWIO"],
+        drawio_url="https://drawio.example.com/",
+    )
+
+The diagram editor works only with the StrictDoc web server. The static HTML
+export shows the diagrams as ordinary images.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: aa7ebc36cd2947ac9aa293d6c76d8848
 UID: SECTION-UG-Diff-changelog-screen
 TITLE: Diff/changelog screen

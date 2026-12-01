@@ -1,103 +1,119 @@
 ---
 name: fix-flaky-test
-description: Use when a test fails at random (flaky test), on CI or locally. Covers how to understand what the test protects, find the real cause, and fix it without making the test weaker. Use before writing any code for a flaky test.
+description: Investigate an intermittent StrictDoc test failure, typically a usually green test that fails in GitHub Actions. Find the cause and preserve the behavior the test protects.
 ---
 
 # Fix a flaky test
 
-Do not write code before step 5. Before that point, only read, measure,
-and discuss.
+Use the reported failure to find what the test depends on and what the
+test should protect. Choose experiments that can change the diagnosis
+or the fix.
 
-## 1. Collect the facts
+## Start with the failed run
 
-- Read the issue and all its comments, the CI log, and the failing
-  assertion with its data.
-- Write down what was observed, separately from what you think it means.
+- Read the failure log, the assertion and its actual values, and any
+  relevant issue discussion. Check nearby runs of the same job.
+- For an old failure, compare the failed revision with the current
+  test and code. Check whether a later change already addresses it.
+- Separate observations from explanations. One local pass tells you
+  little about an intermittent CI failure.
 
-## 2. Understand what the test protects
+## Identify what the test protects
 
-- Read the test, its helpers, its comments, the task documents, and the
-  commits that added the test.
-- State in one sentence which product guarantee the test checks, and
-  which real defects it is meant to catch.
-- Separate the product behavior from the browser or system behavior that
-  the test only passes through. A test must check our code, not the
-  browser (for example, scroll animation).
-- If the purpose stays unclear, ask the user. Do not guess.
+Read the test, its helpers, and the code it exercises. Use them to
+form a working hypothesis about the expected product behavior.
+State which defect the failing step should catch. Consult comments
+and history when they help explain the scenario.
 
-## 3. Find the cause
+If the test and code suggest different expectations and the choice
+affects the fix, bring the concrete disagreement and a recommendation
+to the user.
 
-- Flaky means that something changes between runs. Name what changes,
-  for example timing or event order. A constant, such as the window size,
-  cannot explain a flaky failure.
-- Find the assumption in the test that does not always hold.
-- Check each hypothesis with a small, temporary experiment, for example a
-  probe or a forced state, and revert it afterwards. A hypothesis that the
-  experiment does not confirm is dropped, not reported as a cause.
-- If the test passes only by coincidence, tell the user what you found.
-  Do not change the test just to make it pass.
+## Find the assumption that fails
 
-## 4. Check what the test is worth
+Trace the actions and checks before the failure. Ask two questions:
 
-A test is useful only if it fails when the product code that it protects
-is wrong. Check this directly:
+- What else can satisfy each wait? Text in an open editor can match
+  before the server applies the save. A selector can also match an
+  element from the previous render.
+- What can change between the check and the next action? A helper can
+  scroll or move focus. The page can also update after an async response.
 
-- Put a deliberate, temporary error into the product code that the test
-  protects, for example remove the step that the test is about. This
-  error is not the flaky failure. It is a known defect, and the test must
-  catch it.
-- Run the test several times against this error. Note whether the test
-  fails on every run or only on some runs.
-- Run the other tests of the same area against the same error. If no
-  other test fails, the flaky test is the only protection against this
-  defect, and the fix must keep this protection. If another test fails
-  on every run, tell the user: the flaky test may protect less than it
-  seems.
-- Remove the error from the product code.
+Follow the evidence to the test, its helpers, the product, or the test
+environment. A CI resource failure can interrupt a feature test even
+when the feature works.
 
-## 5. Discuss with the user
+## Test the explanation
 
-Report, before any code:
+Choose an experiment that distinguishes the suspected cause from
+plausible alternatives:
 
-- what the test protects
-- why it fails, and what is confirmed versus assumed
-- the options, and for each one what the test keeps and what it loses.
+- Record a timeline of the relevant events and test actions when the
+  order is unclear.
+- Use a controlled delay to force the suspected event order. Check that
+  the experiment actually changes that order.
+- Try CPU load when the failure may depend on how the system behaves
+  under load.
 
-Wait for the user's decision.
+When possible, reproduce the reported symptom. Compare the original
+test and the proposed fix under the same conditions. If a local
+experiment confirms the mechanism but the CI trigger remains unknown,
+report the two findings separately.
 
-## 6. Fix
+If the test may pass in the wrong state or the proposed fix changes
+the evidence the test uses, check what the current test catches before
+editing it. When practical, introduce the target defect temporarily
+and check whether the intended assertion fails. If the test passes,
+report the coverage gap alongside the flaky failure.
 
-- The fix must not make the test weaker. If any option weakens the test,
-  say so explicitly.
-- Sometimes a test fails because the value it checks mixes the effect of
-  our code with something outside our control, such as the browser, the
-  operating system, or timing. Do not widen the limit to make room for
-  the outside part. Change what the test measures, so that the value
-  contains only the effect of our code. Then keep the limit tight.
-- When a defect shows only with a specific event order, add a test that
-  creates this order on purpose, next to the test with real input.
+Keep probes and experimental changes temporary. Isolate deliberate
+product changes if other work uses the checkout. Remove only the
+temporary changes you introduced.
 
-## 7. Verify
+## Choose and apply the fix
 
-- Run the test several times, and under CPU load if timing matters. Use
-  `invoke test-end2end --headless --focus <name>`.
-- Put the errors from step 4 into the product code again: the test must
-  still fail. Then remove them.
-- Run the whole test file and `invoke lint`.
-- Revert all temporary changes and check `git status`.
+If the user asked for a fix and the diagnosis points to one clear
+change in scope, make it if the test can still catch the target defect.
 
-## 8. Write it down
+Ask for a decision if the fix changes the product guarantee, could hide
+a product defect, or the original test misses the defect it should
+catch. Ask also if the expected behavior is unclear or the available
+fixes have meaningful tradeoffs. Explain what you observed and
+recommend what to change. Apply the agreed changes.
 
-- Code comments explain what the test checks and why the code is written
-  this way, in plain words.
-- Comments keep what was learned about the problem: what breaks and why,
-  which approaches are known to fail and why, and which assumptions the
-  code relies on. This tells the next reader that the place is fragile
-  and protects them from repeating the same mistakes.
-- Comments leave out the story of the work: the order of the steps,
-  hypotheses that turned out wrong, and attempts that were reverted.
-- Test for each sentence: is it still true and useful for a reader who
-  knows nothing about this work? If it describes the code, the product,
-  the browser, or a known trap, keep it. If it describes what the author
-  did, remove it.
-- Commit and PR texts follow the global rules for texts for people.
+Fix a shared helper when the helper fails to deliver the state its
+callers expect. Fix the order of calls in the test when the helpers
+work as intended and the scenario uses them in the wrong order. For
+async work, wait for the state the next step needs.
+
+Do not widen the tolerance to absorb browser or system variation.
+Measure the behavior the product guarantees.
+
+For example, a lazy-loading test can scroll until the target chunk
+loads or the page reaches the edge. A guard for stalled scrolling can
+help the test fail with a clear diagnosis. If the test checks that a
+visible node stays in place, measure the node's position.
+
+Keep the assertion tied to the guarantee. Prefer a wait for the
+required state over a longer timeout or a retry.
+
+## Verify the fix and the test
+
+- Run the focused test using the project's test instructions. Reuse
+  the conditions that exposed the failure when practical. Check that
+  the test reaches and passes the intended assertion.
+- Check that the fixed test catches the relevant product defect.
+  If you used a mutation before the fix, repeat it and confirm that
+  the intended assertion fails.
+- If several changes address the same failure and their effects are
+  unclear, test the changes separately under the conditions that
+  exposed the failure.
+- If a shared helper changed, run affected tests that use it directly
+  or through other helpers. Run the relevant nearby scenarios and the
+  checks required by the Developer Guide.
+- Remove temporary changes and review the final diff. Report the
+  checks that ran and any limits on what they establish.
+
+Keep useful existing comments. Explain any subtle dependency the fix
+relies on, such as why closing an editor does not establish that the
+server applied a save.

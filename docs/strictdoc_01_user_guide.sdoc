@@ -6228,6 +6228,14 @@ The static editor works on the document screen of the static HTML export:
    name.
 3. The node shows the changed fields below its content. The browser stores the
    change, so the change survives a page reload.
+
+   A ``SingleChoice`` field with up to five options shows a button for each
+   option next to its value. The buttons leave out the current value: the
+   changed value, or the source value if the field has no change. A click on
+   a button changes the value without opening the form, the same as selecting
+   the option in the form and clicking "Save". Clicking the source value
+   again removes the change of the field. A node marked for deletion shows no
+   buttons.
 4. The panel at the bottom right shows the name field and the number of
    changes in the project. Click "Export changes as JSON" to download all
    changes as one file. The file name contains the name from the "Name" field

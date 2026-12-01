@@ -1,0 +1,137 @@
+/* Choice statistics screen. */
+
+.choice_statistics {
+  --choice-statistics-color-0: hsl(210, 60%, 55%);
+  --choice-statistics-color-1: hsl(35, 85%, 55%);
+  --choice-statistics-color-2: hsl(140, 45%, 45%);
+  --choice-statistics-color-3: hsl(275, 40%, 60%);
+  --choice-statistics-color-4: hsl(0, 60%, 60%);
+  --choice-statistics-color-5: hsl(185, 55%, 45%);
+  --choice-statistics-color-6: hsl(55, 70%, 50%);
+  --choice-statistics-color-7: hsl(320, 45%, 60%);
+  --choice-statistics-color-not-set: hsl(0, 0%, 80%);
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px;
+}
+
+.choice_statistics__empty {
+  color: var(--color-fg-secondary);
+}
+
+.choice_statistics__field {
+  background: var(--color-bg-contrast);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+  padding: 16px 24px;
+}
+
+.choice_statistics__title {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.choice_statistics__field_name {
+  color: var(--color-fg-secondary);
+  font-weight: 400;
+}
+
+.choice_statistics__elements {
+  color: var(--color-fg-secondary);
+  font-size: .85em;
+  margin: 4px 0 16px;
+}
+
+.choice_statistics__scroll {
+  overflow-x: auto;
+}
+
+.choice_statistics__table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.choice_statistics__table th,
+.choice_statistics__table td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+
+.choice_statistics__table thead th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.choice_statistics__table tfoot th,
+.choice_statistics__table tfoot td {
+  border-bottom: none;
+  border-top: 2px solid var(--color-fg-secondary);
+  font-weight: 600;
+}
+
+.choice_statistics__table tbody tr:hover {
+  background: var(--color-bg-secondary);
+}
+
+.choice_statistics__document_header,
+.choice_statistics__document {
+  text-align: left;
+}
+
+.choice_statistics__count_header,
+.choice_statistics__count {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.choice_statistics__count--zero {
+  color: var(--color-fg-secondary);
+}
+
+.choice_statistics__count--total {
+  font-weight: 600;
+}
+
+.choice_statistics__bar_header {
+  text-align: left;
+}
+
+.choice_statistics__bar_cell {
+  min-width: 160px;
+  width: 25%;
+}
+
+.choice_statistics__bar {
+  background: var(--color-bg-secondary);
+  border-radius: 3px;
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+}
+
+.choice_statistics__segment {
+  display: block;
+  height: 100%;
+}
+
+.choice_statistics__swatch {
+  border-radius: 2px;
+  display: inline-block;
+  height: 10px;
+  margin-right: 6px;
+  width: 10px;
+}
+
+.choice_statistics [data-color="0"] { background: var(--choice-statistics-color-0); }
+.choice_statistics [data-color="1"] { background: var(--choice-statistics-color-1); }
+.choice_statistics [data-color="2"] { background: var(--choice-statistics-color-2); }
+.choice_statistics [data-color="3"] { background: var(--choice-statistics-color-3); }
+.choice_statistics [data-color="4"] { background: var(--choice-statistics-color-4); }
+.choice_statistics [data-color="5"] { background: var(--choice-statistics-color-5); }
+.choice_statistics [data-color="6"] { background: var(--choice-statistics-color-6); }
+.choice_statistics [data-color="7"] { background: var(--choice-statistics-color-7); }
+.choice_statistics [data-color="not_set"] { background: var(--choice-statistics-color-not-set); }

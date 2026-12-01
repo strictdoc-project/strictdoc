@@ -27,6 +27,22 @@
   </a>
 {%- endif -%}
 
+{%- set choice_statistics_feature = view_object.project_config.get_feature(
+  "CHOICE_STATISTICS_SCREEN"
+) -%}
+{%- if choice_statistics_feature is not none -%}
+  <a
+    data-link="choice-statistics"
+    class="nav_button"
+    {% if nav_active_view == 'choice-statistics' %}aria-current="page"{% endif %}
+    href="{{ view_object.render_url('choice_statistics.html') }}"
+    title="Choice statistics"
+    data-testid="project-tree-link-choice-statistics"
+  >
+    {% include choice_statistics_feature.screen_icon() %}
+  </a>
+{%- endif -%}
+
 {%- if view_object.project_config.is_activated_requirements_coverage() -%}
   <a
     data-link="traceability-matrix"

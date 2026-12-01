@@ -117,6 +117,7 @@ class ProjectFeature(str, Enum):
     DIFF = "DIFF"
     PROJECT_STATISTICS_SCREEN = "PROJECT_STATISTICS_SCREEN"
     TREE_MAP_SCREEN = "TREE_MAP_SCREEN"
+    CHOICE_STATISTICS_SCREEN = "CHOICE_STATISTICS_SCREEN"
     TRACEABILITY_MATRIX_SCREEN = "TRACEABILITY_MATRIX_SCREEN"
     REQUIREMENT_TO_SOURCE_TRACEABILITY = "REQUIREMENT_TO_SOURCE_TRACEABILITY"
     SOURCE_FILE_LANGUAGE_PARSERS = "SOURCE_FILE_LANGUAGE_PARSERS"
@@ -761,6 +762,9 @@ class ProjectConfig:
     def _builtin_features_by_handle() -> Dict[str, Feature]:
         # Imported locally to avoid a circular import, mirroring
         # default_formats() above.
+        from strictdoc.features.choice_statistics.feature import (  # noqa: PLC0415
+            ChoiceStatisticsFeature,
+        )
         from strictdoc.features.project_statistics.feature import (  # noqa: PLC0415
             ProjectStatisticsFeature,
         )
@@ -771,6 +775,7 @@ class ProjectConfig:
         return {
             feature.HANDLE: feature
             for feature in [
+                ChoiceStatisticsFeature(),
                 ProjectStatisticsFeature(),
                 TreeMapFeature(),
             ]

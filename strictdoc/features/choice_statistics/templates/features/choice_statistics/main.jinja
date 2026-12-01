@@ -1,0 +1,108 @@
+<div class="main">
+<div class="choice_statistics" data-testid="choice-statistics-root">
+
+{%- if view_object.field_statistics | length == 0 %}
+  <p class="choice_statistics__empty" data-testid="choice-statistics-empty">
+    No document has a node with a SingleChoice field.
+  </p>
+{%- endif %}
+
+{%- for field_statistics_ in view_object.field_statistics %}
+  {%- set field_total_ = field_statistics_.get_total_count() %}
+  {%- set has_not_set_ = field_statistics_.has_not_set_values() %}
+  <section
+    class="choice_statistics__field"
+    data-testid="choice-statistics-field"
+    data-field="{{ field_statistics_.field_name }}"
+  >
+    <h2 class="choice_statistics__title">
+      {{ field_statistics_.field_human_title }}
+      {%- if field_statistics_.field_human_title != field_statistics_.field_name %}
+        <span class="choice_statistics__field_name">({{ field_statistics_.field_name }})</span>
+      {%- endif %}
+    </h2>
+    <div class="choice_statistics__elements">
+      Elements: {{ field_statistics_.element_tags | join(", ") }}
+    </div>
+
+    <div class="choice_statistics__scroll">
+    <table class="choice_statistics__table">
+      <thead>
+        <tr>
+          <th class="choice_statistics__document_header">Document</th>
+          {%- for option_ in field_statistics_.options %}
+            <th class="choice_statistics__count_header" data-option="{{ option_ }}">
+              <span
+                class="choice_statistics__swatch"
+                data-color="{{ view_object.get_color_index(loop.index0) }}"
+              ></span>{{ option_ }}
+            </th>
+          {%- endfor %}
+          {%- if has_not_set_ %}
+            <th class="choice_statistics__count_header" data-option="">
+              <span class="choice_statistics__swatch" data-color="not_set"></span>Not set
+            </th>
+          {%- endif %}
+          <th class="choice_statistics__count_header">Total</th>
+          <th class="choice_statistics__bar_header">Distribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row_ in field_statistics_.rows %}
+          {%- set row_total_ = row_.get_total_count() %}
+          <tr data-testid="choice-statistics-row">
+            <td class="choice_statistics__document">
+              {%- if row_.document_link is not none %}
+                <a href="{{ view_object.render_url(row_.document_link) }}">{{ row_.document_title }}</a>
+              {%- else %}
+                {{ row_.document_title }}
+              {%- endif %}
+            </td>
+            {%- for option_ in field_statistics_.options %}
+              {%- set count_ = row_.get_option_count(option_) %}
+              <td class="choice_statistics__count{% if count_ == 0 %} choice_statistics__count--zero{% endif %}" data-option="{{ option_ }}">{{ count_ }}</td>
+            {%- endfor %}
+            {%- if has_not_set_ %}
+              <td class="choice_statistics__count{% if row_.not_set_count == 0 %} choice_statistics__count--zero{% endif %}" data-option="">{{ row_.not_set_count }}</td>
+            {%- endif %}
+            <td class="choice_statistics__count choice_statistics__count--total">{{ row_total_ }}</td>
+            <td class="choice_statistics__bar_cell">
+              {%- with
+                bar_counts=row_.option_counts,
+                bar_not_set=row_.not_set_count,
+                bar_total=row_total_
+              -%}
+                {% include "features/choice_statistics/bar.jinja" %}
+              {%- endwith -%}
+            </td>
+          </tr>
+        {%- endfor %}
+      </tbody>
+      <tfoot>
+        <tr data-testid="choice-statistics-total-row">
+          <th class="choice_statistics__document">Total</th>
+          {%- for option_ in field_statistics_.options %}
+            <td class="choice_statistics__count" data-option="{{ option_ }}">{{ field_statistics_.get_option_total_count(option_) }}</td>
+          {%- endfor %}
+          {%- if has_not_set_ %}
+            <td class="choice_statistics__count" data-option="">{{ field_statistics_.get_not_set_total_count() }}</td>
+          {%- endif %}
+          <td class="choice_statistics__count choice_statistics__count--total">{{ field_total_ }}</td>
+          <td class="choice_statistics__bar_cell">
+            {%- with
+              bar_counts=field_statistics_.get_option_total_counts(),
+              bar_not_set=field_statistics_.get_not_set_total_count(),
+              bar_total=field_total_
+            -%}
+              {% include "features/choice_statistics/bar.jinja" %}
+            {%- endwith -%}
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+  </section>
+{%- endfor %}
+
+</div>{# / .choice_statistics #}
+</div>{# / .main #}

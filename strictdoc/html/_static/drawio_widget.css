@@ -1,0 +1,108 @@
+/* @relation(SDOC-SRS-208, SDOC-SRS-214, scope=file) */
+
+/* The modal with the draw.io editor (drawio_widget.js). The editor needs
+   most of the screen, so the modal is larger than the other modals. */
+
+sdoc-modal[context="drawio"] {
+  width: 95vw;
+  height: 92vh;
+  max-width: none;
+  max-height: none;
+}
+
+.drawio-backdrop:focus {
+  outline: none;
+}
+
+.drawio-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base-rhythm) * 2);
+}
+
+.drawio-title {
+  white-space: nowrap;
+}
+
+.drawio-name {
+  min-width: 0;
+  width: 20em;
+  font: inherit;
+  font-weight: normal;
+  padding: calc(var(--base-rhythm) * 0.5) var(--base-rhythm);
+  border: var(--base-border);
+  border-radius: 4px;
+}
+
+.drawio-file-suffix,
+.drawio-file {
+  font-weight: normal;
+  color: var(--color-fg-secondary);
+}
+
+.drawio-file-suffix {
+  margin-left: calc(var(--base-rhythm) * -2);
+}
+
+.drawio-close {
+  margin-left: auto;
+}
+
+.drawio-error {
+  color: var(--color-danger);
+}
+
+.drawio-content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Covers the iframe until the editor is ready. */
+.drawio-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base-rhythm) * 2);
+  background-color: var(--color-bg-contrast);
+  color: var(--color-fg-secondary);
+}
+
+.drawio-loading-slow {
+  color: var(--color-danger);
+}
+
+.drawio-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-fg-secondary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: drawio-spin 1s linear infinite;
+}
+
+@keyframes drawio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.drawio-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Image references recognized in a field, painted with the CSS Custom
+   Highlight API, in the colors of the tables of the table editor. */
+
+::highlight(sdoc-drawio) {
+  background-color: var(--color-highlight-secondary);
+}
+
+::highlight(sdoc-drawio-active) {
+  background-color: var(--color-highlight);
+}

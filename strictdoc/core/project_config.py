@@ -121,6 +121,7 @@ class ProjectFeature(str, Enum):
 
     MERMAID = "MERMAID"
     NESTOR = "NESTOR"
+    DRAWIO = "DRAWIO"
 
     ALL_FEATURES = "ALL_FEATURES"
 
@@ -156,6 +157,7 @@ class ProjectConfigDefault:
     DEFAULT_BUNDLE_DOCUMENT_VERSION = "@GIT_VERSION (Git branch: @GIT_BRANCH)"
     DEFAULT_BUNDLE_DOCUMENT_COMMIT_DATE = "@GIT_COMMIT_DATETIME"
     DEFAULT_SECTION_BEHAVIOR = "[SECTION]"
+    DEFAULT_DRAWIO_URL = "https://embed.diagrams.net"
 
 
 def resolve_favicon_variant(
@@ -242,6 +244,10 @@ class ProjectConfig:
         # override StrictDoc's default stylesheets in the HTML export and
         # on the server.
         custom_css_path: Optional[str] = None,
+        # The address of the draw.io editor that the diagram widget loads
+        # in embed mode (the DRAWIO feature), for example a self-hosted
+        # editor. Without it, the widget uses the public embed.diagrams.net.
+        drawio_url: Optional[str] = None,
         user_plugin: Optional[StrictDocPlugin] = None,
         # Optional custom Python function for defining a node's UID prefix.
         custom_node_prefix_function: Optional[CustomNodePrefixFunction] = None,
@@ -550,6 +556,10 @@ class ProjectConfig:
         # Optional custom CSS path, project-relative. Validated and
         # resolved to an absolute path in validate_and_finalize().
         self.custom_css_path: Optional[str] = custom_css_path
+
+        # Optional draw.io editor address, an http(s) URL. Validated in
+        # validate_and_finalize().
+        self.drawio_url: Optional[str] = drawio_url
 
         # Optional gcovr HTML report location: an http(s) URL or a file path.
         # A file path is validated and resolved to an absolute path in
@@ -993,6 +1003,17 @@ class ProjectConfig:
             self.custom_css_path = custom_css_path
 
         #
+        # Validate the draw.io editor address.
+        #
+        if (drawio_url := self.drawio_url) is not None and not is_valid_url(
+            drawio_url
+        ):
+            raise ValueError(
+                "config: drawio_url: "
+                f"must be an http or https URL: {drawio_url}."
+            )
+
+        #
         # Validate the gcovr HTML report path. A URL is used as-is.
         #
         if (
@@ -1168,6 +1189,20 @@ class ProjectConfig:
 
     def is_activated_reqif(self) -> bool:
         return ProjectFeature.REQIF in self.project_features
+
+    def is_activated_drawio(self) -> bool:
+        return (
+            self.is_running_on_server
+            and ProjectFeature.DRAWIO in self.project_features
+        )
+
+    def get_drawio_url(self) -> str:
+        """
+        @relation(SDOC-LLR-230, scope=function)
+        """
+        if self.drawio_url is not None:
+            return self.drawio_url
+        return ProjectConfigDefault.DEFAULT_DRAWIO_URL
 
     def is_activated_mathjax(self) -> bool:
         # FIXME: Refactor Jinja templates to not rely on the MathJax feature

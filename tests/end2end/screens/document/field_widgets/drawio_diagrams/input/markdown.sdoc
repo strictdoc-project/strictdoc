@@ -1,0 +1,13 @@
+[DOCUMENT]
+TITLE: Markdown
+OPTIONS:
+  MARKUP: Markdown
+
+[REQUIREMENT]
+UID: MD-1
+TITLE: Requirement title
+STATEMENT: >>>
+Intro.
+
+More.
+<<<

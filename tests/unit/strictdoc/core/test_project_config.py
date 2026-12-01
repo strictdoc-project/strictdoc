@@ -187,6 +187,30 @@ def test_62_validate_invalid_port():
 
 
 #
+# draw.io editor.
+#
+def test_65_drawio_url_default_and_custom(tmp_path):
+    project_config = ProjectConfig(project_features=["DRAWIO"])
+    assert project_config.get_drawio_url() == "https://embed.diagrams.net"
+    # The diagram widget works only on the server.
+    assert not project_config.is_activated_drawio()
+    project_config.is_running_on_server = True
+    assert project_config.is_activated_drawio()
+
+    project_config = ProjectConfig(drawio_url="http://localhost:8080/")
+    project_config.input_paths = [str(tmp_path)]
+    project_config.validate_and_finalize()
+    assert project_config.get_drawio_url() == "http://localhost:8080/"
+
+
+def test_66_drawio_url_must_be_http_url(tmp_path):
+    project_config = ProjectConfig(drawio_url="localhost:8080")
+    project_config.input_paths = [str(tmp_path)]
+    with pytest.raises(ValueError, match="drawio_url"):
+        project_config.validate_and_finalize()
+
+
+#
 # Config loading from Python files.
 #
 def test_70_load_python_config_with_canonical_filename():

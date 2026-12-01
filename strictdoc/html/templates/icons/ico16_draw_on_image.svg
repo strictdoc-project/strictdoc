@@ -1,0 +1,14 @@
+<svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8.5 12.5H2.5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V7"></path>
+  <polyline points="1.5 10 5 6.5 8 9.5"></polyline>
+  <circle cx="9.5" cy="5.5" r="1"></circle>
+  <path d="M10 15l.5-2 4-4a1 1 0 0 1 1.4 1.4l-4 4z"></path>
+</svg>

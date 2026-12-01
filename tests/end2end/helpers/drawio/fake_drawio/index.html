@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Fake draw.io editor</title>
+</head>
+<body>
+  <!--
+    A test double of the draw.io editor in embed mode with the JSON
+    protocol. It shows the diagram file that the page loads, and exports a
+    diagram whose content is the text of the input.
+  -->
+  <pre data-testid="fake-drawio-loaded"></pre>
+  <input data-testid="fake-drawio-content" type="text">
+  <button data-testid="fake-drawio-save" type="button">Save and Exit</button>
+  <button data-testid="fake-drawio-exit" type="button">Exit</button>
+  <script>
+    const loaded = document.querySelector('[data-testid="fake-drawio-loaded"]');
+    const content = document.querySelector('[data-testid="fake-drawio-content"]');
+
+    function send(message) {
+      window.parent.postMessage(JSON.stringify(message), '*');
+    }
+
+    // The text of a data URI, or the diagram XML as it is.
+    function dataUriText(uri) {
+      if (!uri.startsWith('data:')) return uri;
+      const comma = uri.indexOf(',');
+      const body = uri.slice(comma + 1);
+      return uri.slice(0, comma).endsWith(';base64') ? atob(body) : decodeURIComponent(body);
+    }
+
+    window.addEventListener('message', (event) => {
+      const message = JSON.parse(event.data);
+      if (message.action === 'load') {
+        loaded.textContent = message.xml === '' ? 'NEW DIAGRAM' : dataUriText(message.xml);
+      } else if (message.action === 'export') {
+        const data = message.format === 'xmlsvg' ?
+          'data:image/svg+xml;base64,' + btoa(`<svg content="${content.value}"/>`) :
+          'data:image/png;base64,' + btoa(`PNG ${content.value}`);
+        send({event: 'export', format: message.format, data});
+      }
+    });
+
+    document.querySelector('[data-testid="fake-drawio-save"]').addEventListener('click', () => {
+      send({event: 'save', xml: content.value, exit: true});
+    });
+    document.querySelector('[data-testid="fake-drawio-exit"]').addEventListener('click', () => {
+      send({event: 'exit', modified: false});
+    });
+
+    send({event: 'init'});
+  </script>
+</body>
+</html>

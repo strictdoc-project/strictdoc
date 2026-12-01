@@ -311,10 +311,7 @@ class SDocValidator:
 
         if grammar_field.title != requirement_field.field_name:
             if grammar_field.required:
-                if (
-                    grammar_field.title
-                    not in requirement.ordered_fields_lookup.keys()
-                ):
+                if grammar_field.title not in requirement.ordered_fields_lookup:
                     if grammar_field.title in ("MID", "UID") and auto_uid_mode:
                         return False
 

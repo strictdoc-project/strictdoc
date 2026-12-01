@@ -13,7 +13,7 @@ class MarkerWriter:
         output = bytearray()
         prev_end = 0
 
-        for field_name_ in source_node.fields.keys():
+        for field_name_ in source_node.fields:
             if field_name_ not in rewrites:
                 continue
 

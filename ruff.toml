@@ -54,6 +54,9 @@ select = [
   "RUF022",
   # "S",
   # "SIM",
+  # Use key in dict instead of key in dict.keys().
+  "SIM118",
+  # The other SIM rules stay disabled.
   # "SLF",
  "T20",
   # "TCH",

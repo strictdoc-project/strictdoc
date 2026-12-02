@@ -420,10 +420,7 @@ class SDMarkdownWriter:
         lines: List[str] = []
         for i, (key, value) in enumerate(pairs):
             entry = f"**{key}**: `{value}`"
-            if i == 0:
-                prefix = "- "
-            else:
-                prefix = "  "
+            prefix = "- " if i == 0 else "  "
             if i < len(pairs) - 1:
                 lines.append(f"{prefix}{entry} \\")
             else:

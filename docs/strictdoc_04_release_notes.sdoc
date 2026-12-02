@@ -50,6 +50,30 @@ releases:
 <<<
 
 [[SECTION]]
+MID: c5ff46043833457b92b6edc218c23fe7
+TITLE: Unreleased
+
+[TEXT]
+MID: db69700818dd4f76aa5b818729e16eea
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) StrictDoc now uses html2pdf4doc 0.1.1, which contains the html2pdf4doc JS
+release 0.4.1. The HTML2PDF export gets the following fixes for requirements
+that split across pages:
+
+- A requirement split across pages no longer prints grey scrollbars.
+- A field label stays on the same page as its field. If an image under a label
+  does not fit on the page, html2pdf4doc reduces the image by up to 20%.
+- If a chain of headings fills a page, the last heading moves to the next page
+  with its content.
+
+Some documents can get different page breaks and a different page count.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 4df75f2eab7048688b1363a50ac7c50b
 TITLE: 0.32.4 (2026-11-30)
 

@@ -836,7 +836,7 @@ wheels = [
 
 [[package]]
 name = "html2pdf4doc"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pypdf" },
@@ -844,9 +844,9 @@ dependencies = [
     { name = "selenium" },
     { name = "webdriver-manager" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/ff/f7e2ed52560549835c941d6783d04c9473ef46b30d7716c52458bcbb0c18/html2pdf4doc-0.1.0.tar.gz", hash = "sha256:4b9f4bf8c4735bf3620944e3aaaebd474441c2437130852a5ed7cb62dc6159a3", size = 63703, upload-time = "2026-11-26T14:20:14.221Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/e6/642d208385ab63d4e929a432c2b31080d4c25dc58bcc0d86260c41e33532/html2pdf4doc-0.1.1.tar.gz", hash = "sha256:33534259bbb076bdf5fb64591ab59876b0c8d26560eb9af8e2ac9947ecacd6f0", size = 64617, upload-time = "2026-12-02T13:39:22.946Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/e2/e7186d195a55313ad6725c4fac8def35ca3d7840e403209f4cac1448d28d/html2pdf4doc-0.1.0-py3-none-any.whl", hash = "sha256:ee5bc3f8baa09c13bfd993c2cd46a7bf42b1d14de99d928e002b8bfb1a4f869a", size = 65761, upload-time = "2026-11-26T14:20:12.789Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/f5/78bf335ec8c593b0632d97f1e86f0718ce91e76166704fb7cc7d370f723b/html2pdf4doc-0.1.1-py3-none-any.whl", hash = "sha256:01a72c4e475cd8c0fb617d7cc4750772d39b99cccc572af8896559bc8a9912c3", size = 66696, upload-time = "2026-12-02T13:39:21.597Z" },
 ]
 
 [[package]]
@@ -3407,7 +3407,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = "==4.*,>=4.12.0" },
     { name = "docutils", specifier = "==0.*,>=0.22.2" },
     { name = "fastapi", specifier = ">=0.83.0" },
-    { name = "html2pdf4doc", specifier = "==0.1.0" },
+    { name = "html2pdf4doc", specifier = "==0.1.1" },
     { name = "html5lib", specifier = ">=1.1" },
     { name = "invoke", marker = "extra == 'development'", specifier = ">=1.4.1" },
     { name = "jinja2", specifier = ">=3.1.2" },

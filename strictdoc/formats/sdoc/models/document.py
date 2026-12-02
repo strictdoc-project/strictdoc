@@ -397,8 +397,12 @@ class SDocDocument(SDocDocumentIF):
             element_type, field_name
         )
 
-        if isinstance(field, GrammarElementFieldSingleChoice) or isinstance(
-            field, GrammarElementFieldMultipleChoice
+        if isinstance(
+            field,
+            (
+                GrammarElementFieldSingleChoice,
+                GrammarElementFieldMultipleChoice,
+            ),
         ):
             return field.options
 

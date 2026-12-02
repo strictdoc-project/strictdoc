@@ -128,11 +128,7 @@ class ExcelToSDocConverter:
             row_values = sheet.row_values(i)
             for header_column_idx in header_column_indexes:
                 value = str(row_values[header_column_idx]).strip()
-                if (
-                    isinstance(value, str)
-                    and "\n" in value
-                    or len(str(value)) > 60
-                ):
+                if "\n" in value or len(value) > 60:
                     column_types[header_column_idx] = True
                 elif header_column_idx not in column_types:
                     column_types[header_column_idx] = False

@@ -51,7 +51,7 @@ releases:
 
 [[SECTION]]
 MID: c5ff46043833457b92b6edc218c23fe7
-TITLE: Unreleased
+TITLE: 0.33.0 (2026-12-02)
 
 [TEXT]
 MID: db69700818dd4f76aa5b818729e16eea
@@ -69,6 +69,37 @@ that split across pages:
   with its content.
 
 Some documents can get different page breaks and a different page count.
+
+2\) The web UI has a draw.io diagram editor in multiline fields with RST or
+Markdown markup. The ``DRAWIO`` project feature activates the editor. The
+editor opens draw.io in a modal window, on the DOCUMENT screen and in the table
+view. Before, a user had to edit a diagram in a separate draw.io application,
+export the image again, and copy the image into the ``_assets`` folder.
+
+- The **Diagram** item of the insert menu creates a new diagram in the assets
+  folder of the node.
+- The **Edit diagram** button opens an image reference whose path ends with
+  ``.drawio.svg``, ``.drawio.png``, or ``.drawio.*``.
+- The **Draw on image** button opens an ordinary image of the project as a
+  locked shape in a new diagram, for example to add arrows and labels to a
+  screenshot. The original image file stays unchanged.
+
+The editor saves each diagram as two files: ``<name>.drawio.svg`` and
+``<name>.drawio.png``. Both files hold the diagram data, so draw.io can open
+either file.
+
+By default, the editor loads from ``embed.diagrams.net``. Three options change
+the source of the editor:
+
+- ``drawio_url`` sets the address of another draw.io editor, for example a
+  self-hosted one.
+- ``drawio_editor="local"`` makes the StrictDoc server serve the editor.
+  StrictDoc downloads a pinned draw.io version from GitHub once and checks its
+  checksum. After that, the editor works without internet access.
+- ``drawio_path`` names a ``draw.war`` file or folder that a user provides, for
+  a network without access to GitHub.
+
+The user guide section "draw.io diagram editor" describes the configuration.
 <<<
 
 [[/SECTION]]

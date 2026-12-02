@@ -457,10 +457,7 @@ class GrammarElement:
         # check if it is of a non-String type because all non-String types are
         # currently treated as single-line.
         field = self.fields_map[field_name]
-        if field.gef_type != RequirementFieldType.STRING:
-            return False
-
-        return True
+        return field.gef_type == RequirementFieldType.STRING
 
     def get_view_style(self) -> Optional[str]:
         if self.property_view_style_lower is not None:

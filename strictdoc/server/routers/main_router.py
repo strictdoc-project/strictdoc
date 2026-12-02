@@ -192,9 +192,7 @@ def search_query_contains_markers(query: str) -> bool:
         return True
     if ("(" in query and ")" in query) or "==" in query or "!=" in query:
         return True
-    if re.search(r'\[\s*"[^"]+"\s*\]', query):
-        return True
-    return False
+    return bool(re.search(r'\[\s*"[^"]+"\s*\]', query))
 
 
 def parse_plain_text_search_query(

@@ -436,9 +436,7 @@ class SDocTestServer:
     @staticmethod
     def check_existing_connection(host, port):
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
-            if sock.connect_ex((host, port)) == 0:
-                return True
-            return False
+            return sock.connect_ex((host, port)) == 0
 
     def capture_expected_server_stderr_response(self, expectations):
         received_input = []

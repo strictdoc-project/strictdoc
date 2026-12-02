@@ -210,9 +210,7 @@ class SdocRelationVisitor(ModelVisitor):  # type: ignore[misc]
 
     @staticmethod
     def _token_filter(token: Token) -> bool:
-        if token.type in ("SEPARATOR", "EOL"):
-            return False
-        return True
+        return token.type not in ("SEPARATOR", "EOL")
 
 
 class SourceFileTraceabilityReader_Robot:

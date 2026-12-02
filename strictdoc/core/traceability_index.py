@@ -119,10 +119,9 @@ class TraceabilityIndex:
         if isinstance(node, SDocDocument):
             return not node.autogen
 
-        if node.get_parent_or_including_document().autogen or node.autogen:
-            return False
-
-        return True
+        return not (
+            node.get_parent_or_including_document().autogen or node.autogen
+        )
 
     def can_delete_node(self, node: Union[SDocDocument, SDocNode]) -> bool:
         assert isinstance(node, (SDocDocument, SDocNode)), node
@@ -153,10 +152,9 @@ class TraceabilityIndex:
         if isinstance(node, SDocDocument):
             return not node.autogen
 
-        if node.get_parent_or_including_document().autogen or node.autogen:
-            return False
-
-        return True
+        return not (
+            node.get_parent_or_including_document().autogen or node.autogen
+        )
 
     def can_insert_next_to_node(
         self, node: Union[SDocDocument, SDocNode]
@@ -169,10 +167,7 @@ class TraceabilityIndex:
             return False
 
         parent = node.parent
-        if isinstance(parent, SDocNode) and parent.autogen:
-            return False
-
-        return True
+        return not (isinstance(parent, SDocNode) and parent.autogen)
 
     def can_create_node_at(
         self, reference_node: Union[SDocDocument, SDocNode], whereto: str
@@ -193,10 +188,9 @@ class TraceabilityIndex:
         if isinstance(node, SDocDocument):
             return not node.autogen
 
-        if node.get_parent_or_including_document().autogen or node.autogen:
-            return False
-
-        return True
+        return not (
+            node.get_parent_or_including_document().autogen or node.autogen
+        )
 
     def can_move_node_to(
         self,

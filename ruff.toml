@@ -64,6 +64,8 @@ select = [
   # Use a ternary operator instead of an if-else block that assigns one
   # variable.
   "SIM108",
+  # Use any() or all() instead of a for loop that returns True or False.
+  "SIM110",
   # Combine if branches that have the same body.
   "SIM114",
   # Use key in dict instead of key in dict.keys().

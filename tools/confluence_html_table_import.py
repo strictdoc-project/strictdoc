@@ -101,10 +101,7 @@ class ConfluenceHTMLTableImport:
             content_wrapper_div = th.find("div", class_="content-wrapper")
             if content_wrapper_div:
                 p = content_wrapper_div.find("p")
-                if p:
-                    text = p.contents[0]
-                else:
-                    text = content_wrapper_div.text
+                text = p.contents[0] if p else content_wrapper_div.text
                 assert isinstance(text, str)
             else:
                 text = th.text

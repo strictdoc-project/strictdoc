@@ -51,12 +51,12 @@ class Test(E2ECase):
                 ["git", "init"], check=True, cwd=real_path_to_temp_folder
             )
             subprocess.run(
-                'git config user.name "Your Name"'.split(" "),
+                ["git", "config", "user.name", "Your Name"],
                 check=True,
                 cwd=real_path_to_temp_folder,
             )
             subprocess.run(
-                'git config user.email "you@example.com'.split(" "),
+                ["git", "config", "user.email", "you@example.com"],
                 check=True,
                 cwd=real_path_to_temp_folder,
             )

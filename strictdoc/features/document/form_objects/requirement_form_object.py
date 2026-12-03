@@ -948,7 +948,7 @@ class RequirementFormObject(ErrorObject):
                             "Requirement relation UID must not be empty."
                         )
                         continue
-                    elif not traceability_index.has_node_connections(link_uid):
+                    if not traceability_index.has_node_connections(link_uid):
                         reference_field.validation_messages.append(
                             f'Parent requirement with an UID "{link_uid}" '
                             f"does not exist."

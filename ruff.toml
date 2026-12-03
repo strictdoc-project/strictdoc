@@ -45,6 +45,9 @@ select = [
   # "PTH",
   "Q",  # Quotes
   # "RET",
+  # Remove an else or elif branch after a continue statement. The other RET
+  # rules stay disabled.
+  "RET507",
   # "RUF",
   # Use unpacking instead of concatenation to build a list or a tuple.
   "RUF005",

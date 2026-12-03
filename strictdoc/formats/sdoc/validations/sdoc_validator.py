@@ -246,9 +246,8 @@ class SDocValidator:
                         == RequirementFieldName.COMMENT
                     ):
                         continue
-                    else:
-                        grammar_field = next(grammar_fields_iterator, None)
-                        continue
+                    grammar_field = next(grammar_fields_iterator, None)
+                    continue
                 grammar_field = next(grammar_fields_iterator, None)
                 requirement_field = next(requirement_field_iterator, None)
             else:

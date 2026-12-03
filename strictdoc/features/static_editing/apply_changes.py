@@ -18,14 +18,26 @@ A new node is placed after an existing node, or after a node that an earlier
 change of the same run creates. A deleted node must not have changed since
 the export.
 
-@relation(SDOC-SRS-216, scope=file)
+@relation(SDOC-SRS-217, scope=file)
 """
 
 import json
 from dataclasses import dataclass, field
 from enum import Enum
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from strictdoc.core.document_meta import DocumentMeta
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.features.static_editing.edit_data import (
+    EDITABLE_RELATION_TYPES,
+    collect_incoming_relations,
+    compute_node_content_hash,
+    get_node_not_deletable_reason,
+    get_node_not_editable_reason,
+    get_relation_value,
+    iterate_project_nodes,
+)
 from strictdoc.formats.sdoc.document_reference import DocumentReference
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
@@ -42,17 +54,6 @@ from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     ParentReqReference,
     Reference,
-)
-from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.features.static_editing.edit_data import (
-    EDITABLE_RELATION_TYPES,
-    collect_incoming_relations,
-    compute_node_content_hash,
-    get_node_not_deletable_reason,
-    get_node_not_editable_reason,
-    get_relation_value,
-    iterate_project_nodes,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.mid import MID
@@ -108,38 +109,43 @@ class _FieldInstance:
 
 def load_changes_file(path_to_changes_file: str) -> List[Dict[str, Any]]:
     try:
-        with open(path_to_changes_file, encoding="utf8") as changes_file:
+        with Path(path_to_changes_file).open(encoding="utf8") as changes_file:
             changes_data = json.load(changes_file)
     except OSError as exception_:
-        raise ChangesFileError(
+        msg = (
             f"Cannot read the changes file: {path_to_changes_file}: "
             f"{exception_.strerror}."
-        ) from exception_
+        )
+        raise ChangesFileError(msg) from exception_
     except json.JSONDecodeError as exception_:
-        raise ChangesFileError(
+        msg = (
             "The changes file is not valid JSON: "
             f"{path_to_changes_file}: {exception_}."
-        ) from exception_
+        )
+        raise ChangesFileError(msg) from exception_
 
     if (
         not isinstance(changes_data, dict)
         or changes_data.get("schema") != STATIC_EDITING_CHANGES_SCHEMA
     ):
-        raise ChangesFileError(
+        msg = (
             "The file is not a changes file of the static editor: "
             f"{path_to_changes_file}."
         )
+        raise ChangesFileError(msg)
     if changes_data.get("version") != STATIC_EDITING_CHANGES_VERSION:
-        raise ChangesFileError(
+        msg = (
             "The changes file has an unsupported version: "
             f"{changes_data.get('version')}. Supported version: "
             f"{STATIC_EDITING_CHANGES_VERSION}."
         )
+        raise ChangesFileError(msg)
     changes = changes_data.get("changes")
     if not isinstance(changes, list):
-        raise ChangesFileError(
+        msg = (
             f"The changes file has no list of changes: {path_to_changes_file}."
         )
+        raise ChangesFileError(msg)
     return changes
 
 
@@ -690,13 +696,15 @@ class ChangeApplier:
                     _FieldInstance(field_, field_.get_text_value())
                     for field_ in node.ordered_fields_lookup.get(field_name, [])
                 ]
-            if self._apply_field_change(
-                field_change_,
-                element.fields_map[field_name],
-                instances_by_field[field_name],
+            if (
+                self._apply_field_change(
+                    field_change_,
+                    element.fields_map[field_name],
+                    instances_by_field[field_name],
+                )
+                and field_name not in changed_field_names
             ):
-                if field_name not in changed_field_names:
-                    changed_field_names.append(field_name)
+                changed_field_names.append(field_name)
 
         for field_name_ in changed_field_names:
             self._write_field(

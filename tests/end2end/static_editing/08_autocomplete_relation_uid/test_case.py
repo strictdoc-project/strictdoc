@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-215, scope=file)
+@relation(SDOC-SRS-216, scope=file)
 """
 
 import os
@@ -16,7 +16,7 @@ SELECTOR_OPTION = '[data-testid="form-relation-autocomplete-option"]'
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:

@@ -1,14 +1,13 @@
 """
-@relation(SDOC-SRS-216, scope=file)
+@relation(SDOC-SRS-217, scope=file)
 """
 
 import json
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import pytest
 
-from strictdoc.formats.sdoc.document_reference import DocumentReference
-from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
@@ -21,6 +20,8 @@ from strictdoc.features.static_editing.apply_changes import (
 from strictdoc.features.static_editing.edit_data import (
     compute_node_content_hash,
 )
+from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.node import SDocNode
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
@@ -241,7 +242,7 @@ def test_06_rejects_invalid_changes() -> None:
     assert len(applier.modified_documents) == 0
 
 
-def test_07_load_changes_file_checks_the_schema(tmp_path) -> None:
+def test_07_load_changes_file_checks_the_schema(tmp_path: Path) -> None:
     valid_path = tmp_path / "valid.json"
     valid_path.write_text(
         json.dumps(

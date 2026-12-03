@@ -4,7 +4,7 @@
 # nodes refer to is not deleted. Applying the same file a second time changes
 # nothing.
 #
-# @relation(SDOC-SRS-216, scope=file)
+# @relation(SDOC-SRS-217, scope=file)
 #
 
 RUN: mkdir -p %T/input

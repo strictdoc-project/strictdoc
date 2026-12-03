@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-215, scope=file)
+@relation(SDOC-SRS-216, scope=file)
 """
 
 import os
@@ -35,7 +35,7 @@ class Test(E2ECase):
         )
         self.assert_element_not_present('[data-testid="form-submit-action"]')
 
-    def test(self):
+    def test(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:
@@ -58,7 +58,7 @@ class Test(E2ECase):
             )
 
             # The navigation starts without a current change.
-            self.assert_text("– / 2", SELECTOR_POSITION)
+            self.assert_text("\u2013 / 2", SELECTOR_POSITION)
             self.assert_element_not_present(SELECTOR_CURRENT)
 
             # The down button jumps to the changed nodes in document order

@@ -18,7 +18,7 @@ A new node is placed after an existing node, or after a node that an earlier
 change of the same run creates. A deleted node must not have changed since
 the export.
 
-@relation(SDOC-SRS-216, scope=file)
+@relation(SDOC-SRS-217, scope=file)
 """
 
 import json
@@ -26,6 +26,17 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
 
+from strictdoc.core.document_meta import DocumentMeta
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.features.static_editing.edit_data import (
+    EDITABLE_RELATION_TYPES,
+    collect_incoming_relations,
+    compute_node_content_hash,
+    get_node_not_deletable_reason,
+    get_node_not_editable_reason,
+    get_relation_value,
+    iterate_project_nodes,
+)
 from strictdoc.formats.sdoc.document_reference import DocumentReference
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
@@ -42,17 +53,6 @@ from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     ParentReqReference,
     Reference,
-)
-from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.features.static_editing.edit_data import (
-    EDITABLE_RELATION_TYPES,
-    collect_incoming_relations,
-    compute_node_content_hash,
-    get_node_not_deletable_reason,
-    get_node_not_editable_reason,
-    get_relation_value,
-    iterate_project_nodes,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.mid import MID

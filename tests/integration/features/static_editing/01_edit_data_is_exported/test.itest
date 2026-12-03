@@ -3,7 +3,7 @@
 # next to the document's HTML file. Only nodes with a UID or a MID from the
 # source file are editable.
 #
-# @relation(SDOC-SRS-214, scope=file)
+# @relation(SDOC-SRS-215, scope=file)
 #
 
 RUN: %strictdoc export %S --output-dir %T | filecheck %s

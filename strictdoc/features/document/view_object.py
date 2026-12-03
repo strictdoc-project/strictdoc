@@ -565,7 +565,7 @@ class DocumentScreenViewObject:
         The static editor works on the DOCUMENT screen of a static HTML export
         only. The web server has its own editing.
 
-        @relation(SDOC-SRS-215, scope=function)
+        @relation(SDOC-SRS-216, scope=function)
         """
         return (
             not self.is_running_on_server

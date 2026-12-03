@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-215, SDOC-SRS-216, scope=file)
+@relation(SDOC-SRS-216, SDOC-SRS-217, scope=file)
 """
 
 import json

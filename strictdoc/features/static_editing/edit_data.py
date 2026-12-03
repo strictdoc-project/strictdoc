@@ -6,30 +6,30 @@ The browser-side static editor reads this data to render edit forms. The
 command that applies the exported changes reuses compute_node_content_hash()
 to detect nodes whose source has changed since the export.
 
-@relation(SDOC-SRS-214, scope=file)
+@relation(SDOC-SRS-215, scope=file)
 """
 
 import json
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import (
+from strictdoc.core.document_meta import DocumentMeta
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementFieldMultipleChoice,
     GrammarElementFieldSingleChoice,
     ReferenceType,
 )
-from strictdoc.backend.sdoc.models.model import RequirementFieldName
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.reference import (
+from strictdoc.formats.sdoc.models.model import RequirementFieldName
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     FileReference,
     ParentReqReference,
     Reference,
 )
-from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.sha256 import get_sha256
 from strictdoc.helpers.string import (

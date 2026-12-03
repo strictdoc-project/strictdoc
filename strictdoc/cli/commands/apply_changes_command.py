@@ -23,7 +23,7 @@ from strictdoc.helpers.parallelizer import Parallelizer
 
 class ApplyChangesCLICommand(BaseCLICommand):
     """
-    @relation(SDOC-SRS-216, scope=class)
+    @relation(SDOC-SRS-217, scope=class)
     """
 
     HELP = "Apply the changes exported by the static editor."

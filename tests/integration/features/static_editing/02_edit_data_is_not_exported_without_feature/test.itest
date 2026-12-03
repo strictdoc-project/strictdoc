@@ -1,7 +1,7 @@
 #
 # Without the STATIC_EDITING feature, the export writes no static editing data.
 #
-# @relation(SDOC-SRS-214, scope=file)
+# @relation(SDOC-SRS-215, scope=file)
 #
 
 RUN: %strictdoc export %S --output-dir %T | filecheck %s

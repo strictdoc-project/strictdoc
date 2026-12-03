@@ -1,11 +1,10 @@
 """
-@relation(SDOC-SRS-214, scope=file)
+@relation(SDOC-SRS-215, scope=file)
 """
 
 import json
 import os
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.features.static_editing.edit_data import (
@@ -14,6 +13,7 @@ from strictdoc.features.static_editing.edit_data import (
     collect_project_uids,
     compute_next_uid_numbers,
 )
+from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.cast import assert_cast
 
 STATIC_EDITING_DATA_FILE_SUFFIX = ".edit.json"

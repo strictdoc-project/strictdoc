@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-214, scope=file)
+@relation(SDOC-SRS-215, scope=file)
 """
 
 from strictdoc.core.feature import Feature, FeatureContext

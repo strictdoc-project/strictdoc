@@ -274,10 +274,7 @@ class DocumentGrammar(SDocGrammarIF):
         )
 
     def has_text_element(self) -> bool:
-        for element_ in self.elements:
-            if element_.tag == "TEXT":
-                return True
-        return False
+        return any(element_.tag == "TEXT" for element_ in self.elements)
 
     def has_custom_elements(self) -> bool:
         """

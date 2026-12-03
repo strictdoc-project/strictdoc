@@ -16,7 +16,7 @@
 //   project as one JSON file. A StrictDoc command applies the JSON file to the
 //   SDoc source files.
 //
-// @relation(SDOC-SRS-215, scope=file)
+// @relation(SDOC-SRS-216, scope=file)
 
 (() => {
   const DATA = window.StrictDocStaticEditingData;

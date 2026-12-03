@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-215, scope=file)
+@relation(SDOC-SRS-216, scope=file)
 """
 
 import os
@@ -32,7 +32,7 @@ class Test(E2ECase):
             by=By.XPATH,
         )
 
-    def test(self):
+    def test(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:
@@ -52,7 +52,7 @@ class Test(E2ECase):
             self.assert_element_not_present(XPATH_LAST_NODE, by=By.XPATH)
 
             # The stored changes define the number of changes.
-            self.assert_text("– / 2", SELECTOR_POSITION)
+            self.assert_text("\u2013 / 2", SELECTOR_POSITION)
 
             self.click(SELECTOR_NEXT)
             self.assert_text("1 / 2", SELECTOR_POSITION)

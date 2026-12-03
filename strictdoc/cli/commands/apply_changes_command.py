@@ -2,12 +2,11 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.features.static_editing.apply_changes import (
     ChangeApplier,
@@ -20,10 +19,13 @@ from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.parallelizer import Parallelizer
 
+if TYPE_CHECKING:
+    from strictdoc.core.traceability_index import TraceabilityIndex
+
 
 class ApplyChangesCLICommand(BaseCLICommand):
     """
-    @relation(SDOC-SRS-216, scope=class)
+    @relation(SDOC-SRS-217, scope=class)
     """
 
     HELP = "Apply the changes exported by the static editor."
@@ -68,13 +70,12 @@ With --dry-run, the command reports the result without writing any file.
         self.config_path: Optional[str] = args.config
 
     def run(self, parallelizer: Parallelizer) -> None:
-        if self.config_path is not None and not os.path.exists(
-            self.config_path
-        ):
-            raise CLIValidationError(
+        if self.config_path is not None and not Path(self.config_path).exists():
+            msg = (
                 "Provided path to a configuration file does not exist: "
                 f"{self.config_path}"
             )
+            raise CLIValidationError(msg)
 
         try:
             changes_by_file = [
@@ -116,7 +117,7 @@ With --dry-run, the command reports the result without writing any file.
 
     def _load_project_config(self) -> ProjectConfig:
         path_to_input_dir: str = self.input_path
-        if os.path.isfile(path_to_input_dir):
+        if Path(path_to_input_dir).is_file():
             path_to_input_dir = os.path.dirname(path_to_input_dir)
         project_config: ProjectConfig = (
             ProjectConfigLoader.load_from_path_or_get_default(
@@ -159,7 +160,9 @@ With --dry-run, the command reports the result without writing any file.
                 )
                 continue
             document_content = sdoc_writer.write(document_)
-            with open(path_to_document_, "w", encoding="utf8") as output_file:
+            with Path(path_to_document_).open(
+                "w", encoding="utf8"
+            ) as output_file:
                 output_file.write(document_content)
 
     def _print_summary(

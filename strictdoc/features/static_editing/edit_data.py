@@ -1,35 +1,37 @@
 """
-Builds the static editing data of a document: the raw source values of all
-nodes, the document grammar, and the identity and content hash of each node.
+Build the static editing data of a document.
+
+The data contains the raw source values of all nodes, the document grammar,
+and the identity and content hash of each node.
 
 The browser-side static editor reads this data to render edit forms. The
 command that applies the exported changes reuses compute_node_content_hash()
 to detect nodes whose source has changed since the export.
 
-@relation(SDOC-SRS-214, scope=file)
+@relation(SDOC-SRS-215, scope=file)
 """
 
 import json
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from strictdoc.backend.sdoc.models.document import SDocDocument
-from strictdoc.backend.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.backend.sdoc.models.grammar_element import (
+from strictdoc.core.document_meta import DocumentMeta
+from strictdoc.core.traceability_index import TraceabilityIndex
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
+from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementFieldMultipleChoice,
     GrammarElementFieldSingleChoice,
     ReferenceType,
 )
-from strictdoc.backend.sdoc.models.model import RequirementFieldName
-from strictdoc.backend.sdoc.models.node import SDocNode
-from strictdoc.backend.sdoc.models.reference import (
+from strictdoc.formats.sdoc.models.model import RequirementFieldName
+from strictdoc.formats.sdoc.models.node import SDocNode
+from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     FileReference,
     ParentReqReference,
     Reference,
 )
-from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.sha256 import get_sha256
 from strictdoc.helpers.string import (
@@ -59,9 +61,11 @@ EDITABLE_RELATION_TYPES = (ReferenceType.PARENT, ReferenceType.CHILD)
 
 def compute_node_content_hash(node: SDocNode) -> str:
     """
-    Compute a SHA-256 hash over the node type and the source values of all
-    fields that originate from the document. The hash changes when any of
-    these values changes.
+    Compute a SHA-256 hash of the source content of a node.
+
+    The hash covers the node type and the source values of all fields that
+    originate from the document. The hash changes when any of these values
+    changes.
     """
     hashed_content: List[Any] = [
         node.node_type,
@@ -81,8 +85,9 @@ def get_node_not_editable_reason(
     node: SDocNode, traceability_index: TraceabilityIndex
 ) -> Optional[str]:
     """
-    Return None if the static editor can edit the node, otherwise the reason
-    why it cannot. A node is editable only if it has a UID or a MID that is
+    Return the reason why the static editor cannot edit the node.
+
+    Return None if the static editor can edit the node. A node is editable only if it has a UID or a MID that is
     stored in the source file. A MID that StrictDoc generates at build time
     changes with every export and cannot identify the node later.
     """
@@ -99,10 +104,11 @@ def get_node_not_deletable_reason(
     node: SDocNode, traceability_index: TraceabilityIndex
 ) -> Optional[str]:
     """
-    Return None if the static editor can mark the node for deletion,
-    otherwise the reason why it cannot. The static editor does not delete
-    nodes that contain other nodes, and nodes that other nodes refer to with
-    a LINK.
+    Return the reason why the static editor cannot delete the node.
+
+    Return None if the static editor can mark the node for deletion. The
+    static editor does not delete nodes that contain other nodes, and nodes
+    that other nodes refer to with a LINK.
 
     The relations of other nodes to the node are not checked here: the
     static editor lets the user remove them first, see
@@ -132,8 +138,10 @@ def collect_incoming_relations(
     traceability_index: TraceabilityIndex,
 ) -> Dict[str, List[Tuple[SDocNode, Reference]]]:
     """
-    Map the value of each Parent or Child relation, for example a UID, to the
-    nodes whose relations contain it. A node with incoming relations cannot
+    Map the value of each Parent or Child relation to the related nodes.
+
+    The value is, for example, a UID. The related nodes are the nodes whose
+    relations contain the value. A node with incoming relations cannot
     be deleted until the relations are removed.
     """
     incoming_relations: Dict[str, List[Tuple[SDocNode, Reference]]] = {}
@@ -164,6 +172,8 @@ def build_document_edit_data(
     project_uids: Optional[List[Dict[str, str]]] = None,
 ) -> Dict[str, Any]:
     """
+    Build the static editing data of a document.
+
     next_uid_numbers maps each UID prefix of the project to the next free
     number, see compute_next_uid_numbers(). The static editor suggests the
     UID of a new node with it. incoming_relations is the result of
@@ -223,6 +233,7 @@ def collect_project_uids(
 ) -> List[Dict[str, str]]:
     """
     List the UID and the title of each node of the project that has a UID.
+
     The static editor offers them when the user enters the UID of a related
     node.
     """
@@ -247,6 +258,7 @@ def compute_next_uid_numbers(
 ) -> Dict[str, int]:
     """
     Map each UID prefix of the project to the next free number of the prefix.
+
     The prefix of a UID is the part before its last number, for example
     "SYSR-WX-" for "SYSR-WX-012".
     """
@@ -315,8 +327,10 @@ def _build_node_edit_data(
 
 def get_relation_value(node: SDocNode) -> Optional[str]:
     """
-    The value with which other nodes refer to the node: the UID, or the MID
-    if the document config sets RELATION_FIELD to MID.
+    Return the value with which other nodes refer to the node.
+
+    The value is the UID, or the MID if the document config sets
+    RELATION_FIELD to MID.
     """
     document = assert_cast(node.get_document(), SDocDocument)
     if document.config.get_relation_field() == RequirementFieldName.MID:

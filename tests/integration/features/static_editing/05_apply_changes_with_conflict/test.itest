@@ -3,7 +3,7 @@
 # the node with the conflict unchanged, applies the other nodes, and exits
 # with the code 1.
 #
-# @relation(SDOC-SRS-216, scope=file)
+# @relation(SDOC-SRS-217, scope=file)
 #
 
 RUN: mkdir -p %T/input

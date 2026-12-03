@@ -1,9 +1,9 @@
 """
-@relation(SDOC-SRS-214, scope=file)
+@relation(SDOC-SRS-215, scope=file)
 """
 
-from strictdoc.backend.sdoc.document_reference import DocumentReference
-from strictdoc.backend.sdoc.models.node import SDocNode
+from typing import TYPE_CHECKING
+
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
@@ -16,7 +16,11 @@ from strictdoc.features.static_editing.edit_data import (
     get_node_not_deletable_reason,
     get_node_not_editable_reason,
 )
+from strictdoc.formats.sdoc.document_reference import DocumentReference
 from tests.unit.helpers.document_builder import DocumentBuilder
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.node import SDocNode
 
 
 def _build_traceability_index(

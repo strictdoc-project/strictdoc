@@ -1,5 +1,5 @@
 """
-@relation(SDOC-SRS-215, SDOC-SRS-216, scope=file)
+@relation(SDOC-SRS-216, SDOC-SRS-217, scope=file)
 """
 
 import json
@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.exporter import SDocTestHTMLExporter
@@ -31,7 +32,7 @@ COMMENT: >>>
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:
@@ -69,7 +70,9 @@ class Test(E2ECase):
                 project_dir,
             )
             path_to_changes = os.path.join(temp_dir, "changes.json")
-            with open(path_to_changes, "w", encoding="utf8") as changes_file:
+            with Path(path_to_changes).open(
+                "w", encoding="utf8"
+            ) as changes_file:
                 json.dump(changes_export, changes_file)
 
             command = [
@@ -86,7 +89,7 @@ class Test(E2ECase):
             assert completed.returncode == 0, completed.stdout
             assert "Applied 1 change(s) to 1 document(s)." in completed.stdout
 
-            with open(
-                os.path.join(project_dir, "input.sdoc"), encoding="utf8"
+            with Path(project_dir, "input.sdoc").open(
+                encoding="utf8"
             ) as document_file:
                 assert document_file.read() == EXPECTED_DOCUMENT

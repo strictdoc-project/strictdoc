@@ -16,7 +16,7 @@ class ParseContext:
     def __init__(
         self, filename: Optional[str], file_stats: SourceFileStats
     ) -> None:
-        self.filename: str = filename if filename else "<no filename>"
+        self.filename: str = filename or "<no filename>"
         self.file_stats: SourceFileStats = file_stats
         self.markers: List[Any] = []
         self.marker_stack: List[

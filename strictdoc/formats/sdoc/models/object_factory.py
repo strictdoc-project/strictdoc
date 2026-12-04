@@ -11,7 +11,7 @@ class SDocObjectFactory:
     def create_document(title: Optional[str]) -> SDocDocument:
         return SDocDocument(
             mid=None,
-            title=title if title else "NONAME",
+            title=title or "NONAME",
             config=None,
             view=None,
             grammar=None,

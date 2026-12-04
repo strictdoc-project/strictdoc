@@ -31,8 +31,11 @@ select = [
   "ERA",
   "F",
   # "FBT",
-  # Use x or y instead of x if x else y. The other FURB rules stay disabled.
+  # Use x or y instead of x if x else y.
   "FURB110",
+  # Iterate over a file object directly instead of over readlines(). The
+  # other FURB rules stay disabled.
+  "FURB129",
   "G",
   "I",
   "ISC",

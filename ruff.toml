@@ -22,8 +22,11 @@ select = [
 
   # "DTZ",
   # "E",
-  # Use x not in y instead of not x in y. The other E rules stay disabled.
+  # Use x not in y instead of not x in y.
   "E713",
+  # Use a def statement instead of a lambda expression that is assigned to a
+  # name. The other E rules stay disabled.
+  "E731",
   "EXE",
   "ERA",
   "F",

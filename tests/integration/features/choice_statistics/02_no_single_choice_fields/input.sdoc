@@ -1,0 +1,7 @@
+[DOCUMENT]
+TITLE: Document without choice fields
+
+[REQUIREMENT]
+UID: REQ-1
+TITLE: Requirement
+STATEMENT: The default grammar has no SingleChoice field.

@@ -1,0 +1,7 @@
+[DOCUMENT]
+TITLE: Gamma document without choice fields
+
+[REQUIREMENT]
+UID: G-1
+TITLE: Gamma one
+STATEMENT: The default grammar has no SingleChoice field.

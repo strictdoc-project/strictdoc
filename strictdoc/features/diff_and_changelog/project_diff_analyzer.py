@@ -149,8 +149,8 @@ class ProjectTreeDiffStats:
                 ]
                 for other_requirement_ in other_requirements:
                     if (
-                        not other_requirement_.reserved_uid
-                        in requirement_parent_uids
+                        other_requirement_.reserved_uid
+                        not in requirement_parent_uids
                     ):
                         candidate_requirements[other_requirement_] = 0
 

@@ -38,6 +38,10 @@ select = [
   "ISC",
   "ICN",
   # "N",
+  # Iterate over values() or a dict itself instead of items() when the loop
+  # uses only the values or only the keys. The other PERF rules stay
+  # disabled.
+  "PERF102",
   "PGH",
   # "PIE",
   # Remove unnecessary pass and ... statements.

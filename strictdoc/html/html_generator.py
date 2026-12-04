@@ -991,7 +991,7 @@ class HTMLGenerator:
             root_path="",
             static_path=self.project_config.dir_for_sdoc_assets,
         )
-        for _, node_ in global_map_nodes_by_mid.items():
+        for node_ in global_map_nodes_by_mid.values():
             # When running on server, the MID is used as a link to the node.
             # The MID is then resolved to the correct URL by the server when
             # requested at /UID/{uid_or_mid}.

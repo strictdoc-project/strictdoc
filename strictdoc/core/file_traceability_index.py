@@ -161,7 +161,7 @@ class FileTraceabilityIndex:
         return matching_links_with_markers
 
     def indexed_source_files(self) -> Iterator[SourceFile]:
-        for _, sfti in self.map_paths_to_source_file_traceability_info.items():
+        for sfti in self.map_paths_to_source_file_traceability_info.values():
             if sfti.source_file is not None:
                 yield sfti.source_file
 

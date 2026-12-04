@@ -26,7 +26,7 @@ class ManyToManySet(AbstractBucket):
 
     def get_count(self, edge: Optional[str] = None) -> int:
         total_count = 0
-        for _, lhs_node_links in self._links.items():
+        for lhs_node_links in self._links.values():
             for edge_, lhs_node_edge_links_ in lhs_node_links.items():
                 if edge in (ALL_EDGES, edge_):
                     total_count += len(lhs_node_edge_links_)
@@ -46,7 +46,7 @@ class ManyToManySet(AbstractBucket):
         assert isinstance(lhs_node, self._lhs_type), lhs_node
         if edge == ALL_EDGES:
             all_values: OrderedSet[Any] = OrderedSet()
-            for _, edge_links_ in self._links.setdefault(lhs_node, {}).items():
+            for edge_links_ in self._links.setdefault(lhs_node, {}).values():
                 for edge_link_ in edge_links_:
                     all_values.add(edge_link_)
             return all_values
@@ -71,9 +71,9 @@ class ManyToManySet(AbstractBucket):
         assert isinstance(rhs_node, self._rhs_type), rhs_node
         if edge == ALL_EDGES:
             all_values: OrderedSet[Any] = OrderedSet()
-            for _, edge_links_ in self._links_reverse.setdefault(
+            for edge_links_ in self._links_reverse.setdefault(
                 rhs_node, {}
-            ).items():
+            ).values():
                 for edge_link_ in edge_links_:
                     all_values.add(edge_link_)
             return all_values
@@ -121,7 +121,7 @@ class ManyToManySet(AbstractBucket):
 
         lhs_node_links = self._links[lhs_node]
         if edge == ALL_EDGES:
-            for _, edge_links_ in lhs_node_links.items():
+            for edge_links_ in lhs_node_links.values():
                 edge_links_.discard(rhs_node)
         else:
             assert edge in lhs_node_links
@@ -129,7 +129,7 @@ class ManyToManySet(AbstractBucket):
 
         rhs_node_links = self._links_reverse[rhs_node]
         if edge == ALL_EDGES:
-            for _, edge_links_ in rhs_node_links.items():
+            for edge_links_ in rhs_node_links.values():
                 edge_links_.discard(lhs_node)
         else:
             assert edge in rhs_node_links
@@ -144,7 +144,7 @@ class ManyToManySet(AbstractBucket):
         if lhs_node in self._links:
             lhs_node_links = self._links.get(lhs_node, {})
             if edge == ALL_EDGES:
-                for _, edge_links_ in lhs_node_links.items():
+                for edge_links_ in lhs_node_links.values():
                     edge_links_.discard(rhs_node)
             else:
                 lhs_node_links_for_edge = lhs_node_links.get(edge, OrderedSet())
@@ -153,7 +153,7 @@ class ManyToManySet(AbstractBucket):
         if rhs_node in self._links_reverse:
             rhs_node_links = self._links_reverse.get(rhs_node, {})
             if edge == ALL_EDGES:
-                for _, edge_links_ in rhs_node_links.items():
+                for edge_links_ in rhs_node_links.values():
                     edge_links_.discard(lhs_node)
             else:
                 rhs_node_links_for_edge = rhs_node_links.get(edge, OrderedSet())
@@ -172,5 +172,5 @@ class ManyToManySet(AbstractBucket):
 
         for existing_rhs_node_ in copy(self._links_reverse):
             existing_rhs_node_links = self._links_reverse[existing_rhs_node_]
-            for _, edge_links_ in existing_rhs_node_links.items():
+            for edge_links_ in existing_rhs_node_links.values():
                 edge_links_.discard(lhs_node)

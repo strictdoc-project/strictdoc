@@ -84,7 +84,7 @@ class TraceabilityMatrixHTMLGenerator:
         #
         known_relations_list = list(config_relation_tuples)
         for relation_type_, bucket_ in known_relations.items():
-            for relation_role_, _ in bucket_.items():
+            for relation_role_ in bucket_:
                 relation_tuple = (relation_type_, relation_role_)
                 if relation_tuple not in known_relations_list:
                     known_relations_list.append(relation_tuple)

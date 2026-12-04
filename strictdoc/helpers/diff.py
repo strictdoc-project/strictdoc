@@ -4,7 +4,6 @@
 
 import difflib
 from difflib import SequenceMatcher
-from typing import Callable
 
 from markupsafe import Markup, escape
 
@@ -13,13 +12,16 @@ def similar(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
 
-red: Callable[[str], str] = lambda text: (
-    f'<span class="lambda_red">{escape(text)}</span>'
-)
-green: Callable[[str], str] = lambda text: (
-    f'<span class="lambda_green">{escape(text)}</span>'
-)
-white: Callable[[str], str] = lambda text: f"<span>{escape(text)}</span>"
+def red(text: str) -> str:
+    return f'<span class="lambda_red">{escape(text)}</span>'
+
+
+def green(text: str) -> str:
+    return f'<span class="lambda_green">{escape(text)}</span>'
+
+
+def white(text: str) -> str:
+    return f"<span>{escape(text)}</span>"
 
 
 def get_colored_html_diff_string(old: str, new: str, flag: str) -> Markup:

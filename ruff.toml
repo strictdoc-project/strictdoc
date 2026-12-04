@@ -22,6 +22,8 @@ select = [
 
   # "DTZ",
   # "E",
+  # Use x not in y instead of not x in y. The other E rules stay disabled.
+  "E713",
   "EXE",
   "ERA",
   "F",

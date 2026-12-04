@@ -126,16 +126,13 @@ class SDocValidator:
                     document_config=document_config,
                     default_view=document_config.default_view,
                 )
-            else:
-                view_names = map(
-                    lambda view_: view_.view_id, document.view.views
+            view_names = map(lambda view_: view_.view_id, document.view.views)
+            if document_config.default_view not in view_names:
+                raise StrictDocSemanticError.default_view_doesnt_exist(
+                    document=document,
+                    document_config=document_config,
+                    default_view=document_config.default_view,
                 )
-                if document_config.default_view not in view_names:
-                    raise StrictDocSemanticError.default_view_doesnt_exist(
-                        document=document,
-                        document_config=document_config,
-                        default_view=document_config.default_view,
-                    )
 
     @staticmethod
     def _validate_document_view(document: SDocDocument) -> None:

@@ -45,6 +45,8 @@ select = [
   # "PTH",
   "Q",  # Quotes
   # "RET",
+  # Remove an else or elif branch after a raise statement.
+  "RET506",
   # Remove an else or elif branch after a continue statement. The other RET
   # rules stay disabled.
   "RET507",

@@ -24,9 +24,10 @@ def test_assert_no_js_errors_preserves_no_buffer_space_in_exception():
         }
     ]
 
-    with patch.object(BaseCase, "assert_no_js_errors", _assert_no_js_errors):
-        with pytest.raises(AssertionError, match="ERR_NO_BUFFER_SPACE"):
-            test_case.assert_no_js_errors()
+    with patch.object(
+        BaseCase, "assert_no_js_errors", _assert_no_js_errors
+    ), pytest.raises(AssertionError, match="ERR_NO_BUFFER_SPACE"):
+        test_case.assert_no_js_errors()
 
 
 def test_assert_no_js_errors_does_not_change_other_failures():
@@ -39,6 +40,7 @@ def test_assert_no_js_errors_does_not_change_other_failures():
         }
     ]
 
-    with patch.object(BaseCase, "assert_no_js_errors", _assert_no_js_errors):
-        with pytest.raises(AssertionError, match="^Failed to load resource$"):
-            test_case.assert_no_js_errors()
+    with patch.object(
+        BaseCase, "assert_no_js_errors", _assert_no_js_errors
+    ), pytest.raises(AssertionError, match="^Failed to load resource$"):
+        test_case.assert_no_js_errors()

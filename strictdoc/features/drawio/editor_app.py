@@ -90,20 +90,21 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
     )
     checksum = hashlib.sha256()
     try:
-        with urllib.request.urlopen(DRAWIO_WAR_URL, timeout=60) as response:
-            with open(partial_path, "wb") as war_file:
-                downloaded = 0
-                next_progress = _PROGRESS_STEP
-                while chunk := response.read(1024 * 1024):
-                    war_file.write(chunk)
-                    checksum.update(chunk)
-                    downloaded += len(chunk)
-                    if downloaded >= next_progress:
-                        print(  # noqa: T201
-                            f"Downloading the draw.io editor: "
-                            f"{downloaded // (1024 * 1024)} MB"
-                        )
-                        next_progress += _PROGRESS_STEP
+        with urllib.request.urlopen(
+            DRAWIO_WAR_URL, timeout=60
+        ) as response, open(partial_path, "wb") as war_file:
+            downloaded = 0
+            next_progress = _PROGRESS_STEP
+            while chunk := response.read(1024 * 1024):
+                war_file.write(chunk)
+                checksum.update(chunk)
+                downloaded += len(chunk)
+                if downloaded >= next_progress:
+                    print(  # noqa: T201
+                        f"Downloading the draw.io editor: "
+                        f"{downloaded // (1024 * 1024)} MB"
+                    )
+                    next_progress += _PROGRESS_STEP
         if checksum.hexdigest() != DRAWIO_WAR_SHA256:
             raise ValueError(
                 "the file has another checksum than the draw.io release"

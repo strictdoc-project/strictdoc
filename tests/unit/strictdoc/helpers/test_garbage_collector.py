@@ -48,9 +48,8 @@ def test_02_freezes_the_objects_created_inside_the_block() -> None:
 def test_03_restores_thresholds_and_freezes_nothing_on_exception() -> None:
     threshold_before = gc.get_threshold()
 
-    with pytest.raises(RuntimeError):
-        with create_long_lived_objects():
-            raise RuntimeError("Build failed.")
+    with pytest.raises(RuntimeError), create_long_lived_objects():
+        raise RuntimeError("Build failed.")
 
     assert gc.get_threshold() == threshold_before
     assert gc.get_freeze_count() == 0

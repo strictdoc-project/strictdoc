@@ -217,65 +217,64 @@ class DocumentFinder:
             project_config=project_config,
         )
 
-        with measure_performance("Completed parsing all documents"):
-            with measure_performance_loop(
-                "Reading SDOC", len(file_tree_list)
-            ) as report_progress:
+        with measure_performance(
+            "Completed parsing all documents"
+        ), measure_performance_loop(
+            "Reading SDOC", len(file_tree_list)
+        ) as report_progress:
 
-                def on_item_complete(
-                    item_index: int,  # noqa: ARG001
-                    result: Tuple[
-                        File, str, Union[SDocDocument, DocumentGrammar], float
-                    ],
-                ) -> None:
-                    doc_file_ = result[0]
-                    elapsed_time = result[3]
-                    title = os.path.basename(doc_file_.full_path)
-                    with report_progress(title, elapsed_time=elapsed_time):
-                        pass
+            def on_item_complete(
+                item_index: int,  # noqa: ARG001
+                result: Tuple[
+                    File, str, Union[SDocDocument, DocumentGrammar], float
+                ],
+            ) -> None:
+                doc_file_ = result[0]
+                elapsed_time = result[3]
+                title = os.path.basename(doc_file_.full_path)
+                with report_progress(title, elapsed_time=elapsed_time):
+                    pass
 
-                # The documents and grammars whose cache entries are up to
-                # date are read in this process. Reading them in worker
-                # processes would cost more: the parallelizer would start
-                # the worker processes, and each document would be unpickled
-                # from the cache in a worker, pickled again, and unpickled
-                # once more in this process. Only the documents that must be
-                # parsed go to the parallelizer.
-                extension_dispatch_table = _build_extension_dispatch_table(
-                    project_config
-                )
-                found_documents: List[
-                    Optional[
-                        Tuple[
-                            File,
-                            str,
-                            Union[SDocDocument, DocumentGrammar],
-                            float,
-                        ]
+            # The documents and grammars whose cache entries are up to
+            # date are read in this process. Reading them in worker
+            # processes would cost more: the parallelizer would start
+            # the worker processes, and each document would be unpickled
+            # from the cache in a worker, pickled again, and unpickled
+            # once more in this process. Only the documents that must be
+            # parsed go to the parallelizer.
+            extension_dispatch_table = _build_extension_dispatch_table(
+                project_config
+            )
+            found_documents: List[
+                Optional[
+                    Tuple[
+                        File,
+                        str,
+                        Union[SDocDocument, DocumentGrammar],
+                        float,
                     ]
-                ] = [None] * len(file_tree_list)
-                indexes_to_parse: List[int] = []
-                for index_, document_triple_ in enumerate(file_tree_list):
-                    cached_result = DocumentFinder._read_document_from_cache(
-                        document_triple_,
-                        extension_dispatch_table,
-                        project_config,
-                    )
-                    if cached_result is None:
-                        indexes_to_parse.append(index_)
-                        continue
-                    found_documents[index_] = cached_result
-                    on_item_complete(index_, cached_result)
-
-                parsed_results = parallelizer.run_parallel(
-                    [file_tree_list[index_] for index_ in indexes_to_parse],
-                    process_document_binding,
-                    on_item_complete,
+                ]
+            ] = [None] * len(file_tree_list)
+            indexes_to_parse: List[int] = []
+            for index_, document_triple_ in enumerate(file_tree_list):
+                cached_result = DocumentFinder._read_document_from_cache(
+                    document_triple_,
+                    extension_dispatch_table,
+                    project_config,
                 )
-                for index_, parsed_result_ in zip(
-                    indexes_to_parse, parsed_results
-                ):
-                    found_documents[index_] = parsed_result_
+                if cached_result is None:
+                    indexes_to_parse.append(index_)
+                    continue
+                found_documents[index_] = cached_result
+                on_item_complete(index_, cached_result)
+
+            parsed_results = parallelizer.run_parallel(
+                [file_tree_list[index_] for index_ in indexes_to_parse],
+                process_document_binding,
+                on_item_complete,
+            )
+            for index_, parsed_result_ in zip(indexes_to_parse, parsed_results):
+                found_documents[index_] = parsed_result_
 
         doc_file: File
         for found_document_ in found_documents:

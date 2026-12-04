@@ -341,51 +341,51 @@ def special_description(item: Node, identifier_text: str) -> Optional[str]:
     """
     if item.type == "associated_type":
         return f"associated type {identifier_text}"
-    elif item.type in ("binary_expression", "parenthesized_expression"):
+    if item.type in ("binary_expression", "parenthesized_expression"):
         return f"expression {identifier_text}"
-    elif item.type == "const_item":
+    if item.type == "const_item":
         return f"const {identifier_text}"
-    elif item.type == "const_parameter":
+    if item.type == "const_parameter":
         return f"const parameter {identifier_text}"
-    elif item.type == "function_item":
+    if item.type == "function_item":
         return f"fn {identifier_text}()"
-    elif item.type == "enum_item":
+    if item.type == "enum_item":
         return f"enum {identifier_text}"
-    elif item.type == "enum_variant":
+    if item.type == "enum_variant":
         return f"enum variant {identifier_text}"
-    elif item.type == "expression_statement":
+    if item.type == "expression_statement":
         return f"statement {identifier_text}"
-    elif item.type == "extern_crate_declaration":
+    if item.type == "extern_crate_declaration":
         return f"crate {identifier_text}"
-    elif item.type == "field_declaration":
+    if item.type == "field_declaration":
         return f"field {identifier_text}"
-    elif item.type == "field_initializer":
+    if item.type == "field_initializer":
         return f"field initializer {identifier_text}"
-    elif item.type == "foreign_mod_item":
+    if item.type == "foreign_mod_item":
         return f"foreign module {identifier_text}"
-    elif item.type == "impl_item":
+    if item.type == "impl_item":
         return f"impl {identifier_text}"
-    elif item.type == "match_arm":
+    if item.type == "match_arm":
         return f"match arm {identifier_text}"
-    elif item.type == "macro_definition":
+    if item.type == "macro_definition":
         return f"macro {identifier_text}"
-    elif item.type == "mod_item":
+    if item.type == "mod_item":
         return f"module {identifier_text}"
-    elif item.type == "lifetime_parameter":
+    if item.type == "lifetime_parameter":
         return f"lifetime {identifier_text}"
-    elif item.type == "static_item":
+    if item.type == "static_item":
         return f"static {identifier_text}"
-    elif item.type == "struct_item":
+    if item.type == "struct_item":
         return f"struct {identifier_text}"
-    elif item.type == "trait_item":
+    if item.type == "trait_item":
         return f"trait {identifier_text}"
-    elif item.type == "type_item":
+    if item.type == "type_item":
         return f"type {identifier_text}"
-    elif item.type == "type_parameter":
+    if item.type == "type_parameter":
         return f"type parameter {identifier_text}"
-    elif item.type == "union_item":
+    if item.type == "union_item":
         return f"union {identifier_text}"
-    elif item.type in ("primitive_type", "type_identifier"):
+    if item.type in ("primitive_type", "type_identifier"):
         return f"type {identifier_text}"
     return None
 

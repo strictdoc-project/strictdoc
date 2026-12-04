@@ -188,7 +188,7 @@ class SdocRelationVisitor(ModelVisitor):  # type: ignore[misc]
                 col_offset=stmt.col_offset,
                 custom_tags=self.custom_tags,
             )
-        elif isinstance(stmt, (Comment, Tags)):
+        if isinstance(stmt, (Comment, Tags)):
             # Expect relation markers but no source nodes in comments and tags to keep things simple.
             source_nodes = SourceNode(
                 entity_name=entity_name, comment_byte_range=None

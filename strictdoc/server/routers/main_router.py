@@ -5737,13 +5737,12 @@ def create_main_router(
         _, file_extension = os.path.splitext(full_path)
         if file_extension == ".html":
             return get_document(request, full_path)
-        elif file_extension == "":
+        if file_extension == "":
             # No extension: StrictDoc documents always end in .html, so no
             # extension can ever resolve to a valid document. Return 404
             # directly without going through get_document().
             return _error_response(HTTP_STATUS_NOT_FOUND)
-        else:
-            return get_asset(request, full_path)
+        return get_asset(request, full_path)
 
     def get_document(request: Request, url_to_document: str) -> Response:
         """

@@ -134,7 +134,7 @@ class ProjectTreeDiffStats:
                 self.map_mid_to_nodes[requirement.reserved_mid], SDocNode
             )
             return node
-        elif (
+        if (
             requirement.reserved_uid is None
             or requirement.reserved_uid not in self.map_uid_to_nodes
         ):

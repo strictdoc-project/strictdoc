@@ -29,12 +29,11 @@ class RowWithGrammarElementFormObject:
                 form_object=self,
             )
             return rendered_template
-        else:
-            rendered_template = self.jinja_environment.render_template_as_markup(
-                "components/grammar_form/row_with_grammar_element/index.jinja",
-                form_object=self,
-            )
-            return rendered_template
+        rendered_template = self.jinja_environment.render_template_as_markup(
+            "components/grammar_form/row_with_grammar_element/index.jinja",
+            form_object=self,
+        )
+        return rendered_template
 
     def get_errors(self, field_name: str) -> List[str]:
         return self.errors.get(field_name, [])

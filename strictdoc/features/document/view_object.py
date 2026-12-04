@@ -185,25 +185,24 @@ class DocumentScreenViewObject:
             return self.jinja_environment.render_template_as_markup(
                 "features/document/index.jinja", view_object=self
             )
-        elif self.document_type.is_table():
+        if self.document_type.is_table():
             return self.jinja_environment.render_template_as_markup(
                 "features/table/index.jinja", view_object=self
             )
-        elif self.document_type.is_trace():
+        if self.document_type.is_trace():
             return self.jinja_environment.render_template_as_markup(
                 "features/trace/index.jinja", view_object=self
             )
-        elif self.document_type.is_deeptrace():
+        if self.document_type.is_deeptrace():
             return self.jinja_environment.render_template_as_markup(
                 "features/deep_trace/index.jinja",
                 view_object=self,
             )
-        elif self.document_type.is_pdf():
+        if self.document_type.is_pdf():
             return self.jinja_environment.render_template_as_markup(
                 "features/html2pdf/index.jinja", view_object=self
             )
-        else:
-            raise NotImplementedError(self.document_type)  # pragma: no cover
+        raise NotImplementedError(self.document_type)  # pragma: no cover
 
     def render_updated_screen(self) -> Markup:
         output = self.jinja_environment.render_template_as_markup(
@@ -336,7 +335,7 @@ class DocumentScreenViewObject:
         def resolver(variable_name: str) -> str:
             if variable_name == "GIT_VERSION":
                 return self.git_client.get_commit_hash()
-            elif variable_name == "GIT_BRANCH":
+            if variable_name == "GIT_BRANCH":
                 return self.git_client.get_branch()
             return variable_name
 
@@ -358,7 +357,7 @@ class DocumentScreenViewObject:
         def resolver(variable_name: str) -> str:
             if variable_name == "GIT_COMMIT_DATE":
                 return self.git_client.get_commit_date()
-            elif variable_name == "GIT_COMMIT_DATETIME":
+            if variable_name == "GIT_COMMIT_DATETIME":
                 return self.git_client.get_commit_datetime()
             return variable_name
 
@@ -372,11 +371,11 @@ class DocumentScreenViewObject:
         def resolver(variable_name: str) -> str:
             if variable_name == "GIT_VERSION":
                 return self.git_client.get_commit_hash()
-            elif variable_name == "GIT_BRANCH":
+            if variable_name == "GIT_BRANCH":
                 return self.git_client.get_branch()
-            elif variable_name == "GIT_COMMIT_DATE":
+            if variable_name == "GIT_COMMIT_DATE":
                 return self.git_client.get_commit_date()
-            elif variable_name == "GIT_COMMIT_DATETIME":
+            if variable_name == "GIT_COMMIT_DATETIME":
                 return self.git_client.get_commit_datetime()
             return variable_name
 

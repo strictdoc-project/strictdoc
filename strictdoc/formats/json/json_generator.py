@@ -198,7 +198,7 @@ class JSONGenerator:
             )
             return subnode_dict
 
-        elif isinstance(node, SDocDocument):
+        if isinstance(node, SDocDocument):
             node_dict: Dict[str, Any] = cls._write_included_document(
                 node,
                 level_stack=level_stack,
@@ -215,7 +215,7 @@ class JSONGenerator:
 
             return node_dict
 
-        elif isinstance(node, DocumentFromFile):
+        if isinstance(node, DocumentFromFile):
             resolved_document = assert_cast(
                 node.resolved_document, SDocDocument
             )
@@ -224,8 +224,7 @@ class JSONGenerator:
             )
             return subnode_dict
 
-        else:
-            raise NotImplementedError(f"Node type is not supported: {node}")
+        raise NotImplementedError(f"Node type is not supported: {node}")
 
     @classmethod
     def _write_included_document(

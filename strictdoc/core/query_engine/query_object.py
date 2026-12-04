@@ -365,8 +365,7 @@ class QueryObject:
             if field_value is not None:
                 return field_value
             return None
-        else:
-            raise NotImplementedError
+        raise NotImplementedError
 
     def _evaluate_node_has_parent_requirements(
         self, node: SDocExtendedElementIF

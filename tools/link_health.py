@@ -173,8 +173,7 @@ class ResponseData:
             return ResponseData(link, Status.HTTP_5xx, None)
         if response.status_code == 999:
             return ResponseData(link, Status.HTTP_999, None)
-        else:
-            raise NotImplementedError(response)
+        raise NotImplementedError(response)
 
     @staticmethod
     def create_from_exception(

@@ -10,6 +10,7 @@ from strictdoc.cli.cli_arg_parser import (
     SDocArgsParser,
 )
 from strictdoc.cli.commands.about_command import AboutCLICommand
+from strictdoc.cli.commands.apply_changes_command import ApplyChangesCLICommand
 from strictdoc.cli.commands.convert import ConvertCLICommand
 from strictdoc.cli.commands.export import ExportCLICommand
 from strictdoc.cli.commands.format_command import FormatCLICommand
@@ -38,6 +39,7 @@ from strictdoc.helpers.timing import SimpleNominalExit, measure_performance
 def create_command_registry() -> Dict[str, Any]:
     command_registry: Dict[str, Any] = {
         "about": AboutCLICommand,
+        "apply-changes": ApplyChangesCLICommand,
         "convert": ConvertCLICommand,
         "export": ExportCLICommand,
         "format": FormatCLICommand,

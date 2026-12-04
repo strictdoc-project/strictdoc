@@ -31,6 +31,8 @@ select = [
   "ERA",
   "F",
   # "FBT",
+  # Use x or y instead of x if x else y. The other FURB rules stay disabled.
+  "FURB110",
   "G",
   "I",
   "ISC",

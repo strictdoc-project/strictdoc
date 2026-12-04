@@ -1865,7 +1865,7 @@ class SDMarkdownReader:
                 merged[-1] += part
             else:
                 merged.append(part)
-        return merged if merged else [value]
+        return merged or [value]
 
     @staticmethod
     def _split_by_code_contexts(value: str) -> List[Tuple[bool, str]]:
@@ -2158,7 +2158,7 @@ class SDMarkdownReader:
                         title=(
                             f"Markdown parsing error: unknown Element value "
                             f"'{element_value}' for file '{path}'. "
-                            f"Valid values: {valid_elements if valid_elements else '(none for this file type)'}."
+                            f"Valid values: {valid_elements or '(none for this file type)'}."
                         ),
                         hint=None,
                         example=None,

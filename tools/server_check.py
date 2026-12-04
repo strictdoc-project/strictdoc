@@ -45,7 +45,7 @@ def describe_pid(pid: int) -> str:
         text=True,
     )
     command = result.stdout.strip()
-    return command if command else "(no longer running)"
+    return command or "(no longer running)"
 
 
 def get_ppid(pid: int) -> int | None:

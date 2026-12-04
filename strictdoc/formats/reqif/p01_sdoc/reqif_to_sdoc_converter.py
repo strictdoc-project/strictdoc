@@ -355,9 +355,7 @@ class P01_ReqIFToSDocConverter:
         context: P01_ReqIFToSDocBuildContext,
     ) -> SDocDocument:
         document_config = DocumentConfig.default_config(None)
-        document_config.enable_mid = (
-            context.enable_mid if context.enable_mid else None
-        )
+        document_config.enable_mid = context.enable_mid or None
         document_title = (
             specification.long_name
             if specification.long_name is not None

@@ -163,7 +163,7 @@ class ExcelToSDocConverter:
         has_parent_column: bool = False,
     ) -> SDocDocument:
         document_config = DocumentConfig.default_config(None)
-        document_title = title if title else "<No title>"
+        document_title = title or "<No title>"
         document = SDocDocument(
             mid=None,
             title=document_title,

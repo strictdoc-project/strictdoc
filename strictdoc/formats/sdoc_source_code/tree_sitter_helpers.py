@@ -34,7 +34,7 @@ def ts_find_child_node_by_type(
     for child_ in node.children:
         if child_.type in node_types:
             return child_
-        elif (
+        if (
             raise_on_error
             and child_.type == "ERROR"
             and not _ts_is_identifier_only_error_node(child_)

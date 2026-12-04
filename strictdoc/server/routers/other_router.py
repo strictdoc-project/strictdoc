@@ -126,7 +126,7 @@ def create_other_router(
                 content="The tab= parameter must be either 'diff' or 'changelog'.",
                 status_code=HTTP_STATUS_BAD_REQUEST,
             )
-        elif tab is None:
+        if tab is None:
             tab = "diff"
 
         left_revision_resolved = None

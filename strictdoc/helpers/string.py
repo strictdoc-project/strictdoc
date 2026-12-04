@@ -47,9 +47,8 @@ def sanitize_html_form_field(field: str, multiline: bool) -> str:
             "\r", "\n"
         )
         return REGEX_TRAILING_WHITESPACE_MULTILINE.sub("\n", sanitized_field)
-    else:
-        sanitized_field = sanitized_field.replace("\r", "").replace("\n", "")
-        return REGEX_TRAILING_WHITESPACE_SINGLELINE.sub(" ", sanitized_field)
+    sanitized_field = sanitized_field.replace("\r", "").replace("\n", "")
+    return REGEX_TRAILING_WHITESPACE_SINGLELINE.sub(" ", sanitized_field)
 
 
 def is_uppercase_underscore_string(string: str) -> bool:

@@ -50,10 +50,9 @@ class ManyToManySet(AbstractBucket):
                 for edge_link_ in edge_links_:
                     all_values.add(edge_link_)
             return all_values
-        else:
-            return self._links.setdefault(lhs_node, {}).setdefault(
-                edge, OrderedSet()
-            )
+        return self._links.setdefault(lhs_node, {}).setdefault(
+            edge, OrderedSet()
+        )
 
     def get_link_values_with_edges(
         self, *, lhs_node: Any, edge: Optional[str] = ALL_EDGES

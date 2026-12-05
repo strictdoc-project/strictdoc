@@ -2,7 +2,7 @@ import importlib
 import sys
 from types import ModuleType
 
-from pytest import CaptureFixture
+import pytest
 
 from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.html.html_templates import HTMLTemplates
@@ -19,7 +19,9 @@ def forget_deprecation(module_name: str) -> None:
     DEPRECATION_ENGINE.deprecations.pop(module_name, None)
 
 
-def test_deprecated_html_templates_module(capsys: CaptureFixture[str]) -> None:
+def test_deprecated_html_templates_module(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     module_name = "strictdoc.export.html.html_templates"
     module = import_deprecated_module(module_name)
 
@@ -32,7 +34,9 @@ def test_deprecated_html_templates_module(capsys: CaptureFixture[str]) -> None:
     forget_deprecation(module_name)
 
 
-def test_deprecated_link_renderer_module(capsys: CaptureFixture[str]) -> None:
+def test_deprecated_link_renderer_module(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     module_name = "strictdoc.export.html.renderers.link_renderer"
     module = import_deprecated_module(module_name)
 

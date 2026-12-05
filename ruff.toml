@@ -66,8 +66,10 @@ select = [
   "PL",  # Pylint
   # "PT",  # pytest
   # Pass a tuple of names as the first argument of pytest.mark.parametrize.
-  # The other PT rules stay disabled.
   "PT006",
+  # Use import pytest instead of from pytest import. The other PT rules stay
+  # disabled.
+  "PT013",
   # "PTH",
   # Remove duplicate members from a type union.
   "PYI016",

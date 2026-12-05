@@ -69,6 +69,9 @@ select = [
   # The other PT rules stay disabled.
   "PT006",
   # "PTH",
+  # Remove duplicate members from a type union. The other PYI rules stay
+  # disabled.
+  "PYI016",
   "Q",  # Quotes
   # "RET",
   # Remove an else or elif branch after a return statement.

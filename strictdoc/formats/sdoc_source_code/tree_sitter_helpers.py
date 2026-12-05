@@ -25,7 +25,7 @@ def traverse_tree(tree: Tree) -> Generator[Node, None, None]:
 
 def ts_find_child_node_by_type(
     node: Node,
-    node_type: Union[str, Tuple[str, ...], str],
+    node_type: Union[str, Tuple[str, ...]],
     raise_on_error: bool = False,
 ) -> Optional[Node]:
     node_types: Tuple[str, ...] = (

@@ -5,6 +5,8 @@ from threading import Thread
 from types import TracebackType
 from typing import Optional, Type
 
+from typing_extensions import Self
+
 PATH_TO_FAKE_DRAWIO = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "fake_drawio"
 )
@@ -74,7 +76,7 @@ class FakeDrawioServer:
             path_to_project, "drawio_url", self.get_url()
         )
 
-    def __enter__(self) -> "FakeDrawioServer":
+    def __enter__(self) -> Self:
         self.thread.start()
         return self
 

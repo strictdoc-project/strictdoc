@@ -12,6 +12,8 @@ from pathlib import Path
 from time import sleep
 from typing import Optional
 
+from typing_extensions import Self
+
 from strictdoc.helpers.file_system import get_portable_temp_dir
 from tests.end2end.conftest import test_environment
 
@@ -48,7 +50,7 @@ class SDocTestHTMLExporter:
         )
         self.exit_stack = ExitStack()
 
-    def __enter__(self) -> "SDocTestHTMLExporter":
+    def __enter__(self) -> Self:
         self.run()
         return self
 

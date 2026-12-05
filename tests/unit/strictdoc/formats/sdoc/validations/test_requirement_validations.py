@@ -214,14 +214,17 @@ RELATIONS:
     document = reader.read(input_sdoc)
 
     document_iterator = SDocDocumentIterator(document)
-    with pytest.raises(StrictDocSemanticError) as exc_info:
+
+    def validate_all_nodes() -> None:
         for node_, _ in document_iterator.all_content(print_fragments=False):
             SDocValidator.validate_node(
                 node_,
                 document_grammar=document.grammar,
                 path_to_sdoc_file="test.sdoc",
             )
-        raise AssertionError
+
+    with pytest.raises(StrictDocSemanticError) as exc_info:
+        validate_all_nodes()
 
     exception: StrictDocSemanticError = exc_info.value
     assert exception.title == (
@@ -250,14 +253,17 @@ RELATIONS:
     document = reader.read(input_sdoc)
 
     document_iterator = SDocDocumentIterator(document)
-    with pytest.raises(StrictDocSemanticError) as exc_info:
+
+    def validate_all_nodes() -> None:
         for node_, _ in document_iterator.all_content(print_fragments=False):
             SDocValidator.validate_node(
                 node_,
                 document_grammar=document.grammar,
                 path_to_sdoc_file="test.sdoc",
             )
-        raise AssertionError
+
+    with pytest.raises(StrictDocSemanticError) as exc_info:
+        validate_all_nodes()
 
     exception: StrictDocSemanticError = exc_info.value
     assert exception.title == (

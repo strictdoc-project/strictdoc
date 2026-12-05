@@ -2,7 +2,7 @@ import argparse
 import sys
 from typing import Dict, Optional
 
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCLICommandConfig,
@@ -93,10 +93,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         """
 
         manage_config: ManageAutoUIDCLICommandConfig = self.config
-        try:
-            manage_config.validate()
-        except CLIValidationError:
-            raise
+        manage_config.validate()
 
         project_config = ProjectConfigLoader.load_using_manage_autouid_config(
             manage_config

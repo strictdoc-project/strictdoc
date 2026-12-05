@@ -9,8 +9,8 @@ def test_create():
     assert stats.lines_non_empty == 3
     assert stats.lines_empty == 2
 
-    assert stats.lines_info[1] == True
-    assert stats.lines_info[2] == False
-    assert stats.lines_info[3] == True
-    assert stats.lines_info[4] == False
-    assert stats.lines_info[5] == True
+    assert stats.lines_info[1] is True
+    assert stats.lines_info[2] is False
+    assert stats.lines_info[3] is True
+    assert stats.lines_info[4] is False
+    assert stats.lines_info[5] is True

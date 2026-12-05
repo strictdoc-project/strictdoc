@@ -86,11 +86,11 @@ def test_move_node_tree_title_truncates_content_preview():
 
 @pytest.mark.parametrize(
     "image_markup",
-    (
+    [
         ".. image:: assets/diagrams/system-context.png",
         "![System context](assets/diagrams/system-context.png)",
         '<img src="assets/diagrams/system-context.png">',
-    ),
+    ],
 )
 def test_move_node_tree_title_uses_filename_for_an_image_only_field(
     image_markup: str,

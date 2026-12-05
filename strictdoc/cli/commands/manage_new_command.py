@@ -3,7 +3,7 @@ import os
 import sys
 from typing import Optional, Union
 
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
 from strictdoc.core.analyzers.document_stats import DocumentTreeStats
@@ -81,10 +81,7 @@ added to that document's root level.
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
         manage_config: ManageNewCLICommandConfig = self.config
-        try:
-            manage_config.validate()
-        except CLIValidationError:
-            raise
+        manage_config.validate()
 
         project_config = ProjectConfigLoader.load_using_manage_new_config(
             manage_config

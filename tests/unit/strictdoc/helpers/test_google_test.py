@@ -18,11 +18,11 @@ def test_convert_function_name_to_gtest_macro():
         "TYPED_TEST(MyTestPattern, TestName3)",
     ]
 
-    with pytest.raises(ValueError, match="Input string must contain a dot."):
+    with pytest.raises(ValueError, match="Input string must contain a dot:"):
         convert_function_name_to_gtest_macro("InvalidString")
 
     with pytest.raises(
-        ValueError, match="Input string must contain exactly one dot."
+        ValueError, match="Input string must contain exactly one dot:"
     ):
         convert_function_name_to_gtest_macro("Too.Many.Dots")
 

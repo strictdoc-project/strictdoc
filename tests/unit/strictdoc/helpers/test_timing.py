@@ -56,13 +56,15 @@ def test_tty_trailing_newline_is_emitted_even_if_loop_raises(
     class BoomError(Exception):
         pass
 
-    with pytest.raises(BoomError), measure_performance_loop(
-        "Reading items", 2
-    ) as report_progress:
-        with report_progress("item one"):
-            pass
-        with report_progress("item two"):
-            raise BoomError
+    def run_loop_that_raises() -> None:
+        with measure_performance_loop("Reading items", 2) as report_progress:
+            with report_progress("item one"):
+                pass
+            with report_progress("item two"):
+                raise BoomError
+
+    with pytest.raises(BoomError):
+        run_loop_that_raises()
 
     captured = capsys.readouterr()
 
@@ -93,13 +95,15 @@ def test_non_tty_trailing_newline_is_emitted_even_if_loop_raises(
     class BoomError(Exception):
         pass
 
-    with pytest.raises(BoomError), measure_performance_loop(
-        "Reading items", 2
-    ) as report_progress:
-        with report_progress("item one"):
-            pass
-        with report_progress("item two"):
-            raise BoomError
+    def run_loop_that_raises() -> None:
+        with measure_performance_loop("Reading items", 2) as report_progress:
+            with report_progress("item one"):
+                pass
+            with report_progress("item two"):
+                raise BoomError
+
+    with pytest.raises(BoomError):
+        run_loop_that_raises()
 
     captured = capsys.readouterr()
 

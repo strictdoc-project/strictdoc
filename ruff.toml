@@ -22,6 +22,8 @@ select = [
 
   # "DTZ",
   # "E",
+  # Compare with True or False using is instead of ==.
+  "E712",
   # Use x not in y instead of not x in y.
   "E713",
   # Use a def statement instead of a lambda expression that is assigned to a
@@ -67,15 +69,29 @@ select = [
   # "PT",  # pytest
   # Pass a tuple of names as the first argument of pytest.mark.parametrize.
   "PT006",
-  # Use import pytest instead of from pytest import. The other PT rules stay
-  # disabled.
+  # Pass a list of values as the second argument of pytest.mark.parametrize.
+  "PT007",
+  # Use a plain assert instead of a unittest assertion such as assertRegex.
+  "PT009",
+  # Put only one simple statement in a pytest.raises block.
+  "PT012",
+  # Use import pytest instead of from pytest import.
   "PT013",
+  # Return from a fixture instead of yielding when the fixture has no
+  # teardown code. The other PT rules stay disabled.
+  "PT022",
   # "PTH",
   # Remove duplicate members from a type union.
   "PYI016",
   # Annotate the second parameter of __eq__ and __ne__ with object instead
-  # of Any. The other PYI rules stay disabled.
+  # of Any.
   "PYI032",
+  # Annotate __new__ and __enter__ with Self when they return an instance of
+  # their class.
+  "PYI034",
+  # Annotate the exception parameter of __exit__ with BaseException instead
+  # of a narrower type. The other PYI rules stay disabled.
+  "PYI036",
   "Q",  # Quotes
   # "RET",
   # Remove an else or elif branch after a return statement.
@@ -94,8 +110,14 @@ select = [
   "RUF021",
   # Keep __all__ sorted.
   "RUF022",
-  # Put None at the end of a type union. The other RUF rules stay disabled.
+  # Put None at the end of a type union.
   "RUF036",
+  # Escape regular expression metacharacters or use a raw string in the match
+  # argument of pytest.raises.
+  "RUF043",
+  # Prefix an unpacked variable that is never used with an underscore. The
+  # other RUF rules stay disabled.
+  "RUF059",
   # "S",
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.
@@ -130,8 +152,10 @@ select = [
   # "TCH",
   # "TRY",
   # Use a bare raise to re-raise the caught exception in an except block.
-  # The other TRY rules stay disabled.
   "TRY201",
+  # Remove an except block that only re-raises the caught exception. The
+  # other TRY rules stay disabled.
+  "TRY203",
   "UP",
   "W",
   "YTT",

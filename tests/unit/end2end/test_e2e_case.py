@@ -42,5 +42,5 @@ def test_assert_no_js_errors_does_not_change_other_failures():
 
     with patch.object(
         BaseCase, "assert_no_js_errors", _assert_no_js_errors
-    ), pytest.raises(AssertionError, match="^Failed to load resource$"):
+    ), pytest.raises(AssertionError, match=r"^Failed to load resource$"):
         test_case.assert_no_js_errors()

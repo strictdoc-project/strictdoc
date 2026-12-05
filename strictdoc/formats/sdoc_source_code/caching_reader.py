@@ -61,18 +61,15 @@ class SourceFileTraceabilityCachingReader:
             project_config,
             source_node_tags,
         )
-        try:
-            traceability_info = reader.read_from_file(path_to_file)
-            PickleCache.save_to_cache(
-                traceability_info,
-                path_to_file,
-                project_config,
-                "source_file",
-            )
-        except UnicodeDecodeError:
-            # Should never reach this point because the binary files should
-            # already be filtered out at the FileFinder search step.
-            raise
+        # The FileFinder search step already filters out binary files, so the
+        # reader does not expect a UnicodeDecodeError here.
+        traceability_info = reader.read_from_file(path_to_file)
+        PickleCache.save_to_cache(
+            traceability_info,
+            path_to_file,
+            project_config,
+            "source_file",
+        )
 
         return traceability_info
 

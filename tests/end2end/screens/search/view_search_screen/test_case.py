@@ -3,6 +3,7 @@
 """
 
 import os
+import re
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
@@ -86,9 +87,9 @@ class Test(E2ECase):
                 """(node.is_requirement and foo)"""
             )
 
-            self.assertRegex(
-                screen_search_results.get_search_error_msg(),
+            assert re.search(
                 "error:.+Expected.+[*]foo",
+                screen_search_results.get_search_error_msg(),
             )
 
     def test_04_text_search_empty_result(self):

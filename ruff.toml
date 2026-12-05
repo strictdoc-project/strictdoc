@@ -69,9 +69,11 @@ select = [
   # The other PT rules stay disabled.
   "PT006",
   # "PTH",
-  # Remove duplicate members from a type union. The other PYI rules stay
-  # disabled.
+  # Remove duplicate members from a type union.
   "PYI016",
+  # Annotate the second parameter of __eq__ and __ne__ with object instead
+  # of Any. The other PYI rules stay disabled.
+  "PYI032",
   "Q",  # Quotes
   # "RET",
   # Remove an else or elif branch after a return statement.

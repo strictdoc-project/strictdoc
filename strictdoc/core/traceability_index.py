@@ -904,7 +904,7 @@ class TraceabilityIndex:
 
     def update_node_mid(self, node: SDocNode, new_mid: str) -> None:
         """
-        Update a node’s MID identifier and update all parent and child node
+        Update a node's MID identifier and update all parent and child node
         relations to reference this new MID.
 
         The graph database contains relations between nodes. Since these

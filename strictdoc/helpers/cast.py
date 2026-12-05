@@ -40,7 +40,7 @@ def assert_cast(  # pragma: no cover
     node: Any, node_type: Union[Type[Any], Tuple[Type[Any], ...]]
 ) -> Any:
     assert isinstance(node, node_type), (node, node_type)
-    return cast(Any, node)
+    return cast("Any", node)
 
 
 @overload
@@ -108,5 +108,5 @@ def assert_optional_cast(
 ) -> Optional[Any]:
     if node is not None:
         assert isinstance(node, node_type), (node, node_type)
-        return cast(Any, node)
+        return cast("Any", node)
     return None

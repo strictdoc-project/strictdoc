@@ -71,9 +71,9 @@ class ConvertAction:
         import_options = input_format.build_import_options(args)
         result = input_format.import_file(import_options, project_config)
         documents: List[SDocDocument] = (
-            cast(List[SDocDocument], result)
+            cast("List[SDocDocument]", result)
             if isinstance(result, list)
-            else [cast(SDocDocument, result)]
+            else [cast("SDocDocument", result)]
         )
 
         for document_ in documents:

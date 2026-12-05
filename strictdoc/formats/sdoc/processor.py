@@ -79,7 +79,7 @@ class SDocParsingProcessor:
     def process_document_config(self, document_config: DocumentConfig) -> None:
         the_model = get_model(document_config)
         line_start, col_start = the_model._tx_parser.pos_to_linecol(
-            cast(SupportsTxPosition, document_config)._tx_position
+            cast("SupportsTxPosition", document_config)._tx_position
         )
         document_config.ng_line_start = line_start
         document_config.ng_col_start = col_start
@@ -120,7 +120,7 @@ class SDocParsingProcessor:
 
         the_model = get_model(document_view)
         line_start, col_start = the_model._tx_parser.pos_to_linecol(
-            cast(SupportsTxPosition, document_view)._tx_position
+            cast("SupportsTxPosition", document_view)._tx_position
         )
         document_view.ng_line_start = line_start
         document_view.ng_col_start = col_start
@@ -216,7 +216,7 @@ class SDocParsingProcessor:
         ):
             the_model = get_model(node_field)
             line_start, col_start = the_model._tx_parser.pos_to_linecol(
-                cast(SupportsTxPosition, node_field)._tx_position
+                cast("SupportsTxPosition", node_field)._tx_position
             )
             raise TextXSyntaxError(
                 "Node statement cannot be empty.",

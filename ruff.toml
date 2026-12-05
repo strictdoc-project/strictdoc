@@ -169,6 +169,9 @@ select = [
   "SLOT000",
  "T20",
   # "TCH",
+  # Quote the type expression in typing.cast() calls. The other TC rules stay
+  # disabled.
+  "TC006",
   # "TRY",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",

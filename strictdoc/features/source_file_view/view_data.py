@@ -649,7 +649,7 @@ class SourceFileViewDataCollector:
                                 link_.parent_node(),
                                 # The anchor templates pass the same object.
                                 cast(
-                                    Optional[SDocDocument],
+                                    "Optional[SDocDocument]",
                                     anchor.get_parent_or_including_document(),
                                 ),
                                 DocumentType.DOCUMENT,

@@ -49,10 +49,10 @@ _MARKDOWN_PARSER = MarkdownIt(
     "default",
     {"html": True, "highlight": _highlight_fenced_code_with_pygments},
 )
-_MARKDOWN_RENDERER = cast(RendererHTML, _MARKDOWN_PARSER.renderer)
+_MARKDOWN_RENDERER = cast("RendererHTML", _MARKDOWN_PARSER.renderer)
 _FenceRenderer = Callable[[Sequence[Token], int, OptionsDict, EnvType], str]
 _MARKDOWN_RENDERER_RULES = cast(
-    MutableMapping[str, _FenceRenderer], _MARKDOWN_RENDERER.rules
+    "MutableMapping[str, _FenceRenderer]", _MARKDOWN_RENDERER.rules
 )
 _DEFAULT_FENCE_RENDERER: _FenceRenderer = _MARKDOWN_RENDERER_RULES["fence"]
 

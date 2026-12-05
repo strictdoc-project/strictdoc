@@ -81,6 +81,17 @@ select = [
   # teardown code. The other PT rules stay disabled.
   "PT022",
   # "PTH",
+  # Use Path.mkdir() instead of os.mkdir().
+  "PTH102",
+  # Use Path.rmdir() instead of os.rmdir().
+  "PTH106",
+  # Use Path.stat().st_mtime instead of os.path.getmtime().
+  "PTH204",
+  # Use Path.parts instead of str.split(os.sep).
+  "PTH206",
+  # Use Path.iterdir() instead of os.listdir(). The other PTH rules stay
+  # disabled.
+  "PTH208",
   # Remove duplicate members from a type union.
   "PYI016",
   # Annotate the second parameter of __eq__ and __ne__ with object instead
@@ -102,6 +113,11 @@ select = [
   # rules stay disabled.
   "RET507",
   # "RUF",
+  # Use ASCII characters instead of ambiguous Unicode characters in
+  # docstrings.
+  "RUF002",
+  # Use ASCII characters instead of ambiguous Unicode characters in comments.
+  "RUF003",
   # Use unpacking instead of concatenation to build a list or a tuple.
   "RUF005",
   # Use conversion flags such as !s and !r in f-strings.
@@ -148,9 +164,17 @@ select = [
   # Use a list literal instead of str.split() on a string literal.
   "SIM905",
   # "SLF",
+  # Define __slots__ in subclasses of str. The other SLOT rules stay
+  # disabled.
+  "SLOT000",
  "T20",
   # "TCH",
+  # Quote the type expression in typing.cast() calls. The other TC rules stay
+  # disabled.
+  "TC006",
   # "TRY",
+  # Raise a specific exception class instead of the base Exception class.
+  "TRY002",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",
   # Remove an except block that only re-raises the caught exception. The

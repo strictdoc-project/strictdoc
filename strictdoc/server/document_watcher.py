@@ -5,6 +5,7 @@
 import hashlib
 import os
 import threading
+from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple, Union
 
 from watchdog.events import FileSystemEvent, FileSystemEventHandler
@@ -111,9 +112,7 @@ class DocumentWatcher:
         for watch_path in self._watch_paths:
             prefix = watch_path + os.sep
             if absolute_path.startswith(prefix):
-                directory_parts = absolute_path[len(prefix) :].split(os.sep)[
-                    :-1
-                ]
+                directory_parts = Path(absolute_path[len(prefix) :]).parts[:-1]
                 return any(part.startswith(".") for part in directory_parts)
         return False
 

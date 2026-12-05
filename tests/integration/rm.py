@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 
 
 def rm_dir(directory):
@@ -7,7 +8,7 @@ def rm_dir(directory):
         for name in files:
             os.remove(os.path.join(root, name))
         for name in dirs:
-            os.rmdir(os.path.join(root, name))
+            Path(root, name).rmdir()
 
 
 if len(sys.argv) == 1 or len(sys.argv) != 2:

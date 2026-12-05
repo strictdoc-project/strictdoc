@@ -1,9 +1,10 @@
 import datetime
 import os
+from pathlib import Path
 
 
 def get_file_modification_time(path: str) -> datetime.datetime:
-    timestamp: float = os.path.getmtime(path)
+    timestamp: float = Path(path).stat().st_mtime
     time = datetime.datetime.fromtimestamp(timestamp)
     return time
 

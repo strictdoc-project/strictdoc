@@ -236,7 +236,7 @@ def highlight_source_file_lines(
     # wrapping in list(), which would silently allocate a second,
     # unnecessary copy of the list just to satisfy the type checker.
     pygmented_source_file_lines: List[Union[str, SourceMarkerTuple]] = cast(
-        List[Union[str, SourceMarkerTuple]],
+        "List[Union[str, SourceMarkerTuple]]",
         pygmented_source_file_content.split("\n"),
     )
     if hack_first_line:

@@ -604,7 +604,7 @@ class ParserRun:
         # list[RelationMarkerType] even though every element is one. The widen
         # is sound; cast it for the map, which holds the wider type.
         self.traceability_info.ng_map_names_to_markers[identifier_text] = cast(
-            list[RelationMarkerType], function_markers
+            "list[RelationMarkerType]", function_markers
         )
 
     def _process_normal_comment(self, comments: list[Node]) -> None:

@@ -19,6 +19,7 @@ import sys
 import tempfile
 import time
 from contextlib import ExitStack, closing
+from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
 from time import sleep
@@ -80,7 +81,7 @@ class SDocTestServer:
     def create(input_path: str):
         if os.path.isdir(input_path):
             shutil.rmtree(input_path)
-        os.mkdir(input_path)
+        Path(input_path).mkdir()
 
         test_server = SDocTestServer(
             input_path=input_path,

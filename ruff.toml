@@ -110,6 +110,9 @@ select = [
  "T20",
   # "TCH",
   # "TRY",
+  # Use a bare raise to re-raise the caught exception in an except block.
+  # The other TRY rules stay disabled.
+  "TRY201",
   "UP",
   "W",
   "YTT",

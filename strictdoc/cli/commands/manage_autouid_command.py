@@ -95,8 +95,8 @@ the document's PREFIX (if provided or "REQ-" by default).
         manage_config: ManageAutoUIDCLICommandConfig = self.config
         try:
             manage_config.validate()
-        except CLIValidationError as exception_:
-            raise exception_
+        except CLIValidationError:
+            raise
 
         project_config = ProjectConfigLoader.load_using_manage_autouid_config(
             manage_config

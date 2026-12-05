@@ -286,8 +286,8 @@ class ExportCLICommand(BaseCLICommand):
         export_config = self.config
         try:
             export_config.validate()
-        except CLIValidationError as exception_:
-            raise exception_
+        except CLIValidationError:
+            raise
         project_config = ProjectConfigLoader.load_using_export_config(
             export_config
         )

@@ -122,11 +122,11 @@ class MarkerLexer:
             #        fields and normal strings.
             #        See also test: test_31_single_node_field.
             tree: ParseTree = parser.parse(source_input.rstrip() + "\n")
-        except UnexpectedToken as exception_:  # pragma: no cover
+        except UnexpectedToken:  # pragma: no cover
             print(  # noqa: T201
                 "error: could not parse source comment:\n" + source_input
             )
-            raise exception_
+            raise
         return tree
 
     @staticmethod

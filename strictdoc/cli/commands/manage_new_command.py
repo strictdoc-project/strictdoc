@@ -83,8 +83,8 @@ added to that document's root level.
         manage_config: ManageNewCLICommandConfig = self.config
         try:
             manage_config.validate()
-        except CLIValidationError as exc:
-            raise exc
+        except CLIValidationError:
+            raise
 
         project_config = ProjectConfigLoader.load_using_manage_new_config(
             manage_config

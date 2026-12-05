@@ -224,8 +224,8 @@ class MultiprocessingParallelizer(Parallelizer):
                     on_item_complete(idx, result[0])
 
             return results
-        except Exception as e:
-            raise e
+        except Exception:
+            raise
 
     def run_parallel_with_context(
         self,

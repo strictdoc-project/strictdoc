@@ -165,7 +165,7 @@ class SDocTestServer:
                 "\n[SDocTestServer] Exception during startup, cleaning up!"
             )
             self.close(exit_due_exception=e)
-            raise e
+            raise
 
     def __exit__(
         self, type__, reason_exception: Optional[Exception], traceback

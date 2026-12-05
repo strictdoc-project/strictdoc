@@ -73,6 +73,8 @@ select = [
   "PT007",
   # Use a plain assert instead of a unittest assertion such as assertRegex.
   "PT009",
+  # Put only one simple statement in a pytest.raises block.
+  "PT012",
   # Use import pytest instead of from pytest import.
   "PT013",
   # Return from a fixture instead of yielding when the fixture has no

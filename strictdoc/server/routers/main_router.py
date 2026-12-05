@@ -2968,7 +2968,8 @@ def create_main_router(
         # Resolve Sphinx wildcard (.*) paths for the uploaded files.
         # @relation(SDOC-LLR-216, scope=range_start)
         existing_image_stems_to_ext_set: dict[str, set[str]] = defaultdict(set)
-        for sibling in os.listdir(assets_node_specific_subfolder):
+        for sibling_path in Path(assets_node_specific_subfolder).iterdir():
+            sibling = sibling_path.name
             full_path = os.path.join(assets_node_specific_subfolder, sibling)
             if not os.path.isfile(full_path):
                 continue

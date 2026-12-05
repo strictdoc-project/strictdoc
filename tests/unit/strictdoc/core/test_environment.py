@@ -2,7 +2,7 @@ import os
 import sys
 from pathlib import Path
 
-from pytest import MonkeyPatch, fixture
+import pytest
 
 from strictdoc.core.environment import (
     BINARY_HTML_STATIC_DIR,
@@ -12,7 +12,7 @@ from strictdoc.core.environment import (
 
 
 def test_get_path_to_html_templates_for_pyinstaller(
-    monkeypatch: MonkeyPatch, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     bundle_dir = tmp_path / "pyinstaller_bundle"
     monkeypatch.setattr(sys, "_MEIPASS", str(bundle_dir), raising=False)
@@ -50,8 +50,8 @@ def test_get_path_to_html_templates_for_nuitka(tmp_path: Path) -> None:
     ]
 
 
-@fixture(name="home")
-def fixture_home(monkeypatch: MonkeyPatch, tmp_path: Path) -> str:
+@pytest.fixture(name="home")
+def fixture_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> str:
     home = str(tmp_path / "home")
     # os.path.expanduser() reads HOME on POSIX and USERPROFILE on Windows.
     monkeypatch.setenv("HOME", home)
@@ -62,7 +62,7 @@ def fixture_home(monkeypatch: MonkeyPatch, tmp_path: Path) -> str:
 
 
 def test_get_path_to_user_cache_dir_on_linux(
-    monkeypatch: MonkeyPatch, home: str, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch, home: str, tmp_path: Path
 ) -> None:
     monkeypatch.setattr(sys, "platform", "linux")
     assert SDocRuntimeEnvironment.get_path_to_user_cache_dir() == os.path.join(
@@ -76,7 +76,7 @@ def test_get_path_to_user_cache_dir_on_linux(
 
 
 def test_get_path_to_user_cache_dir_on_windows(
-    monkeypatch: MonkeyPatch, home: str, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch, home: str, tmp_path: Path
 ) -> None:
     monkeypatch.setattr(sys, "platform", "win32")
     assert SDocRuntimeEnvironment.get_path_to_user_cache_dir() == os.path.join(
@@ -90,7 +90,7 @@ def test_get_path_to_user_cache_dir_on_windows(
 
 
 def test_get_path_to_user_cache_dir_on_macos(
-    monkeypatch: MonkeyPatch, home: str
+    monkeypatch: pytest.MonkeyPatch, home: str
 ) -> None:
     monkeypatch.setattr(sys, "platform", "darwin")
     assert SDocRuntimeEnvironment.get_path_to_user_cache_dir() == os.path.join(

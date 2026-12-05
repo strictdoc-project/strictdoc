@@ -2,7 +2,6 @@ import importlib
 import sys
 
 import pytest
-from pytest import CaptureFixture
 
 from strictdoc.formats.sdoc.models import node as node_module
 from strictdoc.formats.sdoc.models.node import SDocNode
@@ -19,7 +18,7 @@ def forget_backend_alias() -> None:
 
 
 def test_backend_module_is_the_formats_module(
-    capsys: CaptureFixture[str],
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     forget_backend_alias()
 

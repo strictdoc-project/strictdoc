@@ -2,7 +2,7 @@ import importlib
 import sys
 from types import ModuleType
 
-from pytest import CaptureFixture
+import pytest
 
 from strictdoc.features.project_statistics.generator import (
     ProgressStatisticsGenerator,
@@ -28,7 +28,7 @@ def forget_deprecation(module_name: str) -> None:
     DEPRECATION_ENGINE.deprecations.pop(module_name, None)
 
 
-def test_deprecated_metric_module(capsys: CaptureFixture[str]) -> None:
+def test_deprecated_metric_module(capsys: pytest.CaptureFixture[str]) -> None:
     module_name = "strictdoc.core.statistics.metric"
     module = import_deprecated_module(module_name)
 
@@ -41,7 +41,7 @@ def test_deprecated_metric_module(capsys: CaptureFixture[str]) -> None:
 
 
 def test_deprecated_project_statistics_view_object_module(
-    capsys: CaptureFixture[str],
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     module_name = (
         "strictdoc.export.html.generators.view_objects."
@@ -57,7 +57,7 @@ def test_deprecated_project_statistics_view_object_module(
 
 
 def test_deprecated_project_tree_stats_module(
-    capsys: CaptureFixture[str],
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     module_name = (
         "strictdoc.export.html.generators.view_objects.project_tree_stats"
@@ -76,7 +76,7 @@ def test_deprecated_project_tree_stats_module(
 
 
 def test_deprecated_project_statistics_generator_module(
-    capsys: CaptureFixture[str],
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     module_name = "strictdoc.export.html.generators.project_statistics"
     module = import_deprecated_module(module_name)

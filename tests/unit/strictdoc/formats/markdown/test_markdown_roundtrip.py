@@ -1097,7 +1097,7 @@ def test_027_section_prefix_without_type_roundtrips():
 
 **Statement**: System shall do B.
 """
-    document, output = _assert_markdown_roundtrip(input_markdown)
+    document, _ = _assert_markdown_roundtrip(input_markdown)
 
     section = document.section_contents[0]
     assert isinstance(section, SDocNode)

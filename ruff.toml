@@ -102,8 +102,11 @@ select = [
   "RUF021",
   # Keep __all__ sorted.
   "RUF022",
-  # Put None at the end of a type union. The other RUF rules stay disabled.
+  # Put None at the end of a type union.
   "RUF036",
+  # Prefix an unpacked variable that is never used with an underscore. The
+  # other RUF rules stay disabled.
+  "RUF059",
   # "S",
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.

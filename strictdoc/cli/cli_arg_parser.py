@@ -17,7 +17,7 @@ class SDocArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
         self.print_usage(sys.stderr)
         print(f"{self.prog}: error: {message}", file=sys.stderr)  # noqa: T201
-        print("")  # noqa: T201
+        print()  # noqa: T201
         print("Further help:")  # noqa: T201
         print(  # noqa: T201
             "'strictdoc -h/--help' provides a general overview of available commands."

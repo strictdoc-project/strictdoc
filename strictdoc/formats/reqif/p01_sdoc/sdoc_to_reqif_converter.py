@@ -459,7 +459,7 @@ class P01_SDocToReqIFObjectConverter:
 
             field_name = map_sdoc_field_title_to_reqif_field_title(
                 field.field_name,
-                grammar_element.property_is_composite == True,
+                grammar_element.property_is_composite is True,
             )
 
             field_identifier = spec_object_type.identifier + "_" + field_name
@@ -604,7 +604,7 @@ class P01_SDocToReqIFObjectConverter:
             for field in element.fields:
                 multiline = element.is_field_multiline(field.title)
                 field_title = map_sdoc_field_title_to_reqif_field_title(
-                    field.title, element.property_is_composite == True
+                    field.title, element.property_is_composite is True
                 )
                 field_human_title = (
                     field.human_title

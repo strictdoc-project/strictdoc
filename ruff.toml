@@ -22,6 +22,8 @@ select = [
 
   # "DTZ",
   # "E",
+  # Compare with True or False using is instead of ==.
+  "E712",
   # Use x not in y instead of not x in y.
   "E713",
   # Use a def statement instead of a lambda expression that is assigned to a

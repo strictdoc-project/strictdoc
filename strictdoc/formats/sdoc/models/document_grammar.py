@@ -167,12 +167,12 @@ class DocumentGrammar(SDocGrammarIF):
     ) -> "DocumentGrammar":
         section_element: GrammarElement = (
             DocumentGrammar.create_default_section_element(
-                parent=None, enable_mid=parent.config.enable_mid == True
+                parent=None, enable_mid=parent.config.enable_mid is True
             )
         )
         text_element: GrammarElement = (
             DocumentGrammar.create_default_text_element(
-                parent=None, enable_mid=parent.config.enable_mid == True
+                parent=None, enable_mid=parent.config.enable_mid is True
             )
         )
 

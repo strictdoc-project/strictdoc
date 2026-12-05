@@ -425,9 +425,9 @@ class GrammarElementFormObject(ErrorObject):
             tag=existing_element.tag,
             property_is_composite=(
                 "True"
-                if self.is_composite == True
+                if self.is_composite is True
                 else "False"
-                if self.is_composite == False
+                if self.is_composite is False
                 else ""
             ),
             property_prefix=self.prefix or "",
@@ -531,7 +531,7 @@ class GrammarElementFormObject(ErrorObject):
 
     def get_input_field_is_composite_value(self) -> str:
         if self.is_composite is not None:
-            if self.is_composite == True:
+            if self.is_composite is True:
                 return "true"
             return "false"
         return ""

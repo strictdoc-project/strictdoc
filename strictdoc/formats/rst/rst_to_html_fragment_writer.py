@@ -171,13 +171,13 @@ class RstToHtmlFragmentWriter:
                         tmp_path_to_cached_fragment, path_to_cached_fragment
                     )
                     break  # Success!
-                except PermissionError as e:
+                except PermissionError:
                     if attempt < MAX_RETRIES_FOR_CACHE_FILESYSTEM_LOCKING - 1:
                         # Wait 100ms, then 200ms, etc., to let Windows Defender release the lock
                         time.sleep(0.1 * (attempt + 1))
                     else:
                         # Surface the original error
-                        raise e
+                        raise
 
         return Markup(rendered_html)
 

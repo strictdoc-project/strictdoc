@@ -69,10 +69,10 @@ class SourceFileTraceabilityCachingReader:
                 project_config,
                 "source_file",
             )
-        except UnicodeDecodeError as error_:
+        except UnicodeDecodeError:
             # Should never reach this point because the binary files should
             # already be filtered out at the FileFinder search step.
-            raise error_
+            raise
 
         return traceability_info
 

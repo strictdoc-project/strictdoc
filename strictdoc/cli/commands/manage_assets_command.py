@@ -55,8 +55,8 @@ and optionally delete them to keep the repository clean.
     def run(self, parallelizer: Parallelizer) -> None:
         try:
             self.config.validate()
-        except CLIValidationError as exception_:
-            raise exception_
+        except CLIValidationError:
+            raise
 
         project_config = ProjectConfigLoader.load_using_manage_assets_config(
             self.config

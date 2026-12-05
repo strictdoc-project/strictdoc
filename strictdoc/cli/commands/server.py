@@ -57,8 +57,8 @@ class ServerCLICommand(BaseCLICommand):
         server_config = self.config
         try:
             server_config.validate()
-        except CLIValidationError as exception_:
-            raise exception_
+        except CLIValidationError:
+            raise
         project_config = ProjectConfigLoader.load_using_server_config(
             server_config
         )

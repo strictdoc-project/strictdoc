@@ -48,8 +48,8 @@ If `document_line_width` is not configured, the command does not wrap the text.
         format_config: FormatCLICommandConfig = self.config
         try:
             format_config.validate()
-        except CLIValidationError as exception_:
-            raise exception_
+        except CLIValidationError:
+            raise
 
         project_config: ProjectConfig = (
             ProjectConfigLoader.load_using_format_config(format_config)

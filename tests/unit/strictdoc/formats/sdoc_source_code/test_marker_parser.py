@@ -310,7 +310,7 @@ def test_30_parser_dedents_field_lines():
 
 
 @pytest.mark.parametrize(
-    "input_string,default_scope,expected_type",
+    ("input_string", "default_scope", "expected_type"),
     [
         ("@relation(REQ-1)\n", "function", LanguageItemMarker),
         ("@relation(REQ-1, scope=line)\n", None, LineMarker),

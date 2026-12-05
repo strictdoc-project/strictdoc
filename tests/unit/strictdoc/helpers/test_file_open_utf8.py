@@ -10,7 +10,7 @@ UTF8_BOM_STR = UTF8_BOM_BYTES.decode("utf-8")
 
 
 @pytest.mark.parametrize(
-    "initial_text,expected_text",
+    ("initial_text", "expected_text"),
     [
         ("", ""),
         ("A", "A"),

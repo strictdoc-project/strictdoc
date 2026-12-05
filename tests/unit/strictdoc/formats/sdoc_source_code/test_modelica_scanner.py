@@ -197,7 +197,7 @@ def test_06_empty_files() -> None:
 
 
 @pytest.mark.parametrize(
-    "source,line",
+    ("source", "line"),
     [
         (b'model A "unterminated\nend A;\n', 1),
         (b"model A\n  /* unterminated\nend A;\n", 2),

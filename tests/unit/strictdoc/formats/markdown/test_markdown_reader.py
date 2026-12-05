@@ -1142,7 +1142,7 @@ Grammar: requirements.gra.md
 
 
 @pytest.mark.parametrize(
-    "front_matter, expected_error, expected_line",
+    ("front_matter", "expected_error", "expected_line"),
     [
         ("key: [1, 2]\n", "must be a single value", 2),
         ("key:\n  nested: value\n", "must be a single value", 2),

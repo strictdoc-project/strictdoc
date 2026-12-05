@@ -61,6 +61,9 @@ select = [
   # The other PIE rules stay disabled.
   "PL",  # Pylint
   # "PT",  # pytest
+  # Pass a tuple of names as the first argument of pytest.mark.parametrize.
+  # The other PT rules stay disabled.
+  "PT006",
   # "PTH",
   "Q",  # Quotes
   # "RET",

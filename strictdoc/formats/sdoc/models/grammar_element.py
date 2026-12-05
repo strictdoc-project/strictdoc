@@ -167,7 +167,7 @@ class GrammarElementRelationParent:  # noqa: PLW1641
         )
         self.mid: MID = MID.create()
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         if not isinstance(other, GrammarElementRelationParent):
             raise AssertionError(self, other)  # pragma: no cover
         return (

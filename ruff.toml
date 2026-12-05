@@ -173,6 +173,8 @@ select = [
   # disabled.
   "TC006",
   # "TRY",
+  # Raise a specific exception class instead of the base Exception class.
+  "TRY002",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",
   # Remove an except block that only re-raises the caught exception. The

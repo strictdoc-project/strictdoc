@@ -146,11 +146,11 @@ class Status(str, Enum):
 
 class ResponseData:
     def __init__(
-        self, link: str, status: Status, payload: Union[None, int, str]
+        self, link: str, status: Status, payload: Union[int, str, None]
     ):
         self.link: str = link
         self.status: Status = status
-        self.payload: Union[None, int, str] = payload
+        self.payload: Union[int, str, None] = payload
         self.expected = False
 
     def __str__(self):

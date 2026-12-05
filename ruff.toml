@@ -90,8 +90,10 @@ select = [
   "RUF010",
   # Put parentheses around an and expression that an or expression contains.
   "RUF021",
-  # Keep __all__ sorted. The other RUF rules stay disabled.
+  # Keep __all__ sorted.
   "RUF022",
+  # Put None at the end of a type union. The other RUF rules stay disabled.
+  "RUF036",
   # "S",
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.

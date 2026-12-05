@@ -73,9 +73,11 @@ select = [
   "PT007",
   # Use a plain assert instead of a unittest assertion such as assertRegex.
   "PT009",
-  # Use import pytest instead of from pytest import. The other PT rules stay
-  # disabled.
+  # Use import pytest instead of from pytest import.
   "PT013",
+  # Return from a fixture instead of yielding when the fixture has no
+  # teardown code. The other PT rules stay disabled.
+  "PT022",
   # "PTH",
   # Remove duplicate members from a type union.
   "PYI016",

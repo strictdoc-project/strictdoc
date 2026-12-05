@@ -82,8 +82,11 @@ select = [
   # Remove duplicate members from a type union.
   "PYI016",
   # Annotate the second parameter of __eq__ and __ne__ with object instead
-  # of Any. The other PYI rules stay disabled.
+  # of Any.
   "PYI032",
+  # Annotate the exception parameter of __exit__ with BaseException instead
+  # of a narrower type. The other PYI rules stay disabled.
+  "PYI036",
   "Q",  # Quotes
   # "RET",
   # Remove an else or elif branch after a return statement.

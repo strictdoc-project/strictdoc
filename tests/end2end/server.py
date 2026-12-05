@@ -168,7 +168,7 @@ class SDocTestServer:
             raise
 
     def __exit__(
-        self, type__, reason_exception: Optional[Exception], traceback
+        self, type__, reason_exception: Optional[BaseException], traceback
     ):
         self.close(exit_due_exception=reason_exception)
         if reason_exception is not None:
@@ -218,7 +218,7 @@ class SDocTestServer:
             f"Server is up and running on port: {self.server_port}."
         )
 
-    def close(self, *, exit_due_exception: Optional[Exception]) -> None:
+    def close(self, *, exit_due_exception: Optional[BaseException]) -> None:
         self._stop_server_process()
         # The server may have exited on its own. The stderr log thread still
         # needs a stop marker. Otherwise, Python waits for the thread at exit.
@@ -329,7 +329,7 @@ class SDocTestServer:
                     )
                 sleep(0.1)
 
-    def _close_logs(self, exit_due_exception: Optional[Exception]) -> None:
+    def _close_logs(self, exit_due_exception: Optional[BaseException]) -> None:
         # The read thread ends when the stopped server closes its stderr. After
         # that, the queue holds all stderr lines, and the stop marker goes
         # after the last line.

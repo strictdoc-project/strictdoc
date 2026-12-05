@@ -53,7 +53,7 @@ class SDocTestHTMLExporter:
         return self
 
     def __exit__(
-        self, type__, reason_exception: Optional[Exception], traceback
+        self, type__, reason_exception: Optional[BaseException], traceback
     ) -> None:
         self.close()
 

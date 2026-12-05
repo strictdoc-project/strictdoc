@@ -50,6 +50,25 @@ releases:
 <<<
 
 [[SECTION]]
+MID: 1ba20d5ce89d4464a59d6a6f8207dbe7
+TITLE: Unreleased
+
+[TEXT]
+MID: ef7dd944277c4279a1b308b86dcd01aa
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) New export format ``html-single``: StrictDoc packs the static HTML export
+into one HTML file that a browser opens from the local file system. The file
+contains the pages, the navigation and the search. Mermaid, MathJax and
+PlantUML can be embedded only if used (default), always embedded, or loaded
+from a CDN. The fonts can be embedded or taken from the reader's
+system. See [LINK: SECTION-UG-Single-file-HTML-export].
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: c5ff46043833457b92b6edc218c23fe7
 TITLE: 0.33.0 (2026-12-02)
 

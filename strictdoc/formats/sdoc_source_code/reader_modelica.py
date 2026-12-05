@@ -41,7 +41,9 @@ from strictdoc.helpers.file_system import file_open_read_bytes
 
 UTF8_BOM = b"\xef\xbb\xbf"
 
-_TEXT_BEFORE_MARKER_REGEX = re.compile(r"^[^\n]*?(?=@relation[\(\{])", re.M)
+_TEXT_BEFORE_MARKER_REGEX = re.compile(
+    r"^[^\n]*?(?=@relation[\(\{])", re.MULTILINE
+)
 
 
 class SourceFileTraceabilityReader_Modelica:

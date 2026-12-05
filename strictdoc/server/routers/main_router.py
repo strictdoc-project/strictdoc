@@ -3950,15 +3950,9 @@ def create_main_router(
         document_file_name = os.path.basename(doc_full_path)
         input_doc_dir_rel_path = os.path.dirname(document_path)
         input_doc_assets_dir_rel_path = (
-            "/".join(
-                (
-                    file_tree_mount_folder,
-                    input_doc_dir_rel_path,
-                    "_assets",
-                )
-            )
+            f"{file_tree_mount_folder}/{input_doc_dir_rel_path}/_assets"
             if len(input_doc_dir_rel_path) > 0
-            else "/".join((file_tree_mount_folder, "_assets"))
+            else f"{file_tree_mount_folder}/_assets"
         )
 
         Path(doc_full_path_dir).mkdir(parents=True, exist_ok=True)
@@ -4969,9 +4963,7 @@ def create_main_router(
                 os.path.dirname(full_input_path)
             )
 
-            input_doc_assets_dir_rel_path = "/".join(
-                (file_tree_mount_folder, "_assets")
-            )
+            input_doc_assets_dir_rel_path = f"{file_tree_mount_folder}/_assets"
 
             # FIXME: Fill in the meta information correctly.
             document.meta = DocumentMeta(

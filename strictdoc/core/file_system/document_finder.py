@@ -320,7 +320,7 @@ class DocumentFinder:
                     "_assets",
                 )
                 if doc_relative_path_folder.length() > 0
-                else "/".join((file_tree_mount_folder, "_assets"))
+                else f"{file_tree_mount_folder}/_assets"
             )
 
             document_meta = DocumentMeta(

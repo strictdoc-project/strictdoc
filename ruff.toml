@@ -83,9 +83,11 @@ select = [
   # "PTH",
   # Use Path.mkdir() instead of os.mkdir().
   "PTH102",
-  # Use Path.rmdir() instead of os.rmdir(). The other PTH rules stay
-  # disabled.
+  # Use Path.rmdir() instead of os.rmdir().
   "PTH106",
+  # Use Path.stat().st_mtime instead of os.path.getmtime(). The other PTH
+  # rules stay disabled.
+  "PTH204",
   # Remove duplicate members from a type union.
   "PYI016",
   # Annotate the second parameter of __eq__ and __ne__ with object instead

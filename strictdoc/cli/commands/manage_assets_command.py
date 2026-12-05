@@ -123,7 +123,7 @@ and optionally delete them to keep the repository clean.
         if self.config.clean_unused_images:
             self._delete_unused_assets(unused_assets)
         else:
-            print("")  # noqa: T201
+            print()  # noqa: T201
             print("Run with --clean-unused-images to delete these files.")  # noqa: T201
 
     def _delete_unused_assets(self, unused_assets: list[str]) -> None:

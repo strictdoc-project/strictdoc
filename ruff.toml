@@ -33,6 +33,8 @@ select = [
   # "FBT",
   # Use an f-string instead of str.join() on a tuple or list literal.
   "FLY002",
+  # Call print() without an argument instead of with an empty string.
+  "FURB105",
   # Use x or y instead of x if x else y.
   "FURB110",
   # Iterate over a file object directly instead of over readlines().

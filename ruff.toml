@@ -36,8 +36,11 @@ select = [
   # Iterate over a file object directly instead of over readlines().
   "FURB129",
   # Use the full names of regular expression flags, for example re.MULTILINE
-  # instead of re.M. The other FURB rules stay disabled.
+  # instead of re.M.
   "FURB167",
+  # Use == instead of a membership test against a single-item collection.
+  # The other FURB rules stay disabled.
+  "FURB171",
   "G",
   "I",
   "ISC",

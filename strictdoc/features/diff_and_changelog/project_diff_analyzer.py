@@ -268,7 +268,7 @@ class ChangeStats:
 
             node_type_counter.setdefault(ChangeType.REQUIREMENT, 0)
             node_type_counter[ChangeType.REQUIREMENT] += 1
-        elif change.change_type in (ChangeType.DOCUMENT_MODIFIED,):
+        elif change.change_type == ChangeType.DOCUMENT_MODIFIED:
             self._document_counter.setdefault(change.change_type, 0)
             self._document_counter[change.change_type] += 1
 

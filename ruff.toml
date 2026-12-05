@@ -116,6 +116,8 @@ select = [
   # Use ASCII characters instead of ambiguous Unicode characters in
   # docstrings.
   "RUF002",
+  # Use ASCII characters instead of ambiguous Unicode characters in comments.
+  "RUF003",
   # Use unpacking instead of concatenation to build a list or a tuple.
   "RUF005",
   # Use conversion flags such as !s and !r in f-strings.

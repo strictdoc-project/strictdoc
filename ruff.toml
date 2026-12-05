@@ -110,6 +110,9 @@ select = [
   "RUF022",
   # Put None at the end of a type union.
   "RUF036",
+  # Escape regular expression metacharacters or use a raw string in the match
+  # argument of pytest.raises.
+  "RUF043",
   # Prefix an unpacked variable that is never used with an underscore. The
   # other RUF rules stay disabled.
   "RUF059",

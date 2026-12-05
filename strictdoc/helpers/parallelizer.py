@@ -205,27 +205,24 @@ class MultiprocessingParallelizer(Parallelizer):
                 contents, processing_func, on_item_complete
             )
 
-        try:
-            future_to_index = {
-                self.executor.submit(
-                    processing_func_wrapper, processing_func, item
-                ): idx
-                for idx, item in enumerate(contents)
-            }
-            results = [None] * len(contents)
+        future_to_index = {
+            self.executor.submit(
+                processing_func_wrapper, processing_func, item
+            ): idx
+            for idx, item in enumerate(contents)
+        }
+        results = [None] * len(contents)
 
-            for future in as_completed(future_to_index):
-                idx = future_to_index[future]
-                result = future.result()
-                if result[1] is not None:
-                    raise result[1]
-                results[idx] = result[0]
-                if on_item_complete is not None:
-                    on_item_complete(idx, result[0])
+        for future in as_completed(future_to_index):
+            idx = future_to_index[future]
+            result = future.result()
+            if result[1] is not None:
+                raise result[1]
+            results[idx] = result[0]
+            if on_item_complete is not None:
+                on_item_complete(idx, result[0])
 
-            return results
-        except Exception:
-            raise
+        return results
 
     def run_parallel_with_context(
         self,

@@ -1,7 +1,7 @@
 import argparse
 
 from strictdoc.cli.argument_int_range import IntRange
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.server_config import ServerCLICommandConfig
 from strictdoc.core.project_config import ProjectConfigLoader
@@ -55,10 +55,7 @@ class ServerCLICommand(BaseCLICommand):
 
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
         server_config = self.config
-        try:
-            server_config.validate()
-        except CLIValidationError:
-            raise
+        server_config.validate()
         project_config = ProjectConfigLoader.load_using_server_config(
             server_config
         )

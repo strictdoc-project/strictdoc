@@ -3,7 +3,7 @@ import os
 import sys
 from typing import List, Optional
 
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import (
     _check_reqif_profile,
     _SilentArgumentParser,
@@ -284,10 +284,7 @@ class ExportCLICommand(BaseCLICommand):
 
     def run(self, parallelizer: Parallelizer) -> None:
         export_config = self.config
-        try:
-            export_config.validate()
-        except CLIValidationError:
-            raise
+        export_config.validate()
         project_config = ProjectConfigLoader.load_using_export_config(
             export_config
         )

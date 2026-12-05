@@ -42,10 +42,7 @@ class UpdateDocumentConfigCommand:
         form_object = self.form_object
         document = self.document
 
-        try:
-            self.validate(form_object, document)
-        except MultipleValidationError:
-            raise
+        self.validate(form_object, document)
 
         # Update the document.
         document.title = form_object.document_title

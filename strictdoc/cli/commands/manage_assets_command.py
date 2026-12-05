@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from typing import Set
 
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_assets_config import (
     ManageAssetsCLICommandConfig,
@@ -53,10 +53,7 @@ and optionally delete them to keep the repository clean.
         self.config = ManageAssetsCLICommandConfig(**vars(args))
 
     def run(self, parallelizer: Parallelizer) -> None:
-        try:
-            self.config.validate()
-        except CLIValidationError:
-            raise
+        self.config.validate()
 
         project_config = ProjectConfigLoader.load_using_manage_assets_config(
             self.config

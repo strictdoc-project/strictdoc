@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from strictdoc.cli.base_command import BaseCLICommand, CLIValidationError
+from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.format_config import FormatCLICommandConfig
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
@@ -46,10 +46,7 @@ If `document_line_width` is not configured, the command does not wrap the text.
 
     def run(self, parallelizer: Parallelizer) -> None:
         format_config: FormatCLICommandConfig = self.config
-        try:
-            format_config.validate()
-        except CLIValidationError:
-            raise
+        format_config.validate()
 
         project_config: ProjectConfig = (
             ProjectConfigLoader.load_using_format_config(format_config)

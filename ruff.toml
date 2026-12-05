@@ -164,6 +164,9 @@ select = [
   # Use a list literal instead of str.split() on a string literal.
   "SIM905",
   # "SLF",
+  # Define __slots__ in subclasses of str. The other SLOT rules stay
+  # disabled.
+  "SLOT000",
  "T20",
   # "TCH",
   # "TRY",

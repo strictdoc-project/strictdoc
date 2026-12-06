@@ -97,6 +97,8 @@ select = [
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).
   "PTH206",
+  # Use Path.glob() or Path.rglob() instead of the glob module.
+  "PTH207",
   # Use Path.iterdir() instead of os.listdir(). The other PTH rules stay
   # disabled.
   "PTH208",

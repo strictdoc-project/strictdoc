@@ -26,6 +26,7 @@ import argparse
 import csv
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List
 
 from strictdoc.core.format import ExportContext, Format
@@ -131,7 +132,7 @@ class CSVFormat(Format):
                 output_csv_root,
                 document.meta.input_doc_dir_rel_path.relative_path,
             )
-            os.makedirs(path_to_output_dir, exist_ok=True)
+            Path(path_to_output_dir).mkdir(parents=True, exist_ok=True)
             path_to_csv = os.path.join(
                 path_to_output_dir,
                 f"{document.meta.document_filename_base}.csv",

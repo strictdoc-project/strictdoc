@@ -2917,7 +2917,7 @@ def create_main_router(
             assets_folder_full_path
         ):
             raise HTTPException(status_code=400, detail="not allowed")
-        os.makedirs(assets_node_specific_subfolder, exist_ok=True)
+        Path(assets_node_specific_subfolder).mkdir(parents=True, exist_ok=True)
 
         # And make sure that the asset manager tracks it...
         rel_assets_path = os.path.relpath(
@@ -3334,7 +3334,7 @@ def create_main_router(
                     detail=f"A diagram with the name {name} already exists.",
                 )
             if next_to is None:
-                os.makedirs(diagram_folder, exist_ok=True)
+                Path(diagram_folder).mkdir(parents=True, exist_ok=True)
                 track_drawio_assets_folder(assets_folder)
             reference_path = (
                 f"{reference_folder}/{name}.drawio"

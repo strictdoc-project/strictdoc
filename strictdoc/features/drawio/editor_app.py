@@ -21,6 +21,7 @@ import shutil
 import urllib.error
 import urllib.request
 import zipfile
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.core.project_config import ProjectConfig
@@ -83,7 +84,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
     if os.path.isfile(war_path):
         return war_path
 
-    os.makedirs(download_folder, exist_ok=True)
+    Path(download_folder).mkdir(parents=True, exist_ok=True)
     partial_path = war_path + ".part"
     print(  # noqa: T201
         f"Downloading the draw.io editor {DRAWIO_VERSION}: {DRAWIO_WAR_URL}"

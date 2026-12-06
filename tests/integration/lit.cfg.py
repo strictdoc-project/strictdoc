@@ -99,7 +99,7 @@ if "TEST_HTML2PDF" in lit_config.params:
     config.environment["HOME"] = os.environ.get("HOME", "/tmp")
 
     # In Windows CI, %ProgramW6432% is required for Selenium to properly detect browsers
-    config.environment["ProgramW6432"] = os.environ.get("ProgramW6432", "")
+    config.environment["ProgramW6432"] = os.environ.get("PROGRAMW6432", "")
 
     config.available_features.add("TEST_HTML2PDF")
 

@@ -156,6 +156,8 @@ select = [
   "SIM108",
   # Use any() or all() instead of a for loop that returns True or False.
   "SIM110",
+  # Use capitalized names to read environment variables.
+  "SIM112",
   # Combine if branches that have the same body.
   "SIM114",
   # Use one with statement with several context managers instead of nested

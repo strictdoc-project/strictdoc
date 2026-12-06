@@ -2,6 +2,7 @@
 
 import os
 import shutil
+from pathlib import Path
 from typing import Any
 
 import lit.formats
@@ -12,7 +13,7 @@ lit_config: Any
 config.name = "StrictDoc integration tests"
 config.test_format = lit.formats.ShTest("0")
 
-current_dir = os.getcwd()
+current_dir = str(Path.cwd())
 
 strictdoc_exec = lit_config.params["STRICTDOC_EXEC"]
 assert strictdoc_exec is not None

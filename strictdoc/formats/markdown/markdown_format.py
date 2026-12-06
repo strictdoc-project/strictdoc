@@ -133,7 +133,7 @@ class MarkdownFormat(Format):
         output_base_dir = (
             project_config.output_dir
             if project_config.output_dir is not None
-            else os.path.join(os.getcwd(), "output")
+            else os.path.join(str(Path.cwd()), "output")
         )
         output_dir = os.path.join(output_base_dir, "markdown")
 

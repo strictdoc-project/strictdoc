@@ -276,7 +276,7 @@ def test_unit_server(context, focus=None):
 
     Path(TEST_REPORTS_DIR).mkdir(parents=True, exist_ok=True)
 
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     path_to_coverage_file = f"{cwd}/build/coverage/unit_server/.coverage"
 
@@ -299,7 +299,7 @@ def test_unit_server(context, focus=None):
 
 @task(test_unit_server, aliases=["tusc"])
 def test_unit_server_report(context):
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     path_to_coverage_file = f"{cwd}/build/coverage/unit_server/.coverage"
 
@@ -341,7 +341,7 @@ def test_end2end(
     coverage_argument_or_none = ""
 
     if coverage:
-        cwd = os.getcwd()
+        cwd = str(Path.cwd())
         coverage_file_dir = f"{cwd}/build/coverage/end2end/"
         coverage_file_dir2 = f"{cwd}/build/coverage/end2end_strictdoc/"
         coverage_file = os.path.join(coverage_file_dir, ".coverage")
@@ -478,7 +478,7 @@ def test_unit(context, coverage=False, focus=None, path=None, output=False):
     focus_argument = f"-k {focus}" if focus is not None else ""
     output_argument = "--capture=no" if output else ""
 
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     if path is None:
         path = "tests/unit"
@@ -527,7 +527,7 @@ def test_unit(context, coverage=False, focus=None, path=None, output=False):
 
 @task(test_unit, aliases=["tuc"])
 def test_unit_report(context):
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     path_to_coverage_file = f"{cwd}/build/coverage/unit/.coverage"
 
@@ -601,7 +601,7 @@ def test_integration(
     @relation(SDOC-SRS-45, scope=function)
     """
 
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     if strictdoc is None:
         strictdoc_exec = f"{uv_venv_python(environment)} -m strictdoc.cli.main"
@@ -1300,7 +1300,7 @@ def nuitka(context):
     run_invoke(
         context,
         f"""
-        PYTHONPATH="{os.getcwd()}"
+        PYTHONPATH="{Path.cwd()}"
         python -m nuitka
             --static-libpython=no
             --standalone

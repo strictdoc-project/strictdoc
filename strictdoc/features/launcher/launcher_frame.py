@@ -8,6 +8,7 @@ import tkinter as tk
 import webbrowser
 from collections.abc import Callable
 from importlib.resources import files
+from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any
 
@@ -1590,7 +1591,7 @@ class StrictDocLauncher(tk.Tk):
 
         directory = filedialog.askdirectory(
             title="Select base folder for export",
-            initialdir=initial_dir or os.getcwd(),
+            initialdir=initial_dir or str(Path.cwd()),
             mustexist=True,
         )
         if not directory:

@@ -299,7 +299,7 @@ class ProjectConfig:
             dir_for_sdoc_cache = os.path.join(
                 tempfile.gettempdir(),
                 "strictdoc_cache",
-                get_md5(os.getcwd()),
+                get_md5(str(Path.cwd())),
             )
 
         # Adding a __version__ part to the cache directory improves traceability
@@ -881,7 +881,7 @@ class ProjectConfig:
         if export_config.output_dir is not None:
             output_dir = export_config.output_dir
         if not os.path.isabs(output_dir):
-            cwd = os.getcwd()
+            cwd = str(Path.cwd())
             output_dir = os.path.join(cwd, output_dir)
         self.output_dir = output_dir
 
@@ -1414,7 +1414,7 @@ class ProjectConfigLoader:
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
             path_to_config=path_to_config
         )
-        project_config.input_paths = [os.getcwd()]
+        project_config.input_paths = [str(Path.cwd())]
         project_config.validate_and_finalize()
         return project_config
 

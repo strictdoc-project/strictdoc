@@ -73,7 +73,7 @@ class RstToHtmlFragmentWriter:
         self.path_to_rst_cache_dir = os.path.join(
             path_to_tmp_dir, "rst", path_to_output_dir_md5
         )
-        self.reference_path = os.getcwd()
+        self.reference_path = str(Path.cwd())
 
         if reference_path_override is not None:
             self.reference_path = reference_path_override

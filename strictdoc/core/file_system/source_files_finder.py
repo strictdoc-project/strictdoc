@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import List
 
 from strictdoc.core.file_system.file_tree import File, FileFinder
@@ -18,7 +19,7 @@ class SourceFilesFinder:
         doctree_root_abs_path = (
             project_config.source_root_path
             if project_config.source_root_path is not None
-            else os.getcwd()
+            else str(Path.cwd())
         )
         doctree_root_abs_path = (
             os.path.dirname(doctree_root_abs_path)

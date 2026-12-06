@@ -1,6 +1,7 @@
 import os
 import tempfile
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -285,7 +286,7 @@ def create_config():
         )
         assert config.project_title == "Canonical"
     finally:
-        os.unlink(path)
+        Path(path).unlink()
 
 
 def test_71_load_python_config_with_non_canonical_filename():
@@ -306,7 +307,7 @@ def create_config():
         )
         assert config.project_title == "NonCanonical"
     finally:
-        os.unlink(path)
+        Path(path).unlink()
 
 
 def test_72_config_path_prefers_python_config_in_directory(tmp_path):

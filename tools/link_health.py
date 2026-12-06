@@ -294,11 +294,11 @@ def check_link(link_and_exceptions) -> ResponseData:
 def find_links(input_content):
     # This regex is extremely simple, but it does the job for the links
     # encountered and put under test so far.
-    PART_REGEX = r"[A-Za-z0-9_\-%+]+"
+    part_regex = r"[A-Za-z0-9_\-%+]+"
     matches = re.findall(
         (
-            rf"(?P<url>https?://({PART_REGEX}[\.\/])+{PART_REGEX}\/?"
-            rf"(\?({PART_REGEX}={PART_REGEX}&)*{PART_REGEX}={PART_REGEX})?"
+            rf"(?P<url>https?://({part_regex}[\.\/])+{part_regex}\/?"
+            rf"(\?({part_regex}={part_regex}&)*{part_regex}={part_regex})?"
             ")"
         ),
         input_content,

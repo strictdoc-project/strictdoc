@@ -367,7 +367,7 @@ class SDocTestServer:
         # It is important that the current environment is passed along with the
         # server command, otherwise the Python packages will not be discovered.
         strictdoc_env: Dict[str, str] = dict(os.environ)
-        strictdoc_env["PYTHONPATH"] = os.getcwd()
+        strictdoc_env["PYTHONPATH"] = str(Path.cwd())
         strictdoc_env["STRICTDOC_ENV"] = "test"
 
         should_collect_coverage = test_environment.coverage

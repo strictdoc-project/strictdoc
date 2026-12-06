@@ -30,7 +30,7 @@ class GitClient:
         revision: str, project_config: ProjectConfig
     ) -> "GitClient":
         with measure_performance(f"Copy Git repo: {revision}"):
-            path_to_cwd = os.getcwd()
+            path_to_cwd = str(Path.cwd())
             if revision == "HEAD+":
                 path_to_project_git_dir = os.path.join(path_to_cwd, ".git")
                 assert os.path.isdir(path_to_project_git_dir)
@@ -89,7 +89,7 @@ class GitClient:
         revision: str, project_config: ProjectConfig
     ) -> Iterator["GitClient"]:
         with measure_performance(f"Copy unique Git repo: {revision}"):
-            path_to_cwd = os.getcwd()
+            path_to_cwd = str(Path.cwd())
             if revision == "HEAD+":
                 path_to_project_git_dir = os.path.join(path_to_cwd, ".git")
                 assert os.path.isdir(path_to_project_git_dir)
@@ -156,7 +156,7 @@ class GitClient:
         revision: str, project_config: ProjectConfig
     ) -> Iterator["GitClient"]:
         if revision == "HEAD+":
-            path_to_cwd = os.getcwd()
+            path_to_cwd = str(Path.cwd())
             snapshot_revision = GitClient._create_head_plus_snapshot_revision(
                 path_to_cwd
             )
@@ -167,7 +167,7 @@ class GitClient:
             return
 
         with measure_performance(f"Copy/reuse cached Git repo: {revision}"):
-            path_to_cwd = os.getcwd()
+            path_to_cwd = str(Path.cwd())
             path_to_git_cache_root = os.path.join(
                 project_config.get_path_to_cache_dir(), "git"
             )
@@ -294,7 +294,7 @@ class GitClient:
             )
         finally:
             if os.path.exists(temp_index_path):
-                os.remove(temp_index_path)
+                Path(temp_index_path).unlink()
 
     @staticmethod
     @contextmanager

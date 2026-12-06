@@ -6,6 +6,7 @@ import os
 import urllib
 from contextlib import ExitStack
 from copy import deepcopy
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter
@@ -254,7 +255,7 @@ def create_other_router(
             assert project_config_copy_rhs.input_paths is not None
 
             export_input_rel_path = os.path.relpath(
-                project_config_copy_lhs.input_paths[0], os.getcwd()
+                project_config_copy_lhs.input_paths[0], str(Path.cwd())
             )
             export_input_abs_path = os.path.join(
                 git_client_lhs.path_to_git_root, export_input_rel_path
@@ -262,7 +263,7 @@ def create_other_router(
             project_config_copy_lhs.input_paths = [export_input_abs_path]
 
             export_input_rel_path = os.path.relpath(
-                project_config_copy_rhs.input_paths[0], os.getcwd()
+                project_config_copy_rhs.input_paths[0], str(Path.cwd())
             )
             export_input_abs_path = os.path.join(
                 git_client_rhs.path_to_git_root, export_input_rel_path

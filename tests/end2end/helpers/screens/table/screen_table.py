@@ -642,7 +642,10 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
             f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
             f"return c ? c.textContent.trim() : null;"
         )
-        assert actual is not None and text in actual, (
+        assert actual is not None, (
+            f"Cell DOM text [{node_mid}][{field_name}]: expected to contain {text!r}, got {actual!r}"
+        )
+        assert text in actual, (
             f"Cell DOM text [{node_mid}][{field_name}]: expected to contain {text!r}, got {actual!r}"
         )
 
@@ -654,7 +657,10 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
             f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
             f"return c ? c.textContent.trim() : null;"
         )
-        assert actual is not None and text not in actual, (
+        assert actual is not None, (
+            f"Cell DOM text [{node_mid}][{field_name}]: expected NOT to contain {text!r}, got {actual!r}"
+        )
+        assert text not in actual, (
             f"Cell DOM text [{node_mid}][{field_name}]: expected NOT to contain {text!r}, got {actual!r}"
         )
 
@@ -749,7 +755,8 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         xpath = f"(//*[@data-testid='requirement-form-comment-row'])[{order}]"
         element = self.test_case.find_element(xpath, by=By.XPATH)
         mid = element.get_attribute("mid")
-        assert mid is not None and len(mid) > 0
+        assert mid is not None
+        assert len(mid) > 0
         return mid
 
     def do_cell_autocomplete(

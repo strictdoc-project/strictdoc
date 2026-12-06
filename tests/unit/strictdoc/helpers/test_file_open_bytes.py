@@ -1,6 +1,6 @@
-import os
 import tempfile
 from io import BufferedReader
+from pathlib import Path
 
 import pytest
 
@@ -30,4 +30,4 @@ def test_file_open_read_bytes(initial_bytes, expected_bytes):
             content = f.read()
             assert content == expected_bytes
     finally:
-        os.remove(tmp_path)
+        Path(tmp_path).unlink()

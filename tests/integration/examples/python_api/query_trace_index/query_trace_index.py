@@ -20,9 +20,9 @@ Collect all hardware modules for all requirements linked to a single SG.
 # All print statements in this script are intentionally used for demonstration purposes.
 # ruff: noqa: T201
 
-import os
 import re
 import sys
+from pathlib import Path
 
 from strictdoc.api import (
     DocumentTreeError,
@@ -45,7 +45,7 @@ def alphanumeric_sort_key(s: str):
 
 
 def main():
-    cwd = os.getcwd()
+    cwd = str(Path.cwd())
 
     project_config = ProjectConfig(input_paths=[cwd])
 

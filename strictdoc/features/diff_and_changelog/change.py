@@ -86,7 +86,8 @@ class RequirementFieldChange:
         left_diff: Optional[Markup],
         right_diff: Optional[Markup],
     ):
-        assert isinstance(field_name, str) and len(field_name) > 0
+        assert isinstance(field_name, str)
+        assert len(field_name) > 0
         assert lhs_field is not None or rhs_field is not None
         assert (left_diff is None and right_diff is None) or (
             left_diff is not None and right_diff is not None

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import List
 
 from docutils import nodes
@@ -47,7 +48,7 @@ class WildcardEnhancedImage(Image):  # type: ignore[misc]
         current_reference_path = getattr(
             self.state.document.settings,
             STRICTDOC_REFERENCE_PATH_SETTING,
-            os.getcwd(),
+            str(Path.cwd()),
         )
         flat_assets = getattr(
             self.state.document.settings,

@@ -228,7 +228,7 @@ class ExcelGenerator:
                 )
 
         if row == 1:
-            os.unlink(document_out_file)
+            Path(document_out_file).unlink()
 
     @staticmethod
     def _lookup_refs(

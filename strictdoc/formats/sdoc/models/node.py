@@ -82,10 +82,10 @@ class SDocNodeField:
         field_value: str,
         multiline: bool,
     ) -> "SDocNodeField":
-        assert isinstance(field_name, str) and len(field_name) > 0, field_name
-        assert isinstance(field_value, str) and len(field_value) > 0, (
-            field_value
-        )
+        assert isinstance(field_name, str), field_name
+        assert len(field_name) > 0, field_name
+        assert isinstance(field_value, str), field_value
+        assert len(field_value) > 0, field_value
 
         return SDocNodeField(
             parent=parent,
@@ -698,7 +698,8 @@ class SDocNode(SDocNodeIF):
         return self.parent.get_prefix()
 
     def get_prefix_for_new_node(self, node_type: str) -> Optional[str]:
-        assert isinstance(node_type, str) and len(node_type), node_type
+        assert isinstance(node_type, str), node_type
+        assert len(node_type), node_type
 
         document: SDocDocumentIF = assert_cast(
             self.get_document(), SDocDocumentIF

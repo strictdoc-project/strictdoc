@@ -299,7 +299,7 @@ class ProjectConfig:
             dir_for_sdoc_cache = os.path.join(
                 tempfile.gettempdir(),
                 "strictdoc_cache",
-                get_md5(os.getcwd()),
+                get_md5(str(Path.cwd())),
             )
 
         # Adding a __version__ part to the cache directory improves traceability
@@ -330,7 +330,10 @@ class ProjectConfig:
         )
         self.server_host: str = server_host
 
-        assert isinstance(server_port, int) and 1024 < server_port < 65000, (
+        assert isinstance(server_port, int), (
+            f"config: server_port: invalid port: {server_port}."
+        )
+        assert 1024 < server_port < 65000, (
             f"config: server_port: invalid port: {server_port}."
         )
         self.server_port: int = server_port
@@ -342,10 +345,11 @@ class ProjectConfig:
         # server instead of all at once. A value of 0 disables the chunked
         # rendering of documents.
         #
-        assert (
-            isinstance(lazy_document_loading_threshold, int)
-            and lazy_document_loading_threshold >= 0
-        ), (
+        assert isinstance(lazy_document_loading_threshold, int), (
+            "config: lazy_document_loading_threshold: must be a non-negative "
+            f"integer: {lazy_document_loading_threshold}."
+        )
+        assert lazy_document_loading_threshold >= 0, (
             "config: lazy_document_loading_threshold: must be a non-negative "
             f"integer: {lazy_document_loading_threshold}."
         )
@@ -881,7 +885,7 @@ class ProjectConfig:
         if export_config.output_dir is not None:
             output_dir = export_config.output_dir
         if not os.path.isabs(output_dir):
-            cwd = os.getcwd()
+            cwd = str(Path.cwd())
             output_dir = os.path.join(cwd, output_dir)
         self.output_dir = output_dir
 
@@ -1315,7 +1319,8 @@ class ProjectConfig:
         return self.environment.get_static_files_paths()
 
     def get_project_hash(self) -> str:
-        assert self.input_paths is not None and len(self.input_paths) > 0
+        assert self.input_paths is not None
+        assert len(self.input_paths) > 0
         return get_md5(self.input_paths[0])
 
     def get_relevant_source_nodes_entry(
@@ -1414,7 +1419,7 @@ class ProjectConfigLoader:
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
             path_to_config=path_to_config
         )
-        project_config.input_paths = [os.getcwd()]
+        project_config.input_paths = [str(Path.cwd())]
         project_config.validate_and_finalize()
         return project_config
 

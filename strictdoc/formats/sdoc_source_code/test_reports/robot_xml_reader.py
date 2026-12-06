@@ -76,7 +76,8 @@ class SdocVisitor(ResultVisitor):  # type: ignore[misc]
         Create TEST_RESULT node for each test case.
         """
         assert self.document
-        assert test.parent and test.parent.full_name in self.suites, (
+        assert test.parent, "depth-first traversal expected"
+        assert test.parent.full_name in self.suites, (
             "depth-first traversal expected"
         )
         parent_section = self.suites[test.parent.full_name]

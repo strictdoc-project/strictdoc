@@ -23,15 +23,9 @@ def auto_described(
     cls: Optional[Any] = None, str_and_repr: bool = True
 ) -> Union[T, Callable[[T], T]]:
     def configure_class(clz: T) -> T:
-        def __str__(self: object) -> str:
-            return auto_str(self)
-
-        def __repr__(self: object) -> str:
-            return auto_str(self)
-
-        clz.__str__ = __str__  # type: ignore[assignment]
+        clz.__str__ = auto_str  # type: ignore[assignment]
         if str_and_repr:
-            clz.__repr__ = __repr__  # type: ignore[assignment]
+            clz.__repr__ = auto_str  # type: ignore[assignment]
         return clz
 
     if cls is not None:

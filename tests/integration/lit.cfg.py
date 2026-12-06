@@ -2,6 +2,7 @@
 
 import os
 import shutil
+from pathlib import Path
 from typing import Any
 
 import lit.formats
@@ -12,7 +13,7 @@ lit_config: Any
 config.name = "StrictDoc integration tests"
 config.test_format = lit.formats.ShTest("0")
 
-current_dir = os.getcwd()
+current_dir = str(Path.cwd())
 
 strictdoc_exec = lit_config.params["STRICTDOC_EXEC"]
 assert strictdoc_exec is not None
@@ -99,7 +100,7 @@ if "TEST_HTML2PDF" in lit_config.params:
     config.environment["HOME"] = os.environ.get("HOME", "/tmp")
 
     # In Windows CI, %ProgramW6432% is required for Selenium to properly detect browsers
-    config.environment["ProgramW6432"] = os.environ.get("ProgramW6432", "")
+    config.environment["ProgramW6432"] = os.environ.get("PROGRAMW6432", "")
 
     config.available_features.add("TEST_HTML2PDF")
 

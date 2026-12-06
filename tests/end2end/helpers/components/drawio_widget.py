@@ -54,7 +54,8 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
         if path is None:
             assert texts == [], texts
         else:
-            assert len(texts) == 1 and path in texts[0], texts
+            assert len(texts) == 1, texts
+            assert path in texts[0], texts
 
     def wait_for_active_diagram(self, path: str, timeout: float = 5) -> None:
         """

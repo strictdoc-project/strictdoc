@@ -41,9 +41,8 @@ def render_project_statistics_screen(
         # usually equals the input path, add the input path for
         # now.
         input_paths = project_config.input_paths
-        assert input_paths is not None and len(input_paths) > 0, (
-            "Expected a valid input path."
-        )
+        assert input_paths is not None, "Expected a valid input path."
+        assert len(input_paths) > 0, "Expected a valid input path."
         sys.path.insert(0, input_paths[0])
 
         module_path, class_name = custom_statistics_generator_path.rsplit(

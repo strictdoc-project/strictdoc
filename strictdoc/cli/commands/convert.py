@@ -1,6 +1,6 @@
 import argparse
-import os
 import sys
+from pathlib import Path
 from typing import List, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand
@@ -44,7 +44,7 @@ def _preparse_config_path() -> Optional[str]:
 def _load_project_config_for_preparse() -> ProjectConfig:
     config_path = _preparse_config_path()
     if config_path is None:
-        config_path = os.getcwd()
+        config_path = str(Path.cwd())
     try:
         return ProjectConfigLoader.load_from_path_or_get_default(
             path_to_config=config_path

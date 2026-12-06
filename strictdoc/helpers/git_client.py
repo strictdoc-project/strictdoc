@@ -1,5 +1,5 @@
-import os
 import subprocess
+from pathlib import Path
 from typing import List, Optional
 
 
@@ -58,7 +58,7 @@ class GitClient:
         try:
             process_result = subprocess.run(
                 args,
-                cwd=os.getcwd(),
+                cwd=str(Path.cwd()),
                 capture_output=True,
                 text=True,
                 check=False,

@@ -73,7 +73,7 @@ class RstToHtmlFragmentWriter:
         self.path_to_rst_cache_dir = os.path.join(
             path_to_tmp_dir, "rst", path_to_output_dir_md5
         )
-        self.reference_path = os.getcwd()
+        self.reference_path = str(Path.cwd())
 
         if reference_path_override is not None:
             self.reference_path = reference_path_override
@@ -151,10 +151,10 @@ class RstToHtmlFragmentWriter:
         if use_cache:
             # Thread-safe cache update strategy:
             # 1) write bytes to a unique temp file, then
-            # 2) atomically replace the target cache file with os.replace().
+            # 2) atomically replace the target cache file with Path.replace().
             # This ensures that concurrent readers either see the old complete
             # file or the new complete file, but never a partially written file.
-            # (os.replace is atomic when source and destination are on the same
+            # (Path.replace() is atomic when source and destination are on the same
             # filesystem, which is true because both paths are in one cache dir.)
             tmp_path_to_cached_fragment = (
                 f"{path_to_cached_fragment}.{uuid.uuid4().hex}.tmp"
@@ -167,8 +167,8 @@ class RstToHtmlFragmentWriter:
             # for obtaining the file system locks. As a work-around, we try multiple times...
             for attempt in range(MAX_RETRIES_FOR_CACHE_FILESYSTEM_LOCKING):
                 try:
-                    os.replace(
-                        tmp_path_to_cached_fragment, path_to_cached_fragment
+                    Path(tmp_path_to_cached_fragment).replace(
+                        path_to_cached_fragment
                     )
                     break  # Success!
                 except PermissionError:

@@ -37,7 +37,7 @@ RATIONALE_TEXT = (
 
 def run_strictdoc_new(project_dir: Path) -> str:
     env = dict(os.environ)
-    env["PYTHONPATH"] = os.getcwd()
+    env["PYTHONPATH"] = str(Path.cwd())
 
     # Passed as a relative path, run from its own parent directory, so
     # the command's own printed output ("Location: ...", "cd ...") reads

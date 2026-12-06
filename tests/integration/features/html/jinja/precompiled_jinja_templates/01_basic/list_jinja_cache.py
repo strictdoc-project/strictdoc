@@ -5,16 +5,15 @@ the folder _jinja2-cache-<uid> in the temporary folder. On Windows, Jinja
 stores them in the temporary folder itself.
 """
 
-import glob
 import os
 import sys
+from pathlib import Path
 
-temporary_folder = sys.argv[1]
+temporary_folder = Path(sys.argv[1])
 cache_files = sorted(
-    glob.glob(os.path.join(temporary_folder, "__jinja2_*.cache"))
-    + glob.glob(
-        os.path.join(temporary_folder, "_jinja2-cache*", "__jinja2_*.cache")
-    )
+    str(path_)
+    for pattern_ in ("__jinja2_*.cache", "_jinja2-cache*/__jinja2_*.cache")
+    for path_ in temporary_folder.glob(pattern_)
 )
 print(f"Jinja bytecode cache files: {len(cache_files)}")  # noqa: T201
 for cache_file_ in cache_files:

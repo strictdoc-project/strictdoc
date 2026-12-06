@@ -6,6 +6,7 @@ import difflib
 import filecmp
 import os.path
 import shutil
+from pathlib import Path
 
 
 class End2EndTestSetup:
@@ -46,7 +47,7 @@ class End2EndTestSetup:
     def write_to_sandbox_file(self, file_name, content):
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         path_to_parent_dir = os.path.dirname(path_to_sandbox_file)
-        os.makedirs(path_to_parent_dir, exist_ok=True)
+        Path(path_to_parent_dir).mkdir(parents=True, exist_ok=True)
         with open(
             path_to_sandbox_file,
             "w",

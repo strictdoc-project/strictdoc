@@ -3,10 +3,10 @@
 """
 
 import datetime
-import glob
 import os
 import posixpath
 import sys
+from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Set, Tuple, Union
 
 from textx import TextXSyntaxError
@@ -93,14 +93,13 @@ class TraceabilityIndexBuilder:
     ) -> TraceabilityIndex:
         # TODO: It would be great to hide this code behind --development flag.
         # There is no need for this to be activated in the Pip-released builds.
-        strict_own_files_unfiltered: Iterator[str] = glob.iglob(
-            f"{project_config.get_strictdoc_root_path()}/strictdoc/**/*",
-            recursive=True,
-        )
+        strict_own_files_unfiltered: Iterator[Path] = Path(
+            project_config.get_strictdoc_root_path(), "strictdoc"
+        ).rglob("*")
         strict_own_files: List[str] = [
-            f
+            str(f)
             for f in strict_own_files_unfiltered
-            if f.endswith((".html", ".py", ".jinja", ".svg"))
+            if f.name.endswith((".html", ".py", ".jinja", ".svg"))
         ]
         latest_strictdoc_own_file = (
             max(strict_own_files, key=os.path.getctime)

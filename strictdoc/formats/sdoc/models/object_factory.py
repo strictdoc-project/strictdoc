@@ -35,7 +35,8 @@ class SDocObjectFactory:
     ) -> SDocNode:
         fields: List[SDocNodeField] = []
         if uid is not None:
-            assert isinstance(uid, str) and len(uid) > 0
+            assert isinstance(uid, str)
+            assert len(uid) > 0
             fields.append(
                 SDocNodeField.create_from_string(
                     parent=None,
@@ -45,7 +46,8 @@ class SDocObjectFactory:
                 )
             )
         if level:
-            assert isinstance(level, str) and len(level) > 0
+            assert isinstance(level, str)
+            assert len(level) > 0
             fields.append(
                 SDocNodeField.create_from_string(
                     parent=None,

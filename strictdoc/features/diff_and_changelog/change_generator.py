@@ -1,5 +1,6 @@
 import os
 from copy import deepcopy
+from pathlib import Path
 from typing import List, Optional, Type
 
 from strictdoc.core.document_tree import DocumentTree
@@ -45,13 +46,13 @@ class ChangeGenerator:
             lhs_export_input_abs_path = path_to_lhs_tree
         else:
             lhs_export_input_abs_path = os.path.join(
-                os.getcwd(), path_to_lhs_tree
+                str(Path.cwd()), path_to_lhs_tree
             )
         if os.path.isabs(path_to_rhs_tree):
             rhs_export_input_abs_path = path_to_rhs_tree
         else:
             rhs_export_input_abs_path = os.path.join(
-                os.getcwd(), path_to_rhs_tree
+                str(Path.cwd()), path_to_rhs_tree
             )
 
         project_config_copy_lhs: ProjectConfig = deepcopy(project_config)
@@ -263,7 +264,7 @@ class ChangeGenerator:
 
         assert project_config.input_paths is not None
         export_input_rel_path = os.path.relpath(
-            project_config.input_paths[0], os.getcwd()
+            project_config.input_paths[0], str(Path.cwd())
         )
         export_input_abs_path_lhs = os.path.join(
             git_client_lhs.path_to_git_root, export_input_rel_path

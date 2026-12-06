@@ -52,6 +52,11 @@ select = [
   "ISC",
   "ICN",
   # "N",
+  # Use lowercase names for variables in functions.
+  "N806",
+  # Do not use names that start and end with __ for functions that are not
+  # special methods. The other N rules stay disabled.
+  "N807",
   # Iterate over values() or a dict itself instead of items() when the loop
   # uses only the values or only the keys. The other PERF rules stay
   # disabled.
@@ -75,6 +80,9 @@ select = [
   "PT009",
   # Put only one simple statement in a pytest.raises block.
   "PT012",
+  # Split an assert statement with an and condition into one assert statement
+  # per condition.
+  "PT018",
   # Use import pytest instead of from pytest import.
   "PT013",
   # Return from a fixture instead of yielding when the fixture has no
@@ -83,12 +91,24 @@ select = [
   # "PTH",
   # Use Path.mkdir() instead of os.mkdir().
   "PTH102",
+  # Use Path.mkdir(parents=True) instead of os.makedirs().
+  "PTH103",
+  # Use Path.replace() instead of os.replace().
+  "PTH105",
   # Use Path.rmdir() instead of os.rmdir().
   "PTH106",
+  # Use Path.unlink() instead of os.remove().
+  "PTH107",
+  # Use Path.unlink() instead of os.unlink().
+  "PTH108",
+  # Use Path.cwd() instead of os.getcwd().
+  "PTH109",
   # Use Path.stat().st_mtime instead of os.path.getmtime().
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).
   "PTH206",
+  # Use Path.glob() or Path.rglob() instead of the glob module.
+  "PTH207",
   # Use Path.iterdir() instead of os.listdir(). The other PTH rules stay
   # disabled.
   "PTH208",
@@ -146,6 +166,8 @@ select = [
   "SIM108",
   # Use any() or all() instead of a for loop that returns True or False.
   "SIM110",
+  # Use capitalized names to read environment variables.
+  "SIM112",
   # Combine if branches that have the same body.
   "SIM114",
   # Use one with statement with several context managers instead of nested

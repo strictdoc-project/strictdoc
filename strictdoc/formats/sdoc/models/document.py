@@ -341,7 +341,8 @@ class SDocDocument(SDocDocumentIF):
         return self.config.get_prefix()
 
     def get_prefix_for_new_node(self, node_type: str) -> Optional[str]:
-        assert isinstance(node_type, str) and len(node_type), node_type
+        assert isinstance(node_type, str), node_type
+        assert len(node_type), node_type
 
         grammar: DocumentGrammar = assert_cast(self.grammar, DocumentGrammar)
         element: GrammarElement = grammar.elements_by_type[node_type]

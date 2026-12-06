@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.helpers.auto_described import auto_described
@@ -40,5 +40,7 @@ class ConvertCLICommandConfig:
 
     def get_path_to_config(self) -> str:
         return (
-            self._config_path if self._config_path is not None else os.getcwd()
+            self._config_path
+            if self._config_path is not None
+            else str(Path.cwd())
         )

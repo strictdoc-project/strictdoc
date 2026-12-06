@@ -89,6 +89,8 @@ select = [
   "PTH105",
   # Use Path.rmdir() instead of os.rmdir().
   "PTH106",
+  # Use Path.unlink() instead of os.unlink().
+  "PTH108",
   # Use Path.stat().st_mtime instead of os.path.getmtime().
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).

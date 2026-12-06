@@ -146,7 +146,7 @@ class FileListingCache:
                 pickle.dump(content, cache_file, pickle.HIGHEST_PROTOCOL)
             Path(path_to_tmp_file).replace(self.path_to_cache)
         except BaseException:
-            os.unlink(path_to_tmp_file)
+            Path(path_to_tmp_file).unlink()
             raise
 
     def _load(self) -> None:

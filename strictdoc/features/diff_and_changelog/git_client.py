@@ -294,7 +294,7 @@ class GitClient:
             )
         finally:
             if os.path.exists(temp_index_path):
-                os.remove(temp_index_path)
+                Path(temp_index_path).unlink()
 
     @staticmethod
     @contextmanager

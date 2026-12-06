@@ -1,5 +1,4 @@
 import argparse
-import os
 import re
 import sys
 from pathlib import Path
@@ -130,7 +129,7 @@ and optionally delete them to keep the repository clean.
         for asset_str in unused_assets:
             asset = Path(asset_str)
             try:
-                os.remove(asset)
+                asset.unlink()
                 deleted_assets.append(asset)
                 print(f"Deleted: {asset.as_posix()}")  # noqa: T201
                 if not any(asset.parent.iterdir()):

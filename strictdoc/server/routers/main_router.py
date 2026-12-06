@@ -4070,7 +4070,7 @@ def create_main_router(
         path_to_document = document.meta.input_doc_full_path
         try:
             if os.path.exists(path_to_document):
-                os.remove(path_to_document)
+                Path(path_to_document).unlink()
         except OSError:
             # If the file cannot be removed, keep the project index intact and
             # fall back to a normal redirect; the error can be inspected in
@@ -4089,7 +4089,7 @@ def create_main_router(
         for html_path in html_paths:
             try:
                 if os.path.exists(html_path):
-                    os.remove(html_path)
+                    Path(html_path).unlink()
             except OSError:
                 # Ignore individual file deletion errors; remaining files can
                 # be cleaned up manually if necessary.
@@ -5074,7 +5074,7 @@ def create_main_router(
         def cleanup_html2pdf_artifacts() -> None:
             for path in (path_to_output_html, path_to_output_pdf):
                 if os.path.isfile(path):
-                    os.remove(path)
+                    Path(path).unlink()
 
         Path(path_to_output_html).parent.mkdir(parents=True, exist_ok=True)
         Path(path_to_output_pdf).parent.mkdir(parents=True, exist_ok=True)

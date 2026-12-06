@@ -112,7 +112,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
             )
     except (OSError, urllib.error.URLError, ValueError) as exception:
         if os.path.exists(partial_path):
-            os.remove(partial_path)
+            Path(partial_path).unlink()
         print(  # noqa: T201
             "error: The draw.io editor cannot be downloaded: "
             f"{exception}.\n"

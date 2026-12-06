@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 
 import pytest
@@ -17,14 +16,14 @@ def test_cleanup_continues_after_deletion_error(
     for asset in (first_asset, failed_asset, last_asset):
         asset.write_text("<svg/>", encoding="utf8")
 
-    original_remove = os.remove
+    original_unlink = Path.unlink
 
-    def remove_with_one_failure(path: Path) -> None:
-        if Path(path) == failed_asset:
+    def unlink_with_one_failure(path: Path, missing_ok: bool = False) -> None:
+        if path == failed_asset:
             raise PermissionError("permission denied")
-        original_remove(path)
+        original_unlink(path, missing_ok=missing_ok)
 
-    monkeypatch.setattr("os.remove", remove_with_one_failure)
+    monkeypatch.setattr(Path, "unlink", unlink_with_one_failure)
     command = ManageAssetsCLICommand.__new__(ManageAssetsCLICommand)
 
     command._delete_unused_assets(

@@ -6,7 +6,7 @@ from pathlib import Path
 def rm_dir(directory):
     for root, dirs, files in os.walk(directory, topdown=False):
         for name in files:
-            os.remove(os.path.join(root, name))
+            Path(root, name).unlink()
         for name in dirs:
             Path(root, name).rmdir()
 
@@ -23,7 +23,7 @@ if os.path.isdir(input_dir_or_file):
     sys.exit(0)
 
 if os.path.isfile(input_dir_or_file):
-    os.remove(input_dir_or_file)
+    Path(input_dir_or_file).unlink()
     sys.exit(0)
 
 print(  # noqa: T201

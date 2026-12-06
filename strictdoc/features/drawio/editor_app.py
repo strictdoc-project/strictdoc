@@ -121,7 +121,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
             "drawio_path option of the project configuration."
         )
         return None
-    os.replace(partial_path, war_path)
+    Path(partial_path).replace(war_path)
     return war_path
 
 

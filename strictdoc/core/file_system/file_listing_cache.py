@@ -144,7 +144,7 @@ class FileListingCache:
         try:
             with os.fdopen(file_descriptor, "wb") as cache_file:
                 pickle.dump(content, cache_file, pickle.HIGHEST_PROTOCOL)
-            os.replace(path_to_tmp_file, self.path_to_cache)
+            Path(path_to_tmp_file).replace(self.path_to_cache)
         except BaseException:
             os.unlink(path_to_tmp_file)
             raise

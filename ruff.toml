@@ -85,6 +85,8 @@ select = [
   "PTH102",
   # Use Path.mkdir(parents=True) instead of os.makedirs().
   "PTH103",
+  # Use Path.replace() instead of os.replace().
+  "PTH105",
   # Use Path.rmdir() instead of os.rmdir().
   "PTH106",
   # Use Path.stat().st_mtime instead of os.path.getmtime().

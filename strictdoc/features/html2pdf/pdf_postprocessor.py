@@ -95,7 +95,7 @@ class PDFPostprocessor:
         ) as temp_file:
             writer.write(temp_file)
             temp_file_path = temp_file.name
-        os.replace(temp_file_path, path_to_pdf)
+        Path(temp_file_path).replace(path_to_pdf)
 
     @staticmethod
     def _create_pdf_gotor_action(

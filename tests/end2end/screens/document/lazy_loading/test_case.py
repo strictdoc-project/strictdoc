@@ -189,10 +189,10 @@ class Test(E2ECase):
             # loaded), then back down to the last requirement (chunk 3,
             # already loaded since Scenario 5) - both legs cross chunk 1,
             # which remains unloaded throughout.
-            FIRST_TOC_LINK_XPATH = (
+            first_toc_link_xpath = (
                 "(//turbo-frame[@id='frame-toc']//a[@anchor])[1]"
             )
-            self.click(FIRST_TOC_LINK_XPATH, by=By.XPATH)
+            self.click(first_toc_link_xpath, by=By.XPATH)
             screen_document.assert_node_in_viewport_by_anchor("REQ-001")
             toc.assert_toc_link_has_attribute("REQ-001", "intersected")
             self.assert_element_not_present(

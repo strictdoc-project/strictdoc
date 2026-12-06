@@ -46,11 +46,11 @@ class Screen_Search(Screen):  # pylint: disable=invalid-name
         return Screen_SearchResults(self.test_case)
 
     def do_search(self, query) -> Screen_SearchResults:
-        textBox = self.test_case.driver.find_element(
+        text_box = self.test_case.driver.find_element(
             By.XPATH, "//input[@id='q']"
         )
-        textBox.clear()
-        textBox.send_keys(query)
+        text_box.clear()
+        text_box.send_keys(query)
         self.test_case.click_xpath(
             '//button[@data-testid="form-submit-action"]',
         )

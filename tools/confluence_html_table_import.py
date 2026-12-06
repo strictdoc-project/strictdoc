@@ -170,8 +170,8 @@ class ConfluenceHTMLTableImport:
 
 
 def main():
-    ROOT_PATH = os.path.join(os.path.dirname(__file__), "..")
-    sys.path.append(ROOT_PATH)
+    root_path = os.path.join(os.path.dirname(__file__), "..")
+    sys.path.append(root_path)
 
     parser = argparse.ArgumentParser()
 

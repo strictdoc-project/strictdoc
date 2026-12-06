@@ -52,6 +52,9 @@ select = [
   "ISC",
   "ICN",
   # "N",
+  # Use lowercase names for variables in functions. The other N rules stay
+  # disabled.
+  "N806",
   # Iterate over values() or a dict itself instead of items() when the loop
   # uses only the values or only the keys. The other PERF rules stay
   # disabled.

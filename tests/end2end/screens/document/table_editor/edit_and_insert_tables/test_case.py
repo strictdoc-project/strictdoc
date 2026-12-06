@@ -157,7 +157,7 @@ class Test(E2ECase):
                 "+-----+-----+\n"
             )
             table_editor.assert_highlighted_tables(2)
-            RST_ALIGNED_TEXT = table_editor.get_field_text()
+            rst_aligned_text = table_editor.get_field_text()
 
             # A typed space misaligns a row. The Format table button aligns
             # the table: the trailing space of the cell goes away.
@@ -166,7 +166,7 @@ class Test(E2ECase):
             table_editor.do_place_caret_after("second")
             table_editor.assert_extra_button("Format table")
             table_editor.do_click_extra_button()
-            table_editor.assert_field_text(RST_ALIGNED_TEXT)
+            table_editor.assert_field_text(rst_aligned_text)
             table_editor.assert_extra_button_hidden()
 
             # An RST table changed by hand is aligned when the caret leaves
@@ -176,7 +176,7 @@ class Test(E2ECase):
             table_editor.do_place_caret_after("| beta")
             table_editor.do_type_at_caret(" ")
             table_editor.do_place_caret_after("Paragraph.")
-            table_editor.wait_for_field_text(RST_ALIGNED_TEXT)
+            table_editor.wait_for_field_text(rst_aligned_text)
 
             # The field loses focus on submit, and the changed table is
             # aligned before the form is sent: the saved text is aligned.

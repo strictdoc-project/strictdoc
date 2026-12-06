@@ -379,9 +379,19 @@ class Test(E2ECase):
             # content down, so a step below -1px can only come from the
             # controller, for example when it restores an older position.
             residual_tolerance = 4 if scroll_key is not None else wheel_step + 4
-            assert (scroll_key is None or min(load_steps) >= -1) and max(
-                abs(step) for step in load_residual_steps
-            ) <= residual_tolerance, (
+            assert scroll_key is None or min(load_steps) >= -1, (
+                "Loading the five-node preceding chunk moved its visible "
+                "last node opposite to or independently of the upward input: "
+                f"residual_steps={load_residual_steps}, "
+                f"coordinate_steps={load_steps}, "
+                f"input_steps={load_input_steps}, "
+                f"lifecycle_events={state['lifecycleEvents']}, "
+                f"detailed_samples={state['detailedSamples']}."
+            )
+            assert (
+                max(abs(step) for step in load_residual_steps)
+                <= residual_tolerance
+            ), (
                 "Loading the five-node preceding chunk moved its visible "
                 "last node opposite to or independently of the upward input: "
                 f"residual_steps={load_residual_steps}, "
@@ -425,11 +435,20 @@ class Test(E2ECase):
                 max(0, initial_load_sample_index - 3) :
             ]
             assert initial_load_steps
+            assert scroll_key is None or min(initial_load_steps) >= -1, (
+                "Loading the five-node preceding chunk moved an existing "
+                "node opposite to or independently of the upward input: "
+                f"residual_steps={initial_load_residual_steps}, "
+                f"coordinate_steps={initial_load_steps}, "
+                "input_steps="
+                f"{initial_load_input_steps}, "
+                f"lifecycle_events={state['lifecycleEvents']}, "
+                f"detailed_samples={state['detailedSamples']}."
+            )
             assert (
-                scroll_key is None or min(initial_load_steps) >= -1
-            ) and max(
-                abs(step) for step in initial_load_residual_steps
-            ) <= residual_tolerance, (
+                max(abs(step) for step in initial_load_residual_steps)
+                <= residual_tolerance
+            ), (
                 "Loading the five-node preceding chunk moved an existing "
                 "node opposite to or independently of the upward input: "
                 f"residual_steps={initial_load_residual_steps}, "

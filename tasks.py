@@ -1124,13 +1124,11 @@ def release(context, test_pypi=False, username=None, password=None):
         "TWINE_USERNAME/TWINE_PASSWORD, not both."
     )
     if has_cli_credentials:
-        assert username and password, (
-            "Both --username and --password must be provided."
-        )
+        assert username, "Both --username and --password must be provided."
+        assert password, "Both --username and --password must be provided."
     if has_env_credentials:
-        assert env_user and env_pass, (
-            "Both TWINE_USERNAME and TWINE_PASSWORD must be set."
-        )
+        assert env_user, "Both TWINE_USERNAME and TWINE_PASSWORD must be set."
+        assert env_pass, "Both TWINE_USERNAME and TWINE_PASSWORD must be set."
         assert env_user == "__token__", env_user
 
     repository_argument_or_none = ""

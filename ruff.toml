@@ -80,6 +80,9 @@ select = [
   "PT009",
   # Put only one simple statement in a pytest.raises block.
   "PT012",
+  # Split an assert statement with an and condition into one assert statement
+  # per condition.
+  "PT018",
   # Use import pytest instead of from pytest import.
   "PT013",
   # Return from a fixture instead of yielding when the fixture has no

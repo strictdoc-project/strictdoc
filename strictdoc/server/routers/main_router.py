@@ -1055,9 +1055,8 @@ def create_main_router(
 
         document = assert_cast(requirement.get_document(), SDocDocument)
 
-        assert isinstance(requirement_mid, str) and len(requirement_mid) > 0, (
-            f"{requirement_mid}"
-        )
+        assert isinstance(requirement_mid, str), f"{requirement_mid}"
+        assert len(requirement_mid) > 0, f"{requirement_mid}"
 
         form_object: RequirementFormObject = (
             RequirementFormObject.create_from_request(
@@ -2645,9 +2644,8 @@ def create_main_router(
         @relation(SDOC-SRS-55, scope=function)
         """
 
-        assert isinstance(requirement_mid, str) and len(requirement_mid) > 0, (
-            f"{requirement_mid}"
-        )
+        assert isinstance(requirement_mid, str), f"{requirement_mid}"
+        assert len(requirement_mid) > 0, f"{requirement_mid}"
         requirement: SDocNode = (
             export_action.traceability_index.get_node_by_mid(
                 MID(requirement_mid)

@@ -330,7 +330,10 @@ class ProjectConfig:
         )
         self.server_host: str = server_host
 
-        assert isinstance(server_port, int) and 1024 < server_port < 65000, (
+        assert isinstance(server_port, int), (
+            f"config: server_port: invalid port: {server_port}."
+        )
+        assert 1024 < server_port < 65000, (
             f"config: server_port: invalid port: {server_port}."
         )
         self.server_port: int = server_port
@@ -342,10 +345,11 @@ class ProjectConfig:
         # server instead of all at once. A value of 0 disables the chunked
         # rendering of documents.
         #
-        assert (
-            isinstance(lazy_document_loading_threshold, int)
-            and lazy_document_loading_threshold >= 0
-        ), (
+        assert isinstance(lazy_document_loading_threshold, int), (
+            "config: lazy_document_loading_threshold: must be a non-negative "
+            f"integer: {lazy_document_loading_threshold}."
+        )
+        assert lazy_document_loading_threshold >= 0, (
             "config: lazy_document_loading_threshold: must be a non-negative "
             f"integer: {lazy_document_loading_threshold}."
         )
@@ -1315,7 +1319,8 @@ class ProjectConfig:
         return self.environment.get_static_files_paths()
 
     def get_project_hash(self) -> str:
-        assert self.input_paths is not None and len(self.input_paths) > 0
+        assert self.input_paths is not None
+        assert len(self.input_paths) > 0
         return get_md5(self.input_paths[0])
 
     def get_relevant_source_nodes_entry(

@@ -71,7 +71,8 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
         )
 
     def get_node_relation_form_mid(self, order: int):
-        assert isinstance(order, int) and order >= 1, order
+        assert isinstance(order, int), order
+        assert order >= 1, order
         any_relation_xpath = "//*[@data-testid='requirement-form-relation-row']"
         xpath = f"({any_relation_xpath})[{order}]"
         element = self.test_case.find_element(xpath)

@@ -1396,7 +1396,7 @@ def test_docker(context, image: str = "strictdoc:latest"):
     def check_file_owner(filepath):
         import pwd  # noqa: PLC0415
 
-        file_owner = pwd.getpwuid(os.stat(filepath).st_uid).pw_name
+        file_owner = pwd.getpwuid(Path(filepath).stat().st_uid).pw_name
         current_user = os.environ.get("USER", "")
         return file_owner == current_user
 

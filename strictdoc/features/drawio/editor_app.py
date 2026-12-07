@@ -132,7 +132,7 @@ def _unpack(war_path: str, project_config: ProjectConfig) -> str:
     size, and the modification time of the file, so a server start reuses
     it, and a new draw.war is unpacked again.
     """
-    file_stat = os.stat(war_path)
+    file_stat = Path(war_path).stat()
     cache_folder = os.path.join(
         project_config.get_path_to_cache_dir(), "drawio"
     )

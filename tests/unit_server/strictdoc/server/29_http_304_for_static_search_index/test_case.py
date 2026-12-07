@@ -3,6 +3,7 @@
 """
 
 import os
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -45,7 +46,7 @@ def test(project_config: ProjectConfig) -> None:
     #
     response = client.get(URL_TO_SEARCH_INDEX)
     assert response.status_code == 200
-    mtime_ns_after_generation = os.stat(PATH_TO_SEARCH_INDEX).st_mtime_ns
+    mtime_ns_after_generation = Path(PATH_TO_SEARCH_INDEX).stat().st_mtime_ns
     etag_after_generation = get_etag(PATH_TO_SEARCH_INDEX)
 
     #
@@ -54,7 +55,8 @@ def test(project_config: ProjectConfig) -> None:
     response = client.get(URL_TO_SEARCH_INDEX)
     assert response.status_code == 200
     assert (
-        os.stat(PATH_TO_SEARCH_INDEX).st_mtime_ns == mtime_ns_after_generation
+        Path(PATH_TO_SEARCH_INDEX).stat().st_mtime_ns
+        == mtime_ns_after_generation
     )
 
     #
@@ -70,7 +72,8 @@ def test(project_config: ProjectConfig) -> None:
     )
     assert response.status_code == 200
     assert (
-        os.stat(PATH_TO_SEARCH_INDEX).st_mtime_ns == mtime_ns_after_generation
+        Path(PATH_TO_SEARCH_INDEX).stat().st_mtime_ns
+        == mtime_ns_after_generation
     )
 
     #
@@ -82,4 +85,4 @@ def test(project_config: ProjectConfig) -> None:
         URL_TO_SEARCH_INDEX, headers={"if-none-match": etag_after_generation}
     )
     assert response.status_code == 200
-    assert os.stat(PATH_TO_SEARCH_INDEX).st_mtime_ns > 0
+    assert Path(PATH_TO_SEARCH_INDEX).stat().st_mtime_ns > 0

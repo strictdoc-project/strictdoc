@@ -82,12 +82,12 @@ def _is_destination_file_up_to_date(src_file: str, dst_file: str) -> bool:
     or after a restore of a source file with its original modification time.
     """
     try:
-        dst_stat = os.stat(dst_file)
+        dst_stat = Path(dst_file).stat()
     except FileNotFoundError:
         return False
     if not stat.S_ISREG(dst_stat.st_mode):
         return False
-    src_stat = os.stat(src_file)
+    src_stat = Path(src_file).stat()
     return (
         src_stat.st_mtime <= dst_stat.st_mtime
         and src_stat.st_size == dst_stat.st_size

@@ -1,6 +1,7 @@
 import os
 import stat
 from operator import attrgetter
+from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Set, Tuple, Union
 
 from typing_extensions import TypeAlias
@@ -314,7 +315,7 @@ class FileFinder:
         link, so a folder with a symbolic link is not stored.
         """
         try:
-            folder_mtime_ns = os.stat(folder_path).st_mtime_ns
+            folder_mtime_ns = Path(folder_path).stat().st_mtime_ns
             entries = list(os.scandir(folder_path))
         except OSError:
             return None
@@ -386,7 +387,7 @@ class FileFinder:
             # only the included files cost a stat() call.
             full_file_path = os.path.join(folder_path, file_)
             try:
-                file_stat = os.stat(full_file_path)
+                file_stat = Path(full_file_path).stat()
             except OSError:  # pragma: no cover
                 continue
             if not stat.S_ISREG(file_stat.st_mode):  # pragma: no cover

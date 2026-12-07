@@ -121,7 +121,7 @@ def test_free_strictdoc_port_refuses_foreign_process(fake_tree):
     fake_tree.port_pids = [111]
     fake_tree.commands[111] = "/usr/bin/python3 -m http.server 5111"
 
-    with pytest.raises(OSError) as excinfo:
+    with pytest.raises(OSError, match="occupied by another process") as excinfo:
         server_check.free_strictdoc_port(5111)
 
     message = str(excinfo.value)

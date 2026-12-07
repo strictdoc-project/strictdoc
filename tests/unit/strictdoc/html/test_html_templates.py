@@ -20,7 +20,7 @@ def test_assert():
 
     template = env.get_template("my_template")
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(TemplateRuntimeError) as exc_info:
         template.render(name="World")
 
     assert exc_info.type is TemplateRuntimeError

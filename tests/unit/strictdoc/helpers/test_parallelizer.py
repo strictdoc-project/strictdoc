@@ -87,7 +87,7 @@ def test_if_child_process_fails_then_parallelizer_exits_with_non_zero():
     parallelizer = MultiprocessingParallelizer()
 
     try:
-        with pytest.raises(Exception) as exc_info:
+        with pytest.raises(StrictDocChildProcessException) as exc_info:
             parallelizer.run_parallel(
                 POOL_SIZED_ITEMS, child_process_that_fails
             )
@@ -111,7 +111,7 @@ def test_if_child_process_raises_an_exception_with_a_non_standard_init_it_still_
     parallelizer = MultiprocessingParallelizer()
 
     try:
-        with pytest.raises(Exception) as exc_info:
+        with pytest.raises(StrictDocChildProcessException) as exc_info:
             parallelizer.run_parallel(
                 POOL_SIZED_ITEMS,
                 child_process_that_raises_an_unpicklable_exception,
@@ -242,7 +242,7 @@ def test_use_case_when_interrupted_with_sigterm():
     parallelizer = MultiprocessingParallelizer()
 
     try:
-        with pytest.raises(Exception) as exc_info:
+        with pytest.raises(BrokenProcessPool) as exc_info:
             parallelizer.run_parallel(
                 POOL_SIZED_ITEMS, child_that_sigterms_itself_and_hangs
             )

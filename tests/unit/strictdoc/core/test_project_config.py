@@ -100,22 +100,30 @@ def create_config() -> ProjectConfig:
 
 
 def test_30_include_doc_paths_bad_mask():
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError, match="config: include_doc_paths: Path mask"
+    ):
         _ = ProjectConfig(include_doc_paths=[" "])
 
 
 def test_31_exclude_doc_paths_bad_mask():
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError, match="config: exclude_doc_paths: Path mask"
+    ):
         _ = ProjectConfig(exclude_doc_paths=[" "])
 
 
 def test_32_include_source_paths_bad_mask():
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError, match="config: include_source_paths: Path mask"
+    ):
         _ = ProjectConfig(include_source_paths=[" "])
 
 
 def test_33_exclude_source_paths_bad_mask():
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError, match="config: exclude_source_paths: Path mask"
+    ):
         _ = ProjectConfig(exclude_source_paths=[" "])
 
 

@@ -88,6 +88,8 @@ select = [
   "PT007",
   # Use a plain assert instead of a unittest assertion such as assertRegex.
   "PT009",
+  # Pass a specific exception class or a match argument to pytest.raises.
+  "PT011",
   # Put only one simple statement in a pytest.raises block.
   "PT012",
   # Split an assert statement with an and condition into one assert statement

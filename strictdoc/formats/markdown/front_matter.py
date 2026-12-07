@@ -46,18 +46,18 @@ def add_front_matter_rule(markdown_parser: MarkdownIt) -> MarkdownIt:
 
 def front_matter_rule(
     state: StateBlock,
-    startLine: int,
-    endLine: int,
+    start_line: int,
+    end_line: int,
     silent: bool,
 ) -> bool:
     """Recognize a YAML front matter block at the start of a document."""
-    if startLine != 0 or state.blkIndent != 0:
+    if start_line != 0 or state.blkIndent != 0:
         return False
-    if _get_line(state, startLine) != FRONT_MATTER_DELIMITER:
+    if _get_line(state, start_line) != FRONT_MATTER_DELIMITER:
         return False
 
     closing_line: Optional[int] = None
-    for line_index_ in range(startLine + 1, endLine):
+    for line_index_ in range(start_line + 1, end_line):
         if _get_line(state, line_index_) == FRONT_MATTER_DELIMITER:
             closing_line = line_index_
             break
@@ -71,8 +71,8 @@ def front_matter_rule(
     token.hidden = True
     token.markup = FRONT_MATTER_DELIMITER
     token.block = True
-    token.content = state.getLines(startLine + 1, closing_line, 0, False)
-    token.map = [startLine, closing_line + 1]
+    token.content = state.getLines(start_line + 1, closing_line, 0, False)
+    token.map = [start_line, closing_line + 1]
 
     state.line = closing_line + 1
     return True

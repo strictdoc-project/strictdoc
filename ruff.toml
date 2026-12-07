@@ -60,6 +60,8 @@ select = [
   "ISC",
   "ICN",
   # "N",
+  # Use lowercase names for function arguments.
+  "N803",
   # Use lowercase names for variables in functions.
   "N806",
   # Do not use names that start and end with __ for functions that are not

@@ -11,6 +11,7 @@ uses when its port is already taken.
 from __future__ import annotations
 
 import subprocess
+from typing import Any
 
 import pytest
 
@@ -31,7 +32,9 @@ class FakeProcessTree:
         self.killed: list[tuple[int, int]] = []
         self.dead: set = set()
 
-    def run(self, cmd: list[str], **_kwargs) -> subprocess.CompletedProcess:
+    def run(
+        self, cmd: list[str], **_kwargs: Any
+    ) -> subprocess.CompletedProcess:
         if cmd[0] == "lsof":
             stdout = "\n".join(str(pid) for pid in self.port_pids)
             return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr="")

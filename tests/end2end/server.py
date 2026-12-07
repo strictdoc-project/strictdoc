@@ -244,10 +244,19 @@ class SDocTestServer:
             if not parent.is_running():
                 return
 
-            child_processes = parent.children(recursive=True)
-            child_processes_ids = list(
-                map(lambda p: p.pid, parent.children(recursive=True))
-            )
+            # On Windows, the server process can exit between the
+            # is_running() check and the children() call.
+            try:
+                child_processes = parent.children(recursive=True)
+            except NoSuchProcess:
+                print(  # noqa: T201
+                    "SDocTestServer: "
+                    "no need to stop the server process because it is not running: "
+                    f"{self.process.pid}.",
+                    flush=True,
+                )
+                return
+            child_processes_ids = list(map(lambda p: p.pid, child_processes))
             print(  # noqa: T201
                 "SDocTestServer: "
                 "stopping server and worker processes: "

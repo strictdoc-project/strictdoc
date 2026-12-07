@@ -26,7 +26,7 @@ class SDocTestHTMLExporter:
         output_path: Optional[str] = None,
         config_path: Optional[str] = None,
     ):
-        assert os.path.isdir(input_path)
+        assert Path(input_path).is_dir()
         if config_path is not None:
             assert os.path.exists(config_path)
         if output_path is not None:

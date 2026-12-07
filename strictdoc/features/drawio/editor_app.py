@@ -60,7 +60,7 @@ def prepare_drawio_editor_folder(
     """
     drawio_path = project_config.drawio_path
     if drawio_path is not None:
-        if os.path.isdir(drawio_path):
+        if Path(drawio_path).is_dir():
             return drawio_path
         return _unpack(drawio_path, project_config)
     if not project_config.is_drawio_editor_local():

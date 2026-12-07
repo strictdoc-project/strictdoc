@@ -6,9 +6,10 @@ import subprocess
 import sys
 import time
 import unicodedata
+from pathlib import Path
 
 STRICTDOC_ROOT = os.path.abspath(os.path.join(__file__, "../../.."))
-assert os.path.isdir(STRICTDOC_ROOT), STRICTDOC_ROOT
+assert Path(STRICTDOC_ROOT).is_dir(), STRICTDOC_ROOT
 sys.path.insert(0, STRICTDOC_ROOT)
 
 import psutil  # noqa: E402

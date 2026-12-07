@@ -3,6 +3,7 @@ import os.path
 
 # https://stackoverflow.com/a/19476216/598057
 import sys
+from pathlib import Path
 
 main_parser = argparse.ArgumentParser()
 
@@ -47,7 +48,7 @@ if not invert:
             file=sys.stderr,
         )
         exit(1)
-    if args.dir and not os.path.isdir(args.input_path):
+    if args.dir and not Path(args.input_path).is_dir():
         print(  # noqa: T201
             f"error: path is not a directory: {args.input_path}",
             file=sys.stderr,
@@ -66,7 +67,7 @@ else:
             file=sys.stderr,
         )
         exit(1)
-    if args.dir and os.path.isdir(args.input_path):
+    if args.dir and Path(args.input_path).is_dir():
         print(  # noqa: T201
             f"error: expected path to not exist, but is a directory: {args.input_path}",
             file=sys.stderr,

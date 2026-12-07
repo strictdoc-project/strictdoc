@@ -79,7 +79,7 @@ class TestStderrLogThread(Thread):
 class SDocTestServer:
     @staticmethod
     def create(input_path: str) -> "SDocTestServer":
-        if os.path.isdir(input_path):
+        if Path(input_path).is_dir():
             shutil.rmtree(input_path)
         Path(input_path).mkdir()
 
@@ -102,11 +102,11 @@ class SDocTestServer:
     ):
         is_parallel_execution = test_environment.is_parallel_execution
 
-        assert os.path.isdir(input_path)
+        assert Path(input_path).is_dir()
         if config_path is not None:
             assert os.path.exists(config_path), config_path
         if cwd is not None:
-            assert os.path.isdir(cwd), cwd
+            assert Path(cwd).is_dir(), cwd
 
         self.path_to_tdoc_folder = input_path
         self.output_path: Optional[str] = output_path

@@ -3727,7 +3727,7 @@ def create_main_router(
         config_toml_path: Optional[str] = None
         config_py_path: Optional[str] = None
 
-        if os.path.isdir(project_root):
+        if Path(project_root).is_dir():
             # Prefer Python config when both exist.
             candidate_py = os.path.join(project_root, "strictdoc_config.py")
             candidate_toml = os.path.join(project_root, "strictdoc.toml")

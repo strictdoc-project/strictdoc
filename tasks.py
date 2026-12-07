@@ -196,7 +196,7 @@ def clean(context):
 
 @task(aliases=["s"])
 def server(context, input_path=".", config=None, port=None):
-    assert os.path.isdir(input_path), input_path
+    assert Path(input_path).is_dir(), input_path
     if config is not None:
         assert os.path.isfile(config), config
     config_argument = f"--config {config}" if config is not None else ""

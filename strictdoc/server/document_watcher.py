@@ -177,7 +177,7 @@ class DocumentWatcher:
         )
         observer = Observer()
         for watch_path in self._watch_paths:
-            if os.path.isdir(watch_path):
+            if Path(watch_path).is_dir():
                 observer.schedule(handler, watch_path, recursive=True)
         observer.daemon = True
         observer.start()

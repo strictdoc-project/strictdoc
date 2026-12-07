@@ -1,6 +1,7 @@
 import os
 import platform
 import sys
+from pathlib import Path
 from typing import List
 
 #
@@ -89,7 +90,7 @@ class SDocRuntimeEnvironment:
             self.path_to_strictdoc = os.path.abspath(
                 os.path.join(path_to_init, "..", "..")
             )
-        assert os.path.isdir(self.path_to_strictdoc), self.path_to_strictdoc
+        assert Path(self.path_to_strictdoc).is_dir(), self.path_to_strictdoc
         assert os.path.isabs(self.path_to_strictdoc), (
             "Path to strictdoc's package path must be an absolute path: "
             f"{self.path_to_strictdoc}"
@@ -147,7 +148,7 @@ class SDocRuntimeEnvironment:
             for static_dir in HTML_STATIC_DIRS
         ]
         for path in static_files_paths:
-            assert os.path.isdir(path), path
+            assert Path(path).is_dir(), path
             assert os.path.isabs(path), path
         return static_files_paths
 
@@ -186,6 +187,6 @@ class SDocRuntimeEnvironment:
             for template_dir in HTML_TEMPLATE_DIRS
         ]
         for path in path_to_html_templates:
-            assert os.path.isdir(path), path
+            assert Path(path).is_dir(), path
             assert os.path.isabs(path), path
         return path_to_html_templates

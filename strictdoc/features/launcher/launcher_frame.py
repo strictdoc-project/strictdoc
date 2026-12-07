@@ -146,7 +146,7 @@ class StrictDocLauncher(tk.Tk):
         # Apply an initial/remembered workspace path, if available.
         if preferred_workspace is not None and str(preferred_workspace).strip():
             workspace_path = os.path.abspath(preferred_workspace)
-            if os.path.isdir(workspace_path):
+            if Path(workspace_path).is_dir():
                 self.workspace_dir = workspace_path
                 if hasattr(self, "workspace_var"):
                     self.workspace_var.set(workspace_path)
@@ -712,7 +712,7 @@ class StrictDocLauncher(tk.Tk):
                 "Workspace missing", "Please select a workspace first."
             )
             return False
-        if not os.path.isdir(self.workspace_dir):
+        if not Path(self.workspace_dir).is_dir():
             messagebox.showerror(
                 "Invalid Workspace",
                 f"Directory does not exist: {self.workspace_dir}",

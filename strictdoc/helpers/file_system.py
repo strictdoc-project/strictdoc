@@ -14,7 +14,7 @@ UTF8_BOM_BYTES = codecs.BOM_UTF8  # b'\xef\xbb\xbf'
 
 def sync_dir(src_dir: str, dst_dir: str, message: Optional[str]) -> None:
     assert os.path.isabs(src_dir), f"Expected {src_dir} to be an absolute path"
-    assert os.path.isdir(src_dir), f"Expected {src_dir} to be a directory"
+    assert Path(src_dir).is_dir(), f"Expected {src_dir} to be a directory"
 
     Path(dst_dir).mkdir(parents=True, exist_ok=True)
 

@@ -15,13 +15,13 @@ class End2EndTestSetup:
         assert os.path.isfile(path_to_test_file), path_to_test_file
 
         path_to_test_dir = os.path.dirname(os.path.abspath(path_to_test_file))
-        assert os.path.isdir(path_to_test_dir), path_to_test_dir
+        assert Path(path_to_test_dir).is_dir(), path_to_test_dir
         self.path_to_test_dir = path_to_test_dir
 
         # Input dir is where the inputs for the test are.
         # These contents are always copied to sandbox.
         self.path_to_input_dir = os.path.join(path_to_test_dir, "input")
-        assert os.path.isdir(self.path_to_input_dir), self.path_to_input_dir
+        assert Path(self.path_to_input_dir).is_dir(), self.path_to_input_dir
 
         # Expected output dir is where the test expectations are.
         # The expected output contents are compared with the contents of a
@@ -33,7 +33,7 @@ class End2EndTestSetup:
         # Sandbox is where the StrictDoc server will find its documents.
         self.path_to_sandbox = os.path.join(path_to_test_dir, ".sandbox")
 
-        if os.path.isdir(self.path_to_sandbox):
+        if Path(self.path_to_sandbox).is_dir():
             shutil.rmtree(self.path_to_sandbox)
         shutil.copytree(
             os.path.join(self.path_to_input_dir),
@@ -67,7 +67,7 @@ class End2EndTestSetup:
         return path_to_expected_output_dir_file
 
     def compare_sandbox_and_expected_output(self):
-        assert os.path.isdir(self.path_to_expected_output_dir), (
+        assert Path(self.path_to_expected_output_dir).is_dir(), (
             self.path_to_expected_output_dir
         )
 
@@ -116,7 +116,7 @@ class End2EndTestSetup:
 
     @staticmethod
     def find_files(path_to_dir) -> List[str]:
-        assert os.path.isdir(path_to_dir), path_to_dir
+        assert Path(path_to_dir).is_dir(), path_to_dir
         matches = []
         for root, dirs, filenames in os.walk(path_to_dir, topdown=True):
             # Skip __pycache__

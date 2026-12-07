@@ -132,7 +132,7 @@ class FileFinder:
         search reuses the scans of the unchanged folders. See
         file_listing_cache.py.
         """
-        assert os.path.isdir(root_path)
+        assert Path(root_path).is_dir()
         assert os.path.isabs(root_path), root_path
         assert not root_path.endswith("/"), root_path
 
@@ -415,7 +415,7 @@ class PathFinder:
         include_paths: List[str],
         exclude_paths: List[str],
     ) -> List[str]:
-        assert os.path.isdir(root_path)
+        assert Path(root_path).is_dir()
         assert os.path.isabs(root_path)
 
         path_filter_includes = PathFilter(

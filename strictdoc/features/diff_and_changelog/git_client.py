@@ -22,7 +22,7 @@ class GitClient:
     _fallback_locks_guard = threading.Lock()
 
     def __init__(self, path_to_git_root: str) -> None:
-        assert os.path.isdir(path_to_git_root)
+        assert Path(path_to_git_root).is_dir()
         self.path_to_git_root: str = path_to_git_root
 
     @staticmethod
@@ -33,7 +33,7 @@ class GitClient:
             path_to_cwd = str(Path.cwd())
             if revision == "HEAD+":
                 path_to_project_git_dir = os.path.join(path_to_cwd, ".git")
-                assert os.path.isdir(path_to_project_git_dir)
+                assert Path(path_to_project_git_dir).is_dir()
                 return GitClient(path_to_cwd)
 
             path_to_sandbox = os.path.join(
@@ -92,7 +92,7 @@ class GitClient:
             path_to_cwd = str(Path.cwd())
             if revision == "HEAD+":
                 path_to_project_git_dir = os.path.join(path_to_cwd, ".git")
-                assert os.path.isdir(path_to_project_git_dir)
+                assert Path(path_to_project_git_dir).is_dir()
                 yield GitClient(path_to_cwd)
                 return
 
@@ -340,7 +340,7 @@ class GitClient:
     def _is_cached_worktree_ready(worktree_path: str, revision: str) -> bool:
         git_dir_path = os.path.join(worktree_path, ".git")
         ready_marker_path = GitClient._get_ready_marker_path(worktree_path)
-        if not os.path.isdir(worktree_path) or not os.path.exists(git_dir_path):
+        if not Path(worktree_path).is_dir() or not os.path.exists(git_dir_path):
             return False
         if not os.path.isfile(ready_marker_path):
             return False

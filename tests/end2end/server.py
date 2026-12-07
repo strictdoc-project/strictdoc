@@ -78,7 +78,7 @@ class TestStderrLogThread(Thread):
 
 class SDocTestServer:
     @staticmethod
-    def create(input_path: str):
+    def create(input_path: str) -> "SDocTestServer":
         if os.path.isdir(input_path):
             shutil.rmtree(input_path)
         Path(input_path).mkdir()
@@ -435,7 +435,7 @@ class SDocTestServer:
         return base_server_test_port + int(match.group(1))
 
     @staticmethod
-    def check_existing_connection(host, port):
+    def check_existing_connection(host, port) -> bool:
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
             return sock.connect_ex((host, port)) == 0
 

@@ -7,6 +7,7 @@ import filecmp
 import os.path
 import shutil
 from pathlib import Path
+from typing import List
 
 
 class End2EndTestSetup:
@@ -114,7 +115,7 @@ class End2EndTestSetup:
         return True
 
     @staticmethod
-    def find_files(path_to_dir):
+    def find_files(path_to_dir) -> List[str]:
         assert os.path.isdir(path_to_dir), path_to_dir
         matches = []
         for root, dirs, filenames in os.walk(path_to_dir, topdown=True):
@@ -130,7 +131,7 @@ class End2EndTestSetup:
         return matches
 
     @staticmethod
-    def get_diff(path_to_file1, path_to_file2):
+    def get_diff(path_to_file1, path_to_file2) -> str:
         with open(path_to_file1, encoding="utf8") as file1:
             lines1 = [line.rstrip() for line in file1]
         with open(path_to_file2, encoding="utf8") as file2:

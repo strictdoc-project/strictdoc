@@ -99,7 +99,7 @@ class ECSS_EARM_Excel_Importer:
     MAIN_SHEET = "Current DOORS1.0"
 
     @staticmethod
-    def import_from_file(path_to_excel: str, path_to_output_dir: str):
+    def import_from_file(path_to_excel: str, path_to_output_dir: str) -> None:
         assert os.path.isfile(path_to_excel), path_to_excel
 
         workbook = openpyxl.load_workbook(path_to_excel, read_only=True)

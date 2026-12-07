@@ -2,6 +2,7 @@
 import argparse
 import os
 import sys
+from typing import Dict, List
 
 import bs4
 from bs4 import BeautifulSoup
@@ -21,7 +22,7 @@ from strictdoc.formats.sdoc.writer import SDWriter
 
 class ConfluenceHTMLTableImport:
     @staticmethod
-    def import_from_file(path_to_html):
+    def import_from_file(path_to_html) -> SDocDocument:
         if not os.path.isfile(path_to_html):
             sys.stdout.flush()
             err = f"Could not open doc file '{path_to_html}': No such file or directory."
@@ -84,7 +85,7 @@ class ConfluenceHTMLTableImport:
         return document
 
     @staticmethod
-    def parse_table(reqs_table):
+    def parse_table(reqs_table) -> List[Dict[str, str]]:
         tbody: bs4.element.Tag = reqs_table.find("tbody")
 
         first_tr: bs4.element.Tag = tbody.find("tr")
@@ -149,7 +150,7 @@ class ConfluenceHTMLTableImport:
         return reqs
 
     @staticmethod
-    def parse_tag_to_text(tag):
+    def parse_tag_to_text(tag) -> str:
         # The parsing below is too primitive but it works for now.
         # TODO: Consider implementing an HTML->RST converter.
         children = tag.find_all(recursive=False)

@@ -34,7 +34,7 @@ class SDocTestEnvironment:
         self.coverage: bool = coverage
 
     @staticmethod
-    def create_default():
+    def create_default() -> "SDocTestEnvironment":
         return SDocTestEnvironment(
             is_parallel_execution=False,
             wait_timeout_seconds=WAIT_TIMEOUT,

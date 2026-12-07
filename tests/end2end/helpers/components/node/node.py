@@ -22,7 +22,9 @@ class Node:  # pylint: disable=invalid-name
         self.node_xpath: str = node_xpath
 
     @staticmethod
-    def create_from_node_number(test_case: BaseCase, node_order: int = 2):
+    def create_from_node_number(
+        test_case: BaseCase, node_order: int = 2
+    ) -> "Node":
         xpath = f"(//sdoc-node)[{node_order}]"
         return Node(test_case=test_case, node_xpath=xpath)
 

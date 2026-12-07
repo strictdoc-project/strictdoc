@@ -11,9 +11,11 @@ select = [
   # "ANN",
   # Annotate the type of *args parameters.
   "ANN002",
-  # Annotate the type of **kwargs parameters. The other ANN rules stay
-  # disabled.
+  # Annotate the type of **kwargs parameters.
   "ANN003",
+  # Annotate the return type of static methods. The other ANN rules stay
+  # disabled.
+  "ANN205",
   "ARG",
   "B",
   # "BLE",

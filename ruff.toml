@@ -205,6 +205,9 @@ select = [
   "SLOT000",
  "T20",
   # "TCH",
+  # Move third-party imports that only type annotations use into an
+  # if TYPE_CHECKING block.
+  "TC002",
   # Quote the type expression in typing.cast() calls. The other TC rules stay
   # disabled.
   "TC006",

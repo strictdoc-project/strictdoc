@@ -6,14 +6,25 @@ import hashlib
 import os
 import threading
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 
 from watchdog.events import FileSystemEvent, FileSystemEventHandler
 from watchdog.observers import Observer
-from watchdog.observers.api import BaseObserver
 
 from strictdoc.core.file_system.document_finder import get_document_extensions
 from strictdoc.core.project_config import ProjectConfig
+
+if TYPE_CHECKING:
+    from watchdog.observers.api import BaseObserver
 
 # Fallback used when no ProjectConfig is available (e.g. in unit tests
 # constructing DocumentWatcher directly). Mirrors

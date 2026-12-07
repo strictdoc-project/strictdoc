@@ -2,9 +2,8 @@
 @relation(SDOC-SRS-56, scope=file)
 """
 
-from typing import List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, List, Optional, Set, Tuple
 
-from jinja2 import Template
 from markupsafe import Markup
 from starlette.datastructures import FormData
 
@@ -37,6 +36,9 @@ from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import is_uppercase_underscore_string
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.turbo import render_turbo_stream
+
+if TYPE_CHECKING:
+    from jinja2 import Template
 
 
 def is_reserved_field(field_name: str) -> bool:

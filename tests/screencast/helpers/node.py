@@ -1,9 +1,12 @@
 from __future__ import annotations
 
-from playwright.sync_api import Locator
+from typing import TYPE_CHECKING
 
 from tests.screencast.helpers.form_edit_requirement import Form_EditRequirement
 from tests.screencast.helpers.pointer import Pointer
+
+if TYPE_CHECKING:
+    from playwright.sync_api import Locator
 
 
 class AddNode_Menu:  # noqa: N801

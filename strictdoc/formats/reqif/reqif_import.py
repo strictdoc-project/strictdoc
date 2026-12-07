@@ -4,10 +4,9 @@
 
 import os.path
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from reqif.parser import ReqIFParser, ReqIFZParser
-from reqif.reqif_bundle import ReqIFBundle, ReqIFZBundle
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.reqif.p01_sdoc.reqif_to_sdoc_converter import (
@@ -15,6 +14,9 @@ from strictdoc.formats.reqif.p01_sdoc.reqif_to_sdoc_converter import (
 )
 from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.formats.sdoc.models.document import SDocDocument
+
+if TYPE_CHECKING:
+    from reqif.reqif_bundle import ReqIFBundle, ReqIFZBundle
 
 
 @dataclass

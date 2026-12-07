@@ -24,7 +24,7 @@ def selenium_connection_error_retry_handler(times):
     """
 
     def decorator(func):
-        def newfn(*args, **kwargs):
+        def newfn(*args: Any, **kwargs):
             final_exception = None
             for attempt in range(1, times + 1):
                 try:

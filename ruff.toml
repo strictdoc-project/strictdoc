@@ -8,6 +8,9 @@ extend-exclude = ["submodules"]
 [lint]
 select = [
   "A",
+  # "ANN",
+  # Annotate the type of *args parameters. The other ANN rules stay disabled.
+  "ANN002",
   "ARG",
   "B",
   # "BLE",

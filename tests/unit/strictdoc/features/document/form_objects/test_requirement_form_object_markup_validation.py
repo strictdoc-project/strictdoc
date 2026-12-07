@@ -2,6 +2,8 @@
 @relation(SDOC-SRS-55, scope=file)
 """
 
+from typing import Tuple
+
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -10,6 +12,8 @@ from strictdoc.features.document.form_objects.requirement_form_object import (
     RequirementFormObject,
 )
 from strictdoc.formats.sdoc.constants import SDocMarkup
+from strictdoc.formats.sdoc.models.document import SDocDocument
+from strictdoc.formats.sdoc.models.node import SDocNode
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 # A Markdown pipe table. It is valid Markdown but not valid RST: the separator
@@ -23,7 +27,9 @@ MARKDOWN_TABLE = (
 )
 
 
-def _build_index_with_single_requirement():
+def _build_index_with_single_requirement() -> Tuple[
+    TraceabilityIndex, SDocDocument, SDocNode
+]:
     document_builder = DocumentBuilder()
     requirement = document_builder.add_requirement("REQ-001")
     document = document_builder.build()
@@ -44,7 +50,9 @@ def _build_index_with_single_requirement():
     return traceability_index, document, requirement
 
 
-def _make_form_object_with_statement(requirement, document, statement_value):
+def _make_form_object_with_statement(
+    requirement, document, statement_value
+) -> RequirementFormObject:
     form_object: RequirementFormObject = (
         RequirementFormObject.create_from_requirement(
             requirement=requirement,

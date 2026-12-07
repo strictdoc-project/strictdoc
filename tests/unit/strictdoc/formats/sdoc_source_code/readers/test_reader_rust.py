@@ -4,6 +4,7 @@
 
 from pathlib import Path
 
+from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
@@ -19,7 +20,9 @@ def _read(source: bytes, file_path: str) -> SourceFileTraceabilityInfo:
     return SourceFileTraceabilityReader_Rust().read(source, file_path=file_path)
 
 
-def _function_named(info: SourceFileTraceabilityInfo, name: str):
+def _function_named(
+    info: SourceFileTraceabilityInfo, name: str
+) -> LanguageItem:
     matches = [function for function in info.functions if function.name == name]
     assert len(matches) == 1, (
         f"expected exactly one function named {name!r}, got "
@@ -38,7 +41,7 @@ def _crate(root: Path, package_name: str) -> Path:
     return root
 
 
-def _read_one(file_path: str, source_body: bytes, fn_name: str):
+def _read_one(file_path: str, source_body: bytes, fn_name: str) -> LanguageItem:
     source = b"/// @relation(REQ-1, scope=function)\n" + source_body
     info = _read(source, file_path=file_path)
     return _function_named(info, fn_name)

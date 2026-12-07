@@ -1,3 +1,5 @@
+from typing import List
+
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
@@ -19,7 +21,7 @@ def test_01_empty_requirement_as_starting_point():
 
 
 def test_02_mutating_with_a_field():
-    def enumerate_field_titles(requirement):
+    def enumerate_field_titles(requirement) -> List[str]:
         return list(map(lambda f: f.field_name, requirement.enumerate_fields()))
 
     document = SDocObjectFactory.create_document("TestDoc")

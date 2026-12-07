@@ -4,7 +4,9 @@ import threading
 from strictdoc.server.document_watcher import DocumentWatcher
 
 
-def _make_watcher(tmp_path, on_documents_changed, output_dir=None):
+def _make_watcher(
+    tmp_path, on_documents_changed, output_dir=None
+) -> DocumentWatcher:
     return DocumentWatcher(
         watch_paths=[str(tmp_path)],
         output_dir_abs_path=output_dir,

@@ -9,7 +9,7 @@ class Foo:
         print("hello world")  # noqa: T201
         print("hello world")  # noqa: T201
 
-        def nested_function():
+        def nested_function() -> None:
             """
             @relation(REQ-2, scope=function)
             """
@@ -25,7 +25,7 @@ def hello_world_2():
         print("hello world")  # noqa: T201
         print("hello world")  # noqa: T201
 
-        def nested_function():
+        def nested_function() -> None:
             """
             @relation(REQ-4, scope=function)
             """

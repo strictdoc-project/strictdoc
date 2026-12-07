@@ -1440,7 +1440,9 @@ OWNER: '[LINK: REQ-1]'
     _assert_markdown_roundtrip(output_markdown)
 
 
-def _assert_markdown_rewrite(input_markdown: str, expected_markdown: str):
+def _assert_markdown_rewrite(
+    input_markdown: str, expected_markdown: str
+) -> None:
     document = SDMarkdownReader.read(input_markdown, file_path=None)
     output_markdown = SDMarkdownWriter.write(document)
     assert output_markdown == expected_markdown

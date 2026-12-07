@@ -1,3 +1,5 @@
+from typing import List, Tuple
+
 import pytest
 
 from strictdoc.core.document_tree import DocumentTree
@@ -9,14 +11,21 @@ from strictdoc.features.document.commands.move_node_across_documents import (
     MoveNodeAcrossDocumentsCommand,
 )
 from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
-from strictdoc.formats.sdoc.models.node import SDocNodeField
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
 def _build_two_document_index(
     doc1_requirements=("REQ-001",), doc2_requirements=("REQ-002",)
-):
+) -> Tuple[
+    TraceabilityIndex,
+    SDocDocument,
+    List[SDocNode],
+    SDocDocument,
+    List[SDocNode],
+]:
     document_builder_1 = DocumentBuilder("DOC-1")
     doc1_reqs = [
         document_builder_1.add_requirement(uid_) for uid_ in doc1_requirements

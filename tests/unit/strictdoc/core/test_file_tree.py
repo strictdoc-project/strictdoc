@@ -248,7 +248,7 @@ def test_60_find_directories_with_include_paths_and_windows_separators():
 
         original_relpath = os.path.relpath
 
-        def relpath_with_windows_separators(path, start=None):
+        def relpath_with_windows_separators(path, start=None) -> str:
             return original_relpath(path, start=start).replace("/", "\\")
 
         with patch(

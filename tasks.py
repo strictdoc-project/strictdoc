@@ -90,7 +90,7 @@ def run_invoke(
     pty: bool = False,
     warn: bool = False,
 ) -> invoke.runners.Result:
-    def one_line_command(string):
+    def one_line_command(string) -> str:
         return re.sub("\\s+", " ", string).strip()
 
     return context.run(
@@ -1393,7 +1393,7 @@ def test_docker(context, image: str = "strictdoc:latest"):
         command="strictdoc export --formats=html,html2pdf .",
     )
 
-    def check_file_owner(filepath):
+    def check_file_owner(filepath) -> bool:
         import pwd  # noqa: PLC0415
 
         file_owner = pwd.getpwuid(Path(filepath).stat().st_uid).pw_name

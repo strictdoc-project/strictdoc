@@ -1,3 +1,5 @@
+from typing import Optional
+
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.end2end_test_setup import End2EndTestSetup
 from tests.end2end.helpers.components.aside_project_tree import (
@@ -33,7 +35,7 @@ class Test(E2ECase):
             baseline_scroll_top = 100
             document_25_title = "Test document 25"
 
-            def get_tree_scroll_top():
+            def get_tree_scroll_top() -> Optional[float]:
                 return self.execute_script(
                     f"""
                     const el = document.querySelector('{tree_scroll_selector}');

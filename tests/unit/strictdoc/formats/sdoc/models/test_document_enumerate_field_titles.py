@@ -6,7 +6,7 @@ from strictdoc.formats.sdoc.models.document_grammar import (
 )
 
 
-def _make_field(title):
+def _make_field(title) -> GrammarElementFieldString:
     return GrammarElementFieldString(
         parent=None,
         title=title,
@@ -15,7 +15,7 @@ def _make_field(title):
     )
 
 
-def _make_element(tag, field_titles):
+def _make_element(tag, field_titles) -> GrammarElement:
     return GrammarElement(
         parent=None,
         tag=tag,
@@ -27,7 +27,7 @@ def _make_element(tag, field_titles):
     )
 
 
-def _make_document_with_elements(elements):
+def _make_document_with_elements(elements) -> SDocDocument:
     document = SDocDocument(
         mid=None,
         title="Test",

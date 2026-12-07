@@ -94,7 +94,7 @@ class StrictDoc_CheckCommentsRule(LintRule):
         column = position.start.column
         self.comments_so_far.append((line, column, node))
 
-    def _patch_last_comment_sentence_if_needed(self, comment: Comment):
+    def _patch_last_comment_sentence_if_needed(self, comment: Comment) -> None:
         last_index = find_last_significant_char_index(comment.value)
         if last_index is not None and should_check_string(comment.value):
             if comment.value[last_index] not in (

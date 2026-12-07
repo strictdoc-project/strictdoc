@@ -269,11 +269,11 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # MutationObserver that re-applies the row filter: is_displayed() is
         # immediate and would race the observer callback that sets `hidden` on
         # the new row elements.
-        def _all_hidden(_):
+        def _all_hidden(_) -> bool:
             rows = self.test_case.find_elements(
                 f'tr[data-row-type="{row_type}"]'
             )
-            return rows and all(not r.is_displayed() for r in rows)
+            return len(rows) > 0 and all(not r.is_displayed() for r in rows)
 
         WebDriverWait(self.test_case.driver, timeout).until(_all_hidden)
 
@@ -594,7 +594,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # execute_script is immediate and would race against the fetch response
         # updating the DOM, so a plain assert_cell_dom_text immediately after the
         # trigger would fail intermittently.
-        def _cell_text_equals(_):
+        def _cell_text_equals(_) -> bool:
             actual = self.test_case.execute_script(
                 f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
                 f"return c ? c.textContent.trim() : null;"
@@ -609,7 +609,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # Polls the cell's textContent until it contains `text`. Use after a
         # save that triggers cross-node turbo-stream updates: those arrive
         # asynchronously, so an immediate substring check would race.
-        def _cell_text_contains(_):
+        def _cell_text_contains(_) -> bool:
             actual = self.test_case.execute_script(
                 f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
                 f"return c ? c.textContent.trim() : null;"

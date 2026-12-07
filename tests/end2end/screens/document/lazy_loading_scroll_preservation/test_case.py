@@ -11,6 +11,9 @@ from tests.end2end.helpers.document_fixtures import (
 from tests.end2end.helpers.screens.document.form_edit_grammar_elements import (
     Form_EditGrammarElements,
 )
+from tests.end2end.helpers.screens.document.screen_document import (
+    Screen_Document,
+)
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
@@ -35,21 +38,21 @@ UNTITLED_TEXT_25_MID = f"{25:032x}"
 
 
 class Test(E2ECase):
-    def _open_main_document(self):
+    def _open_main_document(self) -> Screen_Document:
         screen_project_index = Screen_ProjectIndex(self)
         screen_project_index.assert_on_screen()
         return screen_project_index.do_click_on_the_document_with_title(
             "Scroll Preservation Document"
         )
 
-    def _open_chunk_above_document(self):
+    def _open_chunk_above_document(self) -> Screen_Document:
         screen_project_index = Screen_ProjectIndex(self)
         screen_project_index.assert_on_screen()
         return screen_project_index.do_click_on_the_document_with_title(
             "Chunk Above Viewport Stability Document"
         )
 
-    def _open_create_below_large_section_document(self):
+    def _open_create_below_large_section_document(self) -> Screen_Document:
         screen_project_index = Screen_ProjectIndex(self)
         screen_project_index.assert_on_screen()
         return screen_project_index.do_click_on_the_document_with_title(

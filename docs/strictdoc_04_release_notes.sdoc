@@ -50,6 +50,23 @@ releases:
 <<<
 
 [[SECTION]]
+MID: 30211fd54ff046a8ae370e628f594e0c
+TITLE: Unreleased
+
+[TEXT]
+MID: 6fb78b9c335d4ca281fbd9cbec2d2beb
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) New experimental feature ``CHOICE_STATISTICS_SCREEN``: a screen with one
+table per ``SingleChoice`` field, for example ``STATUS``. The table shows the
+number of nodes per option and per document, the nodes without a value, and
+the totals. See [LINK: SECTION-UG-Choice-statistics-screen].
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: c5ff46043833457b92b6edc218c23fe7
 TITLE: 0.33.0 (2026-12-02)
 

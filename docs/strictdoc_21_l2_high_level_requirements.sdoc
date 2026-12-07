@@ -1408,6 +1408,36 @@ RELATIONS:
 [[/SECTION]]
 
 [[SECTION]]
+MID: 97c16bdad4a047ba8aa3dfdbe6555236
+TITLE: Screen: Choice statistics
+
+[REQUIREMENT]
+MID: 58c3df81ade543af8e3c6cc2db7e23cc
+UID: SDOC-SRS-219
+STATUS: Active
+TITLE: Choice statistics
+STATEMENT: >>>
+Where the CHOICE_STATISTICS_SCREEN feature is activated, StrictDoc shall
+provide a screen with one table per SingleChoice field name.
+
+Each table shall show the number of nodes per option for each document that
+contains the field. The table shall show the number of nodes without a value
+and the totals per document and per option.
+
+The nodes of an included document shall count for the including document.
+<<<
+RATIONALE: >>>
+A project manager tracks the progress of a project with a field such as
+STATUS. The table shows the progress of each document without a search query
+per option.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SDOC-SSS-49
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: d84e3a79b3e443cabe96d7c18ea5d322
 TITLE: Screen: Document tree map
 

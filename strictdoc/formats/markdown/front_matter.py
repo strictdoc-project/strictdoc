@@ -16,7 +16,7 @@ without quotes.
 """
 
 import math
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import yaml
 from markdown_it import MarkdownIt
@@ -170,7 +170,11 @@ class _FrontMatterDumper(yaml.SafeDumper):
     emits the string without quotes, the same way the user wrote it.
     """
 
-    yaml_implicit_resolvers: Dict[Any, Any] = {}
+
+# An empty dict removes the implicit resolvers that the dumper inherits from
+# SafeDumper. The PyYAML stubs declare yaml_implicit_resolvers as an instance
+# variable, so mypy rejects a ClassVar annotation in the class body.
+_FrontMatterDumper.yaml_implicit_resolvers = {}
 
 
 def _represent_string(dumper: yaml.SafeDumper, value: str) -> yaml.Node:

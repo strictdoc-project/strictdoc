@@ -10,7 +10,7 @@ from collections.abc import Callable
 from importlib.resources import files
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-from typing import Any
+from typing import Any, ClassVar, Dict
 
 import toml
 
@@ -41,7 +41,7 @@ else:
 
 
 class StrictDocLauncher(tk.Tk):
-    help_links = {
+    help_links: ClassVar[Dict[str, str]] = {
         "User Guide StrictDoc": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.html",
         "User Guide RST docutils": "https://docutils.sourceforge.io/docs/ref/rst/directives.html",
         "User Guide RST sphinx": "https://sphinx-tutorial.readthedocs.io/step-1/",

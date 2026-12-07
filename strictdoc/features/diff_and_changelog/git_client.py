@@ -5,7 +5,7 @@ import tempfile
 import threading
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, ClassVar, Dict, Iterator, List, Optional
 
 fcntl: Optional[Any]
 try:  # pragma: no cover
@@ -18,7 +18,7 @@ from strictdoc.helpers.timing import measure_performance
 
 
 class GitClient:
-    _fallback_locks: Dict[str, threading.Lock] = {}
+    _fallback_locks: ClassVar[Dict[str, threading.Lock]] = {}
     _fallback_locks_guard = threading.Lock()
 
     def __init__(self, path_to_git_root: str) -> None:

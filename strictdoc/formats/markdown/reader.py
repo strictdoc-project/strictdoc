@@ -5,7 +5,17 @@ Markdown reader for importing CommonMark documents into SDoc objects.
 import os
 import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
+from typing import (
+    Any,
+    ClassVar,
+    Dict,
+    List,
+    Optional,
+    Sequence,
+    Set,
+    Tuple,
+    Union,
+)
 
 from markdown_it.token import Token
 
@@ -117,7 +127,7 @@ class SDMarkdownReader:
     )
     bullet_item_start_pattern = re.compile(r"^\s*-\s+")
     dict_bullet_start_pattern = re.compile(r"^\s*-\s+\*\*")
-    valid_requirement_fields = {
+    valid_requirement_fields: ClassVar[Set[str]] = {
         "MID",
         "UID",
         "LEVEL",
@@ -129,7 +139,13 @@ class SDMarkdownReader:
         "RATIONALE",
         "COMMENT",
     }
-    requirement_meta_fields = {"MID", "UID", "LEVEL", "STATUS", "TAGS"}
+    requirement_meta_fields: ClassVar[Set[str]] = {
+        "MID",
+        "UID",
+        "LEVEL",
+        "STATUS",
+        "TAGS",
+    }
     # The built-in default grammar's REQUIREMENT/SECTION/TEXT elements are
     # shared with SDoc: SDocNode's own convenience accessors (reserved_title,
     # reserved_level, rationale, comment, etc.) and GrammarElement's
@@ -138,7 +154,7 @@ class SDMarkdownReader:
     # onto the required internal key here; this alias applies only when no
     # custom grammar is attached (has_custom_grammar=False) — custom grammars
     # are matched exactly against whatever casing their author declared.
-    default_grammar_field_aliases = {
+    default_grammar_field_aliases: ClassVar[Dict[str, str]] = {
         "Level": "LEVEL",
         "Status": "STATUS",
         "Tags": "TAGS",

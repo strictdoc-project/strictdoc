@@ -7,10 +7,10 @@ from jinja2.parser import Parser
 
 
 class AssertExtension(Extension):
-    tags = {"assert"}
-
     def __init__(self, environment: Environment) -> None:
         super().__init__(environment)
+        # The Jinja parser reads the tags from the extension instance.
+        self.tags = {"assert"}
         self.current_line: int = -1
         self.current_file: Optional[str] = None
 

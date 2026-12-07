@@ -4,31 +4,31 @@
 
 import os
 from enum import Enum
-from typing import Dict, List, Sequence
+from typing import Dict, Sequence
 
 from strictdoc.core.file_system.file_tree import File, FileTree
 from strictdoc.helpers.auto_described import auto_described
 
 
 class SourceFileType(Enum):
-    PYTHON = [".py"]
-    C = [".h", ".c"]
-    CPP = [".cpp", ".cc"]
-    ADA = [".adb", ".ads", ".ada"]
-    TEX = [".tex"]
+    PYTHON = (".py",)
+    C = (".h", ".c")
+    CPP = (".cpp", ".cc")
+    ADA = (".adb", ".ads", ".ada")
+    TEX = (".tex",)
     # Is there an idiomatic file extension for Jinja templates?
     # https://stackoverflow.com/questions/29590931/is-there-an-idiomatic-file-extension-for-jinja-templates
-    TOML = [".toml"]
-    JINJA = [".jinja", ".jinja2", ".j2", ".html.jinja"]
-    JAVASCRIPT = [".js"]
-    YAML = [".yaml", ".yml"]
-    RST = [".rst"]
-    SDOC = [".sdoc"]
+    TOML = (".toml",)
+    JINJA = (".jinja", ".jinja2", ".j2", ".html.jinja")
+    JAVASCRIPT = (".js",)
+    YAML = (".yaml", ".yml")
+    RST = (".rst",)
+    SDOC = (".sdoc",)
 
     # Structured Text (PLC)
-    STRUCTURED_TEXT = [".st"]
+    STRUCTURED_TEXT = (".st",)
 
-    UNKNOWN: List[str] = []  # type: ignore[misc]
+    UNKNOWN = ()
 
     @classmethod
     def create_from_path(cls, path_to_file: str) -> "SourceFileType":

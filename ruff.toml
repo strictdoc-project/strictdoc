@@ -160,6 +160,8 @@ select = [
   "RUF005",
   # Use conversion flags such as !s and !r in f-strings.
   "RUF010",
+  # Annotate mutable class attributes with typing.ClassVar.
+  "RUF012",
   # Put parentheses around an and expression that an or expression contains.
   "RUF021",
   # Keep __all__ sorted.

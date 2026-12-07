@@ -1,3 +1,5 @@
+from typing import Any, ClassVar, Dict, List
+
 from pygments.lexer import RegexLexer, bygroups
 from pygments.lexers import _mapping
 from pygments.token import (
@@ -24,10 +26,10 @@ class StrictDocLexer(RegexLexer):  # type: ignore[misc]
     """
 
     name = "StrictDoc"
-    aliases = ["strictdoc"]
-    filenames = ["*.sdoc"]
+    aliases: ClassVar[List[str]] = ["strictdoc"]
+    filenames: ClassVar[List[str]] = ["*.sdoc"]
 
-    tokens = {
+    tokens: ClassVar[Dict[str, List[Any]]] = {
         "root": [
             (r"^\[DOCUMENT\]\n", SDocPygmentsToken.TAG, "document"),
             (r"^\[GRAMMAR\]\n", SDocPygmentsToken.TAG, "grammar"),

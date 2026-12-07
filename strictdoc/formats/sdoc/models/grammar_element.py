@@ -3,7 +3,7 @@
 """
 
 from collections import OrderedDict
-from typing import Any, Dict, Generator, List, Optional, Tuple, Union
+from typing import Any, ClassVar, Dict, Generator, List, Optional, Tuple, Union
 
 from strictdoc.formats.sdoc.models.model import (
     RequirementFieldName,
@@ -30,7 +30,7 @@ class ReferenceType:
     CHILD = "Child"
     FILE = "File"
 
-    GRAMMAR_REFERENCE_TYPE_MAP = {
+    GRAMMAR_REFERENCE_TYPE_MAP: ClassVar[Dict[str, str]] = {
         PARENT: GrammarReferenceType.PARENT_REQ_REFERENCE,
         CHILD: GrammarReferenceType.CHILD_REQ_REFERENCE,
         FILE: GrammarReferenceType.FILE_REFERENCE,

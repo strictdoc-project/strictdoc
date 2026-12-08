@@ -1,5 +1,6 @@
 import argparse
 import os
+from pathlib import Path
 from typing import TYPE_CHECKING, List
 
 from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
@@ -109,4 +110,4 @@ class ExcelFormat(Format):
         document: SDocDocument,  # noqa: ARG002
         convert_config: ConvertCLICommandConfig,
     ) -> str:
-        return os.path.splitext(os.path.basename(convert_config.input_path))[0]
+        return os.path.splitext(Path(convert_config.input_path).name)[0]

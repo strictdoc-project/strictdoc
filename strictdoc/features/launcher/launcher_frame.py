@@ -799,7 +799,7 @@ class StrictDocLauncher(tk.Tk):
             not Path(config_py_path).is_file()
             and not Path(config_toml_path).is_file()
         ):
-            folder_name = os.path.basename(workspace_dir.rstrip("/\\"))
+            folder_name = Path(workspace_dir.rstrip("/\\")).name
             if folder_name:
                 self.project_title_var.set(folder_name)
         self._workspace_project_config = None
@@ -1274,7 +1274,7 @@ class StrictDocLauncher(tk.Tk):
                 messagebox.showerror(
                     "Configuration error",
                     (
-                        f"The existing configuration ({os.path.basename(target_path)}) could not be read.\n\n"
+                        f"The existing configuration ({Path(target_path).name}) could not be read.\n\n"
                         f"Details: {exc}"
                     ),
                 )
@@ -1283,7 +1283,7 @@ class StrictDocLauncher(tk.Tk):
             # No file yet: create a reasonable default content.
             title = self.project_title_var.get().strip()
             if not title:
-                folder_name = os.path.basename(workspace_dir.rstrip("/\\"))
+                folder_name = Path(workspace_dir.rstrip("/\\")).name
                 title = folder_name
 
             if mode == "py":
@@ -1370,7 +1370,7 @@ class StrictDocLauncher(tk.Tk):
                 messagebox.showerror(
                     "Configuration error",
                     (
-                        f"{os.path.basename(target_path)} could not be written.\n\n"
+                        f"{Path(target_path).name} could not be written.\n\n"
                         f"Details: {exc}"
                     ),
                 )

@@ -233,7 +233,7 @@ class DocumentFinder:
             ) -> None:
                 doc_file_ = result[0]
                 elapsed_time = result[3]
-                title = os.path.basename(doc_file_.full_path)
+                title = Path(doc_file_.full_path).name
                 with report_progress(title, elapsed_time=elapsed_time):
                     pass
 

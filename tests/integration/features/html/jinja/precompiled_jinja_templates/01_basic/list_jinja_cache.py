@@ -5,7 +5,6 @@ the folder _jinja2-cache-<uid> in the temporary folder. On Windows, Jinja
 stores them in the temporary folder itself.
 """
 
-import os
 import sys
 from pathlib import Path
 
@@ -18,5 +17,5 @@ cache_files = sorted(
 print(f"Jinja bytecode cache files: {len(cache_files)}")  # noqa: T201
 for cache_file_ in cache_files:
     print(  # noqa: T201
-        f"{os.path.basename(cache_file_)} {Path(cache_file_).stat().st_mtime_ns}"
+        f"{Path(cache_file_).name} {Path(cache_file_).stat().st_mtime_ns}"
     )

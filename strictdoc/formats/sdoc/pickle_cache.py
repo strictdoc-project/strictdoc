@@ -133,9 +133,7 @@ class PickleCache:
         unique_identifier_md5 = hashlib.md5(
             unique_identifier.encode("utf-8"), usedforsecurity=False
         ).hexdigest()
-        file_name = (
-            os.path.basename(full_path_to_file) + "_" + unique_identifier_md5
-        )
+        file_name = Path(full_path_to_file).name + "_" + unique_identifier_md5
 
         path_to_cached_file = os.path.join(
             path_to_tmp_dir,

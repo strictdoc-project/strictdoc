@@ -2,8 +2,8 @@
 @relation(SDOC-SRS-33, scope=file)
 """
 
-import os
 from enum import Enum
+from pathlib import Path
 from typing import Dict, Sequence
 
 from strictdoc.core.file_system.file_tree import File, FileTree
@@ -86,7 +86,7 @@ class SourceFile:
 
         self.level = level
         self.full_path = full_path
-        self.file_name = os.path.basename(full_path)
+        self.file_name = Path(full_path).name
         self.in_doctree_source_file_rel_path = in_doctree_source_file_rel_path
         self.in_doctree_source_file_rel_path_posix: str = (
             in_doctree_source_file_rel_path.replace("\\", "/")

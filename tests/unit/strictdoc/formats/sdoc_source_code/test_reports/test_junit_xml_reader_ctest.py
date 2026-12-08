@@ -2,8 +2,8 @@
 @relation(SDOC-SRS-143, scope=file)
 """
 
-import os
 import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -46,7 +46,7 @@ def test_01_ctest() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -86,7 +86,7 @@ def test_02_testcase_properties_are_mapped_to_fields() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -231,7 +231,7 @@ def test__90__error_handling__empty_xml() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         with pytest.raises(RuntimeError) as exc_info:
             _ = JUnitXMLReader.read_from_string(
@@ -254,7 +254,7 @@ def _read_ctest_source(source_input: str) -> SDocDocument:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         return JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config

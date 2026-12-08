@@ -11,8 +11,8 @@ run-specific fields (uuid, timestamps, durations, panic thread-id) normalized;
 see nextest/README.md.
 """
 
-import os
 import tempfile
+from pathlib import Path
 
 from strictdoc.core.file_system.file_tree import File
 from strictdoc.core.project_config import ProjectConfig
@@ -44,7 +44,7 @@ def test_01_passed_testcase() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -115,7 +115,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -152,7 +152,7 @@ def test_03_nested_module_test_uses_leaf_function_name() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -190,7 +190,7 @@ def test_04_integration_test_binary_uses_classname_with_double_colon() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config
@@ -232,7 +232,7 @@ def test_05_multiple_testsuites_one_per_binary() -> None:
         doc_file: File = File(
             0,
             temp_file.name,
-            SDocRelativePath(os.path.basename(temp_file.name)),
+            SDocRelativePath(Path(temp_file.name).name),
         )
         document: SDocDocument = JUnitXMLReader.read_from_string(
             source_input, doc_file, project_config

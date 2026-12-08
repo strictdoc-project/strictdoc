@@ -34,8 +34,8 @@ class File:
         self.full_path: str = full_path
         self.rel_path: SDocRelativePath = rel_path
         self.folder_path: str = os.path.dirname(self.full_path)
-        self.mount_folder: str = os.path.basename(self.folder_path)
-        self.file_name: str = os.path.basename(self.full_path)
+        self.mount_folder: str = Path(self.folder_path).name
+        self.file_name: str = Path(self.full_path).name
         self.files = [self]
         self.subfolder_trees: List[Folder] = []
 
@@ -56,14 +56,14 @@ class Folder:
 
         self.full_path: str = full_path
         self.rel_path: str = rel_path if rel_path != "." else ""
-        self.mount_folder: str = os.path.basename(self.full_path)
+        self.mount_folder: str = Path(self.full_path).name
         # os.path.normpath() changes the last component of a path only if
         # the path ends with a separator, ".", or "..". For other paths, for
         # example all folders that os.walk() finds, skip the slow call.
         self.folder_name: str = (
             self.mount_folder
             if self.mount_folder not in ("", ".", "..")
-            else os.path.basename(os.path.normpath(full_path))
+            else Path(os.path.normpath(full_path)).name
         )
         self.level: int = level
         self.files: List[File] = []
@@ -463,7 +463,7 @@ class PathFinder:
                 and d not in ("build", "output", "Output", "tests")
             ]
 
-            if os.path.basename(current_dir_full_path_) == directory:
+            if Path(current_dir_full_path_).name == directory:
                 directories.append(current_dir_full_path_)
 
         print(f"Scanned {count} directories.")  # noqa: T201

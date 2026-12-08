@@ -142,6 +142,8 @@ select = [
   "PTH113",
   # Use Path.stat() instead of os.stat().
   "PTH116",
+  # Use Path.name instead of os.path.basename().
+  "PTH119",
   # Use Path.stat().st_mtime instead of os.path.getmtime().
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).

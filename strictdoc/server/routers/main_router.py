@@ -2862,7 +2862,7 @@ def create_main_router(
         assert document.meta is not None
         assert project_config.input_paths is not None
         assert export_action.traceability_index.asset_manager is not None
-        requirement_mid = os.path.normpath(os.path.basename(requirement_mid))
+        requirement_mid = os.path.normpath(Path(requirement_mid).name)
         if not re.match(r"^[a-fA-F0-9]{32}$", requirement_mid):
             raise HTTPException(
                 status_code=400, detail="Invalid requirement MID format"
@@ -3945,12 +3945,10 @@ def create_main_router(
 
         assert isinstance(project_config.input_paths, list)
         full_input_path = os.path.abspath(project_config.input_paths[0])
-        file_tree_mount_folder = os.path.basename(
-            os.path.dirname(full_input_path)
-        )
+        file_tree_mount_folder = Path(os.path.dirname(full_input_path)).name
         doc_full_path = os.path.join(full_input_path, document_path)
         doc_full_path_dir = os.path.dirname(doc_full_path)
-        document_file_name = os.path.basename(doc_full_path)
+        document_file_name = Path(doc_full_path).name
         input_doc_dir_rel_path = os.path.dirname(document_path)
         input_doc_assets_dir_rel_path = (
             f"{file_tree_mount_folder}/{input_doc_dir_rel_path}/_assets"
@@ -4962,9 +4960,7 @@ def create_main_router(
             doc_full_path_dir = os.path.dirname(doc_full_path)
             Path(doc_full_path_dir).mkdir(parents=True, exist_ok=True)
 
-            file_tree_mount_folder = os.path.basename(
-                os.path.dirname(full_input_path)
-            )
+            file_tree_mount_folder = Path(os.path.dirname(full_input_path)).name
 
             input_doc_assets_dir_rel_path = f"{file_tree_mount_folder}/_assets"
 

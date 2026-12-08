@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from selenium.common import StaleElementReferenceException, TimeoutException
 from selenium.webdriver import ActionChains
@@ -210,26 +210,28 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # value rather than the settled one a later assertion must compare
         # against. Wait until consecutive samples stop moving instead of
         # relying on a single read.
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         # A full content replacement can turn the node's chunk back into a
         # lazy placeholder, so the node may not be rendered yet. Wait for it
         # to appear. Once it has appeared, a missing node is a failure.
         while (
             last_top := self._measure_node_containing_text_viewport_top(text)
         ) is None:
-            if (datetime.now() - start_time).total_seconds() >= timeout:
+            if (
+                datetime.now(timezone.utc) - start_time
+            ).total_seconds() >= timeout:
                 msg = (
                     f"Node containing '{text}' did not appear within "
                     f"{timeout}s."
                 )
                 raise AssertionError(msg)
             self.test_case.sleep(sample_interval)
-        stable_since = datetime.now()
+        stable_since = datetime.now(timezone.utc)
 
         while True:
             self.test_case.sleep(sample_interval)
             current_top = self.get_node_containing_text_viewport_top(text)
-            now = datetime.now()
+            now = datetime.now(timezone.utc)
             if abs(current_top - last_top) > tolerance:
                 stable_since = now
             elif (now - stable_since).total_seconds() >= stable_duration:
@@ -289,10 +291,12 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         sample_interval: float = 0.05,
         tolerance: float = 12,
     ) -> None:
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         measured_tops: list[float] = []
 
-        while (datetime.now() - start_time).total_seconds() < duration:
+        while (
+            datetime.now(timezone.utc) - start_time
+        ).total_seconds() < duration:
             measured_top = self.get_anchor_viewport_top(anchor)
             measured_tops.append(measured_top)
             if abs(measured_top - expected_top) > tolerance:
@@ -390,10 +394,12 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         sample_interval: float = 0.05,
         tolerance: float = 24,
     ) -> None:
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         measured_tops: list[float] = []
 
-        while (datetime.now() - start_time).total_seconds() < duration:
+        while (
+            datetime.now(timezone.utc) - start_time
+        ).total_seconds() < duration:
             measured_top = self.get_node_containing_text_viewport_top(text)
             measured_tops.append(measured_top)
             if abs(measured_top - expected_top) > tolerance:
@@ -1367,7 +1373,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
 
         self.test_case.drag_and_drop(xpath_from, xpath_to)
 
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         while True:
             try:
                 moved_node = self.test_case.find_element(
@@ -1379,7 +1385,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 pass
 
             self.test_case.sleep(0.1)
-            if (datetime.now() - start_time).total_seconds() > 10:
+            if (datetime.now(timezone.utc) - start_time).total_seconds() > 10:
                 msg = "StrictDoc custom timeout: Moving element in the TOC"
                 raise TimeoutError(msg)
 
@@ -1404,7 +1410,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # finds an old element as it is being moved. To solve this, set a timeout
         # to wait some time until the new TOC is rendered.
         #
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         while True:
             new_root_node = self.test_case.find_element(
                 f'(//li[@data-nodeid="{second_toc_node_mid}"])[1]'
@@ -1420,7 +1426,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 # The element is the one from an old TOC. Keep waiting.
                 self.test_case.sleep(0.1)
 
-            if (datetime.now() - start_time).total_seconds() > 10:
+            if (datetime.now(timezone.utc) - start_time).total_seconds() > 10:
                 msg = "StrictDoc custom timeout: Moving element in the TOC"
                 raise TimeoutError(msg)
 
@@ -1577,7 +1583,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # Wait for the UI to update
         # We wait until the upload placeholders disappear
         # and the image references appear.
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         while True:
             current_content = target_element.text
             upload_finished = not target_element.find_elements(
@@ -1595,7 +1601,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             ):
                 break
 
-            if (datetime.now() - start_time).total_seconds() > 10:
+            if (datetime.now(timezone.utc) - start_time).total_seconds() > 10:
                 msg = "Image upload failed or RST path never appeared."
                 raise TimeoutError(msg)
 
@@ -1653,14 +1659,14 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         )
 
     def release_asset_upload_response(self, index: int) -> None:
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         while True:
             response_count = self.test_case.driver.execute_script(
                 "return window.__assetUploadResponses.length;"
             )
             if response_count > index:
                 break
-            if (datetime.now() - start_time).total_seconds() > 10:
+            if (datetime.now(timezone.utc) - start_time).total_seconds() > 10:
                 msg = "Asset upload request was not captured."
                 raise TimeoutError(msg)
             self.test_case.sleep(0.1)
@@ -1871,7 +1877,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
 
         # Wait for the UI to update
         # We wait until the image reference appears.
-        start_time = datetime.now()
+        start_time = datetime.now(timezone.utc)
         while True:
             current_content = target_element.text
             # Checking for both asset path variations just to be safe
@@ -1884,7 +1890,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             if "Image upload failed" in current_content:
                 break
 
-            if (datetime.now() - start_time).total_seconds() > 10:
+            if (datetime.now(timezone.utc) - start_time).total_seconds() > 10:
                 msg = "Image paste failed or RST path never appeared."
                 raise TimeoutError(msg)
 

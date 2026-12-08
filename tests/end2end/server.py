@@ -324,14 +324,14 @@ class SDocTestServer:
 
                 time.sleep(0.1)
 
-            start_time = datetime.datetime.now()
+            start_time = datetime.datetime.now(datetime.timezone.utc)
             while True:
                 if not SDocTestServer.check_existing_connection(
                     "127.0.0.1", self.server_port
                 ):
                     break
 
-                check_time = datetime.datetime.now()
+                check_time = datetime.datetime.now(datetime.timezone.utc)
                 diff_time = (check_time - start_time).total_seconds()
                 if diff_time > float(test_environment.server_term_timeout):
                     msg = (
@@ -454,11 +454,11 @@ class SDocTestServer:
     def capture_expected_server_stderr_response(self, expectations) -> None:
         received_input = []
 
-        start_time = datetime.datetime.now()
+        start_time = datetime.datetime.now(datetime.timezone.utc)
 
         try:
             while len(expectations) > 0:
-                check_time = datetime.datetime.now()
+                check_time = datetime.datetime.now(datetime.timezone.utc)
                 diff_time = (check_time - start_time).total_seconds()
                 if diff_time > float(test_environment.wait_timeout_seconds):
                     raise ReadTimeout(diff_time)

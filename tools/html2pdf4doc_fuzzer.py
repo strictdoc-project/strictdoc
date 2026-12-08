@@ -70,7 +70,7 @@ def mutate_and_print(path_to_input_file) -> bool:
                 check=True,
             )
         except CalledProcessError:
-            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            timestamp = datetime.datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
             error_file = f"{out_file}.{timestamp}.html"
             shutil.copy(out_file, error_file)
             print(f"Saved failed mutated HTML as: {error_file}")  # noqa: T201

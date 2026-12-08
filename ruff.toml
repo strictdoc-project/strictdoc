@@ -39,6 +39,8 @@ select = [
   "D",
 
   # "DTZ",
+  # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
+  "DTZ005",
   # "E",
   # Compare with True or False using is instead of ==.
   "E712",

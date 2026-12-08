@@ -1,5 +1,6 @@
 import os
 import re
+from pathlib import Path
 from typing import List, Tuple
 
 import pytest
@@ -11,7 +12,7 @@ from strictdoc.server.app import create_app
 
 PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 PATH_TO_CONFIG = os.path.join(PATH_TO_THIS_TEST_FOLDER, "strictdoc_config.py")
-assert os.path.exists(PATH_TO_CONFIG)
+assert Path(PATH_TO_CONFIG).exists()
 
 REGEX_FRAGMENT_SRC = re.compile(
     r'src="(/fragments/document/[^"]+)"',

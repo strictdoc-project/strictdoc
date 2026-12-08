@@ -561,9 +561,7 @@ def get_path_to_test_chromedriver(
     if path_to_chromedriver_dir is not None:
         # NOTE: isfile() check does not work on GitHub Actions / Linux,
         #       the exists() check works.
-        assert os.path.exists(path_to_chromedriver_dir), (
-            path_to_chromedriver_dir
-        )
+        assert Path(path_to_chromedriver_dir).exists(), path_to_chromedriver_dir
         return os.path.join(
             path_to_chromedriver_dir,
             "chromedriver.exe" if os.name == "nt" else "chromedriver",

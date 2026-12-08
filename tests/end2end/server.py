@@ -105,7 +105,7 @@ class SDocTestServer:
 
         assert Path(input_path).is_dir()
         if config_path is not None:
-            assert os.path.exists(config_path), config_path
+            assert Path(config_path).exists(), config_path
         if cwd is not None:
             assert Path(cwd).is_dir(), cwd
 

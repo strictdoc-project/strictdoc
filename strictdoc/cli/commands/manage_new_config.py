@@ -40,22 +40,26 @@ class ManageNewCLICommandConfig:
         )
 
     def validate(self) -> None:
-        if not os.path.exists(self.project_root_path):
+        if (
+            len(self.project_root_path) == 0
+            or not Path(self.project_root_path).exists()
+        ):
             msg = (
                 "Provided project root path does not exist: "
                 f"{self.project_root_path}"
             )
             raise CLIValidationError(msg)
-        if self._config_path is not None and not os.path.exists(
-            self._config_path
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
         ):
             msg = (
                 "Provided path to a configuration file does not exist: "
                 f"{self._config_path}"
             )
             raise CLIValidationError(msg)
-        if self.document_path is not None and not os.path.exists(
-            self.document_path
+        if self.document_path is not None and (
+            len(self.document_path) == 0
+            or not Path(self.document_path).exists()
         ):
             msg = (
                 f"Provided --document-path does not exist: {self.document_path}"

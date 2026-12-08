@@ -28,9 +28,9 @@ class SDocTestHTMLExporter:
     ) -> None:
         assert Path(input_path).is_dir()
         if config_path is not None:
-            assert os.path.exists(config_path)
+            assert Path(config_path).exists()
         if output_path is not None:
-            assert os.path.exists(output_path)
+            assert Path(output_path).exists()
             self.cleanup_output_path = False
         else:
             output_path = tempfile.mkdtemp()

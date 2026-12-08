@@ -25,7 +25,6 @@ response').
 
 import argparse
 import multiprocessing
-import os
 import re
 import sys
 from enum import Enum
@@ -319,7 +318,7 @@ def main() -> None:
     args = parser.parse_args()
 
     input_path = args.input_path
-    assert os.path.exists(input_path)
+    assert Path(input_path).exists()
 
     with open(input_path) as input_file:
         input_content = input_file.read()

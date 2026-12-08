@@ -1347,7 +1347,7 @@ class ProjectConfig:
         if len(self.source_nodes) == 0:
             return None
 
-        assert os.path.exists(source_root_path), source_root_path
+        assert Path(source_root_path).exists(), source_root_path
 
         source_file_path = Path(path_to_file)
         for sdoc_source_config_entry_ in self.source_nodes:
@@ -1379,7 +1379,7 @@ class ProjectConfigLoader:
     def load(
         cls, input_path: str, output_dir: Optional[str] = None
     ) -> ProjectConfig:
-        assert os.path.exists(input_path), input_path
+        assert Path(input_path).exists(), input_path
         project_config: ProjectConfig = cls.load_from_path_or_get_default(
             path_to_config=input_path
         )
@@ -1536,7 +1536,7 @@ class ProjectConfigLoader:
         *,
         path_to_config: str,
     ) -> ProjectConfig:
-        if not os.path.exists(path_to_config):
+        if not Path(path_to_config).exists():
             return ProjectConfig.default_config()
         if Path(path_to_config).is_dir():
             path_to_config_dir = path_to_config

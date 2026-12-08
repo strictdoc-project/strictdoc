@@ -43,8 +43,9 @@ class GitClient:
             path_to_sandbox_git_repo_git = os.path.join(
                 path_to_sandbox_git_repo, ".git"
             )
-            if revision != "HEAD+" and os.path.exists(
-                path_to_sandbox_git_repo_git
+            if (
+                revision != "HEAD+"
+                and Path(path_to_sandbox_git_repo_git).exists()
             ):
                 git_client = GitClient(path_to_sandbox_git_repo)
 
@@ -56,7 +57,7 @@ class GitClient:
             # Running git worktree add ... below results with "path already
             # exists" error if the destination folder already exists, even if
             # empty.
-            if os.path.exists(path_to_sandbox_git_repo):
+            if Path(path_to_sandbox_git_repo).exists():
                 shutil.rmtree(path_to_sandbox_git_repo)
 
             result = subprocess.run(
@@ -145,8 +146,9 @@ class GitClient:
                     text=True,
                     check=False,
                 )
-                if remove_result.returncode != 0 and os.path.exists(
-                    path_to_unique_worktree
+                if (
+                    remove_result.returncode != 0
+                    and Path(path_to_unique_worktree).exists()
                 ):
                     shutil.rmtree(path_to_unique_worktree, ignore_errors=True)
 
@@ -293,7 +295,7 @@ class GitClient:
                 else head_revision
             )
         finally:
-            if os.path.exists(temp_index_path):
+            if Path(temp_index_path).exists():
                 Path(temp_index_path).unlink()
 
     @staticmethod
@@ -340,7 +342,7 @@ class GitClient:
     def _is_cached_worktree_ready(worktree_path: str, revision: str) -> bool:
         git_dir_path = os.path.join(worktree_path, ".git")
         ready_marker_path = GitClient._get_ready_marker_path(worktree_path)
-        if not Path(worktree_path).is_dir() or not os.path.exists(git_dir_path):
+        if not Path(worktree_path).is_dir() or not Path(git_dir_path).exists():
             return False
         if not Path(ready_marker_path).is_file():
             return False
@@ -357,7 +359,7 @@ class GitClient:
 
     @staticmethod
     def _remove_worktree_path(path_to_cwd: str, worktree_path: str) -> None:
-        if not os.path.exists(worktree_path):
+        if not Path(worktree_path).exists():
             return
 
         remove_result = subprocess.run(
@@ -367,7 +369,7 @@ class GitClient:
             text=True,
             check=False,
         )
-        if remove_result.returncode != 0 and os.path.exists(worktree_path):
+        if remove_result.returncode != 0 and Path(worktree_path).exists():
             shutil.rmtree(worktree_path, ignore_errors=True)
 
     def is_clean_branch(self) -> bool:

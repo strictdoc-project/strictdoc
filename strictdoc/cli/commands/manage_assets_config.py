@@ -26,7 +26,7 @@ class ManageAssetsCLICommandConfig:
         self.clean_unused_images: bool = clean_unused_images
 
     def validate(self) -> None:
-        if not os.path.exists(self.input_path):
+        if len(self.input_path) == 0 or not Path(self.input_path).exists():
             msg = f"Provided input path does not exist: {self.input_path}"
             raise CLIValidationError(msg)
 

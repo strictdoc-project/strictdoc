@@ -134,6 +134,8 @@ select = [
   "PTH108",
   # Use Path.cwd() instead of os.getcwd().
   "PTH109",
+  # Use Path.exists() instead of os.path.exists().
+  "PTH110",
   # Use Path.is_dir() instead of os.path.isdir().
   "PTH112",
   # Use Path.is_file() instead of os.path.isfile().

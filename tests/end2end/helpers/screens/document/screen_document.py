@@ -1,5 +1,6 @@
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 from selenium.common import StaleElementReferenceException, TimeoutException
 from selenium.webdriver import ActionChains
@@ -1520,7 +1521,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         if uploaded_filenames is not None:
             assert len(uploaded_filenames) == len(absolute_image_paths)
         for absolute_image_path in absolute_image_paths:
-            assert os.path.exists(absolute_image_path), (
+            assert Path(absolute_image_path).exists(), (
                 f"Test image not found at {absolute_image_path}"
             )
 
@@ -1778,7 +1779,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
 
     def do_drop_file_outside_editable(self, file_path: str) -> bool:
         absolute_file_path = os.path.abspath(file_path)
-        assert os.path.exists(absolute_file_path), (
+        assert Path(absolute_file_path).exists(), (
             f"Test file not found at {absolute_file_path}"
         )
 
@@ -1817,7 +1818,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     ) -> None:
         # Verify the file exists locally
         absolute_image_path = os.path.abspath(image_path)
-        assert os.path.exists(absolute_image_path), (
+        assert Path(absolute_image_path).exists(), (
             f"Test image not found at {absolute_image_path}"
         )
 

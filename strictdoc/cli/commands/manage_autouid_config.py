@@ -37,8 +37,8 @@ class ManageAutoUIDCLICommandConfig:
         return path_to_config
 
     def validate(self) -> None:
-        if self._config_path is not None and not os.path.exists(
-            self._config_path
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
         ):
             msg = (
                 "Provided path to a configuration file does not exist: "

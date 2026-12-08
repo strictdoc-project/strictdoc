@@ -110,7 +110,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
             msg = "the file has another checksum than the draw.io release"
             raise ValueError(msg)
     except (OSError, urllib.error.URLError, ValueError) as exception:
-        if os.path.exists(partial_path):
+        if Path(partial_path).exists():
             Path(partial_path).unlink()
         print(  # noqa: T201
             "error: The draw.io editor cannot be downloaded: "

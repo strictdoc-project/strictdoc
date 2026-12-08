@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.cli.base_command import CLIValidationError
@@ -44,12 +45,12 @@ class ServerCLICommandConfig:
         )
 
     def validate(self) -> None:
-        if not os.path.exists(self._input_path):
+        if len(self._input_path) == 0 or not Path(self._input_path).exists():
             msg = f"Provided input path does not exist: {self._input_path}"
             raise CLIValidationError(msg)
 
-        if self._config_path is not None and not os.path.exists(
-            self._config_path
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
         ):
             msg = (
                 "Provided path to a configuration file does not exist: "

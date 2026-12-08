@@ -75,7 +75,7 @@ class DocumentFinder:
     ) -> Tuple[DocumentTree, AssetManager]:
         assert project_config.input_paths is not None
         for paths_to_files_or_doc in project_config.input_paths:
-            if not os.path.exists(paths_to_files_or_doc):
+            if not Path(paths_to_files_or_doc).exists():
                 sys.stdout.flush()
                 msg = (
                     "error: "

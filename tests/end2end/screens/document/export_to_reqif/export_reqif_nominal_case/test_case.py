@@ -6,6 +6,7 @@ import filecmp
 import os
 import shutil
 import sys
+from pathlib import Path
 
 from tests.end2end.conftest import (
     DOWNLOADED_FILES_PATH,
@@ -50,7 +51,7 @@ class Test(E2ECase):
             screen_document.assert_text("Hello world!")
 
             shutil.rmtree(DOWNLOADED_FILES_PATH, ignore_errors=True)
-            assert not os.path.exists(path_to_exported_downloaded_file)
+            assert not Path(path_to_exported_downloaded_file).exists()
 
             screen_document.do_export_reqif()
 
@@ -58,7 +59,7 @@ class Test(E2ECase):
             if sys.platform.startswith("linux"):
                 return
             self.sleep(test_environment.download_file_timeout_seconds)
-            assert os.path.exists(path_to_exported_downloaded_file)
+            assert Path(path_to_exported_downloaded_file).exists()
 
             # FIXME: Activate this check when the exported ReqIF identifiers
             #        are stable.

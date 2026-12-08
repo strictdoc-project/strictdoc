@@ -310,7 +310,7 @@ def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
         else:
             name = base if number == 1 else f"{base}-{number}"
         if not any(
-            os.path.exists(os.path.join(folder, f"{name}.drawio{extension_}"))
+            Path(os.path.join(folder, f"{name}.drawio{extension_}")).exists()
             for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
         ):
             return name
@@ -3328,7 +3328,7 @@ def create_main_router(
             if new_svg_path is None or new_png_path is None:
                 raise HTTPException(status_code=400, detail="not allowed")
             svg_path, png_path = new_svg_path, new_png_path
-            if os.path.exists(svg_path) or os.path.exists(png_path):
+            if Path(svg_path).exists() or Path(png_path).exists():
                 raise HTTPException(
                     status_code=409,
                     detail=f"A diagram with the name {name} already exists.",
@@ -4071,7 +4071,7 @@ def create_main_router(
         # Remove the underlying SDOC file.
         path_to_document = document.meta.input_doc_full_path
         try:
-            if os.path.exists(path_to_document):
+            if Path(path_to_document).exists():
                 Path(path_to_document).unlink()
         except OSError:
             # If the file cannot be removed, keep the project index intact and
@@ -4090,7 +4090,7 @@ def create_main_router(
         ]
         for html_path in html_paths:
             try:
-                if os.path.exists(html_path):
+                if Path(html_path).exists():
                     Path(html_path).unlink()
             except OSError:
                 # Ignore individual file deletion errors; remaining files can

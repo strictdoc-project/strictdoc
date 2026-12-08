@@ -1,5 +1,4 @@
 import argparse
-import os.path
 
 # https://stackoverflow.com/a/19476216/598057
 import sys
@@ -36,7 +35,7 @@ args = main_parser.parse_args()
 
 invert: bool = args.invert
 if not invert:
-    if not os.path.exists(args.input_path):
+    if not Path(args.input_path).exists():
         print(  # noqa: T201
             f"error: path does not exist: {args.input_path}",
             file=sys.stderr,
@@ -55,7 +54,7 @@ if not invert:
         )
         exit(1)
 else:
-    if os.path.exists(args.input_path):
+    if Path(args.input_path).exists():
         print(  # noqa: T201
             f"error: expected path to not exist, but it does: {args.input_path}",
             file=sys.stderr,

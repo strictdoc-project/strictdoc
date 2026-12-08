@@ -6,7 +6,6 @@ import os
 import urllib
 from contextlib import ExitStack
 from copy import deepcopy
-from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter

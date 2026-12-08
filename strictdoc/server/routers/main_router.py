@@ -5738,11 +5738,11 @@ def create_main_router(
         _, file_extension = os.path.splitext(full_path)
         if file_extension == ".html":
             return get_document(request, full_path)
-        elif (
+        if (
             document_url := document_url_for_relation_previews(full_path)
         ) is not None:
             return get_relation_previews(document_url)
-        elif file_extension == "":
+        if file_extension == "":
             # No extension: StrictDoc documents always end in .html, so no
             # extension can ever resolve to a valid document. Return 404
             # directly without going through get_document().

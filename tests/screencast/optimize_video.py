@@ -19,13 +19,14 @@ SCALE_FILTER = f"scale='min({MAX_WIDTH},iw)':-2"
 def find_ffmpeg() -> str:
     ffmpeg_path = shutil.which("ffmpeg")
     if ffmpeg_path is None:
-        raise OSError(
+        msg = (
             "ffmpeg was not found on PATH. It is required to produce "
             "web-optimized videos from the recorded screencast .webm files. "
             "Install it (e.g. `brew install ffmpeg` on macOS, "
             "`apt-get install ffmpeg` on Debian/Ubuntu) and ensure it is on "
             "PATH, then re-run this command."
         )
+        raise OSError(msg)
     return ffmpeg_path
 
 

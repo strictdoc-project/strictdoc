@@ -398,7 +398,8 @@ class SDWriter:
 
             return output
 
-        raise AssertionError("Must not reach here")  # pragma: no cover
+        msg = "Must not reach here"  # pragma: no cover
+        raise AssertionError(msg)  # pragma: no cover
 
     @staticmethod
     def _print_document_from_file(document_from_file: DocumentFromFile) -> str:
@@ -614,5 +615,6 @@ class SDWriter:
                     output += child_reference.role
                     output += "\n"
             else:
-                raise AssertionError("Must not reach here.")  # pragma: no cover
+                msg = "Must not reach here."  # pragma: no cover
+                raise AssertionError(msg)  # pragma: no cover
         return output

@@ -20,7 +20,8 @@ def test_cleanup_continues_after_deletion_error(
 
     def unlink_with_one_failure(path: Path, missing_ok: bool = False) -> None:
         if path == failed_asset:
-            raise PermissionError("permission denied")
+            msg = "permission denied"
+            raise PermissionError(msg)
         original_unlink(path, missing_ok=missing_ok)
 
     monkeypatch.setattr(Path, "unlink", unlink_with_one_failure)

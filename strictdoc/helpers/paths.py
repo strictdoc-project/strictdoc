@@ -73,7 +73,9 @@ class SDocRelativePath:
         return len(self.relative_path)
 
     def __str__(self) -> str:
-        raise AssertionError("Must not be used")
+        msg = "Must not be used"
+        raise AssertionError(msg)
 
     def __repr__(self) -> str:
-        raise AssertionError("Must not be used")
+        msg = "Must not be used"
+        raise AssertionError(msg)

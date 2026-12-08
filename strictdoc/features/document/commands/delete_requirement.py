@@ -49,7 +49,8 @@ class DeleteRequirementCommand:
                 except SingleValidationError as exception_:
                     errors.append(exception_.args[0])
         if len(errors) > 0:
-            raise MultipleValidationErrorAsList("NOT_RELEVANT", errors)
+            msg = "NOT_RELEVANT"
+            raise MultipleValidationErrorAsList(msg, errors)
 
     def perform(self) -> None:
         self.validate()

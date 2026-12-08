@@ -117,7 +117,8 @@ class SDocDocumentSearchIndex:
         # earlier search index class instead. pickle_load() treats an
         # AttributeError as a cache miss, so the document is parsed again.
         if "pickled_data" not in state:
-            raise AttributeError("pickled_data")
+            msg = "pickled_data"
+            raise AttributeError(msg)
         self._data = None
         self._pickled_data = state["pickled_data"]
 

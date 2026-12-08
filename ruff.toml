@@ -41,6 +41,10 @@ select = [
   # Use a def statement instead of a lambda expression that is assigned to a
   # name. The other E rules stay disabled.
   "E731",
+  # "EM",
+  # Assign a string literal exception message to a variable before the raise
+  # statement. The other EM rules stay disabled.
+  "EM101",
   "EXE",
   "ERA",
   "F",

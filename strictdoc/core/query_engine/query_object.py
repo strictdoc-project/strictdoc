@@ -247,9 +247,8 @@ class QueryObject:
         if isinstance(expression, NodeIsRootExpression):
             if isinstance(node, SDocNode):
                 return node.is_root
-            raise RuntimeError(
-                "The node.is_root expression can be only called on nodes."
-            )
+            msg = "The node.is_root expression can be only called on nodes."
+            raise RuntimeError(msg)
         if isinstance(expression, NotExpression):
             return not self._evaluate(node, expression.expression)
         if isinstance(expression, AndExpression):

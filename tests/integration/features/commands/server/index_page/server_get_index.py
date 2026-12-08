@@ -24,7 +24,8 @@ def find_free_port() -> int:
             except OSError:
                 continue
             return port
-    raise RuntimeError("no free port found")
+    msg = "no free port found"
+    raise RuntimeError(msg)
 
 
 def main() -> None:

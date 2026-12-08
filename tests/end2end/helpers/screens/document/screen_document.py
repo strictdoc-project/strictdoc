@@ -1372,9 +1372,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
 
             self.test_case.sleep(0.1)
             if (datetime.now() - start_time).total_seconds() > 10:
-                raise TimeoutError(
-                    "StrictDoc custom timeout: Moving element in the TOC"
-                )
+                msg = "StrictDoc custom timeout: Moving element in the TOC"
+                raise TimeoutError(msg)
 
     def do_drag_first_toc_node_to_the_second(self) -> None:
         xpath_first_toc_node = '(//li[@draggable="true"])[1]'
@@ -1414,9 +1413,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 self.test_case.sleep(0.1)
 
             if (datetime.now() - start_time).total_seconds() > 10:
-                raise TimeoutError(
-                    "StrictDoc custom timeout: Moving element in the TOC"
-                )
+                msg = "StrictDoc custom timeout: Moving element in the TOC"
+                raise TimeoutError(msg)
 
     def do_click_on_tree_document(self, doc_order: int = 1) -> None:
         self.test_case.assert_element_not_present("//sdoc-modal", by=By.XPATH)
@@ -1590,9 +1588,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 break
 
             if (datetime.now() - start_time).total_seconds() > 10:
-                raise TimeoutError(
-                    "Image upload failed or RST path never appeared."
-                )
+                msg = "Image upload failed or RST path never appeared."
+                raise TimeoutError(msg)
 
             self.test_case.sleep(0.5)
 
@@ -1656,7 +1653,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             if response_count > index:
                 break
             if (datetime.now() - start_time).total_seconds() > 10:
-                raise TimeoutError("Asset upload request was not captured.")
+                msg = "Asset upload request was not captured."
+                raise TimeoutError(msg)
             self.test_case.sleep(0.1)
         self.test_case.driver.execute_script(
             "window.__assetUploadResponses[arguments[0]]();", index
@@ -1879,8 +1877,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 break
 
             if (datetime.now() - start_time).total_seconds() > 10:
-                raise TimeoutError(
-                    "Image paste failed or RST path never appeared."
-                )
+                msg = "Image paste failed or RST path never appeared."
+                raise TimeoutError(msg)
 
             self.test_case.sleep(0.5)

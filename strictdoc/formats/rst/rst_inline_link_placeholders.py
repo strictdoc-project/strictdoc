@@ -77,7 +77,8 @@ class RstInlineLinkPlaceholders:
             prefix = f"Lk{letter_}"
             if prefix not in text:
                 return prefix
-        raise AssertionError(
+        msg = (
             "Could not find an inline link placeholder prefix that does not "
             "occur in the field text."
         )
+        raise AssertionError(msg)

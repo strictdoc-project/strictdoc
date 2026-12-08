@@ -38,7 +38,8 @@ def child_process_that_multiplies_by_two(input_number) -> int:
 
 
 def child_process_that_fails(_) -> NoReturn:
-    raise AssertionError("This child process always fails.")
+    msg = "This child process always fails."
+    raise AssertionError(msg)
 
 
 def child_that_sigterms_itself_and_hangs(_) -> None:

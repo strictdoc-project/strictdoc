@@ -143,7 +143,8 @@ class RequirementChange:
         elif rhs_requirement is not None:
             change_type = ChangeType.REQUIREMENT_ADDED
         else:
-            raise AssertionError("Must not reach here.")  # pragma: no cover
+            msg = "Must not reach here."  # pragma: no cover
+            raise AssertionError(msg)  # pragma: no cover
         self.change_type = change_type
 
     def is_paired_change(self) -> bool:

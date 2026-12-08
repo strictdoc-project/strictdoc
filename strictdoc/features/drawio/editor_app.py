@@ -107,9 +107,8 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
                     )
                     next_progress += _PROGRESS_STEP
         if checksum.hexdigest() != DRAWIO_WAR_SHA256:
-            raise ValueError(
-                "the file has another checksum than the draw.io release"
-            )
+            msg = "the file has another checksum than the draw.io release"
+            raise ValueError(msg)
     except (OSError, urllib.error.URLError, ValueError) as exception:
         if os.path.exists(partial_path):
             Path(partial_path).unlink()

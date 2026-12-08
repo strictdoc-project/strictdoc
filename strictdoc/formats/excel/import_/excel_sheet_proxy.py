@@ -29,16 +29,16 @@ class ExcelSheetProxy:
             self.workbook = openpyxl.load_workbook(file)
             self.sheet = self.workbook.active
             if self.sheet is None:  # pragma: no cover
-                raise RuntimeError(
-                    "Couldn't open the first sheet of the workbook"
-                )
+                msg = "Couldn't open the first sheet of the workbook"
+                raise RuntimeError(msg)
             self.lib = ExcelLibType.OPENPYXL
         elif file.endswith(".xls"):
             self.workbook = xlrd.open_workbook(file, on_demand=True)
             self.sheet = self.workbook.sheet_by_index(0)
             self.lib = ExcelLibType.XLRD
         else:  # pragma: no cover
-            raise AssertionError("Unsupported file format")
+            msg = "Unsupported file format"
+            raise AssertionError(msg)
 
     @property
     def name(self) -> str:

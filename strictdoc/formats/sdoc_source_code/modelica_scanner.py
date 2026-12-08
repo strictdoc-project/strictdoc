@@ -208,8 +208,9 @@ def _tokenize(
         if (kind == "other" and text in (b'"', b"'")) or (
             kind == "operator" and source.startswith(b"/*", position)
         ):
+            msg = "unterminated string, quoted name or comment"
             raise ModelicaScanError(
-                "unterminated string, quoted name or comment",
+                msg,
                 _line_of(line_offsets, position),
             )
         if kind in ("line_comment", "block_comment"):
@@ -373,9 +374,8 @@ class _ModelicaScanner:
                 if self._at_class_end():
                     return
             self.index += 1
-        raise self._error(
-            "the end of the file inside an equation or algorithm section"
-        )
+        msg = "the end of the file inside an equation or algorithm section"
+        raise self._error(msg)
 
     def _element(self, class_name: str) -> None:
         if self._at_class_start():
@@ -466,7 +466,8 @@ class _ModelicaScanner:
             self.index += 1
             if depth == 0:
                 return
-        raise self._error("unbalanced brackets at the end of the file")
+        msg = "unbalanced brackets at the end of the file"
+        raise self._error(msg)
 
     def _scan_to(self, stop_tokens: Tuple[bytes, ...]) -> int:
         """

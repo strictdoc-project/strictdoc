@@ -44,6 +44,5 @@ class UpdateIncludedDocumentCommand:
             errors["TITLE"].append("Document title must not be empty.")
 
         if len(errors):
-            raise MultipleValidationError(
-                "Document form has not passed validation.", errors=errors
-            )
+            msg = "Document form has not passed validation."
+            raise MultipleValidationError(msg, errors=errors)

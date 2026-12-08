@@ -118,8 +118,9 @@ def parse_front_matter(
     if root_node is None:
         return []
     if not isinstance(root_node, yaml.MappingNode):
+        msg = "the YAML must be a mapping of keys to values."
         raise FrontMatterError(
-            "the YAML must be a mapping of keys to values.",
+            msg,
             first_yaml_line + root_node.start_mark.line,
         )
 
@@ -128,10 +129,12 @@ def parse_front_matter(
     for key_node_, value_node_ in root_node.value:
         key_line_ = first_yaml_line + key_node_.start_mark.line
         if not isinstance(key_node_, yaml.ScalarNode):
-            raise FrontMatterError("a key must be a string.", key_line_)
+            msg = "a key must be a string."
+            raise FrontMatterError(msg, key_line_)
         key_ = str(key_node_.value)
         if len(key_) == 0:
-            raise FrontMatterError("a key must not be empty.", key_line_)
+            msg = "a key must not be empty."
+            raise FrontMatterError(msg, key_line_)
         if key_ in seen_keys:
             raise FrontMatterError(
                 f"duplicate key '{key_}' is not allowed.", key_line_

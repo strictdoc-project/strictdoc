@@ -31,7 +31,8 @@ class HTML2PDFGenerator:
         flat_assets: bool = False,
     ) -> None:
         if not project_config.is_activated_html2pdf():
-            raise StrictDocException("HTML2PDF feature is not enabled")
+            msg = "HTML2PDF feature is not enabled"
+            raise StrictDocException(msg)
 
         git_client: GitClient = GitClient()
 

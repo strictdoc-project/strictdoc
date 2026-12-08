@@ -76,7 +76,8 @@ def test_03_new_templates_load_a_cached_template_without_compiling(
     HTMLTemplates.create().jinja_environment().get_template(TEMPLATE)
 
     def compile_must_not_run(*_args: Any, **_kwargs: Any) -> None:
-        raise AssertionError("The template must come from the cache.")
+        msg = "The template must come from the cache."
+        raise AssertionError(msg)
 
     monkeypatch.setattr(Environment, "compile", compile_must_not_run)
 

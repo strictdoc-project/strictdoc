@@ -126,10 +126,11 @@ class SDocParsingProcessor:
         document_view.ng_col_start = col_start
 
     def process_section(self, _: Any) -> None:
-        raise StrictDocException("""
+        msg = """
 [SECTION] elements are no longer supported by StrictDoc. See the migration guide for more details:\n"
 "https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.html#SECTION-UG-NODE-MIGRATION."
-""")
+"""
+        raise StrictDocException(msg)
 
     def process_document_from_file(
         self, document_from_file: DocumentFromFile
@@ -218,8 +219,9 @@ class SDocParsingProcessor:
             line_start, col_start = the_model._tx_parser.pos_to_linecol(
                 cast("SupportsTxPosition", node_field)._tx_position
             )
+            msg = "Node statement cannot be empty."
             raise TextXSyntaxError(
-                "Node statement cannot be empty.",
+                msg,
                 line=line_start,
                 col=col_start,
                 filename=self.parse_context.path_to_sdoc_file,

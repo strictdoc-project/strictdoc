@@ -39,7 +39,8 @@ def ts_find_child_node_by_type(
             and child_.type == "ERROR"
             and not _ts_is_identifier_only_error_node(child_)
         ):
-            raise LookupError("stop search on error node")
+            msg = "stop search on error node"
+            raise LookupError(msg)
     return None
 
 

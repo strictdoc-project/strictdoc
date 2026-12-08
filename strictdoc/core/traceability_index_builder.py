@@ -888,9 +888,8 @@ class TraceabilityIndexBuilder:
                 requirements_query, traceability_index
             )
         except TextXSyntaxError as textx_syntax_error_:
-            raise StrictDocException(
-                "Cannot parse filter query."
-            ) from textx_syntax_error_
+            msg = "Cannot parse filter query."
+            raise StrictDocException(msg) from textx_syntax_error_
 
         blacklisted_nodes: set[SDocElementIF] = set()
 

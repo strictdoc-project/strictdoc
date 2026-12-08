@@ -1053,10 +1053,11 @@ class ProjectConfig:
                 f"{self.drawio_editor}."
             )
         if self.is_drawio_editor_local() and self.drawio_url is not None:
-            raise ValueError(
+            msg = (
                 "config: drawio_url cannot be used together with a local "
                 "draw.io editor (drawio_editor or drawio_path)."
             )
+            raise ValueError(msg)
         if (drawio_path := self.drawio_path) is not None:
             if project_path is not None and not os.path.isabs(drawio_path):
                 drawio_path = os.path.join(project_path, drawio_path)

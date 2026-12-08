@@ -61,6 +61,5 @@ class ManageNewCLICommandConfig:
             self.parent_uid_or_mid is not None
             and len(self.parent_uid_or_mid.strip()) == 0
         ):
-            raise CLIValidationError(
-                "The --parent-uid-or-mid value must not be empty."
-            )
+            msg = "The --parent-uid-or-mid value must not be empty."
+            raise CLIValidationError(msg)

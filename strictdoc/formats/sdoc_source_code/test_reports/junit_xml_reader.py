@@ -82,9 +82,8 @@ class JUnitXMLReader:
         project_config: ProjectConfig,
     ) -> SDocDocument:
         if len(content) == 0:
-            raise RuntimeError(
-                "Document is empty, line 1, column 1 (<string>, line 1)"
-            )
+            msg = "Document is empty, line 1, column 1 (<string>, line 1)"
+            raise RuntimeError(msg)
         try:
             soup = BeautifulSoup(content, "xml")
 
@@ -354,7 +353,9 @@ class JUnitXMLReader:
                         xml_testcase_class + xml_testcase_name
                     )
                 else:
-                    raise NotImplementedError("Unsupported JUnit XML format")
+                    raise NotImplementedError(
+                        "Unsupported JUnit XML format"  # noqa: EM101
+                    )
 
                 testcase_node = SDocNode(
                     parent=test_suite_section,

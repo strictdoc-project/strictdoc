@@ -1420,9 +1420,8 @@ def drawio(context) -> None:
     elif sys.platform.startswith("linux"):
         path_to_drawio = "drawio"
     else:
-        raise NotImplementedError(
-            "drawio task is supported only on macOS and Linux."
-        )
+        msg = "drawio task is supported only on macOS and Linux."
+        raise NotImplementedError(msg)
 
     artifacts = [
         (

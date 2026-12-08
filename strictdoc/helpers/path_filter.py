@@ -26,7 +26,8 @@ ALLOWED_FIRST_CHARACTERS = ("*", "/", ".", "_", "~", "\\")
 
 def validate_mask(mask: str) -> None:
     if mask == "":
-        raise SyntaxError("Path mask must not be empty.")
+        msg = "Path mask must not be empty."
+        raise SyntaxError(msg)
 
     if not mask[0].isalnum() and mask[0] not in ALLOWED_FIRST_CHARACTERS:
         raise SyntaxError(
@@ -35,10 +36,12 @@ def validate_mask(mask: str) -> None:
         )
 
     if "//" in mask or "\\\\" in mask:
-        raise SyntaxError("Path mask must not contain double slashes.")
+        msg = "Path mask must not contain double slashes."
+        raise SyntaxError(msg)
 
     if "***" in mask:
-        raise SyntaxError("Invalid wildcard: '***'.")
+        msg = "Invalid wildcard: '***'."
+        raise SyntaxError(msg)
 
     for regex_symbol in DISALLOWED_CHARACTERS:
         if regex_symbol in mask:

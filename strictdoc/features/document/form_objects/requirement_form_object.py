@@ -334,7 +334,8 @@ class RequirementFormObject(ErrorObject):
                 relation_type = relation_typerole_parts[0]
                 relation_role = None
             else:
-                raise AssertionError("Must not reach here")  # pragma: no cover
+                msg = "Must not reach here"  # pragma: no cover
+                raise AssertionError(msg)  # pragma: no cover
 
             field_type = {
                 "Parent": RequirementReferenceFormField.FieldType.PARENT,

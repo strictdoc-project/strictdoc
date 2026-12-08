@@ -1500,7 +1500,8 @@ class TraceabilityIndex:
                 )
 
         if len(errors) > 0:
-            raise MultipleValidationErrorAsList("NOT_RELEVANT", errors)
+            msg = "NOT_RELEVANT"
+            raise MultipleValidationErrorAsList(msg, errors)
 
     def clone_to_bundle_document(
         self, project_config: ProjectConfig

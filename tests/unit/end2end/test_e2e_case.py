@@ -8,7 +8,8 @@ from tests.end2end.e2e_case import E2ECase
 
 def _assert_no_js_errors(base_case, *, exclude=None) -> None:  # noqa: ARG001
     base_case.driver.get_log("browser")
-    raise AssertionError("Failed to load resource")
+    msg = "Failed to load resource"
+    raise AssertionError(msg)
 
 
 def test_assert_no_js_errors_preserves_no_buffer_space_in_exception() -> None:

@@ -15,7 +15,7 @@ The docstring of each function names its use case.
 
 import time
 from pathlib import Path
-from typing import Tuple
+from typing import List, Tuple
 
 from markupsafe import Markup
 
@@ -27,9 +27,24 @@ from strictdoc.features.source_file_view.view_data import (
 )
 from strictdoc.features.source_file_view.view_object import (
     SourceFileViewObject,
+    SourceLineEntry,
+    highlight_source_file_lines,
 )
+from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+    SourceFileTraceabilityInfo,
+)
+from strictdoc.helpers.file_system import file_open_read_utf8
 from strictdoc.helpers.timing import measure_performance
 from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.relation_previews import (
+    collect_source_relation_previews,
+    render_relation_previews_js,
+    source_relation_previews_file_path,
+)
+
+PygmentedSource = Tuple[
+    List[SourceLineEntry], Markup, SourceFileTraceabilityInfo
+]
 
 
 class SourceFileViewHTMLGenerator:
@@ -128,12 +143,55 @@ class SourceFileViewHTMLGenerator:
         export_source_file_view_object_worker() calls this method in a worker
         process or in the main process.
         """
+        pygmented_source_file_lines: List[SourceLineEntry] = []
         document_content = view_object.render_screen(
-            html_templates.jinja_environment()
+            html_templates.jinja_environment(),
+            on_highlighted=pygmented_source_file_lines.extend,
         )
         SourceFileViewHTMLGenerator._write_to_file(
             view_object.source_file, document_content
         )
+
+        # The server renders the relation previews on request.
+        if not view_object.is_running_on_server:
+            previews = collect_source_relation_previews(
+                pygmented_source_file_lines, view_object.trace_info
+            )
+            if len(previews) > 0:
+                with open(
+                    source_relation_previews_file_path(view_object.source_file),
+                    "wb",
+                ) as file:
+                    file.write(render_relation_previews_js(previews))
+
+    @staticmethod
+    def read_pygmented_source(
+        *,
+        source_file: SourceFile,
+        traceability_index: TraceabilityIndex,
+    ) -> PygmentedSource:
+        """
+        Use case: server, for the relation previews of one source file.
+        """
+        with file_open_read_utf8(source_file.full_path) as opened_file:
+            source_file_lines = opened_file.readlines()
+
+        pygmented_source_file_lines: List[SourceLineEntry] = []
+        pygments_styles: Markup = Markup("")
+
+        trace_info: SourceFileTraceabilityInfo = (
+            traceability_index.get_coverage_info(
+                source_file.in_doctree_source_file_rel_path_posix
+            )
+        )
+
+        if len(source_file_lines) > 0:
+            pygmented_source_file_lines, pygments_styles = (
+                highlight_source_file_lines(
+                    source_file, source_file_lines, trace_info
+                )
+            )
+        return pygmented_source_file_lines, pygments_styles, trace_info
 
     @staticmethod
     def _write_to_file(source_file: SourceFile, document_content: str) -> None:

@@ -18,6 +18,9 @@ from strictdoc.features.document.view_object import (
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.html.html_templates import HTMLTemplates
+from strictdoc.html.relation_previews import (
+    export_relation_previews,
+)
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 
@@ -58,6 +61,11 @@ class DocumentHTMLGenerator:
             and view_object.is_chunked_rendering()
         ):
             DocumentHTMLGenerator._export_static_chunks(view_object)
+
+        # The server renders the relation previews on request instead, see
+        # main_router.py's get_relation_previews.
+        if not project_config.is_running_on_server:
+            export_relation_previews(view_object)
 
         return content
 

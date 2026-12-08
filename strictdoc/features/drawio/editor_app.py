@@ -93,7 +93,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
     try:
         with urllib.request.urlopen(
             DRAWIO_WAR_URL, timeout=60
-        ) as response, open(partial_path, "wb") as war_file:
+        ) as response, Path(partial_path).open("wb") as war_file:
             downloaded = 0
             next_progress = _PROGRESS_STEP
             while chunk := response.read(1024 * 1024):
@@ -160,8 +160,8 @@ def _unpack(war_path: str, project_config: ProjectConfig) -> str:
             f"draw.io editor: {war_path}."
         )
         raise ValueError(msg)
-    with open(
-        os.path.join(unpacked_folder, _COMPLETE_MARKER), "w", encoding="utf8"
+    with Path(os.path.join(unpacked_folder, _COMPLETE_MARKER)).open(
+        "w", encoding="utf8"
     ):
         pass
     return unpacked_folder

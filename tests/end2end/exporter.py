@@ -81,12 +81,8 @@ class SDocTestHTMLExporter:
             )
         args.extend([self.path_to_tdoc_folder])
 
-        self.log_file_out = open(  # pylint: disable=consider-using-with
-            self.path_to_out_log, "wb"
-        )
-        self.log_file_err = open(  # pylint: disable=consider-using-with
-            self.path_to_err_log, "wb"
-        )
+        self.log_file_out = Path(self.path_to_out_log).open("wb")
+        self.log_file_err = Path(self.path_to_err_log).open("wb")
         self.exit_stack.enter_context(self.log_file_out)
         self.exit_stack.enter_context(self.log_file_err)
 

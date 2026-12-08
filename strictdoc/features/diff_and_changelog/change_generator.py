@@ -107,7 +107,9 @@ class ChangeGenerator:
         path_to_output_file = os.path.join(
             project_config.export_output_html_root, "diff.html"
         )
-        with open(path_to_output_file, "w", encoding="utf8") as output_file:
+        with Path(path_to_output_file).open(
+            "w", encoding="utf8"
+        ) as output_file:
             output_file.write(output)
 
         # Diff summary generator...
@@ -134,7 +136,9 @@ class ChangeGenerator:
         path_to_output_file = os.path.join(
             project_config.export_output_html_root, "changelog.html"
         )
-        with open(path_to_output_file, "w", encoding="utf8") as output_file:
+        with Path(path_to_output_file).open(
+            "w", encoding="utf8"
+        ) as output_file:
             output_file.write(output)
 
     @staticmethod

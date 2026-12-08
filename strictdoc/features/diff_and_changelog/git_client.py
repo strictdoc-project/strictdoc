@@ -211,7 +211,9 @@ class GitClient:
                     ready_marker_path = GitClient._get_ready_marker_path(
                         cached_repo_path
                     )
-                    with open(ready_marker_path, "w", encoding="utf8") as file_:
+                    with Path(ready_marker_path).open(
+                        "w", encoding="utf8"
+                    ) as file_:
                         file_.write("ready\n")
 
             yield GitClient(cached_repo_path)
@@ -302,7 +304,7 @@ class GitClient:
     @contextmanager
     def _acquire_cache_lock(lock_file_path: str) -> Iterator[None]:
         Path(lock_file_path).parent.mkdir(parents=True, exist_ok=True)
-        with open(lock_file_path, "a", encoding="utf8") as lock_file:
+        with Path(lock_file_path).open("a", encoding="utf8") as lock_file:
             if fcntl is not None:
                 # POSIX path: advisory file lock that coordinates all server
                 # threads/processes that lock the same file, including workers

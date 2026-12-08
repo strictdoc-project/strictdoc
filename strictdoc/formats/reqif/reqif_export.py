@@ -43,7 +43,9 @@ class ReqIFExport:
         if not reqifz:
             output_file_path = os.path.join(output_reqif_root, "output.reqif")
             reqif_content: str = ReqIFUnparser.unparse(reqif_bundle)
-            with open(output_file_path, "w", encoding="utf8") as output_file:
+            with Path(output_file_path).open(
+                "w", encoding="utf8"
+            ) as output_file:
                 output_file.write(reqif_content)
         else:
             output_file_path = os.path.join(output_reqif_root, "output.reqifz")
@@ -52,5 +54,5 @@ class ReqIFExport:
                 attachments={},
             )
             reqifz_content_bytes = ReqIFZUnparser.unparse(reqifz_bundle)
-            with open(output_file_path, "wb") as output_file:
+            with Path(output_file_path).open("wb") as output_file:
                 output_file.write(reqifz_content_bytes)

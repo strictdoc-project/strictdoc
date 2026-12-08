@@ -285,7 +285,7 @@ class SDMarkdownReader:
             return cached_document
 
         # Keep original line endings in fields; writer normalizes to LF.
-        with open(file_path, encoding="utf-8-sig", newline="") as file:
+        with Path(file_path).open(encoding="utf-8-sig", newline="") as file:
             markdown_content = file.read()
 
         document = self.read(

@@ -5,6 +5,7 @@
 import base64
 import gzip
 import os
+from pathlib import Path
 
 import orjson
 from markupsafe import Markup
@@ -108,5 +109,5 @@ class DocumentHTMLGenerator:
                 document_output_folder,
                 view_object.static_chunk_relative_path(chunk),
             )
-            with open(chunk_out_file, "wb") as file:
+            with Path(chunk_out_file).open("wb") as file:
                 file.write(chunk_js_bytes)

@@ -143,8 +143,8 @@ class SourceFileViewHTMLGenerator:
         Path(source_file.output_dir_full_path).mkdir(
             parents=True, exist_ok=True
         )
-        with open(
-            source_file.output_file_full_path, "w", encoding="utf-8"
+        with Path(source_file.output_file_full_path).open(
+            "w", encoding="utf-8"
         ) as file:
             file.write(document_content)
 

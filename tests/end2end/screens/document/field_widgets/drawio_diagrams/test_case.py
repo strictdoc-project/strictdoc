@@ -27,7 +27,7 @@ RST_NODE_MID = "9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b"
 
 
 def read(path: str) -> str:
-    with open(path, encoding="utf8") as file:
+    with Path(path).open(encoding="utf8") as file:
         return file.read()
 
 

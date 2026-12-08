@@ -319,7 +319,9 @@ class HTMLGenerator:
             shutil.copyfile(custom_favicon_path, favicon_output_path)
         else:
             favicon_svg = render_favicon_svg(project_config, html_templates)
-            with open(favicon_output_path, "w", encoding="utf8") as output_file:
+            with Path(favicon_output_path).open(
+                "w", encoding="utf8"
+            ) as output_file:
                 output_file.write(favicon_svg)
 
         # Copy the project's custom CSS file, if configured. base.jinja.html
@@ -510,7 +512,7 @@ class HTMLGenerator:
                 html_templates=self.html_templates,
             )
             document_out_file = document_meta.get_html_doc_path()
-            with open(document_out_file, "w", encoding="utf8") as file:
+            with Path(document_out_file).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
         # Single Document Table pages.
@@ -530,7 +532,7 @@ class HTMLGenerator:
                 html_templates=self.html_templates,
             )
             document_out_file = document_meta.get_html_table_path()
-            with open(document_out_file, "w", encoding="utf8") as file:
+            with Path(document_out_file).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
         # Single Document Traceability pages.
@@ -550,7 +552,7 @@ class HTMLGenerator:
                 html_templates=self.html_templates,
             )
             document_out_file = document_meta.get_html_traceability_path()
-            with open(document_out_file, "w", encoding="utf8") as file:
+            with Path(document_out_file).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
         # Single Document Deep Traceability pages.
@@ -570,7 +572,7 @@ class HTMLGenerator:
                 html_templates=self.html_templates,
             )
             document_out_file = document_meta.get_html_deep_traceability_path()
-            with open(document_out_file, "w", encoding="utf8") as file:
+            with Path(document_out_file).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
         # Single Document PDF pages.
@@ -588,7 +590,7 @@ class HTMLGenerator:
                 html_templates=self.html_templates,
             )
             document_out_file = document_meta.get_html_pdf_path()
-            with open(document_out_file, "w", encoding="utf8") as file:
+            with Path(document_out_file).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
         return document
@@ -610,7 +612,7 @@ class HTMLGenerator:
             traceability_index=traceability_index,
             html_templates=self.html_templates,
         )
-        with open(output_file, "w", encoding="utf8") as file:
+        with Path(output_file).open("w", encoding="utf8") as file:
             file.write(output)
 
     def export_project_configuration_screen(self) -> None:
@@ -622,7 +624,7 @@ class HTMLGenerator:
             self.project_config,
             html_templates=self.html_templates,
         )
-        with open(output_file, "w", encoding="utf8") as file:
+        with Path(output_file).open("w", encoding="utf8") as file:
             file.write(output)
 
     def export_project_map(
@@ -642,7 +644,7 @@ class HTMLGenerator:
             traceability_index=traceability_index,
             html_templates=self.html_templates,
         )
-        with open(output_file, "w", encoding="utf8") as file:
+        with Path(output_file).open("w", encoding="utf8") as file:
             file.write(output)
 
     def export_requirements_coverage_screen(
@@ -660,8 +662,8 @@ class HTMLGenerator:
             traceability_index=traceability_index,
             html_templates=self.html_templates,
         )
-        with open(
-            self._get_traceability_matrix_path(), "w", encoding="utf8"
+        with Path(self._get_traceability_matrix_path()).open(
+            "w", encoding="utf8"
         ) as file:
             file.write(requirements_coverage_content)
 
@@ -836,8 +838,8 @@ class HTMLGenerator:
             traceability_index=traceability_index,
             html_templates=self.html_templates,
         )
-        with open(
-            self._get_source_coverage_path(), "w", encoding="utf8"
+        with Path(self._get_source_coverage_path()).open(
+            "w", encoding="utf8"
         ) as file:
             file.write(source_coverage_content)
 
@@ -1044,7 +1046,7 @@ class HTMLGenerator:
             output_html_static_files,
             "static_html_search_index.js",
         )
-        with open(output_search_index_path, "wb") as file:
+        with Path(output_search_index_path).open("wb") as file:
             file.write(document_content)
 
         traceability_index.search_index_timestamp = get_file_modification_time(

@@ -1,6 +1,7 @@
 import json
 import os.path
 from enum import Enum
+from pathlib import Path
 from typing import Any, Dict, List, Tuple, Union
 
 from strictdoc.core.document_tree import DocumentTree
@@ -65,7 +66,7 @@ class JSONGenerator:
 
         path_output_json_file = os.path.join(output_json_root, "index.json")
         project_tree_json = json.dumps(project_tree_dict, indent=4)
-        with open(path_output_json_file, "w") as output_json_file:
+        with Path(path_output_json_file).open("w") as output_json_file:
             output_json_file.write(project_tree_json + "\n")
 
     @classmethod

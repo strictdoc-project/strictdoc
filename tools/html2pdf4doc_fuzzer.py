@@ -19,7 +19,7 @@ from strictdoc.helpers.timing import measure_performance
 def mutate_and_print(path_to_input_file) -> bool:
     assert Path(path_to_input_file).is_file(), path_to_input_file
 
-    text = open(path_to_input_file, encoding="utf-8").read()
+    text = Path(path_to_input_file).open(encoding="utf-8").read()
 
     # Parse HTML into DOM
     tree = html.fromstring(text)
@@ -45,7 +45,7 @@ def mutate_and_print(path_to_input_file) -> bool:
     # Save next to input file
     out_file = path_to_input_file + ".mut.html"
     out_file_pdf = path_to_input_file + ".mut.html.pdf"
-    with open(out_file, "w", encoding="utf-8") as f:
+    with Path(out_file).open("w", encoding="utf-8") as f:
         f.write(mutated_html)
 
     print("Wrote mutated file:", out_file)  # noqa: T201

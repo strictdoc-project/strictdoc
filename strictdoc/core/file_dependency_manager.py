@@ -37,7 +37,7 @@ class FileDependencyManager:
                 path_to_cache_dir, path_to_cache, {}, {}, set()
             )
 
-        with open(path_to_cache, "rb") as cache_file:
+        with Path(path_to_cache).open("rb") as cache_file:
             cache_file_bytes = cache_file.read()
 
         unpickled_content: Optional[FileDependencyManager] = pickle_load(
@@ -81,7 +81,7 @@ class FileDependencyManager:
         pickled_content = pickle_dump(self)
 
         Path(self.path_to_cache_dir).mkdir(exist_ok=True, parents=True)
-        with open(self.path_to_cache, "wb") as cache_file:
+        with Path(self.path_to_cache).open("wb") as cache_file:
             cache_file.write(pickled_content)
 
     def resolve_modification_dates(

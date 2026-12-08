@@ -114,8 +114,8 @@ class HTML2PDFGenerator:
                 document_.meta.document_filename + "-PDF.html",
             )
 
-            with open(
-                path_to_output_html_doc, "w", encoding="utf8"
+            with Path(path_to_output_html_doc).open(
+                "w", encoding="utf8"
             ) as output_html_doc_file_:
                 output_html_doc_file_.write(document_content)
 

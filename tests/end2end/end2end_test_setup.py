@@ -49,10 +49,8 @@ class End2EndTestSetup:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         path_to_parent_dir = os.path.dirname(path_to_sandbox_file)
         Path(path_to_parent_dir).mkdir(parents=True, exist_ok=True)
-        with open(
-            path_to_sandbox_file,
-            "w",
-            encoding="utf-8",
+        with Path(path_to_sandbox_file).open(
+            "w", encoding="utf-8"
         ) as output_file:
             output_file.write(content)
         return path_to_sandbox_file
@@ -134,9 +132,9 @@ class End2EndTestSetup:
 
     @staticmethod
     def get_diff(path_to_file1, path_to_file2) -> str:
-        with open(path_to_file1, encoding="utf8") as file1:
+        with Path(path_to_file1).open(encoding="utf8") as file1:
             lines1 = [line.rstrip() for line in file1]
-        with open(path_to_file2, encoding="utf8") as file2:
+        with Path(path_to_file2).open(encoding="utf8") as file2:
             lines2 = [line.rstrip() for line in file2]
         diff_result = "\n".join(
             difflib.unified_diff(

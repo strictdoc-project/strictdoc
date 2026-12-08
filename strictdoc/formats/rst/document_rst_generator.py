@@ -30,7 +30,7 @@ class DocumentRSTGenerator:
             document_out_file = f"{document_meta.document_filename_base}.rst"
             output_path = os.path.join(output_folder, document_out_file)
 
-            with open(output_path, "w", encoding="utf8") as file:
+            with Path(output_path).open("w", encoding="utf8") as file:
                 file.write(document_content)
 
     @staticmethod

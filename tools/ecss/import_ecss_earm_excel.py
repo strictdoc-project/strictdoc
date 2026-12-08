@@ -241,13 +241,13 @@ class ECSS_EARM_Excel_Importer:
             sdoc_content = SDWriter(project_config).write(ecss_document_)
             document_file_name = f"{ecss_document_.reserved_title}.sdoc"
             document_path = os.path.join(ecss_output_dir, document_file_name)
-            with open(document_path, "w") as output_file:
+            with Path(document_path).open("w") as output_file:
                 output_file.write(sdoc_content)
 
         strictdoc_config_py = os.path.join(
             ecss_output_dir, "strictdoc_config.py"
         )
-        with open(strictdoc_config_py, "w") as output_file:
+        with Path(strictdoc_config_py).open("w") as output_file:
             output_file.write("""\
 from strictdoc.core.project_config import ProjectConfig
 

@@ -18,7 +18,7 @@ if not Path(input_file).is_file():
     print(err)  # noqa: T201
     exit(1)
 
-with open(input_file, encoding="utf8") as file:
+with Path(input_file).open(encoding="utf8") as file:
     html_content = file.read()
 
 errors = []

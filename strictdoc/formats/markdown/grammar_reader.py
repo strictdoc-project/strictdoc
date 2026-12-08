@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 from typing import Dict, List, NoReturn, Optional, Set
 
 from strictdoc.core.project_config import ProjectConfig
@@ -230,7 +231,7 @@ class MarkdownGrammarReader:
         if cached_grammar is not None:
             return cached_grammar
 
-        with open(file_path, encoding="utf-8-sig", newline="") as file:
+        with Path(file_path).open(encoding="utf-8-sig", newline="") as file:
             grammar_content = file.read()
 
         grammar = self.read(grammar_content, file_path=file_path)

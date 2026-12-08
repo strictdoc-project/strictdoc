@@ -96,11 +96,8 @@ def test_002_markdown_export_uses_platform_line_endings() -> None:
             "\r\n"
             "**Statement**: Line 1\r\n"
         )
-        with open(
-            input_root / "crlf.md",
-            "w",
-            encoding="utf8",
-            newline="",
+        with (input_root / "crlf.md").open(
+            "w", encoding="utf8", newline=""
         ) as input_file:
             input_file.write(markdown_crlf)
 

@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 from typing import ClassVar, Dict, List, Optional, Sequence, Tuple
 
 from strictdoc.core.document_meta import DocumentMeta
@@ -99,10 +100,8 @@ class SDMarkdownWriter:
             document, line_width=line_width, format_tables=format_tables
         )
         document_meta: DocumentMeta = assert_cast(document.meta, DocumentMeta)
-        with open(
-            document_meta.input_doc_full_path,
-            "w",
-            encoding="utf8",
+        with Path(document_meta.input_doc_full_path).open(
+            "w", encoding="utf8"
         ) as output_file:
             output_file.write(document_content)
 
@@ -600,7 +599,7 @@ class MarkdownGrammarWriter:
 
     @staticmethod
     def write_to_file(grammar: DocumentGrammar, file_path: str) -> None:
-        with open(file_path, "w", encoding="utf8") as output_file:
+        with Path(file_path).open("w", encoding="utf8") as output_file:
             output_file.write(MarkdownGrammarWriter.write(grammar))
 
     @staticmethod

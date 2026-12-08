@@ -320,14 +320,14 @@ def main() -> None:
     input_path = args.input_path
     assert Path(input_path).exists()
 
-    with open(input_path) as input_file:
+    with Path(input_path).open() as input_file:
         input_content = input_file.read()
 
     exceptions = {}
 
     config_file_name = ".link_health.yml"
     if Path(config_file_name).is_file():
-        with open(config_file_name) as stream:
+        with Path(config_file_name).open() as stream:
             try:
                 config_dict = yaml.safe_load(stream)
             except yaml.YAMLError as exc:

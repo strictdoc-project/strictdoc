@@ -53,7 +53,7 @@ def read_previous_source_files_snapshot(
     if not Path(path_to_snapshot).is_file():
         return None
     try:
-        with open(path_to_snapshot, encoding="utf8") as snapshot_file:
+        with Path(path_to_snapshot).open(encoding="utf8") as snapshot_file:
             rows = json.load(snapshot_file)
         return [(str(row_[0]), int(row_[1]), int(row_[2])) for row_ in rows]
     except (OSError, ValueError, TypeError, IndexError):
@@ -65,7 +65,7 @@ def save_source_files_snapshot(
 ) -> None:
     path_to_snapshot = _get_path_to_snapshot(project_config)
     Path(os.path.dirname(path_to_snapshot)).mkdir(parents=True, exist_ok=True)
-    with open(path_to_snapshot, "w", encoding="utf8") as snapshot_file:
+    with Path(path_to_snapshot).open("w", encoding="utf8") as snapshot_file:
         json.dump(snapshot, snapshot_file)
 
 

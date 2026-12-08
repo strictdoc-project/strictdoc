@@ -1,5 +1,6 @@
 import argparse
 import sys
+from pathlib import Path
 
 from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
@@ -76,8 +77,8 @@ If `document_line_width` is not configured, the command does not wrap the text.
             filename = document.meta.document_filename
             if filename.endswith(".sdoc"):
                 document_content = sdoc_writer.write(document)
-                with open(
-                    document.meta.input_doc_full_path, "w", encoding="utf8"
+                with Path(document.meta.input_doc_full_path).open(
+                    "w", encoding="utf8"
                 ) as output_file:
                     output_file.write(document_content)
             elif filename.endswith(".md"):

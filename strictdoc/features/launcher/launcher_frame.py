@@ -538,7 +538,7 @@ class StrictDocLauncher(tk.Tk):
         if not Path(settings_path).is_file():
             return {}
         try:
-            with open(settings_path, encoding="utf8") as settings_file:
+            with Path(settings_path).open(encoding="utf8") as settings_file:
                 loaded = json.load(settings_file)
             if isinstance(loaded, dict):
                 return loaded
@@ -567,7 +567,9 @@ class StrictDocLauncher(tk.Tk):
 
         try:
             settings_path = self._launcher_settings_path()
-            with open(settings_path, "w", encoding="utf8") as settings_file:
+            with Path(settings_path).open(
+                "w", encoding="utf8"
+            ) as settings_file:
                 json.dump(settings, settings_file, ensure_ascii=False, indent=2)
         except Exception:  # noqa: BLE001
             pass
@@ -1133,7 +1135,7 @@ class StrictDocLauncher(tk.Tk):
         # 1) strictdoc_config.py exists -> try to update project_title there.
         if Path(config_py_path).is_file():
             try:
-                with open(config_py_path, encoding="utf8") as config_file:
+                with Path(config_py_path).open(encoding="utf8") as config_file:
                     config_text = config_file.read()
 
                 # Simple, conservative replacement of the project_title= argument.
@@ -1164,7 +1166,9 @@ class StrictDocLauncher(tk.Tk):
                     )
                     return
 
-                with open(config_py_path, "w", encoding="utf8") as config_file:
+                with Path(config_py_path).open(
+                    "w", encoding="utf8"
+                ) as config_file:
                     config_file.write(new_text)
 
                 self.set_status(f"Config gespeichert: {config_py_path}")
@@ -1187,8 +1191,8 @@ class StrictDocLauncher(tk.Tk):
                 project_section["title"] = title
                 config_dict["project"] = project_section
 
-                with open(
-                    config_toml_path, "w", encoding="utf8"
+                with Path(config_toml_path).open(
+                    "w", encoding="utf8"
                 ) as config_file:
                     toml.dump(config_dict, config_file)
 
@@ -1220,7 +1224,7 @@ class StrictDocLauncher(tk.Tk):
                 '        # launcher_logo_path="assets/my_logo.png",\n'
                 "    )\n"
             )
-            with open(config_py_path, "w", encoding="utf8") as config_file:
+            with Path(config_py_path).open("w", encoding="utf8") as config_file:
                 config_file.write(config_py_template)
 
             self.set_status(f"Config created: {config_py_path}")
@@ -1268,7 +1272,7 @@ class StrictDocLauncher(tk.Tk):
         initial_text = ""
         if Path(target_path).is_file():
             try:
-                with open(target_path, encoding="utf8") as config_file:
+                with Path(target_path).open(encoding="utf8") as config_file:
                     initial_text = config_file.read()
             except Exception as exc:  # noqa: BLE001
                 messagebox.showerror(
@@ -1362,7 +1366,9 @@ class StrictDocLauncher(tk.Tk):
                     return
 
             try:
-                with open(target_path, "w", encoding="utf8") as config_file:
+                with Path(target_path).open(
+                    "w", encoding="utf8"
+                ) as config_file:
                     config_file.write(new_text)
                 self.set_status(f"Config saved: {target_path}")
                 editor.destroy()

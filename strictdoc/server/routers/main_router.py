@@ -3240,7 +3240,7 @@ def create_main_router(
             content_type = SUPPORTED_IMAGE_FORMATS[
                 Path(image_path).suffix.lower()
             ]
-            with open(image_path, "rb") as image_file:
+            with Path(image_path).open("rb") as image_file:
                 data = base64.b64encode(image_file.read()).decode("ascii")
             return JSONResponse(
                 content={"data": f"data:{content_type};base64,{data}"}
@@ -3250,7 +3250,7 @@ def create_main_router(
             ("image/svg+xml", "image/png"),
         ):
             if Path(path_).is_file():
-                with open(path_, "rb") as diagram_file:
+                with Path(path_).open("rb") as diagram_file:
                     data = base64.b64encode(diagram_file.read()).decode("ascii")
                 return JSONResponse(
                     content={"data": f"data:{content_type_};base64,{data}"}
@@ -3782,7 +3782,7 @@ def create_main_router(
         # Update strictdoc_config.py by editing its title using regex.
         # The implementation is pretty hacky but should work for now.
         if config_py_path is not None:
-            with open(config_py_path, encoding="utf8") as config_file:
+            with Path(config_py_path).open(encoding="utf8") as config_file:
                 config_text = config_file.read()
 
             pattern = re.compile(
@@ -3799,7 +3799,9 @@ def create_main_router(
             new_text, count = pattern.subn(_replace_title, config_text, count=1)
 
             if count > 0:
-                with open(config_py_path, "w", encoding="utf8") as config_file:
+                with Path(config_py_path).open(
+                    "w", encoding="utf8"
+                ) as config_file:
                     config_file.write(new_text)
             else:
                 error_object = ErrorObject()
@@ -5085,7 +5087,9 @@ def create_main_router(
         # FIXME: Add this print driver to a service bus object to make it
         #        unit-testable.
         pdf_print_driver = PDFPrintDriver()
-        with open(path_to_output_html, mode="w", encoding="utf8") as temp_file_:
+        with Path(path_to_output_html).open(
+            mode="w", encoding="utf8"
+        ) as temp_file_:
             temp_file_.write(document_content)
 
         assert Path(path_to_output_html).is_file(), path_to_output_html

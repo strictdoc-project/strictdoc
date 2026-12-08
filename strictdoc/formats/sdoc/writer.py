@@ -63,8 +63,8 @@ class SDWriter:
 
         document_meta: DocumentMeta = assert_cast(document.meta, DocumentMeta)
 
-        with open(
-            document_meta.input_doc_full_path, "w", encoding="utf8"
+        with Path(document_meta.input_doc_full_path).open(
+            "w", encoding="utf8"
         ) as output_file:
             output_file.write(document_content)
 
@@ -77,7 +77,9 @@ class SDWriter:
             path_to_output_fragment = os.path.join(
                 path_to_output_file_dir, fragment_path_
             )
-            with open(path_to_output_fragment, "w", encoding="utf8") as file_:
+            with Path(path_to_output_fragment).open(
+                "w", encoding="utf8"
+            ) as file_:
                 file_.write(fragment_content_)
 
     def write(self, document: SDocDocument) -> str:

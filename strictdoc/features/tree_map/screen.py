@@ -5,6 +5,7 @@ Render the tree map screen.
 """
 
 import os
+from pathlib import Path
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -43,5 +44,5 @@ def render_tree_map_screen(
         project_config.export_output_html_root,
         "tree_map.html",
     )
-    with open(output_path, "w", encoding="utf8") as output_file:
+    with Path(output_path).open("w", encoding="utf8") as output_file:
         output_file.write(document_content)

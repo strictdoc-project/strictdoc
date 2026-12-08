@@ -57,5 +57,5 @@ class DoxygenGenerator:
 {template_all_nodes.rstrip()}
 </tagfile>
 """
-        with open(output_path, "w", encoding="utf8") as file:
+        with Path(output_path).open("w", encoding="utf8") as file:
             file.write(template_xml)

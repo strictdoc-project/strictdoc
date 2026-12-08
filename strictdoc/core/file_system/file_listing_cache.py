@@ -152,7 +152,7 @@ class FileListingCache:
     def _load(self) -> None:
         assert self.path_to_cache is not None
         try:
-            with open(self.path_to_cache, "rb") as cache_file:
+            with Path(self.path_to_cache).open("rb") as cache_file:
                 content = pickle.load(cache_file)
         except (OSError, pickle.UnpicklingError, EOFError, AttributeError):
             return

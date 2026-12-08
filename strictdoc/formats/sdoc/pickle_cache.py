@@ -34,7 +34,7 @@ class PickleCache:
         # without changes reads a cache file for every document and every
         # source file.
         try:
-            with open(path_to_cached_file, "rb") as cache_file:
+            with Path(path_to_cached_file).open("rb") as cache_file:
                 pickled_entry = cache_file.read()
         except FileNotFoundError:
             return None
@@ -75,7 +75,7 @@ class PickleCache:
             # hits the fast path again.
             entry.mtime_ns = file_stat.st_mtime_ns
             entry.size = file_stat.st_size
-            with open(path_to_cached_file, "wb") as cache_file:
+            with Path(path_to_cached_file).open("wb") as cache_file:
                 cache_file.write(pickle_dump(entry))
             return entry.content
 
@@ -102,7 +102,7 @@ class PickleCache:
             content=content,
         )
         pickled_entry: bytes = pickle_dump(entry)
-        with open(path_to_cached_file, "wb") as cache_file:
+        with Path(path_to_cached_file).open("wb") as cache_file:
             cache_file.write(pickled_entry)
 
     @staticmethod

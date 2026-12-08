@@ -3,6 +3,7 @@
 """
 
 import os
+from pathlib import Path
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
@@ -18,8 +19,8 @@ class Test(E2ECase):
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
-            with open(
-                test_server.path_to_out_log, encoding="utf8"
+            with Path(test_server.path_to_out_log).open(
+                encoding="utf8"
             ) as out_log_file:
                 logs = out_log_file.read()
             assert '"GET / HTTP/1.1" 200 OK' not in logs
@@ -34,8 +35,8 @@ class Test(E2ECase):
             screen_project_index = Screen_ProjectIndex(self)
             screen_project_index.assert_on_screen()
 
-            with open(
-                test_server.path_to_out_log, encoding="utf8"
+            with Path(test_server.path_to_out_log).open(
+                encoding="utf8"
             ) as out_log_file:
                 logs = out_log_file.read()
 
@@ -50,8 +51,8 @@ class Test(E2ECase):
             # Opening for the second time should result in 304 records in the log.
             self.open(test_server.get_host_and_port())
 
-            with open(
-                test_server.path_to_out_log, encoding="utf8"
+            with Path(test_server.path_to_out_log).open(
+                encoding="utf8"
             ) as out_log_file:
                 logs = out_log_file.read()
 

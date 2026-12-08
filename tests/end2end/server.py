@@ -183,8 +183,8 @@ class SDocTestServer:
                 tempfile.TemporaryDirectory()
             )
 
-        self.log_file_out = open(self.path_to_out_log, "wb")
-        self.log_file_err = open(self.path_to_err_log, "wb")
+        self.log_file_out = Path(self.path_to_out_log).open("wb")
+        self.log_file_err = Path(self.path_to_err_log).open("wb")
         self.exit_stack.enter_context(self.log_file_out)
         self.exit_stack.enter_context(self.log_file_err)
 
@@ -365,14 +365,18 @@ class SDocTestServer:
                 f"\n--- Captured Uvicorn stdout "
                 f"(last {last_lines_number} lines) ---\n"
             )
-            with open(self.path_to_out_log, encoding="utf8") as out_temp_file:
+            with Path(self.path_to_out_log).open(
+                encoding="utf8"
+            ) as out_temp_file:
                 out_temp_file_lines = out_temp_file.readlines()[
                     -last_lines_number:
                 ]
                 print("".join(out_temp_file_lines))  # noqa: T201
             print("\n--- Captured Uvicorn stderr ---\n")  # noqa: T201
 
-            with open(self.path_to_err_log, encoding="utf8") as err_temp_file:
+            with Path(self.path_to_err_log).open(
+                encoding="utf8"
+            ) as err_temp_file:
                 print(err_temp_file.read())  # noqa: T201
 
     def _get_strictdoc_command(self) -> Tuple[List[str], Dict[str, str]]:

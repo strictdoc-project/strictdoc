@@ -29,7 +29,7 @@ class ConfluenceHTMLTableImport:
             err = f"Could not open doc file '{path_to_html}': No such file or directory."
             raise FileNotFoundError(err)
 
-        with open(path_to_html) as file:
+        with Path(path_to_html).open() as file:
             html_content = file.read()
 
         soup = BeautifulSoup(html_content, "html5lib")
@@ -193,7 +193,7 @@ def main() -> None:
 
     project_config = ProjectConfig.default_config()
     sdoc_content = SDWriter(project_config).write(sdoc)
-    with open("output.sdoc", "w") as output_file:
+    with Path("output.sdoc").open("w") as output_file:
         output_file.write(sdoc_content)
 
 

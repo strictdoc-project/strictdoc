@@ -161,8 +161,8 @@ class RstToHtmlFragmentWriter:
             tmp_path_to_cached_fragment = (
                 f"{path_to_cached_fragment}.{uuid.uuid4().hex}.tmp"
             )
-            with open(
-                tmp_path_to_cached_fragment, "wb"
+            with Path(tmp_path_to_cached_fragment).open(
+                "wb"
             ) as cached_fragment_file_:
                 cached_fragment_file_.write(rendered_html_bytes)
             # On Windows in particular, we might get interference from Windows Defender

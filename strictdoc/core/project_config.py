@@ -1167,7 +1167,7 @@ class ProjectConfig:
             # utf-8-sig strips the UTF-8 BOM that some editors write at the
             # start of the file. Without it, the first pattern starts with an
             # invisible \ufeff and fails the path mask validation.
-            with open(path_to_gitignore, encoding="utf-8-sig") as f:
+            with Path(path_to_gitignore).open(encoding="utf-8-sig") as f:
                 for line_ in f:
                     line = line_.strip()
                     if not line or line.startswith("#"):

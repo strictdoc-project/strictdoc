@@ -25,6 +25,7 @@ from fastapi import (
     Query as FastAPIQuery,
 )
 from starlette.background import BackgroundTask
+from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData
 from starlette.requests import Request
 from starlette.responses import (
@@ -2954,8 +2955,9 @@ def create_main_router(
                 raise HTTPException(
                     status_code=400, detail="Image has no content"
                 )
-            with open(full_file_save_path, "wb") as buffer:
-                buffer.write(file_contents)
+            await run_in_threadpool(
+                Path(full_file_save_path).write_bytes, file_contents
+            )
 
             # Group uploaded filenames by stem before resolving wildcard pairs.
             stem, extension = os.path.splitext(rst_safe_filename)
@@ -3344,10 +3346,12 @@ def create_main_router(
                 status_code=400, detail="Either a name or a path is required."
             )
 
-        with open(svg_path, "wb") as svg_file:
-            svg_file.write(contents["image/svg+xml"])
-        with open(png_path, "wb") as png_file:
-            png_file.write(contents["image/png"])
+        await run_in_threadpool(
+            Path(svg_path).write_bytes, contents["image/svg+xml"]
+        )
+        await run_in_threadpool(
+            Path(png_path).write_bytes, contents["image/png"]
+        )
 
         # Copy the new files to the output folder, so the server shows them.
         html_generator.export_project_assets(

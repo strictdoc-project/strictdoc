@@ -23,6 +23,10 @@ select = [
   # disabled.
   "ANN205",
   "ARG",
+  # "ASYNC",
+  # Do not open files with blocking calls such as open() in async functions.
+  # The other ASYNC rules stay disabled.
+  "ASYNC230",
   "B",
   # "BLE",
   "C",

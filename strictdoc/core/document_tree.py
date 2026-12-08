@@ -14,7 +14,7 @@ class DocumentTree:
         map_docs_by_paths: Dict[str, SDocDocument],
         map_docs_by_rel_paths: Dict[str, SDocDocument],
         map_grammars_by_filenames: Dict[str, DocumentGrammar],
-    ):
+    ) -> None:
         assert isinstance(file_tree, list)
         assert isinstance(document_list, list)
         assert isinstance(map_docs_by_paths, dict)

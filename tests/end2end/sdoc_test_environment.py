@@ -20,7 +20,7 @@ class SDocTestEnvironment:
         download_file_timeout_seconds: int,
         server_term_timeout_seconds: int,
         coverage: bool,
-    ):
+    ) -> None:
         self.is_parallel_execution = is_parallel_execution
         self.wait_timeout_seconds: int = wait_timeout_seconds
         self.poll_timeout_seconds: float = poll_timeout_seconds

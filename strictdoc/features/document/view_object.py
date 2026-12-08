@@ -142,7 +142,7 @@ class DocumentScreenViewObject:
         markup_renderer: MarkupRenderer,
         jinja_environment: JinjaEnvironment,
         git_client: GitClient,
-    ):
+    ) -> None:
         self.document_type: DocumentType = document_type
         self.link_document_type: DocumentType = DocumentType.DOCUMENT
         self.document: SDocDocument = document

@@ -107,7 +107,7 @@ _TOKEN_REGEX = re.compile(
 
 
 class ModelicaScanError(Exception):
-    def __init__(self, message: str, line: int):
+    def __init__(self, message: str, line: int) -> None:
         super().__init__(f"line {line}: {message}")
         self.message: str = message
         self.line: int = line
@@ -120,7 +120,9 @@ class ModelicaItemKind(Enum):
 
 @auto_described
 class ModelicaComment:
-    def __init__(self, *, line_begin: int, byte_begin: int, byte_end: int):
+    def __init__(
+        self, *, line_begin: int, byte_begin: int, byte_end: int
+    ) -> None:
         self.line_begin: int = line_begin
         self.byte_begin: int = byte_begin
         self.byte_end: int = byte_end
@@ -137,7 +139,7 @@ class ModelicaItem:
         line_end: int,
         byte_begin: int,
         byte_end: int,
-    ):
+    ) -> None:
         self.kind: ModelicaItemKind = kind
         # The qualified name, for example "Rig.Check.req1Check".
         self.name: str = name
@@ -159,7 +161,7 @@ class ModelicaScanResult:
         within: str,
         items: List[ModelicaItem],
         comments: List[ModelicaComment],
-    ):
+    ) -> None:
         # The package name of the "within" clause, or "" if there is none.
         self.within: str = within
         # All classes and components in the order of the source.
@@ -179,7 +181,9 @@ def scan_modelica(source: bytes) -> ModelicaScanResult:
 
 
 class _Token:
-    def __init__(self, kind: str, text: bytes, byte_begin: int, byte_end: int):
+    def __init__(
+        self, kind: str, text: bytes, byte_begin: int, byte_end: int
+    ) -> None:
         self.kind: str = kind
         self.text: bytes = text
         self.byte_begin: int = byte_begin
@@ -228,7 +232,7 @@ def _tokenize(
 
 
 class _ModelicaScanner:
-    def __init__(self, tokens: List[_Token], line_offsets: List[int]):
+    def __init__(self, tokens: List[_Token], line_offsets: List[int]) -> None:
         self.tokens: List[_Token] = tokens
         self.index: int = 0
         self.line_offsets: List[int] = line_offsets

@@ -27,7 +27,7 @@ JINJA_TEMPLATE_CACHE_SIZE = -1
 class JinjaEnvironment:
     environment: Environment
 
-    def __init__(self, environment: Environment):
+    def __init__(self, environment: Environment) -> None:
         self.environment = environment
 
     def get_template(self, *args: Any, **kwargs: Any) -> Template:

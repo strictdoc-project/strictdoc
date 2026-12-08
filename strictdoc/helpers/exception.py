@@ -14,7 +14,7 @@ def get_exception_origin() -> Tuple[str, int, str, str]:
 
 
 class ExceptionInfo:
-    def __init__(self, exception: Exception):
+    def __init__(self, exception: Exception) -> None:
         # Store the rendered message, not the exception object itself:
         # ExceptionInfo is sent from a worker process to the parent via
         # StrictDocChildProcessException (see parallelizer.py), and an
@@ -69,5 +69,5 @@ class StrictDocChildProcessException(Exception):
     captures the child process's trace as ExceptionInfo to address this limitation.
     """
 
-    def __init__(self, exception_info: ExceptionInfo):
+    def __init__(self, exception_info: ExceptionInfo) -> None:
         self.exception_info: ExceptionInfo = exception_info

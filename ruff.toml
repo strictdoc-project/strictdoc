@@ -17,6 +17,8 @@ select = [
   "ANN201",
   # Annotate the return type of private functions.
   "ANN202",
+  # Annotate the return type of special methods, for example __init__.
+  "ANN204",
   # Annotate the return type of static methods. The other ANN rules stay
   # disabled.
   "ANN205",

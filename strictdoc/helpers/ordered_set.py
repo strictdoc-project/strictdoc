@@ -15,7 +15,7 @@ class OrderedSet(t.MutableSet[T]):
 
     __slots__ = ("_d",)
 
-    def __init__(self, iterable: t.Optional[t.Iterable[T]] = None):
+    def __init__(self, iterable: t.Optional[t.Iterable[T]] = None) -> None:
         self._d = dict.fromkeys(iterable) if iterable else {}
 
     def add(self, value: T) -> None:

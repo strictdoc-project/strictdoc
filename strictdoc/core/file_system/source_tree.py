@@ -141,7 +141,7 @@ class SourceTree:
         file_tree: FileTree,
         source_files: Sequence[SourceFile],
         map_file_to_source: Dict[File, SourceFile],
-    ):
+    ) -> None:
         self.file_tree: FileTree = file_tree
         self.source_files: Sequence[SourceFile] = source_files
         self.map_file_to_source: Dict[File, SourceFile] = map_file_to_source

@@ -13,7 +13,7 @@ class FormatCLICommandConfig:
         command: str,
         input_path: str,
         config: Optional[str],
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

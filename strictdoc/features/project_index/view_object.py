@@ -33,7 +33,7 @@ class ProjectTreeViewObject:
         *,
         traceability_index: TraceabilityIndex,
         project_config: ProjectConfig,
-    ):
+    ) -> None:
         self.traceability_index: TraceabilityIndex = traceability_index
         self.project_config: ProjectConfig = project_config
 

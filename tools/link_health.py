@@ -39,7 +39,7 @@ __version__ = "0.0.9"
 
 
 class Parallelizer:
-    def __init__(self):
+    def __init__(self) -> None:
         self.input_queue = multiprocessing.Queue()
         self.output_queue = multiprocessing.Queue()
 
@@ -54,7 +54,7 @@ class Parallelizer:
         for process in self.processes:
             process.start()
 
-    def __del__(self):
+    def __del__(self) -> None:
         self.shutdown()
 
     def shutdown(self) -> None:
@@ -147,16 +147,16 @@ class Status(str, Enum):
 class ResponseData:
     def __init__(
         self, link: str, status: Status, payload: Union[int, str, None]
-    ):
+    ) -> None:
         self.link: str = link
         self.status: Status = status
         self.payload: Union[int, str, None] = payload
         self.expected = False
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.__dict__)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return self.__str__()
 
     @staticmethod

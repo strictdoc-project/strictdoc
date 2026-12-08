@@ -48,7 +48,7 @@ class DiffScreenResultsViewObject:
         tab: str,
         left_revision_tags: Optional[List[str]] = None,
         right_revision_tags: Optional[List[str]] = None,
-    ):
+    ) -> None:
         self.project_config: ProjectConfig = project_config
         self.change_container: ChangeContainer = change_container
         self.document_tree_lhs: DocumentTree = document_tree_lhs

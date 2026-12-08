@@ -15,7 +15,7 @@ class ManageAutoUIDCLICommandConfig:
         input_path: str,
         config: Optional[str],
         include_sections: bool,
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

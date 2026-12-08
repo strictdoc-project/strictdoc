@@ -37,7 +37,9 @@ class SDocArgsParser:
         args = parser.parse_args()
         return cls(args, registry)
 
-    def __init__(self, args: argparse.Namespace, registry: Dict[str, Any]):
+    def __init__(
+        self, args: argparse.Namespace, registry: Dict[str, Any]
+    ) -> None:
         self.args: argparse.Namespace = args
         self.registry: Dict[str, Any] = registry
 

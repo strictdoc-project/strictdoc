@@ -58,7 +58,7 @@ class TraceabilityIndex:
         file_traceability_index: FileTraceabilityIndex,
         graph_database: GraphDatabase,
         file_dependency_manager: FileDependencyManager,
-    ):
+    ) -> None:
         self._document_iterators: Dict[SDocDocument, SDocDocumentIterator] = (
             document_iterators
         )

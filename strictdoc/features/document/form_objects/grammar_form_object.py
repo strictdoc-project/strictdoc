@@ -37,7 +37,7 @@ class GrammarElementFormField:
         field_mid: str,
         field_name: str,
         document_mid: str,
-    ):
+    ) -> None:
         self.is_new: bool = is_new
         self.field_mid: str = field_mid
         self.field_name: str = field_name
@@ -77,7 +77,7 @@ class GrammarFormObject(ErrorObject):
         project_config: ProjectConfig,
         jinja_environment: JinjaEnvironment,
         imported_grammar_file: Optional[str],
-    ):
+    ) -> None:
         assert isinstance(document_mid, str), document_mid
         super().__init__()
         self.document_mid = document_mid

@@ -7,7 +7,7 @@ def test_auto_described() -> None:
 
     @auto_described
     class Example:
-        def __init__(self):
+        def __init__(self) -> None:
             self.dict_var: dict = {}
             self.set_var: set = set()
             self.bytes_var: bytes = b""

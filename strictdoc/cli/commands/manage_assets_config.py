@@ -15,7 +15,7 @@ class ManageAssetsCLICommandConfig:
         input_path: str,
         config: Optional[str],
         clean_unused_images: bool,
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

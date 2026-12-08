@@ -9,7 +9,7 @@ from strictdoc.helpers.auto_described import auto_described
 
 @auto_described
 class Req:
-    def __init__(self, parent: Any, uid: str):
+    def __init__(self, parent: Any, uid: str) -> None:
         assert isinstance(uid, str)
         assert len(uid) > 0
 

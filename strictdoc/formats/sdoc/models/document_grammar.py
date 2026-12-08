@@ -422,6 +422,6 @@ class DocumentGrammar(SDocGrammarIF):
 
 
 class DocumentGrammarWrapper:
-    def __init__(self, grammar: DocumentGrammar):
+    def __init__(self, grammar: DocumentGrammar) -> None:
         assert isinstance(grammar, DocumentGrammar), grammar
         self.grammar: DocumentGrammar = grammar

@@ -74,7 +74,7 @@ def generate_unique_identifier(element_type: str) -> str:
 
 
 class P01_SDocToReqIFBuildContext:
-    def __init__(self, *, multiline_is_xhtml: bool, enable_mid: bool):
+    def __init__(self, *, multiline_is_xhtml: bool, enable_mid: bool) -> None:
         self.multiline_is_xhtml: bool = multiline_is_xhtml
         self.enable_mid: bool = enable_mid
         self.map_uid_to_spec_objects: Dict[str, ReqIFSpecObject] = {}

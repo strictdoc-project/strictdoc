@@ -27,7 +27,7 @@ MOBILE_SEC_REQ = "(Mobile App Component) Security Requirements"
 
 
 class ExportQuestionnaires:
-    def __init__(self, project_config, parallelizer):
+    def __init__(self, project_config, parallelizer) -> None:
         self.project_config = project_config
         self.parallelizer = parallelizer
         self.traceability_index: Optional[TraceabilityIndex] = None

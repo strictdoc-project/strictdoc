@@ -8,7 +8,7 @@ class OneToOneDictionary(AbstractBucket):
         self,
         lhs_type: Type[Any],
         rhs_type: Union[Type[Any], Tuple[Type[Any], ...]],
-    ):
+    ) -> None:
         self._dict: Dict[Any, Any] = {}
         self._lhs_type: Type[Any] = lhs_type
         self._rhs_type: Union[Type[Any], Tuple[Type[Any], ...]] = rhs_type

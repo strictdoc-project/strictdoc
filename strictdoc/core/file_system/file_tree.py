@@ -21,7 +21,9 @@ FileOrFolderEntry: TypeAlias = Union["File", "Folder"]
 
 
 class File:
-    def __init__(self, level: int, full_path: str, rel_path: SDocRelativePath):
+    def __init__(
+        self, level: int, full_path: str, rel_path: SDocRelativePath
+    ) -> None:
         # No check that the path exists: the callers pass paths that they
         # found on disk, and a check would cost a stat() call for every file
         # on every export.

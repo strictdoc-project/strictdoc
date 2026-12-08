@@ -23,7 +23,7 @@ class ExcelSheetProxy:
     An adapter class to open xls(xlrd) or xlsx(openpyxl) with the same interface.
     """
 
-    def __init__(self, file: str):
+    def __init__(self, file: str) -> None:
         self.file = file
         if file.endswith(".xlsx"):
             self.workbook = openpyxl.load_workbook(file)

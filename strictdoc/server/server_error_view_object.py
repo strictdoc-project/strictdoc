@@ -11,7 +11,7 @@ class ServerErrorViewObject:
         project_config: ProjectConfig,
         error_code: int,
         path_type: str = "document",
-    ):
+    ) -> None:
         self.project_config: ProjectConfig = project_config
         self.error_code: int = error_code
         self.path_type: str = path_type

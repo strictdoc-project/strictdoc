@@ -11,7 +11,7 @@ from typing import List
 
 
 class End2EndTestSetup:
-    def __init__(self, path_to_test_file):
+    def __init__(self, path_to_test_file) -> None:
         assert os.path.isfile(path_to_test_file), path_to_test_file
 
         path_to_test_dir = os.path.dirname(os.path.abspath(path_to_test_file))

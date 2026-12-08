@@ -27,6 +27,7 @@ from typing import Dict, List, Optional, Tuple
 
 import psutil
 from psutil import NoSuchProcess
+from typing_extensions import Self
 
 from strictdoc import environment
 from strictdoc.helpers.file_system import get_portable_temp_dir
@@ -34,13 +35,13 @@ from tests.end2end.conftest import test_environment
 
 
 class ReadTimeout(Exception):
-    def __init__(self, seconds_passed):
+    def __init__(self, seconds_passed) -> None:
         assert isinstance(seconds_passed, float)
         self.seconds_passed = round(seconds_passed, 2)
 
 
 class ServerStderrReadThread(Thread):
-    def __init__(self, server: "SDocTestServer", process_stderr):
+    def __init__(self, server: "SDocTestServer", process_stderr) -> None:
         super().__init__(daemon=True)
         self.server: SDocTestServer = server
         self.process_stderr = process_stderr
@@ -61,7 +62,7 @@ class TestStderrLogThread(Thread):
 
     STOP_MARKER = None
 
-    def __init__(self, server: "SDocTestServer"):
+    def __init__(self, server: "SDocTestServer") -> None:
         super().__init__()
         self.server: SDocTestServer = server
         self.stderr_queue = server.stderr_queue
@@ -99,7 +100,7 @@ class SDocTestServer:
         port: Optional[int] = None,
         expectations: Optional[List] = None,
         cwd: Optional[str] = None,
-    ):
+    ) -> None:
         is_parallel_execution = test_environment.is_parallel_execution
 
         assert Path(input_path).is_dir()
@@ -156,7 +157,7 @@ class SDocTestServer:
         )
         self.test_stderr_log_thread: Optional[TestStderrLogThread] = None
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         try:
             self.run()
             return self
@@ -171,7 +172,7 @@ class SDocTestServer:
 
     def __exit__(
         self, type__, reason_exception: Optional[BaseException], traceback
-    ):
+    ) -> None:
         self.close(exit_due_exception=reason_exception)
         if reason_exception is not None:
             raise reason_exception from None

@@ -38,7 +38,7 @@ class SourceFileTraceabilityInfo:
     general_language_marker_processors.py.
     """
 
-    def __init__(self, g_parts: List[Any]):  # noqa: ARG002
+    def __init__(self, g_parts: List[Any]) -> None:  # noqa: ARG002
         self.source_file: Optional[SourceFile] = None
         self.source_nodes: List[SourceNode] = []
         self.functions: List[LanguageItem] = []

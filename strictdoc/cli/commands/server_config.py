@@ -21,7 +21,7 @@ class ServerCLICommandConfig:
         host: Optional[str],
         port: Optional[int],
         watch: bool = False,
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

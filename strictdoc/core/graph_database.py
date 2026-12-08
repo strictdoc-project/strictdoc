@@ -9,7 +9,7 @@ from strictdoc.helpers.ordered_set import OrderedSet
 
 
 class GraphDatabase:
-    def __init__(self, buckets: List[Tuple[Any, AbstractBucket]]):
+    def __init__(self, buckets: List[Tuple[Any, AbstractBucket]]) -> None:
         self._links = None
         self._id_to_bucket: Dict[Any, AbstractBucket] = {}
         for bucket_ in buckets:

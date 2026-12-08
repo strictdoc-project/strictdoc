@@ -63,7 +63,7 @@ class RstToHtmlFragmentWriter:
         context_document: Optional[SDocDocument],
         flat_assets: bool = False,
         reference_path_override: Optional[str] = None,
-    ):
+    ) -> None:
         self.source_path: str
         path_to_output_dir_md5: str = hashlib.md5(
             project_config.output_dir.encode("utf-8")

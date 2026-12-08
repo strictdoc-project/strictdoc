@@ -25,30 +25,30 @@ class Expression:
 
 
 class StringExpression:
-    def __init__(self, parent: Any, string: str):
+    def __init__(self, parent: Any, string: str) -> None:
         self.parent: Any = parent
         self.string: str = string
 
 
 class NoneExpression:
-    def __init__(self, parent: Any, _: str):
+    def __init__(self, parent: Any, _: str) -> None:
         self.parent: Any = parent
 
 
 class StringListExpression:
-    def __init__(self, parent: Any, strings: List[StringExpression]):
+    def __init__(self, parent: Any, strings: List[StringExpression]) -> None:
         self.parent: Any = parent
         self.strings: List[StringExpression] = strings
 
 
 class NodeFieldExpression:
-    def __init__(self, parent: Any, field_name: str):
+    def __init__(self, parent: Any, field_name: str) -> None:
         self.parent: Any = parent
         self.field_name = field_name
 
 
 class NodeContainsExpression:
-    def __init__(self, parent: Any, string: str):
+    def __init__(self, parent: Any, string: str) -> None:
         self.parent: Any = parent
         self.string: str = string
 
@@ -59,91 +59,99 @@ class NodeHasParentRequirementsExpression:
 
 
 class NodeContainsAnyFreeTextExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeHasChildRequirementsExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsRequirementExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsSourceFileExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsSourceFileWithCompleteCoverageExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsSourceFileWithPartialCoverageExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsSourceFileWithNoCoverageExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsSectionExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class NodeIsRootExpression:
-    def __init__(self, parent: Any, _: Any):
+    def __init__(self, parent: Any, _: Any) -> None:
         self.parent: Any = parent
 
 
 class EqualExpression:
-    def __init__(self, parent: Any, lhs_expr: Expression, rhs_expr: Expression):
+    def __init__(
+        self, parent: Any, lhs_expr: Expression, rhs_expr: Expression
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: Expression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
 
 
 class AndExpression:
-    def __init__(self, parent: Any, expressions: List[Expression]):
+    def __init__(self, parent: Any, expressions: List[Expression]) -> None:
         self.parent: Any = parent
         self.expressions: List[Expression] = expressions
 
 
 class OrExpression:
-    def __init__(self, parent: Any, expressions: List[Expression]):
+    def __init__(self, parent: Any, expressions: List[Expression]) -> None:
         self.parent: Any = parent
         self.expressions: List[Expression] = expressions
 
 
 class NotExpression:
-    def __init__(self, parent: Any, expression: Expression):
+    def __init__(self, parent: Any, expression: Expression) -> None:
         self.parent: Any = parent
         self.expression: Expression = expression
 
 
 class NotEqualExpression:
-    def __init__(self, parent: Any, lhs_expr: Expression, rhs_expr: Expression):
+    def __init__(
+        self, parent: Any, lhs_expr: Expression, rhs_expr: Expression
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: Expression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
 
 
 class InExpression:
-    def __init__(self, parent: Any, lhs_expr: Expression, rhs_expr: Expression):
+    def __init__(
+        self, parent: Any, lhs_expr: Expression, rhs_expr: Expression
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: Expression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
 
 
 class NotInExpression:
-    def __init__(self, parent: Any, lhs_expr: Expression, rhs_expr: Expression):
+    def __init__(
+        self, parent: Any, lhs_expr: Expression, rhs_expr: Expression
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: Expression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
@@ -155,7 +163,7 @@ class AnyInExpression:
         parent: Any,
         lhs_expr: StringListExpression,
         rhs_expr: Expression,
-    ):
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: StringListExpression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
@@ -167,7 +175,7 @@ class AllInExpression:
         parent: Any,
         lhs_expr: StringListExpression,
         rhs_expr: Expression,
-    ):
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: StringListExpression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
@@ -179,14 +187,14 @@ class NoneInExpression:
         parent: Any,
         lhs_expr: StringListExpression,
         rhs_expr: Expression,
-    ):
+    ) -> None:
         self.parent: Any = parent
         self.lhs_expr: StringListExpression = lhs_expr
         self.rhs_expr: Expression = rhs_expr
 
 
 class Query:
-    def __init__(self, root_expression: Any):
+    def __init__(self, root_expression: Any) -> None:
         self.root_expression: Any = root_expression
 
 

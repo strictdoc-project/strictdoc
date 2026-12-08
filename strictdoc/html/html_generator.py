@@ -115,7 +115,7 @@ def _export_single_document_worker(document_mid: MID) -> Tuple[str, float]:
 class HTMLGenerator:
     def __init__(
         self, project_config: ProjectConfig, html_templates: HTMLTemplates
-    ):
+    ) -> None:
         self.project_config: ProjectConfig = project_config
         self.html_templates = html_templates
         self.git_client: GitClient = GitClient()

@@ -21,7 +21,7 @@ class DeleteRequirementCommand:
         self,
         requirement: SDocNode,
         traceability_index: TraceabilityIndex,
-    ):
+    ) -> None:
         self.requirement: SDocNode = requirement
         self.traceability_index: TraceabilityIndex = traceability_index
 

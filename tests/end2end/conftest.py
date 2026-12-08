@@ -109,7 +109,7 @@ def pytest_configure(config) -> None:
 
 
 class GlobalTestCounter:
-    def __init__(self):
+    def __init__(self) -> None:
         self.total: int = 0
         self.total_run: int = 0
         self.total_failed: int = 0

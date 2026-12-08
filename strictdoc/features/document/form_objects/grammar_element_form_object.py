@@ -60,7 +60,7 @@ class GrammarFormField:
         field_human_title: Optional[str],
         field_required: bool,
         reserved: bool,
-    ):
+    ) -> None:
         self.field_mid: str = field_mid
         self.field_name: str = field_name
         self.field_human_title: Optional[str] = field_human_title
@@ -100,7 +100,7 @@ class GrammarFormRelation:
         relation_mid: str,
         relation_type: str,
         relation_role: Optional[str],
-    ):
+    ) -> None:
         self.relation_mid: str = relation_mid
         self.relation_type: str = relation_type
         self.relation_role: str = (
@@ -130,7 +130,7 @@ class GrammarElementFormObject(ErrorObject):
         project_config: ProjectConfig,
         jinja_environment: JinjaEnvironment,
         document_enable_mid: bool = False,
-    ):
+    ) -> None:
         assert isinstance(document_mid, str), document_mid
         super().__init__()
         self.document_mid = document_mid

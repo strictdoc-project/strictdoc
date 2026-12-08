@@ -19,7 +19,7 @@ class MoveNodeAcrossDocumentsCommand:
         target_node: Union[SDocDocument, SDocNode],
         whereto: str,
         traceability_index: TraceabilityIndex,
-    ):
+    ) -> None:
         self.moved_node: SDocNode = moved_node
         self.target_node: Union[SDocDocument, SDocNode] = target_node
         self.whereto: str = whereto

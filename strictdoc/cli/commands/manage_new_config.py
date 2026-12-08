@@ -17,7 +17,7 @@ class ManageNewCLICommandConfig:
         parent_uid_or_mid: Optional[str],
         node_type: Optional[str],
         config: Optional[str],
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

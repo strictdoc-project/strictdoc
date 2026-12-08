@@ -37,7 +37,7 @@ class DocumentChange:
         rhs_colored_title_diff: Optional[Markup],
         document_token: str,
         is_included_document: bool,
-    ):
+    ) -> None:
         assert lhs_document is not None or rhs_document is not None
         if matched_uid is not None:
             assert len(matched_uid) > 0
@@ -87,7 +87,7 @@ class RequirementFieldChange:
         rhs_field: Optional[SDocNodeField],
         left_diff: Optional[Markup],
         right_diff: Optional[Markup],
-    ):
+    ) -> None:
         assert isinstance(field_name, str)
         assert len(field_name) > 0
         assert lhs_field is not None or rhs_field is not None
@@ -119,7 +119,7 @@ class RequirementChange:
         lhs_requirement: Optional[SDocNode],
         rhs_requirement: Optional[SDocNode],
         field_changes: List[RequirementFieldChange],
-    ):
+    ) -> None:
         assert requirement_token is None or len(requirement_token) > 0
         assert lhs_requirement is not None or rhs_requirement is not None
 

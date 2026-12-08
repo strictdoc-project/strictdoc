@@ -18,7 +18,7 @@ class ExportAction:
         self,
         project_config: ProjectConfig,
         parallelizer: Parallelizer,
-    ):
+    ) -> None:
         assert parallelizer
         self.project_config: ProjectConfig = project_config
         self.parallelizer = parallelizer

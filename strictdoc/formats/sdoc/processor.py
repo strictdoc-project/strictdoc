@@ -30,7 +30,7 @@ from strictdoc.helpers.textx import (
 class ParseContext:
     def __init__(
         self, path_to_sdoc_file: Optional[str], migrate_sections: bool = False
-    ):
+    ) -> None:
         self.path_to_sdoc_file: Optional[str] = path_to_sdoc_file
         self.path_to_sdoc_dir: Optional[str] = None
         if path_to_sdoc_file is not None:

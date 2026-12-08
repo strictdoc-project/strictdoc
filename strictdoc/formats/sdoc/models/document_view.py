@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 class ViewElementField:
     def __init__(
         self, parent: "ViewElementTags", name: str, placement: Optional[str]
-    ):
+    ) -> None:
         self.parent = parent
         self.name: str = name
         self.placement: Optional[str] = placement
@@ -23,7 +23,7 @@ class ViewElementTags:
         parent: "ViewElement",
         object_type: str,
         visible_fields: List[ViewElementField],
-    ):
+    ) -> None:
         self.parent = parent
         self.object_type: str = object_type
         self.visible_fields: List[ViewElementField] = visible_fields
@@ -31,7 +31,7 @@ class ViewElementTags:
 
 @auto_described
 class ViewElementHiddenTag:
-    def __init__(self, parent: "ViewElement", hidden_tag: str):
+    def __init__(self, parent: "ViewElement", hidden_tag: str) -> None:
         self.parent = parent
         self.hidden_tag: str = hidden_tag
 
@@ -54,7 +54,7 @@ class ViewElement(NullViewElement):
         tags: List[ViewElementTags],
         hidden_tags: Optional[List[ViewElementHiddenTag]],
         name: Optional[str],
-    ):
+    ) -> None:
         self.parent = parent
         self.view_id: str = view_id
         self.tags: List[ViewElementTags] = tags
@@ -87,7 +87,7 @@ class DefaultViewElement(ViewElement):
 class DocumentView:
     def __init__(
         self, parent: Optional["SDocDocument"], views: List[ViewElement]
-    ):
+    ) -> None:
         self.parent = parent
         self.views: List[ViewElement] = views
         self.ng_line_start: int = 0

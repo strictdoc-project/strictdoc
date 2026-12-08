@@ -63,7 +63,7 @@ class ExceptionWithKeywordOnlyInit(Exception):
     exception has to be pickled back from a worker process.
     """
 
-    def __init__(self, *, title):
+    def __init__(self, *, title) -> None:
         super().__init__(title)
         self.title = title
 

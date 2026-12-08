@@ -33,7 +33,7 @@ class ExportCLICommandConfig:
         chromedriver: Optional[str],
         chrome_binary: Optional[str],
         disable_ssl_check: bool,
-    ):
+    ) -> None:
         assert isinstance(input_paths, list), f"{input_paths}"
         self.debug: bool = debug
         self.development: bool = development

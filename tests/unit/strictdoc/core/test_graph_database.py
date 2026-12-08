@@ -14,7 +14,7 @@ def test_01_basic() -> None:
         INLINE_LINK_TO_ANCHOR = 1
 
     class Node:
-        def __init__(self, title):
+        def __init__(self, title) -> None:
             self.title = title
 
     anchor = Node("anchor")
@@ -85,7 +85,7 @@ def test_02_basic() -> None:
         INLINE_LINK_TO_ANCHOR = 1
 
     class Node:
-        def __init__(self, title):
+        def __init__(self, title) -> None:
             self.title = title
 
     anchor = Node("anchor")

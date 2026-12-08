@@ -22,7 +22,7 @@ from strictdoc.helpers.paths import path_to_posix_path
 
 
 class SdocVisitor(ResultVisitor):  # type: ignore[misc]
-    def __init__(self, project_config: ProjectConfig):
+    def __init__(self, project_config: ProjectConfig) -> None:
         self.project_config = project_config
         self.suites: Dict[str, Union[SDocDocument, SDocNode]] = {}
         self.document: Optional[SDocDocument] = None

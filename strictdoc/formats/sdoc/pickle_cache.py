@@ -131,7 +131,7 @@ class PickleCache:
         # accumulating one file per historical content version.
         unique_identifier = project_config.output_dir + full_path_to_file
         unique_identifier_md5 = hashlib.md5(
-            unique_identifier.encode("utf-8")
+            unique_identifier.encode("utf-8"), usedforsecurity=False
         ).hexdigest()
         file_name = (
             os.path.basename(full_path_to_file) + "_" + unique_identifier_md5

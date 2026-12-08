@@ -92,7 +92,7 @@ class FileListingCache:
         # document search and the source file search do not overwrite each
         # other's cache.
         file_name = hashlib.md5(
-            repr((root_path, extensions)).encode("utf-8")
+            repr((root_path, extensions)).encode("utf-8"), usedforsecurity=False
         ).hexdigest()
         return FileListingCache(
             os.path.join(path_to_cache_dir, "file_listing", file_name), key

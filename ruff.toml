@@ -192,6 +192,9 @@ select = [
   # other RUF rules stay disabled.
   "RUF059",
   # "S",
+  # Pass usedforsecurity=False to insecure hash functions such as
+  # hashlib.md5(). The other S rules stay disabled.
+  "S324",
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.
   "SIM101",

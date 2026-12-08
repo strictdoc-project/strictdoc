@@ -826,7 +826,9 @@ class ProjectDiffAnalyzer:
 
         document_iterator = SDocDocumentIterator(document)
 
-        map_nodes_to_hashers: Dict[Any, Any] = {document: hashlib.md5()}
+        map_nodes_to_hashers: Dict[Any, Any] = {
+            document: hashlib.md5(usedforsecurity=False)
+        }
 
         if document.mid_permanent:
             document_tree_stats.map_mid_to_nodes[document.reserved_mid] = (
@@ -848,7 +850,7 @@ class ProjectDiffAnalyzer:
                     document_tree_stats.map_uid_to_nodes[node.reserved_uid] = (
                         node
                     )
-                hasher = hashlib.md5()
+                hasher = hashlib.md5(usedforsecurity=False)
                 hasher.update(node.title.encode("utf-8"))
                 map_nodes_to_hashers[node] = hasher
 
@@ -858,7 +860,7 @@ class ProjectDiffAnalyzer:
                         node
                     )
 
-                hasher = hashlib.md5()
+                hasher = hashlib.md5(usedforsecurity=False)
                 for (
                     field_name_,
                     field_values_,

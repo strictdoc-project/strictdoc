@@ -31,7 +31,9 @@ def test_gcov_html_link_uses_actual_source_file_path_for_hash() -> None:
         ),  # type: ignore[arg-type]
     )
 
-    source_path_hash = hashlib.md5(b"src/functions.cpp").hexdigest()
+    source_path_hash = hashlib.md5(
+        b"src/functions.cpp", usedforsecurity=False
+    ).hexdigest()
     testcase_node = (
         document.section_contents[1].section_contents[1].section_contents[0]
     )
@@ -100,7 +102,9 @@ def test_gcov_report_normalizes_windows_source_file_path() -> None:
         ),  # type: ignore[arg-type]
     )
 
-    source_path_hash = hashlib.md5(b"src/functions.cpp").hexdigest()
+    source_path_hash = hashlib.md5(
+        b"src/functions.cpp", usedforsecurity=False
+    ).hexdigest()
     testcase_node = (
         document.section_contents[1].section_contents[1].section_contents[0]
     )
@@ -140,7 +144,9 @@ def test_gcov_report_relativizes_windows_absolute_source_file_path() -> None:
         ),  # type: ignore[arg-type]
     )
 
-    source_path_hash = hashlib.md5(b"src/functions.cpp").hexdigest()
+    source_path_hash = hashlib.md5(
+        b"src/functions.cpp", usedforsecurity=False
+    ).hexdigest()
     testcase_node = (
         document.section_contents[1].section_contents[1].section_contents[0]
     )

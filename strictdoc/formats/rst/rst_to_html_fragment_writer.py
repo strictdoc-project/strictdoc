@@ -66,7 +66,7 @@ class RstToHtmlFragmentWriter:
     ) -> None:
         self.source_path: str
         path_to_output_dir_md5: str = hashlib.md5(
-            project_config.output_dir.encode("utf-8")
+            project_config.output_dir.encode("utf-8"), usedforsecurity=False
         ).hexdigest()
 
         path_to_tmp_dir = project_config.get_path_to_cache_dir()
@@ -127,7 +127,9 @@ class RstToHtmlFragmentWriter:
         path_to_rst_fragment_bucket_dir = os.path.join(
             self.path_to_rst_cache_dir, str(len(rst_fragment))
         )
-        fragment_md5 = hashlib.md5(rst_fragment.encode("utf-8")).hexdigest()
+        fragment_md5 = hashlib.md5(
+            rst_fragment.encode("utf-8"), usedforsecurity=False
+        ).hexdigest()
         # flat_assets mode produces different HTML (rebased image paths) for the
         # same RST fragment, so it needs its own cache entry.
         cache_key = fragment_md5 + ("_flat" if self.flat_assets else "")

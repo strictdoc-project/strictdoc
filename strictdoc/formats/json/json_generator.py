@@ -224,7 +224,8 @@ class JSONGenerator:
             )
             return subnode_dict
 
-        raise NotImplementedError(f"Node type is not supported: {node}")
+        msg = f"Node type is not supported: {node}"
+        raise NotImplementedError(msg)
 
     @classmethod
     def _write_included_document(

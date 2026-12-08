@@ -43,8 +43,11 @@ select = [
   "E731",
   # "EM",
   # Assign a string literal exception message to a variable before the raise
-  # statement. The other EM rules stay disabled.
+  # statement.
   "EM101",
+  # Assign an f-string exception message to a variable before the raise
+  # statement. The other EM rules stay disabled.
+  "EM102",
   "EXE",
   "ERA",
   "F",

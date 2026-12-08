@@ -80,10 +80,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 _node_is_in_viewport
             )
         except TimeoutException as exception:
-            raise TimeoutException(
+            msg = (
                 f"Element with anchor '{anchor}' did not appear within "
                 f"the content viewport in {timeout}s."
-            ) from exception
+            )
+            raise TimeoutException(msg) from exception
 
     def assert_node_containing_text_in_viewport(self, text: str) -> None:
         is_in_viewport = self.test_case.execute_script(
@@ -217,10 +218,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             last_top := self._measure_node_containing_text_viewport_top(text)
         ) is None:
             if (datetime.now() - start_time).total_seconds() >= timeout:
-                raise AssertionError(
+                msg = (
                     f"Node containing '{text}' did not appear within "
                     f"{timeout}s."
                 )
+                raise AssertionError(msg)
             self.test_case.sleep(sample_interval)
         stable_since = datetime.now()
 
@@ -234,10 +236,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 return current_top
             last_top = current_top
             if (now - start_time).total_seconds() >= timeout:
-                raise AssertionError(
+                msg = (
                     f"Viewport top of node containing '{text}' did not "
                     f"settle within {timeout}s; last top was {current_top}."
                 )
+                raise AssertionError(msg)
 
     def assert_anchor_viewport_top_close(
         self,
@@ -271,10 +274,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 _anchor_top_matches
             )
         except TimeoutException as exception:
-            raise TimeoutException(
+            msg = (
                 f"Anchor '{anchor}' viewport top did not stay within "
                 f"{tolerance}px of {expected_top}; last top was {last_top[0]}."
-            ) from exception
+            )
+            raise TimeoutException(msg) from exception
 
     def assert_anchor_viewport_top_stable(
         self,
@@ -292,11 +296,12 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             measured_top = self.get_anchor_viewport_top(anchor)
             measured_tops.append(measured_top)
             if abs(measured_top - expected_top) > tolerance:
-                raise AssertionError(
+                msg = (
                     f"Anchor '{anchor}' viewport top moved outside "
                     f"{tolerance}px of {expected_top}; measured "
                     f"{measured_top}."
                 )
+                raise AssertionError(msg)
             self.test_case.sleep(sample_interval)
 
         assert len(measured_tops) > 0
@@ -331,10 +336,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 _scrolled_to_end
             )
         except TimeoutException as exception:
-            raise TimeoutException(
+            msg = (
                 "Content viewport did not scroll to the end of the document; "
                 f"last distance to the end was {last_gap[0]}px."
-            ) from exception
+            )
+            raise TimeoutException(msg) from exception
 
     def assert_node_containing_text_viewport_top_close(
         self,
@@ -369,10 +375,11 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 _node_top_matches
             )
         except TimeoutException as exception:
-            raise TimeoutException(
+            msg = (
                 f"Node containing '{text}' viewport top did not stay within "
                 f"{tolerance}px of {expected_top}; last top was {last_top[0]}."
-            ) from exception
+            )
+            raise TimeoutException(msg) from exception
 
     def assert_node_containing_text_viewport_top_stable(
         self,
@@ -390,11 +397,12 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             measured_top = self.get_node_containing_text_viewport_top(text)
             measured_tops.append(measured_top)
             if abs(measured_top - expected_top) > tolerance:
-                raise AssertionError(
+                msg = (
                     f"Node containing '{text}' viewport top moved outside "
                     f"{tolerance}px of {expected_top}; measured "
                     f"{measured_top}."
                 )
+                raise AssertionError(msg)
             self.test_case.sleep(sample_interval)
 
         assert len(measured_tops) > 0

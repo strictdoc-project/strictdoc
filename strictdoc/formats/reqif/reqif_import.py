@@ -75,6 +75,5 @@ class ReqIFImport:
             or import_config.reqif_profile == ReqIFProfile.P01_SDOC
         ):
             return P01_ReqIFToSDocConverter()
-        raise NotImplementedError(
-            f"Unsupported profile: {import_config.reqif_profile}"
-        )
+        msg = f"Unsupported profile: {import_config.reqif_profile}"
+        raise NotImplementedError(msg)

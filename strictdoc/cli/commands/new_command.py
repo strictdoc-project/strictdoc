@@ -29,11 +29,12 @@ class NewCLICommand(BaseCLICommand):
     def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
         output_path = Path(self.args.input_path)
         if output_path.exists() and not output_path.is_dir():
-            raise CLIValidationError(
+            msg = (
                 "error: "
                 "Provided path exists and is not a directory: "
                 f"'{output_path}'"
             )
+            raise CLIValidationError(msg)
 
         directories, files = self._get_template_files(output_path)
         conflicts = [
@@ -44,10 +45,11 @@ class NewCLICommand(BaseCLICommand):
         conflicts.extend(file_path for file_path in files if file_path.exists())
         if conflicts:
             conflict_list = "\n".join(f"- {path}" for path in conflicts)
-            raise CLIValidationError(
+            msg = (
                 "Refusing to overwrite existing StrictDoc project files:\n"
                 f"{conflict_list}"
             )
+            raise CLIValidationError(msg)
 
         for directory in directories:
             directory.mkdir(parents=True, exist_ok=True)

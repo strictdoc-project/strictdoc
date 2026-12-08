@@ -77,11 +77,12 @@ class DocumentFinder:
         for paths_to_files_or_doc in project_config.input_paths:
             if not os.path.exists(paths_to_files_or_doc):
                 sys.stdout.flush()
-                raise StrictDocException(
+                msg = (
                     "error: "
                     "Provided path is neither a single file or a folder: "
                     f"'{paths_to_files_or_doc}'"
                 )
+                raise StrictDocException(msg)
 
         with measure_performance("Completed finding SDoc and assets"):
             file_tree, asset_manager = DocumentFinder._build_file_tree(

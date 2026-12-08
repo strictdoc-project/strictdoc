@@ -450,10 +450,11 @@ class FileTraceabilityIndex:
                                 test_function = possible_gtest_function_
                                 break
                         else:
-                            raise RuntimeError(
+                            msg = (  # pragma: no cover
                                 "Could not find a matching Google Test function: "
                                 f"{possible_gtest_functions}"
-                            )  # pragma: no cover
+                            )
+                            raise RuntimeError(msg)  # pragma: no cover
                         forward_requirement_.set_field_value(
                             field_name="TEST_FUNCTION",
                             form_field_index=0,
@@ -483,11 +484,12 @@ class FileTraceabilityIndex:
                                 test_function = possible_nextest_function_
                                 break
                         else:
-                            raise RuntimeError(
+                            msg = (  # pragma: no cover
                                 "Could not find a matching Rust function for "
                                 "cargo-nextest test: "
                                 f"{possible_nextest_functions}"
-                            )  # pragma: no cover
+                            )
+                            raise RuntimeError(msg)  # pragma: no cover
                         forward_requirement_.set_field_value(
                             field_name="TEST_FUNCTION",
                             form_field_index=0,
@@ -631,11 +633,12 @@ class FileTraceabilityIndex:
                     file_posix_path
                 )
                 if source_file_traceability_info is None:
-                    raise StrictDocException(
+                    msg = (
                         f"Requirement {forward_requirement_.reserved_uid} "
                         "references a file that does not exist: "
                         f"{file_posix_path}."
                     )
+                    raise StrictDocException(msg)
 
                 #
                 # Now that the test reports related fixups are done, the
@@ -790,10 +793,11 @@ class FileTraceabilityIndex:
                         requirement_uid_
                     )
                     if node is None:
-                        raise StrictDocException(
+                        msg = (
                             f"Source file {source_file.in_doctree_source_file_rel_path_posix} references "
                             f"a requirement that does not exist: {requirement_uid_}."
                         )
+                        raise StrictDocException(msg)
 
                     self.map_reqs_uids_to_paths.setdefault(
                         requirement_uid_, OrderedSet()
@@ -932,10 +936,11 @@ class FileTraceabilityIndex:
                 if re.search(regex_pattern, name) is not None:
                     matching_req_uids.extend(req_uids_)
             except re.error as exception:
-                raise StrictDocException(
+                msg = (
                     "Invalid regular expression in FUNCTION relation "
                     f"{function_name_}: {exception}."
-                ) from exception
+                )
+                raise StrictDocException(msg) from exception
 
         return matching_req_uids if len(matching_req_uids) > 0 else None
 
@@ -1291,11 +1296,12 @@ class FileTraceabilityIndex:
             source_node_type
         ]
         if source_node_grammar_element != sdoc_node_grammar_element:
-            raise StrictDocException(
+            msg = (
                 f"Can't merge node {sdoc_node.reserved_uid} with source portion: "
                 f"Grammar element {sdoc_node_document.reserved_uid}::{source_node_type} "
                 f"incompatible with {parent_document.reserved_uid}::{source_node_type}"
             )
+            raise StrictDocException(msg)
         # Merge strategy: overwrite any field if there's a field with same name from custom tags.
         sdoc_node_fields = source_node.get_sdoc_fields(source_node_config_entry)
 
@@ -1306,16 +1312,18 @@ class FileTraceabilityIndex:
         ):
             sdoc_mid_field = sdoc_node.get_field_by_name("MID").get_text_value()
             if sdoc_mid_field != sdoc_node_fields["MID"]:
-                raise StrictDocException(
+                msg = (
                     f"Can't merge node by UID {sdoc_node.reserved_uid}: "
                     f"Conflicting MID: {sdoc_mid_field} != {sdoc_node_fields['MID']}"
                 )
+                raise StrictDocException(msg)
         if sdoc_node.reserved_uid is not None and "UID" in sdoc_node_fields:
             if sdoc_node.reserved_uid != sdoc_node_fields["UID"]:
-                raise StrictDocException(
+                msg = (
                     f"Can't merge node by MID {sdoc_node.reserved_mid}: "
                     f"Conflicting UID: {sdoc_node.reserved_uid} != {sdoc_node_fields['UID']}"
                 )
+                raise StrictDocException(msg)
 
         FileTraceabilityIndex.set_sdoc_node_fields(
             sdoc_node, sdoc_node_fields, source_node

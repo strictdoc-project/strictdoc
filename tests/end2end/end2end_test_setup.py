@@ -86,7 +86,7 @@ class End2EndTestSetup:
             if expected_file not in sandbox_files
         ]
         if len(diff_sandbox) > 0 or diff_expected:
-            raise AssertionError(
+            msg = (
                 f"Sandbox and expected output folders are not identical:\n"
                 f"{self.path_to_sandbox}\n"
                 f"{self.path_to_expected_output_dir}\n"
@@ -94,6 +94,7 @@ class End2EndTestSetup:
                 f"Sandbox files that are not expected: {diff_sandbox}\n"
                 f"Expected files that are not in sandbox: {diff_expected}\n"
             )
+            raise AssertionError(msg)
         for relative_path_to_sandbox_file in sandbox_files:
             path_to_sandbox_file = os.path.join(
                 self.path_to_sandbox, relative_path_to_sandbox_file
@@ -105,13 +106,14 @@ class End2EndTestSetup:
                 diff = End2EndTestSetup.get_diff(
                     path_to_sandbox_file, path_to_expected_file
                 )
-                raise AssertionError(
+                msg = (
                     f"Sandbox and expected output folders are not identical:\n"
                     f"{self.path_to_sandbox}\n"
                     f"{self.path_to_expected_output_dir}\n"
                     "Diff:\n"
                     f"{diff}"
                 )
+                raise AssertionError(msg)
         return True
 
     @staticmethod

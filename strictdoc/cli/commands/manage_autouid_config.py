@@ -39,7 +39,8 @@ class ManageAutoUIDCLICommandConfig:
         if self._config_path is not None and not os.path.exists(
             self._config_path
         ):
-            raise CLIValidationError(
+            msg = (
                 "Provided path to a configuration file does not exist: "
                 f"{self._config_path}"
             )
+            raise CLIValidationError(msg)

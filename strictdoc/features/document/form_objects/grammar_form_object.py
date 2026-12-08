@@ -108,9 +108,8 @@ class GrammarFormObject(ErrorObject):
         ]
 
         if not isinstance(document_grammar_fields, dict):
-            raise TypeError(
-                f"Expected a dict, but got {type(document_grammar_fields)}"
-            )
+            msg = f"Expected a dict, but got {type(document_grammar_fields)}"
+            raise TypeError(msg)
 
         for field_mid, field_dict in document_grammar_fields.items():
             assert isinstance(field_dict, dict), type(field_dict)

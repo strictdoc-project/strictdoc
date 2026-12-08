@@ -234,7 +234,6 @@ class RobotOutputXMLReader:
         sdoc_visitor = SdocVisitor(project_config)
         execution_result.visit(sdoc_visitor)
         if sdoc_visitor.document is None:
-            raise RuntimeError(
-                f"No test suite could be parsed from {doc_file.full_path}"
-            )
+            msg = f"No test suite could be parsed from {doc_file.full_path}"
+            raise RuntimeError(msg)
         return sdoc_visitor.document

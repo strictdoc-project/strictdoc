@@ -155,10 +155,11 @@ def _unpack(war_path: str, project_config: ProjectConfig) -> str:
             if not member_.filename.startswith(_SERVER_ONLY_FOLDERS):
                 archive.extract(member_, unpacked_folder)
     if not os.path.isfile(os.path.join(unpacked_folder, "index.html")):
-        raise ValueError(
+        msg = (
             "config: drawio_path: the archive has no index.html of the "
             f"draw.io editor: {war_path}."
         )
+        raise ValueError(msg)
     with open(
         os.path.join(unpacked_folder, _COMPLETE_MARKER), "w", encoding="utf8"
     ):

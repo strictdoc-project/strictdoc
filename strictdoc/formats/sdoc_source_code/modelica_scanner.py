@@ -251,10 +251,11 @@ class _ModelicaScanner:
             if self._text_at() == b"final" and not self._at_class_start():
                 self.index += 1
             if not self._at_class_start():
-                raise self._error(
+                msg = (
                     "a class definition expected, found "
                     f"{self._describe_token()}"
                 )
+                raise self._error(msg)
             self._class_definition(within)
             self._skip_statement()
         return ModelicaScanResult(
@@ -320,18 +321,16 @@ class _ModelicaScanner:
         self.index += 1  # "end"
         end_name = self._expect_name()
         if end_name != name:
-            raise self._error(
-                f"'end {end_name};' does not match the class name {name}"
-            )
+            msg = f"'end {end_name};' does not match the class name {name}"
+            raise self._error(msg)
         item.line_end = self._line()
         item.byte_end = self.tokens[self.index].byte_end
 
     def _composition(self, class_name: str, short_name: str) -> None:
         while True:
             if self.index >= len(self.tokens):
-                raise self._error(
-                    f"'end {short_name};' expected before the end of the file"
-                )
+                msg = f"'end {short_name};' expected before the end of the file"
+                raise self._error(msg)
             text = self._text_at()
             if self._at_class_end():
                 return
@@ -486,7 +485,8 @@ class _ModelicaScanner:
         expected = " or ".join(
             f"'{stop_token_.decode('utf-8')}'" for stop_token_ in stop_tokens
         )
-        raise self._error(f"{expected} expected before the end of the file")
+        msg = f"{expected} expected before the end of the file"
+        raise self._error(msg)
 
     def _skip_statement(self) -> None:
         self._scan_to((b";",))
@@ -494,9 +494,8 @@ class _ModelicaScanner:
 
     def _expect_name(self) -> str:
         if self._kind_at() not in ("identifier", "quoted_identifier"):
-            raise self._error(
-                f"a name expected, found {self._describe_token()}"
-            )
+            msg = f"a name expected, found {self._describe_token()}"
+            raise self._error(msg)
         self.index += 1
         return self.tokens[self.index - 1].text.decode("utf-8")
 

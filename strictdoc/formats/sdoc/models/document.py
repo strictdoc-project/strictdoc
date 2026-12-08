@@ -411,7 +411,8 @@ class SDocDocument(SDocDocumentIF):
         if isinstance(field, GrammarElementFieldTag):
             return self.collect_options_for_tag(element_type, field_name)
 
-        raise AssertionError(f"Must not reach here: {field}")
+        msg = f"Must not reach here: {field}"
+        raise AssertionError(msg)
 
     def build_search_index(self) -> None:
         """

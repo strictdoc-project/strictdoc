@@ -92,11 +92,12 @@ class SDocParsingProcessor:
 
         if (import_from_file_ := document_grammar.import_from_file) is not None:
             if re.search(r"\.\.|[/\\]", import_from_file_):
-                raise StrictDocException(
+                msg = (
                     "[GRAMMAR]: "
                     "IMPORT_FROM_FILE must not contain any '..', '/', '\\' characters: "
                     f"{import_from_file_}."
                 )
+                raise StrictDocException(msg)
 
         preserve_source_location_data(document_grammar)
         # FIXME: It would be great to move forward and remove this.
@@ -147,15 +148,17 @@ class SDocParsingProcessor:
             )
         )
         if not resolved_path_to_fragment_file.endswith(".sdoc"):
-            raise StrictDocException(
+            msg = (
                 '[DOCUMENT_FROM_FILE]: A document file name must have ".sdoc" extension: '
                 f"{document_from_file.file}."
             )
+            raise StrictDocException(msg)
         if not os.path.isfile(resolved_path_to_fragment_file):
-            raise StrictDocException(
+            msg = (
                 "[DOCUMENT_FROM_FILE]: Path to a document file does not exist: "
                 f"{document_from_file.file}."
             )
+            raise StrictDocException(msg)
 
         document_from_file.ng_document_reference = (
             self.parse_context.document_reference
@@ -202,12 +205,13 @@ class SDocParsingProcessor:
 
         if not self.parse_context.document_config.auto_levels:
             if not requirement.ng_resolved_custom_level:
-                raise StrictDocException(
+                msg = (
                     f"[{requirement.node_type}].LEVEL field is not provided. "
                     "This contradicts to the option "
                     "[DOCUMENT].OPTIONS.AUTO_LEVELS set to Off. "
                     f"Node: {requirement}"
                 )
+                raise StrictDocException(msg)
 
     def process_node_field(self, node_field: SDocNodeField) -> None:
         node_field_parts = node_field.parts

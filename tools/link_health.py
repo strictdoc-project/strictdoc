@@ -340,10 +340,11 @@ def main() -> None:
                 assert "url" in exception_dict
                 exception_code = exception_dict.get("code")
                 if exception_code is not None and exception_code not in all_codes:
-                    raise ValueError(
+                    msg = (
                         f"Unknown expected error code: {exception_code}. "
                         f"Valid codes: {all_codes}"
                     )
+                    raise ValueError(msg)
                 exceptions[exception_dict["url"]] = exception_code
 
     links = find_links(input_content)

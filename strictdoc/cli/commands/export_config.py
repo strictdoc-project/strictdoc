@@ -74,16 +74,16 @@ class ExportCLICommandConfig:
     def validate(self) -> None:
         for idx_, input_path_ in enumerate(self.input_paths.copy()):
             if not os.path.exists(input_path_):
-                raise CLIValidationError(
-                    f"Provided input path does not exist: {input_path_}"
-                )
+                msg = f"Provided input path does not exist: {input_path_}"
+                raise CLIValidationError(msg)
             if not os.path.isabs(input_path_):
                 self.input_paths[idx_] = os.path.abspath(input_path_).rstrip(
                     "/"
                 )
         if self._config_path is not None:
             if not os.path.exists(self._config_path):
-                raise CLIValidationError(
+                msg = (
                     "Provided path to a configuration file does not exist: "
                     f"{self._config_path}"
                 )
+                raise CLIValidationError(msg)

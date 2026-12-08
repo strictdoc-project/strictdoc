@@ -111,9 +111,8 @@ def parse_front_matter(
         line = first_yaml_line
         if exception_.problem_mark is not None:
             line += exception_.problem_mark.line
-        raise FrontMatterError(
-            f"invalid YAML: {exception_.problem}", line
-        ) from exception_
+        msg = f"invalid YAML: {exception_.problem}"
+        raise FrontMatterError(msg, line) from exception_
 
     if root_node is None:
         return []
@@ -136,13 +135,15 @@ def parse_front_matter(
             msg = "a key must not be empty."
             raise FrontMatterError(msg, key_line_)
         if key_ in seen_keys:
-            raise FrontMatterError(
-                f"duplicate key '{key_}' is not allowed.", key_line_
-            )
+            msg = f"duplicate key '{key_}' is not allowed."
+            raise FrontMatterError(msg, key_line_)
         if not isinstance(value_node_, yaml.ScalarNode):
-            raise FrontMatterError(
+            msg = (
                 f"the value of key '{key_}' must be a single value, "
-                "not a list or a mapping.",
+                "not a list or a mapping."
+            )
+            raise FrontMatterError(
+                msg,
                 key_line_,
             )
         seen_keys.add(key_)

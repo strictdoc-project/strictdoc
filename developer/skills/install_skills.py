@@ -59,7 +59,8 @@ including any sibling files in that directory it points to.
 
 def main() -> None:
     if not SKILLS_SRC.is_dir():
-        raise SystemExit(f"{SKILLS_SRC} not found")
+        msg = f"{SKILLS_SRC} not found"
+        raise SystemExit(msg)
 
     skill_sources = _collect_skill_sources()
     for skills_dst in SKILLS_DESTINATIONS:
@@ -80,11 +81,12 @@ def _collect_skill_sources() -> dict[str, Path]:
 
     for name_, skill_dir_ in SUBMODULE_SKILLS.items():
         if name_ in skill_sources:
-            raise SystemExit(
+            msg = (
                 f"skill {name_} is defined twice: "
                 f"{_relative(skill_sources[name_])} and "
                 f"{_relative(skill_dir_)}"
             )
+            raise SystemExit(msg)
         if not (skill_dir_ / "SKILL.md").is_file():
             print(  # noqa: T201
                 f"skip {name_}: {_relative(skill_dir_)}/SKILL.md not found. "

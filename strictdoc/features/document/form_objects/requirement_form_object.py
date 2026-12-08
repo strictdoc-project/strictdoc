@@ -675,9 +675,8 @@ class RequirementFormObject(ErrorObject):
             try:
                 requirement_field: RequirementFormField = field[0]
             except IndexError as index_error_:
-                raise AssertionError(
-                    f"Expected field name to correspond to an existing field: {field_name_}."
-                ) from index_error_
+                msg = f"Expected field name to correspond to an existing field: {field_name_}."
+                raise AssertionError(msg) from index_error_
 
             if multiline:
                 if not requirement_field.is_multiline():

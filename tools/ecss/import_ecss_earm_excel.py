@@ -105,10 +105,11 @@ class ECSS_EARM_Excel_Importer:
         workbook = openpyxl.load_workbook(path_to_excel, read_only=True)
         sheet = workbook[ECSS_EARM_Excel_Importer.MAIN_SHEET]
         if sheet is None:
-            raise RuntimeError(
+            msg = (
                 "Couldn't open the main sheet of the workbook: "
                 f"{ECSS_EARM_Excel_Importer.MAIN_SHEET}"
             )
+            raise RuntimeError(msg)
 
         # The Excel file has the column names defined in the row #2.
         headers = [

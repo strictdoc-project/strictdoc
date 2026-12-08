@@ -101,6 +101,7 @@ def __getattr__(name: str) -> Any:
 
         value = ProjectStatisticsViewObject
     else:
-        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+        msg = f"module {__name__!r} has no attribute {name!r}"
+        raise AttributeError(msg)
     globals()[name] = value
     return value

@@ -34,9 +34,8 @@ class MoveNodeAcrossDocumentsCommand:
 
     def validate(self) -> None:
         if not NodeCreationOrder.is_valid(self.whereto):
-            raise SingleValidationError(
-                f"Unsupported whereto value: {self.whereto}."
-            )
+            msg = f"Unsupported whereto value: {self.whereto}."
+            raise SingleValidationError(msg)
         if not self.traceability_index.can_move_node_across_documents(
             self.moved_node
         ):

@@ -33,10 +33,11 @@ class ReqIFExport:
                 enable_mid=project_config.reqif_enable_mid,
             )
         else:
-            raise NotImplementedError(
+            msg = (
                 f"Requirements profile does not implement the ReqIF export yet: "
                 f"{project_config.reqif_profile}."
             )
+            raise NotImplementedError(msg)
 
         output_file_path: str
         if not reqifz:

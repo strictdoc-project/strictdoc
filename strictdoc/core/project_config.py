@@ -387,9 +387,8 @@ class ProjectConfig:
             try:
                 validate_mask(include_doc_path)
             except SyntaxError as exception_:
-                raise ValueError(
-                    f"config: include_doc_paths: {exception_}"
-                ) from exception_
+                msg = f"config: include_doc_paths: {exception_}"
+                raise ValueError(msg) from exception_
         self.include_doc_paths: List[str] = include_doc_paths
 
         #
@@ -401,9 +400,8 @@ class ProjectConfig:
             try:
                 validate_mask(exclude_doc_path)
             except SyntaxError as exception_:
-                raise ValueError(
-                    f"config: exclude_doc_paths: {exception_}"
-                ) from exception_
+                msg = f"config: exclude_doc_paths: {exception_}"
+                raise ValueError(msg) from exception_
         self.exclude_doc_paths: List[str] = exclude_doc_paths
 
         #
@@ -415,9 +413,8 @@ class ProjectConfig:
             try:
                 validate_mask(include_source_path)
             except SyntaxError as exception_:
-                raise ValueError(
-                    f"config: include_source_paths: {exception_}"
-                ) from exception_
+                msg = f"config: include_source_paths: {exception_}"
+                raise ValueError(msg) from exception_
         self.include_source_paths: List[str] = include_source_paths
 
         #
@@ -429,9 +426,8 @@ class ProjectConfig:
             try:
                 validate_mask(exclude_source_path)
             except SyntaxError as exception_:
-                raise ValueError(
-                    f"config: exclude_source_paths: {exception_}"
-                ) from exception_
+                msg = f"config: exclude_source_paths: {exception_}"
+                raise ValueError(msg) from exception_
         self.exclude_source_paths: List[str] = exclude_source_paths
 
         # Populated by validate_and_finalize() with the patterns read from
@@ -999,10 +995,11 @@ class ProjectConfig:
                     project_path, html2pdf_template
                 )
             if not os.path.isfile(html2pdf_template):
-                raise ValueError(
+                msg = (
                     "config: html2pdf_template: "
                     f"invalid path to a template file: {html2pdf_template}."
                 )
+                raise ValueError(msg)
 
         #
         # Validate favicon path.
@@ -1012,10 +1009,11 @@ class ProjectConfig:
             if project_path is not None:
                 favicon_path = os.path.join(project_path, favicon_path)
             if not os.path.isfile(favicon_path):
-                raise ValueError(
+                msg = (
                     "config: favicon_path: "
                     f"invalid path to a favicon file: {favicon_path}."
                 )
+                raise ValueError(msg)
             self.favicon_path = favicon_path
 
         #
@@ -1026,10 +1024,11 @@ class ProjectConfig:
             if project_path is not None:
                 custom_css_path = os.path.join(project_path, custom_css_path)
             if not os.path.isfile(custom_css_path):
-                raise ValueError(
+                msg = (
                     "config: custom_css_path: "
                     f"invalid path to a CSS file: {custom_css_path}."
                 )
+                raise ValueError(msg)
             self.custom_css_path = custom_css_path
 
         #
@@ -1038,20 +1037,22 @@ class ProjectConfig:
         if (drawio_url := self.drawio_url) is not None and not is_valid_url(
             drawio_url
         ):
-            raise ValueError(
+            msg = (
                 "config: drawio_url: "
                 f"must be an http or https URL: {drawio_url}."
             )
+            raise ValueError(msg)
 
         #
         # Validate the draw.io editor source.
         #
         if self.drawio_editor not in DRAWIO_EDITORS:
-            raise ValueError(
+            msg = (
                 "config: drawio_editor: "
                 f"must be one of {', '.join(DRAWIO_EDITORS)}: "
                 f"{self.drawio_editor}."
             )
+            raise ValueError(msg)
         if self.is_drawio_editor_local() and self.drawio_url is not None:
             msg = (
                 "config: drawio_url cannot be used together with a local "
@@ -1064,11 +1065,12 @@ class ProjectConfig:
             drawio_path = os.path.abspath(drawio_path)
             if Path(drawio_path).is_dir():
                 if not os.path.isfile(os.path.join(drawio_path, "index.html")):
-                    raise ValueError(
+                    msg = (
                         "config: drawio_path: "
                         "the folder of the draw.io editor has no index.html: "
                         f"{drawio_path}."
                     )
+                    raise ValueError(msg)
                 # The editor folder has Markdown and JavaScript files of its
                 # own. Inside the project, they are not documents or source
                 # files of the project.
@@ -1085,11 +1087,12 @@ class ProjectConfig:
                     self.exclude_doc_paths.append(editor_mask)
                     self.exclude_source_paths.append(editor_mask)
             elif not zipfile.is_zipfile(drawio_path):
-                raise ValueError(
+                msg = (
                     "config: drawio_path: "
                     "must be the draw.war file of a draw.io release or the "
                     f"folder unpacked from it: {drawio_path}."
                 )
+                raise ValueError(msg)
             self.drawio_path = drawio_path
 
         #
@@ -1105,11 +1108,12 @@ class ProjectConfig:
                     project_path, gcovr_html_report
                 )
             if not os.path.isfile(gcovr_html_report):
-                raise ValueError(
+                msg = (
                     "config: gcovr_html_report: "
                     "invalid path to a gcovr HTML report file: "
                     f"{gcovr_html_report}."
                 )
+                raise ValueError(msg)
             self.gcovr_html_report = os.path.abspath(gcovr_html_report)
 
         #
@@ -1118,9 +1122,8 @@ class ProjectConfig:
         if (
             chromedriver := self.chromedriver
         ) is not None and not os.path.isfile(chromedriver):
-            raise ValueError(
-                f"config: chromedriver: not found at path: {chromedriver}."
-            )
+            msg = f"config: chromedriver: not found at path: {chromedriver}."
+            raise ValueError(msg)
 
         #
         # Validate path to Chrome binary.
@@ -1128,9 +1131,8 @@ class ProjectConfig:
         if (
             chrome_binary := self.chrome_binary
         ) is not None and not os.path.isfile(chrome_binary):
-            raise ValueError(
-                f"config: chrome_binary: not found at path: {chrome_binary}."
-            )
+            msg = f"config: chrome_binary: not found at path: {chrome_binary}."
+            raise ValueError(msg)
 
         #
         # Resolve the source root path.
@@ -1145,12 +1147,13 @@ class ProjectConfig:
                     )
                     source_root_path = os.path.abspath(source_root_path)
                 if not Path(source_root_path).is_dir():
-                    raise ValueError(
+                    msg = (
                         "config: "
                         "source_root_path: "
                         f"Provided path does not exist: "
                         f"{original_source_root_path}."
                     )
+                    raise ValueError(msg)
                 self.source_root_path = source_root_path
 
         #
@@ -1563,9 +1566,12 @@ class ProjectConfigLoader:
         try:
             config_content = toml.load(path_to_config)
         except toml.decoder.TomlDecodeError as exception:
-            raise StrictDocException(  # noqa: T201
+            msg = (
                 f"Could not parse the config file {path_to_config}: "
                 f"{exception}."
+            )
+            raise StrictDocException(  # noqa: T201
+                msg
             ) from None
         except Exception as exception:  # pragma: no cover
             raise AssertionError from exception

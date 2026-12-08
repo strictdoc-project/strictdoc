@@ -64,7 +64,8 @@ class DocumentChange:
             return self.lhs_colored_uid_diff
         if side == "right":
             return self.rhs_colored_uid_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
     def get_colored_title_diff(self, side: str) -> Optional[Markup]:
         assert self.title_modified
@@ -72,7 +73,8 @@ class DocumentChange:
             return self.lhs_colored_title_diff
         if side == "right":
             return self.rhs_colored_title_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
 
 @auto_described
@@ -104,7 +106,8 @@ class RequirementFieldChange:
             return self.left_diff
         if side == "right":
             return self.right_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
 
 @auto_described

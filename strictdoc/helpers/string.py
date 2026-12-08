@@ -82,7 +82,8 @@ def extract_last_numeric_part(string: str) -> str:
     regex_match = re.match(".*?([0-9]+)$", string)
     if regex_match is not None:
         return regex_match.group(1)
-    raise ValueError(f"Cannot extract the numeric part of UID: {string}")
+    msg = f"Cannot extract the numeric part of UID: {string}"
+    raise ValueError(msg)
 
 
 def extract_numeric_uid_prefix_part(string: str) -> Optional[str]:

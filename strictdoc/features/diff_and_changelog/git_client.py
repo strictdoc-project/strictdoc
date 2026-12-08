@@ -397,7 +397,8 @@ class GitClient:
         )
         if result.returncode == 0:
             return result.stdout.strip()
-        raise LookupError(f"Non-existing Git revision: {revision}.")
+        msg = f"Non-existing Git revision: {revision}."
+        raise LookupError(msg)
 
     def get_short_revision(self, revision: str) -> str:
         assert isinstance(revision, str)
@@ -411,7 +412,8 @@ class GitClient:
         )
         if result.returncode == 0:
             return result.stdout.strip()
-        raise LookupError(f"Non-existing Git revision: {revision}.")
+        msg = f"Non-existing Git revision: {revision}."
+        raise LookupError(msg)
 
     def get_tags_for_revision(self, revision: str) -> List[str]:
         assert isinstance(revision, str)

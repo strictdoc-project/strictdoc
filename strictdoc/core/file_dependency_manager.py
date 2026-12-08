@@ -51,9 +51,10 @@ class FileDependencyManager:
             unpickled_content.dependencies_now.clear()
             return unpickled_content
 
-        raise AssertionError(  # pragma: no cover
+        msg = (  # pragma: no cover
             f"Problem reading the file dependency cache file: {path_to_cache}"
         )
+        raise AssertionError(msg)  # pragma: no cover
 
     def must_generate(self, path_to_input_file: str) -> bool:
         must_regenerate = (

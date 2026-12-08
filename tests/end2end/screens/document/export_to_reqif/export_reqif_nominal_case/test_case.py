@@ -70,10 +70,11 @@ class Test(E2ECase):
                     path_to_exported_downloaded_file,
                     path_to_expected_downloaded_file,
                 )
-                raise AssertionError(
+                msg = (
                     f"Test-produced and expected files are not identical:\n"
                     f"{path_to_exported_downloaded_file}\n"
                     f"{path_to_expected_downloaded_file}\n"
                     "Diff:\n"
                     f"{diff}"
                 )
+                raise AssertionError(msg)

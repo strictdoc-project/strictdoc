@@ -68,11 +68,12 @@ class SDReader:
                 input_string, file_name=file_path
             )
         except (TextXSyntaxError, TextXSemanticError) as syntax_error_:
-            raise StrictDocException(
+            msg = (
                 f"Could not parse file: "
                 f"{file_path}. "
                 f"Error: {syntax_error_.__class__.__name__}: {syntax_error_}"
-            ) from syntax_error_
+            )
+            raise StrictDocException(msg) from syntax_error_
 
         parse_context.document_reference.set_document(document)
         document.ng_has_requirements = parse_context.document_has_requirements

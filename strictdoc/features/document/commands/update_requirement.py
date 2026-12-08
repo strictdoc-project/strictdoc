@@ -424,7 +424,8 @@ class CreateOrUpdateNodeCommand:
             elif reference_field.field_type == "File":
                 pass
             else:
-                raise AssertionError(f"Must not reach here: {reference_field}")
+                msg = f"Must not reach here: {reference_field}"
+                raise AssertionError(msg)
 
         # Calculate which documents and requirements have to be regenerated.
         for (

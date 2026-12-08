@@ -41,13 +41,14 @@ class PickleCache:
         try:
             entry = pickle_load(pickled_entry)
         except Exception as exception_:
-            raise AssertionError(
+            msg = (
                 "MUST NOT REACH HERE: "
                 f"Error when unpickling a cache file: {path_to_cached_file}. "
                 "To fix the issue, simply remove the cache file or the whole cache folder. "
                 "Please report this exception to StrictDoc developers: "
                 f"https://github.com/strictdoc-project/strictdoc/issues/new"
-            ) from exception_
+            )
+            raise AssertionError(msg) from exception_
 
         # A None result (schema change, see pickle_load()) or an entry
         # written by a previous, incompatible cache format both count as a

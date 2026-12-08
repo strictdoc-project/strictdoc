@@ -70,10 +70,11 @@ class SDocNodeField:
             self.multiline
             and field_name in RequirementFieldName.RESERVED_SINGLELINE_FIELDS
         ):
-            raise StrictDocException(
+            msg = (
                 f"The node field {field_name} is a reserved field "
                 "and can only be written as a single-line, not multiline, field."
             )
+            raise StrictDocException(msg)
 
     @staticmethod
     def create_from_string(
@@ -172,11 +173,12 @@ class SDocNode(SDocNodeIF):
 
         if node_type_close is not None and len(node_type_close) > 0:
             if node_type != node_type_close:
-                raise StrictDocException(
+                msg = (
                     "[[NODE]] syntax error: "
                     "Opening and closing tags must match: "
                     f"opening: {node_type}, closing: {node_type_close}."
                 )
+                raise StrictDocException(msg)
             assert is_composite
         else:
             assert not is_composite
@@ -755,9 +757,8 @@ class SDocNode(SDocNodeIF):
         field: SDocNodeField = self.ordered_fields_lookup[field_name][0]
 
         if singleline_only and field.is_multiline():
-            raise NotImplementedError(
-                f"Field {field_name} must be a single-line field."
-            )
+            msg = f"Field {field_name} must be a single-line field."
+            raise NotImplementedError(msg)
 
         return field.get_text_value()
 

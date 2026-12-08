@@ -52,10 +52,11 @@ def render_project_statistics_screen(
             module = importlib.import_module(module_path)
             statistics_generator = getattr(module, class_name)
         except ModuleNotFoundError as module_not_found_error_:
-            raise StrictDocException(
+            msg = (
                 "Could not import a user-provided statistics generator: "
                 f"{module_not_found_error_}."
-            ) from module_not_found_error_
+            )
+            raise StrictDocException(msg) from module_not_found_error_
 
     document_content = statistics_generator.export(
         project_config,

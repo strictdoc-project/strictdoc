@@ -26,9 +26,8 @@ class ManageAssetsCLICommandConfig:
 
     def validate(self) -> None:
         if not os.path.exists(self.input_path):
-            raise CLIValidationError(
-                f"Provided input path does not exist: {self.input_path}"
-            )
+            msg = f"Provided input path does not exist: {self.input_path}"
+            raise CLIValidationError(msg)
 
     def get_path_to_config(self) -> str:
         path_to_input_dir: str = self.input_path

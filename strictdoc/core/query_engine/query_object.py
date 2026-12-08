@@ -370,22 +370,24 @@ class QueryObject:
         self, node: SDocExtendedElementIF
     ) -> bool:
         if not isinstance(node, SDocNode):
-            raise TypeError(
+            msg = (
                 f"node.has_parent_requirements can be only called on "
                 f"Requirement objects, got: {node.__class__.__name__}. To fix "
                 f"the error, prepend your query with node.is_requirement."
             )
+            raise TypeError(msg)
         return self.traceability_index.has_parent_requirements(node)
 
     def _evaluate_node_has_child_requirements(
         self, node: SDocExtendedElementIF
     ) -> bool:
         if not isinstance(node, SDocNode):
-            raise TypeError(
+            msg = (
                 f"node.has_child_requirements can be only called on "
                 f"Requirement objects, got: {node.__class__.__name__}. To fix "
                 f"the error, prepend your query with node.is_requirement."
             )
+            raise TypeError(msg)
         return self.traceability_index.has_children_requirements(node)
 
     def _evaluate_node_contains(
@@ -406,9 +408,10 @@ class QueryObject:
         self, node: SDocExtendedElementIF
     ) -> bool:
         if not (isinstance(node, SDocNode) and node.node_type == "SECTION"):
-            raise TypeError(
+            msg = (
                 f"node.contains_any_text can be only called on "
                 f"SECTION objects, got: {node.__class__.__name__}. To fix "
                 f"the error, prepend your query with node.is_section."
             )
+            raise TypeError(msg)
         return node.has_any_text_nodes()

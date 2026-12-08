@@ -121,10 +121,11 @@ class SDocTestServer:
         if SDocTestServer.check_existing_connection(
             "127.0.0.1", self.server_port
         ):
-            raise OSError(
+            msg = (
                 "SDocTestServer: Cannot start a server because there is another"
                 f"server already running at the port: {self.server_port}."
             )
+            raise OSError(msg)
         path_to_tmp_dir = get_portable_temp_dir()
         self.path_to_out_log = os.path.join(
             path_to_tmp_dir, f"strictdoc_server.{self.server_port}.out.log"
@@ -332,11 +333,12 @@ class SDocTestServer:
                 check_time = datetime.datetime.now()
                 diff_time = (check_time - start_time).total_seconds()
                 if diff_time > float(test_environment.server_term_timeout):
-                    raise OSError(
+                    msg = (
                         "SDocTestServer: Sent SIGTERM to a server but could not"
                         "wait until the server port is released: "
                         f"{self.server_port}."
                     )
+                    raise OSError(msg)
                 sleep(0.1)
 
     def _close_logs(self, exit_due_exception: Optional[BaseException]) -> None:

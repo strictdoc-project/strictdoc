@@ -419,7 +419,8 @@ class TraceabilityIndex:
         for document_ in self.document_tree.document_list:
             if document_.reserved_title == document_title:
                 return document_
-        raise LookupError(f"Document not found: '{document_title}'")
+        msg = f"Document not found: '{document_title}'"
+        raise LookupError(msg)
 
     def get_document_iterator(
         self, document: SDocDocument
@@ -1320,10 +1321,11 @@ class TraceabilityIndex:
         new_anchor_uids = set()
         for anchor in new_anchors:
             if anchor.value in new_anchor_uids:
-                raise SingleValidationError(
+                msg = (
                     "A node cannot have two anchors with "
                     f"the same identifier: {anchor.value}."
                 )
+                raise SingleValidationError(msg)
             new_anchor_uids.add(anchor.value)
 
         # If the node is new, the validation is easier: we just need to make
@@ -1334,10 +1336,11 @@ class TraceabilityIndex:
                 if self.graph_database.has_any_link(
                     link_type=GraphLinkType.UID_TO_NODE, lhs_node=anchor_uid
                 ):
-                    raise SingleValidationError(
+                    msg = (
                         "A node contains an anchor that already exists: "
                         f"{anchor_uid}."
                     )
+                    raise SingleValidationError(msg)
             return
 
         # If the node is an existing node, we need to check that:
@@ -1374,11 +1377,12 @@ class TraceabilityIndex:
                 node_with_duplicate_anchor: SDocNode = assert_cast(
                     duplicate_anchor.parent_node(), SDocNode
                 )
-                raise SingleValidationError(
+                msg = (
                     "Another node contains an anchor with the same UID: "
                     f"{anchor_uid}. {node_with_duplicate_anchor.get_display_node_type()}: "
                     f"{node_with_duplicate_anchor.get_display_title()}."
                 )
+                raise SingleValidationError(msg)
 
         #
         # Validation 2: Check that removed anchors do not have any incoming
@@ -1397,13 +1401,14 @@ class TraceabilityIndex:
             if incoming_links is not None and len(incoming_links) > 0:
                 incoming_link: InlineLink = incoming_links[0]
                 incoming_link_parent_node = incoming_link.parent_node()
-                raise SingleValidationError(
+                msg = (
                     f"Cannot remove anchor with UID "
                     f"'{incoming_link.link}' because it has incoming "
                     f"links. Containing node: "
                     f"{incoming_link_parent_node.get_display_node_type()}: "
                     f"'{incoming_link_parent_node.get_display_title()}'."
                 )
+                raise SingleValidationError(msg)
 
     def validate_can_remove_node(
         self, *, node: Union[SDocNode, Anchor]
@@ -1420,9 +1425,8 @@ class TraceabilityIndex:
                     incoming_links,
                 )
             )
-            raise SingleValidationError(
-                f"Cannot remove node '{node.get_display_title()}' with incoming LINKs from: {link_list_message}."
-            )
+            msg = f"Cannot remove node '{node.get_display_title()}' with incoming LINKs from: {link_list_message}."
+            raise SingleValidationError(msg)
         if isinstance(node, SDocNode):
             child_nodes: List[SDocNode] = self.get_children_requirements(node)
             if child_nodes is not None and len(child_nodes) > 0:
@@ -1432,10 +1436,11 @@ class TraceabilityIndex:
                         child_nodes,
                     )
                 )
-                raise SingleValidationError(
+                msg = (
                     f"Cannot remove node '{node.get_display_title()}' "
                     f"with incoming relations from:\n{nodes_list_message}."
                 )
+                raise SingleValidationError(msg)
 
     def validate_can_remove_document(self, document: SDocDocument) -> None:
         errors: List[str] = []

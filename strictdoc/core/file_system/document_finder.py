@@ -370,7 +370,7 @@ class DocumentFinder:
         asset_manager = AssetManager()
 
         for path_to_doc_root_raw in project_config.input_paths:
-            if os.path.isfile(path_to_doc_root_raw):
+            if Path(path_to_doc_root_raw).is_file():
                 path_to_doc_root = path_to_doc_root_raw
                 if not os.path.isabs(path_to_doc_root):
                     path_to_doc_root = os.path.abspath(path_to_doc_root)

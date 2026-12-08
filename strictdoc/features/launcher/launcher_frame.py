@@ -454,11 +454,11 @@ class StrictDocLauncher(tk.Tk):
                 candidate = cfg_path
                 if not os.path.isabs(candidate) and self.workspace_dir:
                     candidate = os.path.join(self.workspace_dir, candidate)
-                if os.path.isfile(candidate):
+                if Path(candidate).is_file():
                     logo_path = candidate
 
         # 2) Fallback to bundled logo.
-        if logo_path is None and os.path.isfile(LOGO_PATH):
+        if logo_path is None and Path(LOGO_PATH).is_file():
             logo_path = LOGO_PATH
 
         # Apply to UI.
@@ -535,7 +535,7 @@ class StrictDocLauncher(tk.Tk):
             return {}
 
         settings_path = self._launcher_settings_path()
-        if not os.path.isfile(settings_path):
+        if not Path(settings_path).is_file():
             return {}
         try:
             with open(settings_path, encoding="utf8") as settings_file:
@@ -764,7 +764,7 @@ class StrictDocLauncher(tk.Tk):
         config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
 
         # 1) Prefer Python config
-        if os.path.isfile(config_py_path):
+        if Path(config_py_path).is_file():
             try:
                 module = import_from_path(config_py_path)
                 create_config = getattr(module, "create_config", None)
@@ -780,7 +780,7 @@ class StrictDocLauncher(tk.Tk):
                 pass
 
         # 2) TOML config (legacy)
-        if os.path.isfile(config_toml_path):
+        if Path(config_toml_path).is_file():
             try:
                 config_dict = toml.load(config_toml_path)
                 project_section = config_dict.get("project", {})
@@ -795,8 +795,9 @@ class StrictDocLauncher(tk.Tk):
                 pass
 
         # 3) No config file: use folder name as initial value.
-        if not os.path.isfile(config_py_path) and not os.path.isfile(
-            config_toml_path
+        if (
+            not Path(config_py_path).is_file()
+            and not Path(config_toml_path).is_file()
         ):
             folder_name = os.path.basename(workspace_dir.rstrip("/\\"))
             if folder_name:
@@ -1130,7 +1131,7 @@ class StrictDocLauncher(tk.Tk):
         config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
 
         # 1) strictdoc_config.py exists -> try to update project_title there.
-        if os.path.isfile(config_py_path):
+        if Path(config_py_path).is_file():
             try:
                 with open(config_py_path, encoding="utf8") as config_file:
                     config_text = config_file.read()
@@ -1179,7 +1180,7 @@ class StrictDocLauncher(tk.Tk):
                 return
 
         # 2) Only strictdoc.toml exists -> keep legacy path.
-        if os.path.isfile(config_toml_path):
+        if Path(config_toml_path).is_file():
             try:
                 config_dict = toml.load(config_toml_path)
                 project_section = config_dict.get("project", {})
@@ -1253,10 +1254,10 @@ class StrictDocLauncher(tk.Tk):
         # Decide which file should be edited.
         target_path: str
         mode: str  # "py" or "toml"
-        if os.path.isfile(config_py_path):
+        if Path(config_py_path).is_file():
             target_path = config_py_path
             mode = "py"
-        elif os.path.isfile(config_toml_path):
+        elif Path(config_toml_path).is_file():
             target_path = config_toml_path
             mode = "toml"
         else:
@@ -1265,7 +1266,7 @@ class StrictDocLauncher(tk.Tk):
             mode = "py"
 
         initial_text = ""
-        if os.path.isfile(target_path):
+        if Path(target_path).is_file():
             try:
                 with open(target_path, encoding="utf8") as config_file:
                     initial_text = config_file.read()

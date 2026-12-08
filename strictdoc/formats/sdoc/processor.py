@@ -1,5 +1,6 @@
 import os.path
 import re
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Union, cast
 
 from textx import TextXSyntaxError, get_model
@@ -153,7 +154,7 @@ class SDocParsingProcessor:
                 f"{document_from_file.file}."
             )
             raise StrictDocException(msg)
-        if not os.path.isfile(resolved_path_to_fragment_file):
+        if not Path(resolved_path_to_fragment_file).is_file():
             msg = (
                 "[DOCUMENT_FROM_FILE]: Path to a document file does not exist: "
                 f"{document_from_file.file}."

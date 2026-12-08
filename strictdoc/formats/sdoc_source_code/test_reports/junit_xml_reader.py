@@ -5,6 +5,7 @@
 import os
 import re
 from enum import IntEnum
+from pathlib import Path
 from typing import Any, ClassVar, Dict, List, Optional, Set, Type
 
 import bs4
@@ -289,7 +290,7 @@ class JUnitXMLReader:
                     full_path_to_test = os.path.join(
                         project_config.source_root_path, rel_path_to_test
                     )
-                    assert os.path.isfile(full_path_to_test), full_path_to_test
+                    assert Path(full_path_to_test).is_file(), full_path_to_test
 
                     test_case_node_uid = rel_path_to_test
                     test_case_node_title = rel_path_to_test

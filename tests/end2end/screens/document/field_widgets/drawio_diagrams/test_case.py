@@ -3,6 +3,7 @@
 """
 
 import os
+from pathlib import Path
 
 from selenium.webdriver.common.by import By
 
@@ -170,7 +171,7 @@ class Test(E2ECase):
                     read(os.path.join(sandbox, "_assets/shot.drawio.svg"))
                     == '<svg content="shot v1"/>'
                 )
-                assert os.path.isfile(os.path.join(sandbox, "_assets/shot.svg"))
+                assert Path(os.path.join(sandbox, "_assets/shot.svg")).is_file()
                 # Now the reference is a diagram.
                 widget.do_place_caret_after(":alt: Shot")
                 widget.assert_edit_button_title("Edit diagram")
@@ -207,6 +208,6 @@ class Test(E2ECase):
                     "\n"
                     "More.\n"
                 )
-                assert os.path.isfile(
+                assert Path(
                     os.path.join(sandbox, "_assets/MD-1/diagram-1.drawio.png")
-                )
+                ).is_file()

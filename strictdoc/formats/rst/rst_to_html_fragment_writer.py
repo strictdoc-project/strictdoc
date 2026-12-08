@@ -137,7 +137,7 @@ class RstToHtmlFragmentWriter:
             path_to_rst_fragment_bucket_dir, cache_key
         )
         if use_cache and Path(path_to_rst_fragment_bucket_dir).is_dir():
-            if os.path.isfile(path_to_cached_fragment):
+            if Path(path_to_cached_fragment).is_file():
                 with file_open_read_bytes(
                     path_to_cached_fragment
                 ) as cached_fragment_file_:

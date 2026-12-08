@@ -4,9 +4,9 @@
 
 import argparse
 import datetime
-import os.path
 import random
 import shutil
+from pathlib import Path
 from subprocess import CalledProcessError, CompletedProcess, TimeoutExpired, run
 from typing import List
 
@@ -17,7 +17,7 @@ from strictdoc.helpers.timing import measure_performance
 
 
 def mutate_and_print(path_to_input_file) -> bool:
-    assert os.path.isfile(path_to_input_file), path_to_input_file
+    assert Path(path_to_input_file).is_file(), path_to_input_file
 
     text = open(path_to_input_file, encoding="utf-8").read()
 

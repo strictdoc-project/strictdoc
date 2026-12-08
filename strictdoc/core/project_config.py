@@ -994,7 +994,7 @@ class ProjectConfig:
                 html2pdf_template = os.path.join(
                     project_path, html2pdf_template
                 )
-            if not os.path.isfile(html2pdf_template):
+            if not Path(html2pdf_template).is_file():
                 msg = (
                     "config: html2pdf_template: "
                     f"invalid path to a template file: {html2pdf_template}."
@@ -1008,7 +1008,7 @@ class ProjectConfig:
             assert not os.path.isabs(favicon_path)
             if project_path is not None:
                 favicon_path = os.path.join(project_path, favicon_path)
-            if not os.path.isfile(favicon_path):
+            if not Path(favicon_path).is_file():
                 msg = (
                     "config: favicon_path: "
                     f"invalid path to a favicon file: {favicon_path}."
@@ -1023,7 +1023,7 @@ class ProjectConfig:
             assert not os.path.isabs(custom_css_path)
             if project_path is not None:
                 custom_css_path = os.path.join(project_path, custom_css_path)
-            if not os.path.isfile(custom_css_path):
+            if not Path(custom_css_path).is_file():
                 msg = (
                     "config: custom_css_path: "
                     f"invalid path to a CSS file: {custom_css_path}."
@@ -1064,7 +1064,7 @@ class ProjectConfig:
                 drawio_path = os.path.join(project_path, drawio_path)
             drawio_path = os.path.abspath(drawio_path)
             if Path(drawio_path).is_dir():
-                if not os.path.isfile(os.path.join(drawio_path, "index.html")):
+                if not Path(os.path.join(drawio_path, "index.html")).is_file():
                     msg = (
                         "config: drawio_path: "
                         "the folder of the draw.io editor has no index.html: "
@@ -1107,7 +1107,7 @@ class ProjectConfig:
                 gcovr_html_report = os.path.join(
                     project_path, gcovr_html_report
                 )
-            if not os.path.isfile(gcovr_html_report):
+            if not Path(gcovr_html_report).is_file():
                 msg = (
                     "config: gcovr_html_report: "
                     "invalid path to a gcovr HTML report file: "
@@ -1119,18 +1119,18 @@ class ProjectConfig:
         #
         # Validate path to Chrome Driver.
         #
-        if (
-            chromedriver := self.chromedriver
-        ) is not None and not os.path.isfile(chromedriver):
+        if (chromedriver := self.chromedriver) is not None and not Path(
+            chromedriver
+        ).is_file():
             msg = f"config: chromedriver: not found at path: {chromedriver}."
             raise ValueError(msg)
 
         #
         # Validate path to Chrome binary.
         #
-        if (
-            chrome_binary := self.chrome_binary
-        ) is not None and not os.path.isfile(chrome_binary):
+        if (chrome_binary := self.chrome_binary) is not None and not Path(
+            chrome_binary
+        ).is_file():
             msg = f"config: chrome_binary: not found at path: {chrome_binary}."
             raise ValueError(msg)
 
@@ -1161,7 +1161,7 @@ class ProjectConfig:
         # both SDoc and source file search paths.
         #
         path_to_gitignore = os.path.join(project_path, ".gitignore")
-        if os.path.isfile(path_to_gitignore):
+        if Path(path_to_gitignore).is_file():
             patterns = ["/.git/"]
 
             # utf-8-sig strips the UTF-8 BOM that some editors write at the
@@ -1193,7 +1193,7 @@ class ProjectConfig:
             assert "." not in grammar_alias_, (
                 "Grammar alias must not contain any . characters."
             )
-            assert os.path.isfile(os.path.join(project_path, grammar_path_)), (
+            assert Path(os.path.join(project_path, grammar_path_)).is_file(), (
                 "Grammar path must point to an existing path relative to the "
                 f"project config file: {grammar_path_}."
             )
@@ -1548,12 +1548,12 @@ class ProjectConfigLoader:
                 path_to_config_dir, "strictdoc.toml"
             )
 
-            if os.path.isfile(path_to_py_config):
+            if Path(path_to_py_config).is_file():
                 path_to_config = path_to_py_config
-            elif os.path.isfile(path_to_toml_config):
+            elif Path(path_to_toml_config).is_file():
                 path_to_config = path_to_toml_config
 
-        if not os.path.isfile(path_to_config):
+        if not Path(path_to_config).is_file():
             return ProjectConfig.default_config()
 
         if path_to_config.endswith(".py"):

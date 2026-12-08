@@ -81,7 +81,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
         project_config.get_path_to_cache_dir(), "drawio_download"
     )
     war_path = os.path.join(download_folder, f"draw-{DRAWIO_VERSION}.war")
-    if os.path.isfile(war_path):
+    if Path(war_path).is_file():
         return war_path
 
     Path(download_folder).mkdir(parents=True, exist_ok=True)
@@ -139,7 +139,7 @@ def _unpack(war_path: str, project_config: ProjectConfig) -> str:
         cache_folder,
         get_md5(f"{war_path}:{file_stat.st_size}:{file_stat.st_mtime_ns}"),
     )
-    if os.path.isfile(os.path.join(unpacked_folder, _COMPLETE_MARKER)):
+    if Path(os.path.join(unpacked_folder, _COMPLETE_MARKER)).is_file():
         return unpacked_folder
 
     print(  # noqa: T201
@@ -154,7 +154,7 @@ def _unpack(war_path: str, project_config: ProjectConfig) -> str:
         for member_ in archive.infolist():
             if not member_.filename.startswith(_SERVER_ONLY_FOLDERS):
                 archive.extract(member_, unpacked_folder)
-    if not os.path.isfile(os.path.join(unpacked_folder, "index.html")):
+    if not Path(os.path.join(unpacked_folder, "index.html")).is_file():
         msg = (
             "config: drawio_path: the archive has no index.html of the "
             f"draw.io editor: {war_path}."

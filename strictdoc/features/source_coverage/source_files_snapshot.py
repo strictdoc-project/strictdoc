@@ -50,7 +50,7 @@ def read_previous_source_files_snapshot(
     if it cannot be read. None makes the export generate the page.
     """
     path_to_snapshot = _get_path_to_snapshot(project_config)
-    if not os.path.isfile(path_to_snapshot):
+    if not Path(path_to_snapshot).is_file():
         return None
     try:
         with open(path_to_snapshot, encoding="utf8") as snapshot_file:

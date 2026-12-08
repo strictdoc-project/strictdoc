@@ -1,6 +1,6 @@
 import argparse
-import os
 import sys
+from pathlib import Path
 
 import html5lib
 from tidylib import tidy_document
@@ -10,7 +10,7 @@ parser.add_argument("input_file", type=str, help="Path to HTML file")
 args = parser.parse_args()
 
 input_file = args.input_file
-if not os.path.isfile(input_file):
+if not Path(input_file).is_file():
     sys.stdout.flush()
     err = (
         f"error: html_markup_validator: input file does not exist: {input_file}"

@@ -2971,7 +2971,7 @@ def create_main_router(
         for sibling_path in Path(assets_node_specific_subfolder).iterdir():
             sibling = sibling_path.name
             full_path = os.path.join(assets_node_specific_subfolder, sibling)
-            if not os.path.isfile(full_path):
+            if not Path(full_path).is_file():
                 continue
             stem, extension = os.path.splitext(sibling)
             if extension.lower() in SUPPORTED_IMAGE_FORMATS:
@@ -3233,7 +3233,7 @@ def create_main_router(
         _, document = find_drawio_node_and_document(node_mid, document_mid)
         if get_drawio_diagram_stem(path) is None:
             image_path = resolve_drawio_image_path(document, path)
-            if not os.path.isfile(image_path):
+            if not Path(image_path).is_file():
                 raise HTTPException(
                     status_code=404, detail="The image is not found."
                 )
@@ -3249,7 +3249,7 @@ def create_main_router(
             resolve_drawio_diagram_paths(document, path),
             ("image/svg+xml", "image/png"),
         ):
-            if os.path.isfile(path_):
+            if Path(path_).is_file():
                 with open(path_, "rb") as diagram_file:
                     data = base64.b64encode(diagram_file.read()).decode("ascii")
                 return JSONResponse(
@@ -3735,9 +3735,9 @@ def create_main_router(
             # Prefer Python config when both exist.
             candidate_py = os.path.join(project_root, "strictdoc_config.py")
             candidate_toml = os.path.join(project_root, "strictdoc.toml")
-            if os.path.isfile(candidate_py):
+            if Path(candidate_py).is_file():
                 config_py_path = candidate_py
-            elif os.path.isfile(candidate_toml):
+            elif Path(candidate_toml).is_file():
                 config_toml_path = candidate_toml
         else:
             # project_root may point directly to a config file or to an
@@ -3750,9 +3750,9 @@ def create_main_router(
                 config_dir = os.path.dirname(project_root)
                 candidate_py = os.path.join(config_dir, "strictdoc_config.py")
                 candidate_toml = os.path.join(config_dir, "strictdoc.toml")
-                if os.path.isfile(candidate_py):
+                if Path(candidate_py).is_file():
                     config_py_path = candidate_py
-                elif os.path.isfile(candidate_toml):
+                elif Path(candidate_toml).is_file():
                     config_toml_path = candidate_toml
 
         # strictdoc.toml is not supported anymore.
@@ -5075,7 +5075,7 @@ def create_main_router(
 
         def cleanup_html2pdf_artifacts() -> None:
             for path in (path_to_output_html, path_to_output_pdf):
-                if os.path.isfile(path):
+                if Path(path).is_file():
                     Path(path).unlink()
 
         Path(path_to_output_html).parent.mkdir(parents=True, exist_ok=True)
@@ -5092,7 +5092,7 @@ def create_main_router(
         with open(path_to_output_html, mode="w", encoding="utf8") as temp_file_:
             temp_file_.write(document_content)
 
-        assert os.path.isfile(path_to_output_html), path_to_output_html
+        assert Path(path_to_output_html).is_file(), path_to_output_html
         try:
             pdf_print_driver.get_pdf_from_html(
                 project_config,
@@ -5105,7 +5105,7 @@ def create_main_router(
                 content=e_.get_server_user_message(),
                 status_code=HTTP_STATUS_INTERNAL_SERVER_ERROR,
             )
-        assert os.path.isfile(path_to_output_pdf), path_to_output_pdf
+        assert Path(path_to_output_pdf).is_file(), path_to_output_pdf
 
         # We sanitize the basename, Windows is the most restrictive:
         # - many forbidden chars.
@@ -5683,7 +5683,7 @@ def create_main_router(
         )
 
         def must_generate() -> bool:
-            if not os.path.isfile(static_file):
+            if not Path(static_file).is_file():
                 return True
             output_file_mtime = get_file_modification_time(static_file)
             return (
@@ -5755,7 +5755,7 @@ def create_main_router(
             return _error_response(HTTP_STATUS_NOT_FOUND)
 
         def must_generate() -> bool:
-            if not os.path.isfile(full_path_to_document):
+            if not Path(full_path_to_document).is_file():
                 return True
             output_file_mtime = get_file_modification_time(
                 full_path_to_document
@@ -5949,7 +5949,7 @@ def create_main_router(
                 return response_or_none
             # Nothing was generated, e.g. for a -TABLE/-TRACE/-DEEP-TRACE
             # view of a screen that the project config does not enable.
-            if not os.path.isfile(full_path_to_document):
+            if not Path(full_path_to_document).is_file():
                 return _error_response(HTTP_STATUS_NOT_FOUND)
             return FileResponse(
                 full_path_to_document,
@@ -5974,7 +5974,7 @@ def create_main_router(
             # FIXME: Revisit when asset writes are fully atomic and immutable
             # from the reader's perspective, so this lock can potentially be
             # narrowed or removed.
-            if not os.path.isfile(static_file):
+            if not Path(static_file).is_file():
                 return _error_response(HTTP_STATUS_NOT_FOUND, path_type="asset")
 
             if request_is_for_non_modified_file(request, static_file):

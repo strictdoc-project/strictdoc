@@ -23,7 +23,7 @@ class SourceFilesFinder:
         )
         doctree_root_abs_path = (
             os.path.dirname(doctree_root_abs_path)
-            if os.path.isfile(doctree_root_abs_path)
+            if Path(doctree_root_abs_path).is_file()
             else doctree_root_abs_path
         )
 

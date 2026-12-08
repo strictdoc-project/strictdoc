@@ -1,6 +1,6 @@
-import os
 import shutil
 import sys
+from pathlib import Path
 
 if len(sys.argv) == 1 or len(sys.argv) != 3:
     print(  # noqa: T201
@@ -9,7 +9,7 @@ if len(sys.argv) == 1 or len(sys.argv) != 3:
     sys.exit(1)
 
 input_file = sys.argv[1]
-if not os.path.isfile(input_file):
+if not Path(input_file).is_file():
     print(f"error: is not a file: {input_file}")  # noqa: T201
     sys.exit(1)
 

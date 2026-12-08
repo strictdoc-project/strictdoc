@@ -42,7 +42,7 @@ if not invert:
             file=sys.stderr,
         )
         exit(1)
-    if args.file and not os.path.isfile(args.input_path):
+    if args.file and not Path(args.input_path).is_file():
         print(  # noqa: T201
             f"error: path is not a file: {args.input_path}",
             file=sys.stderr,
@@ -61,7 +61,7 @@ else:
             file=sys.stderr,
         )
         exit(1)
-    if args.file and os.path.isfile(args.input_path):
+    if args.file and Path(args.input_path).is_file():
         print(  # noqa: T201
             f"error: expected path to not exist, but is a file: {args.input_path}",
             file=sys.stderr,

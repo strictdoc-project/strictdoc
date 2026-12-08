@@ -32,7 +32,7 @@ class FileDependencyManager:
         path_to_cache_dir = project_config.get_path_to_cache_dir()
         path_to_cache = os.path.join(path_to_cache_dir, "dependencies")
 
-        if not os.path.isfile(path_to_cache):
+        if not Path(path_to_cache).is_file():
             return FileDependencyManager(
                 path_to_cache_dir, path_to_cache, {}, {}, set()
             )

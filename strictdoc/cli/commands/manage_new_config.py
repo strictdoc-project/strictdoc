@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.cli.base_command import CLIValidationError
@@ -30,7 +31,7 @@ class ManageNewCLICommandConfig:
 
     def get_path_to_config(self) -> str:
         path_to_input_dir: str = self.project_root_path
-        if os.path.isfile(path_to_input_dir):
+        if Path(path_to_input_dir).is_file():
             path_to_input_dir = os.path.dirname(path_to_input_dir)
         return (
             self._config_path

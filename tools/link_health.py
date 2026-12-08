@@ -29,6 +29,7 @@ import os
 import re
 import sys
 from enum import Enum
+from pathlib import Path
 from queue import Empty
 from typing import Any, Iterator, List, Union
 
@@ -326,7 +327,7 @@ def main() -> None:
     exceptions = {}
 
     config_file_name = ".link_health.yml"
-    if os.path.isfile(config_file_name):
+    if Path(config_file_name).is_file():
         with open(config_file_name) as stream:
             try:
                 config_dict = yaml.safe_load(stream)

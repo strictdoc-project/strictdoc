@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 from typing import List, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand
@@ -65,7 +66,7 @@ def _preparse_config_path() -> Optional[str]:
         input_path = str(pre_args.input_paths[0])
         return (
             os.path.dirname(input_path)
-            if os.path.isfile(input_path)
+            if Path(input_path).is_file()
             else input_path
         )
     return None

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import List, Optional, Tuple
 
 from strictdoc.cli.base_command import CLIValidationError
@@ -62,7 +63,7 @@ class ExportCLICommandConfig:
     def get_path_to_config(self) -> str:
         # FIXME: The control flow can be improved.
         path_to_input_dir: str = self.input_paths[0]
-        if os.path.isfile(path_to_input_dir):
+        if Path(path_to_input_dir).is_file():
             path_to_input_dir = os.path.dirname(path_to_input_dir)
         path_to_config = (
             self._config_path

@@ -170,7 +170,7 @@ class HTMLGenerator:
                         document_meta.output_document_full_path
                     )
 
-                    if os.path.isfile(output_doc_full_path) and (
+                    if Path(output_doc_full_path).is_file() and (
                         get_file_modification_time(input_doc_full_path)
                         < get_file_modification_time(output_doc_full_path)
                         and not traceability_index.file_dependency_manager.must_generate(
@@ -699,7 +699,7 @@ class HTMLGenerator:
         condition covers an export that stopped after it wrote the document
         pages and before it wrote the project page.
         """
-        if not os.path.isfile(path_to_page):
+        if not Path(path_to_page).is_file():
             return False
         if not traceability_index.is_up_to_date():
             return False
@@ -708,7 +708,7 @@ class HTMLGenerator:
             assert document_.meta is not None
             path_to_document_page = document_.meta.output_document_full_path
             if (
-                os.path.isfile(path_to_document_page)
+                Path(path_to_document_page).is_file()
                 and Path(path_to_document_page).stat().st_mtime_ns
                 > page_mtime_ns
             ):

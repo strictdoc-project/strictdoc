@@ -342,7 +342,7 @@ class GitClient:
         ready_marker_path = GitClient._get_ready_marker_path(worktree_path)
         if not Path(worktree_path).is_dir() or not os.path.exists(git_dir_path):
             return False
-        if not os.path.isfile(ready_marker_path):
+        if not Path(ready_marker_path).is_file():
             return False
         result = subprocess.run(
             ["git", "rev-parse", "HEAD"],

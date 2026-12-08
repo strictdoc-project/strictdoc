@@ -12,7 +12,7 @@ from typing import List
 
 class End2EndTestSetup:
     def __init__(self, path_to_test_file) -> None:
-        assert os.path.isfile(path_to_test_file), path_to_test_file
+        assert Path(path_to_test_file).is_file(), path_to_test_file
 
         path_to_test_dir = os.path.dirname(os.path.abspath(path_to_test_file))
         assert Path(path_to_test_dir).is_dir(), path_to_test_dir
@@ -42,7 +42,7 @@ class End2EndTestSetup:
 
     def path_to_sandbox_file(self, file_name) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
-        assert os.path.isfile(path_to_sandbox_file), path_to_sandbox_file
+        assert Path(path_to_sandbox_file).is_file(), path_to_sandbox_file
         return path_to_sandbox_file
 
     def write_to_sandbox_file(self, file_name, content) -> str:
@@ -61,7 +61,7 @@ class End2EndTestSetup:
         path_to_expected_output_dir_file = os.path.join(
             self.path_to_expected_output_dir, file_name
         )
-        assert os.path.isfile(path_to_expected_output_dir_file), (
+        assert Path(path_to_expected_output_dir_file).is_file(), (
             path_to_expected_output_dir_file
         )
         return path_to_expected_output_dir_file

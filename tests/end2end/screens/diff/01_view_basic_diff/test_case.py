@@ -5,6 +5,7 @@
 import os
 import subprocess
 import tempfile
+from pathlib import Path
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.diff.diff import Screen_Diff
@@ -21,15 +22,15 @@ class Test(E2ECase):
         path_to_sdoc_config = os.path.join(
             path_to_this_test_file_folder, "strictdoc_config.py"
         )
-        assert os.path.isfile(path_to_sdoc_config)
+        assert Path(path_to_sdoc_config).is_file()
         path_to_sdoc_input = os.path.join(
             path_to_this_test_file_folder, "input.sdoc"
         )
-        assert os.path.isfile(path_to_sdoc_input)
+        assert Path(path_to_sdoc_input).is_file()
         path_to_sdoc_input_delta = os.path.join(
             path_to_this_test_file_folder, "input_delta.sdoc"
         )
-        assert os.path.isfile(path_to_sdoc_input_delta)
+        assert Path(path_to_sdoc_input_delta).is_file()
 
         with tempfile.TemporaryDirectory() as path_to_temp_folder_:
             # It is important that realpath is used because macOS symlinks

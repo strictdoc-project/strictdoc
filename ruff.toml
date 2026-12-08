@@ -136,6 +136,8 @@ select = [
   "PTH109",
   # Use Path.is_dir() instead of os.path.isdir().
   "PTH112",
+  # Use Path.is_file() instead of os.path.isfile().
+  "PTH113",
   # Use Path.stat() instead of os.stat().
   "PTH116",
   # Use Path.stat().st_mtime instead of os.path.getmtime().

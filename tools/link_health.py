@@ -30,7 +30,7 @@ import re
 import sys
 from enum import Enum
 from queue import Empty
-from typing import List, Union
+from typing import Any, List, Union
 
 import requests
 import yaml
@@ -66,7 +66,7 @@ class Parallelizer:
         return True
 
     @staticmethod
-    def create(parallelize):
+    def create(parallelize) -> Union["Parallelizer", "NullParallelizer"]:
         if parallelize:
             return Parallelizer()
         return NullParallelizer()
@@ -93,7 +93,7 @@ class Parallelizer:
         return map(lambda r: r[1], sorted(results, key=lambda r: r[0]))
 
     @staticmethod
-    def _run(input_queue, output_queue):
+    def _run(input_queue, output_queue) -> None:
         while True:
             content_idx, content, processing_func = input_queue.get(block=True)
             result = processing_func(content)
@@ -104,7 +104,7 @@ class Parallelizer:
 
 class NullParallelizer:
     @staticmethod
-    def run_parallel(contents, processing_func):
+    def run_parallel(contents, processing_func) -> List[Any]:
         results = []
         for content in contents:
             results.append(processing_func(content))
@@ -140,7 +140,7 @@ class Status(str, Enum):
     READ_TIMEOUT = "READ_TIMEOUT"
 
     @staticmethod
-    def all():  # noqa: A003
+    def all() -> List[str]:  # noqa: A003
         return list(map(lambda c: c.value, Status))
 
 

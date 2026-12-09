@@ -38,7 +38,7 @@ This is a statement 3
 
     reader = SDReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocException) as exc_info:
         _ = reader.read(input_sdoc)
 
     assert exc_info.type is StrictDocException

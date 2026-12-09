@@ -1,6 +1,7 @@
 import os
 import stat
 from operator import attrgetter
+from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Set, Tuple, Union
 
 from typing_extensions import TypeAlias
@@ -131,7 +132,7 @@ class FileFinder:
         search reuses the scans of the unchanged folders. See
         file_listing_cache.py.
         """
-        assert os.path.isdir(root_path)
+        assert Path(root_path).is_dir()
         assert os.path.isabs(root_path), root_path
         assert not root_path.endswith("/"), root_path
 
@@ -314,7 +315,7 @@ class FileFinder:
         link, so a folder with a symbolic link is not stored.
         """
         try:
-            folder_mtime_ns = os.stat(folder_path).st_mtime_ns
+            folder_mtime_ns = Path(folder_path).stat().st_mtime_ns
             entries = list(os.scandir(folder_path))
         except OSError:
             return None
@@ -386,7 +387,7 @@ class FileFinder:
             # only the included files cost a stat() call.
             full_file_path = os.path.join(folder_path, file_)
             try:
-                file_stat = os.stat(full_file_path)
+                file_stat = Path(full_file_path).stat()
             except OSError:  # pragma: no cover
                 continue
             if not stat.S_ISREG(file_stat.st_mode):  # pragma: no cover
@@ -414,7 +415,7 @@ class PathFinder:
         include_paths: List[str],
         exclude_paths: List[str],
     ) -> List[str]:
-        assert os.path.isdir(root_path)
+        assert Path(root_path).is_dir()
         assert os.path.isabs(root_path)
 
         path_filter_includes = PathFilter(

@@ -31,7 +31,7 @@ def create_source_files_snapshot(
 ) -> List[SourceFileState]:
     snapshot: List[SourceFileState] = []
     for source_file_ in source_files:
-        file_stat = os.stat(source_file_.full_path)
+        file_stat = Path(source_file_.full_path).stat()
         snapshot.append(
             (
                 source_file_.in_doctree_source_file_rel_path_posix,

@@ -18,7 +18,7 @@ if len(sys.argv) == 1 or len(sys.argv) != 2:
     sys.exit(1)
 
 input_dir_or_file = sys.argv[1]
-if os.path.isdir(input_dir_or_file):
+if Path(input_dir_or_file).is_dir():
     rm_dir(input_dir_or_file)
     sys.exit(0)
 

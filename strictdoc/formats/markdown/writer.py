@@ -1,5 +1,5 @@
 import re
-from typing import List, Optional, Sequence, Tuple
+from typing import ClassVar, Dict, List, Optional, Sequence, Tuple
 
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.formats.markdown.formatter import wrap_md_text
@@ -37,7 +37,7 @@ class SDMarkdownWriter:
     # of which concrete grammar object produced the document (a genuinely
     # markdown-authored document, or one converted from SDoc/ReqIF/Excel),
     # so this is independent of any particular grammar's human_title.
-    _default_grammar_field_surface_names = {
+    _default_grammar_field_surface_names: ClassVar[Dict[str, str]] = {
         internal: surface
         for surface, internal in (
             SDMarkdownReader.default_grammar_field_aliases.items()

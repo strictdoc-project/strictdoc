@@ -30,5 +30,8 @@ def test_validate_commit(monkeypatch):
         "foo: bar",
     ]
     for bad_commit_ in bad_commits:
-        with pytest.raises(ValueError):
+        with pytest.raises(
+            ValueError,
+            match="do not match the Conventional Commits convention",
+        ):
             validate_commits([bad_commit_])

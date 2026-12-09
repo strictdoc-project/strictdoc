@@ -1,5 +1,6 @@
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List, Tuple, Union
 
 from markupsafe import Markup
@@ -101,7 +102,7 @@ class ProjectConfigurationViewObject:
         if self.project_config.config_path is not None:
             return self.project_config.config_path
         project_root_path = self.project_config.get_project_root_path()
-        if not os.path.isdir(project_root_path):
+        if not Path(project_root_path).is_dir():
             project_root_path = os.path.dirname(project_root_path)
         return os.path.join(
             project_root_path,

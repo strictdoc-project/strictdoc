@@ -2,11 +2,13 @@
 @relation(SDOC-SRS-72, scope=file)
 """
 
+from typing import ClassVar, List
+
 
 class ReqIFProfile:
     P01_SDOC = "p01_sdoc"
 
-    ALL = [P01_SDOC]
+    ALL: ClassVar[List[str]] = [P01_SDOC]
 
 
 SDOC_SPEC_OBJECT_TYPE_SINGLETON = "REQUIREMENT_OR_SECTION"

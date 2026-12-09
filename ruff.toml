@@ -8,6 +8,16 @@ extend-exclude = ["submodules"]
 [lint]
 select = [
   "A",
+  # "ANN",
+  # Annotate the type of *args parameters.
+  "ANN002",
+  # Annotate the type of **kwargs parameters.
+  "ANN003",
+  # Annotate the return type of private functions.
+  "ANN202",
+  # Annotate the return type of static methods. The other ANN rules stay
+  # disabled.
+  "ANN205",
   "ARG",
   "B",
   # "BLE",
@@ -52,6 +62,8 @@ select = [
   "ISC",
   "ICN",
   # "N",
+  # Use lowercase names for function arguments.
+  "N803",
   # Use lowercase names for variables in functions.
   "N806",
   # Do not use names that start and end with __ for functions that are not
@@ -78,6 +90,8 @@ select = [
   "PT007",
   # Use a plain assert instead of a unittest assertion such as assertRegex.
   "PT009",
+  # Pass a specific exception class or a match argument to pytest.raises.
+  "PT011",
   # Put only one simple statement in a pytest.raises block.
   "PT012",
   # Split an assert statement with an and condition into one assert statement
@@ -103,6 +117,10 @@ select = [
   "PTH108",
   # Use Path.cwd() instead of os.getcwd().
   "PTH109",
+  # Use Path.is_dir() instead of os.path.isdir().
+  "PTH112",
+  # Use Path.stat() instead of os.stat().
+  "PTH116",
   # Use Path.stat().st_mtime instead of os.path.getmtime().
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).
@@ -142,6 +160,8 @@ select = [
   "RUF005",
   # Use conversion flags such as !s and !r in f-strings.
   "RUF010",
+  # Annotate mutable class attributes with typing.ClassVar.
+  "RUF012",
   # Put parentheses around an and expression that an or expression contains.
   "RUF021",
   # Keep __all__ sorted.
@@ -191,6 +211,9 @@ select = [
   "SLOT000",
  "T20",
   # "TCH",
+  # Move third-party imports that only type annotations use into an
+  # if TYPE_CHECKING block.
+  "TC002",
   # Quote the type expression in typing.cast() calls. The other TC rules stay
   # disabled.
   "TC006",

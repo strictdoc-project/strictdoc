@@ -9,7 +9,7 @@ import re
 import time
 import uuid
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import ClassVar, Dict, Optional, Tuple
 
 from docutils.core import publish_parts
 from docutils.parsers.rst import directives, roles
@@ -46,7 +46,7 @@ class RstToHtmlFragmentWriter:
     # FIXME: It doesn't feel right to load lexers like this.
     _load_lexers("strictdoc.formats.rst.strictdoc_lexer")
 
-    BASE_SETTINGS = {
+    BASE_SETTINGS: ClassVar[Dict[str, object]] = {
         # This is important for code syntax highlighting. The setting of
         # "short" is coupled to the CSS file that we auto-generated using Pygments:
         # strictdoc/html/_static/pygments.css
@@ -134,7 +134,7 @@ class RstToHtmlFragmentWriter:
         path_to_cached_fragment = os.path.join(
             path_to_rst_fragment_bucket_dir, cache_key
         )
-        if use_cache and os.path.isdir(path_to_rst_fragment_bucket_dir):
+        if use_cache and Path(path_to_rst_fragment_bucket_dir).is_dir():
             if os.path.isfile(path_to_cached_fragment):
                 with file_open_read_bytes(
                     path_to_cached_fragment

@@ -21,14 +21,14 @@ from markdown_it.rules_block.state_block import StateBlock
 
 def lax_heading(
     state: StateBlock,
-    startLine: int,
-    endLine: int,  # noqa: ARG001
+    start_line: int,
+    end_line: int,  # noqa: ARG001
     silent: bool,
 ) -> bool:
-    pos = state.bMarks[startLine] + state.tShift[startLine]
-    maximum = state.eMarks[startLine]
+    pos = state.bMarks[start_line] + state.tShift[start_line]
+    maximum = state.eMarks[start_line]
 
-    if state.is_code_block(startLine):
+    if state.is_code_block(start_line):
         return False
 
     ch = state.src[pos] if pos < maximum else None
@@ -57,15 +57,15 @@ def lax_heading(
     if tmp > pos and isStrSpace(state.src[tmp - 1]):
         maximum = tmp
 
-    state.line = startLine + 1
+    state.line = start_line + 1
 
     token = state.push("heading_open", "h" + str(level), 1)
     token.markup = "#" * level
-    token.map = [startLine, state.line]
+    token.map = [start_line, state.line]
 
     token = state.push("inline", "", 0)
     token.content = state.src[pos:maximum].strip()
-    token.map = [startLine, state.line]
+    token.map = [start_line, state.line]
     token.children = []
 
     token = state.push("heading_close", "h" + str(level), -1)

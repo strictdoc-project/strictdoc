@@ -11,6 +11,7 @@ uses when its port is already taken.
 from __future__ import annotations
 
 import subprocess
+from typing import Any
 
 import pytest
 
@@ -31,7 +32,9 @@ class FakeProcessTree:
         self.killed: list[tuple[int, int]] = []
         self.dead: set = set()
 
-    def run(self, cmd: list[str], **_kwargs) -> subprocess.CompletedProcess:
+    def run(
+        self, cmd: list[str], **_kwargs: Any
+    ) -> subprocess.CompletedProcess:
         if cmd[0] == "lsof":
             stdout = "\n".join(str(pid) for pid in self.port_pids)
             return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr="")
@@ -118,7 +121,7 @@ def test_free_strictdoc_port_refuses_foreign_process(fake_tree):
     fake_tree.port_pids = [111]
     fake_tree.commands[111] = "/usr/bin/python3 -m http.server 5111"
 
-    with pytest.raises(OSError) as excinfo:
+    with pytest.raises(OSError, match="occupied by another process") as excinfo:
         server_check.free_strictdoc_port(5111)
 
     message = str(excinfo.value)

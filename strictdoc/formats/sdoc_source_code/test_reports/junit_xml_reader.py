@@ -5,7 +5,7 @@
 import os
 import re
 from enum import IntEnum
-from typing import Any, Dict, List, Optional, Set, Type
+from typing import Any, ClassVar, Dict, List, Optional, Set, Type
 
 import bs4
 from bs4 import BeautifulSoup
@@ -54,7 +54,7 @@ class JUnitXMLDialect(IntEnum):
 
 class JUnitXMLReader:
     _SAFE_SDOC_FIELD_NAME_REGEX: re.Pattern[str] = re.compile(r"[^A-Za-z0-9]")
-    _TEST_RESULT_RESERVED_FIELD_NAMES: Set[str] = {
+    _TEST_RESULT_RESERVED_FIELD_NAMES: ClassVar[Set[str]] = {
         "UID",
         "TEST_PATH",
         "TEST_FUNCTION",

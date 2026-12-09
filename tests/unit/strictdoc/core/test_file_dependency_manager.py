@@ -126,14 +126,18 @@ def test_07_each_file_is_checked_with_one_stat_call(
         manager.add_dependency(input_file_1, output_file_)
         manager.add_dependency(input_file_2, output_file_)
 
+    dependency_files = {input_file_1, input_file_2, *output_files}
     checked_files: List[str] = []
-    stat = file_dependency_module.os.stat
+    stat = file_dependency_module.Path.stat
 
-    def stat_(path: Any, *args: Any, **kwargs: Any) -> Any:
-        checked_files.append(path)
+    def stat_(path: Path, *args: Any, **kwargs: Any) -> Any:
+        # Path.mkdir() in save_to_cache() also calls Path.stat() for the
+        # cache folder. The test counts only the dependency files.
+        if str(path) in dependency_files:
+            checked_files.append(str(path))
         return stat(path, *args, **kwargs)
 
-    monkeypatch.setattr(file_dependency_module.os, "stat", stat_)
+    monkeypatch.setattr(file_dependency_module.Path, "stat", stat_)
 
     manager.resolve_modification_dates(TIME_1)
 

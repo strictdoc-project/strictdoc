@@ -4,7 +4,7 @@
 
 import threading
 from functools import partial
-from typing import ClassVar, Optional
+from typing import Any, ClassVar, List, Optional, Type
 
 from textx import get_location, metamodel_from_str
 from textx.metamodel import TextXMetaModel
@@ -156,7 +156,7 @@ def language_item_marker_processor(
 
 
 class SourceFileTraceabilityReader:
-    SOURCE_FILE_MODELS = [
+    SOURCE_FILE_MODELS: ClassVar[List[Type[Any]]] = [
         LanguageItemMarker,
         LineMarker,
         Req,

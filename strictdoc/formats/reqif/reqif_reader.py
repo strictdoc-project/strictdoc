@@ -2,15 +2,17 @@
 @relation(SDOC-SRS-72, scope=file)
 """
 
-from typing import List
+from typing import TYPE_CHECKING, List
 
 from reqif.parser import ReqIFParser, ReqIFZParser
-from reqif.reqif_bundle import ReqIFBundle, ReqIFZBundle
 
 from strictdoc.formats.reqif.p01_sdoc.reqif_to_sdoc_converter import (
     P01_ReqIFToSDocConverter,
 )
 from strictdoc.formats.sdoc.models.document import SDocDocument
+
+if TYPE_CHECKING:
+    from reqif.reqif_bundle import ReqIFBundle, ReqIFZBundle
 
 
 class ReqIFReader:

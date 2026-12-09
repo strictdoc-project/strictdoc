@@ -3,9 +3,8 @@
 """
 
 import re
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
 
-from reqif.models.reqif_data_type import ReqIFDataTypeDefinitionEnumeration
 from reqif.models.reqif_spec_object import ReqIFSpecObject
 from reqif.models.reqif_spec_object_type import (
     ReqIFSpecObjectType,
@@ -50,6 +49,9 @@ from strictdoc.helpers.string import (
     ensure_newline,
     unescape,
 )
+
+if TYPE_CHECKING:
+    from reqif.models.reqif_data_type import ReqIFDataTypeDefinitionEnumeration
 
 
 class P01_ReqIFToSDocBuildContext:

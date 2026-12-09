@@ -339,7 +339,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
             click_by=By.XPATH,
         )
 
-    def _assert_action_is_locked(self, testid: str):
+    def _assert_action_is_locked(self, testid: str) -> None:
         """Verifies the action identified by testid is locked."""
         self.test_case.assert_element_absent(
             f"{self.node_xpath}//sdoc-node-controls//*[@data-testid='{testid}']",
@@ -352,7 +352,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
         )
         assert "action_button--disabled" in action_btn_class
 
-    def _assert_action_is_unlocked(self, testid: str):
+    def _assert_action_is_unlocked(self, testid: str) -> None:
         """Verifies the action identified by testid is unlocked."""
         self.test_case.assert_element_present(
             f"{self.node_xpath}//sdoc-node-controls//*[@data-testid='{testid}']",

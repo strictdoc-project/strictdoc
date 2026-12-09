@@ -107,7 +107,7 @@ class FileListingCache:
         if cached_folder is None:
             return None
         try:
-            folder_mtime_ns = os.stat(folder_path).st_mtime_ns
+            folder_mtime_ns = Path(folder_path).stat().st_mtime_ns
         except OSError:
             return None
         if folder_mtime_ns != cached_folder.mtime_ns:
@@ -174,7 +174,7 @@ class FileListingCache:
         for index_, file_ in enumerate(cached_folder.files):
             full_file_path = os.path.join(folder_path, file_.name)
             try:
-                file_stat = os.stat(full_file_path)
+                file_stat = Path(full_file_path).stat()
             except OSError:
                 return None
             if not stat.S_ISREG(file_stat.st_mode):

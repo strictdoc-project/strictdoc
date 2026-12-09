@@ -6,6 +6,7 @@ import os
 import sys
 import time
 from functools import partial
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
 from strictdoc.core.asset_manager import AssetManager
@@ -377,7 +378,7 @@ class DocumentFinder:
                 path_to_doc_root_base = os.path.dirname(parent_dir)
 
                 assets_dir: str = os.path.join(parent_dir, "_assets")
-                if os.path.isdir(assets_dir):
+                if Path(assets_dir).is_dir():
                     asset_manager.add_asset_dir(
                         full_path=assets_dir,
                         relative_path=SDocRelativePath(

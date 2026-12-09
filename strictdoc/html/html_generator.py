@@ -703,13 +703,14 @@ class HTMLGenerator:
             return False
         if not traceability_index.is_up_to_date():
             return False
-        page_mtime_ns = os.stat(path_to_page).st_mtime_ns
+        page_mtime_ns = Path(path_to_page).stat().st_mtime_ns
         for document_ in traceability_index.document_tree.document_list:
             assert document_.meta is not None
             path_to_document_page = document_.meta.output_document_full_path
             if (
                 os.path.isfile(path_to_document_page)
-                and os.stat(path_to_document_page).st_mtime_ns > page_mtime_ns
+                and Path(path_to_document_page).stat().st_mtime_ns
+                > page_mtime_ns
             ):
                 return False
         return True

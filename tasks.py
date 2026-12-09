@@ -90,7 +90,7 @@ def run_invoke(
     pty: bool = False,
     warn: bool = False,
 ) -> invoke.runners.Result:
-    def one_line_command(string):
+    def one_line_command(string) -> str:
         return re.sub("\\s+", " ", string).strip()
 
     return context.run(
@@ -196,7 +196,7 @@ def clean(context):
 
 @task(aliases=["s"])
 def server(context, input_path=".", config=None, port=None):
-    assert os.path.isdir(input_path), input_path
+    assert Path(input_path).is_dir(), input_path
     if config is not None:
         assert os.path.isfile(config), config
     config_argument = f"--config {config}" if config is not None else ""
@@ -1393,10 +1393,10 @@ def test_docker(context, image: str = "strictdoc:latest"):
         command="strictdoc export --formats=html,html2pdf .",
     )
 
-    def check_file_owner(filepath):
+    def check_file_owner(filepath) -> bool:
         import pwd  # noqa: PLC0415
 
-        file_owner = pwd.getpwuid(os.stat(filepath).st_uid).pw_name
+        file_owner = pwd.getpwuid(Path(filepath).stat().st_uid).pw_name
         current_user = os.environ.get("USER", "")
         return file_owner == current_user
 

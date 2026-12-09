@@ -3,6 +3,7 @@
 """
 
 import os
+from typing import ClassVar, List, Tuple
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
@@ -18,7 +19,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    expected_search_results = [
+    expected_search_results: ClassVar[List[Tuple[str, int]]] = [
         ("search-total-sections", 2),
         ("search-sections-without-any-text", 2),
         ("search-total-requirements", 5),

@@ -16,6 +16,7 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Callable,
+    ClassVar,
     Dict,
     List,
     Optional,
@@ -154,7 +155,7 @@ class ProjectConfigDefault:
     DEFAULT_DIR_FOR_OUTPUT = "output"
     DEFAULT_DIR_FOR_SDOC_CACHE = "output/_cache"
 
-    DEFAULT_FEATURES: List[str] = [
+    DEFAULT_FEATURES: ClassVar[List[str]] = [
         ProjectFeature.TABLE_SCREEN,
         ProjectFeature.TRACEABILITY_SCREEN,
         ProjectFeature.DEEP_TRACEABILITY_SCREEN,
@@ -1060,7 +1061,7 @@ class ProjectConfig:
             if project_path is not None and not os.path.isabs(drawio_path):
                 drawio_path = os.path.join(project_path, drawio_path)
             drawio_path = os.path.abspath(drawio_path)
-            if os.path.isdir(drawio_path):
+            if Path(drawio_path).is_dir():
                 if not os.path.isfile(os.path.join(drawio_path, "index.html")):
                     raise ValueError(
                         "config: drawio_path: "
@@ -1133,7 +1134,7 @@ class ProjectConfig:
         #
         # Resolve the source root path.
         #
-        if os.path.isdir(project_path):
+        if Path(project_path).is_dir():
             source_root_path = self.source_root_path
             if source_root_path is not None:
                 original_source_root_path = source_root_path
@@ -1142,7 +1143,7 @@ class ProjectConfig:
                         project_path, source_root_path
                     )
                     source_root_path = os.path.abspath(source_root_path)
-                if not os.path.isdir(source_root_path):
+                if not Path(source_root_path).is_dir():
                     raise ValueError(
                         "config: "
                         "source_root_path: "
@@ -1533,7 +1534,7 @@ class ProjectConfigLoader:
     ) -> ProjectConfig:
         if not os.path.exists(path_to_config):
             return ProjectConfig.default_config()
-        if os.path.isdir(path_to_config):
+        if Path(path_to_config).is_dir():
             path_to_config_dir = path_to_config
             # Prefer the Python config file when both are present.
             path_to_py_config = os.path.join(

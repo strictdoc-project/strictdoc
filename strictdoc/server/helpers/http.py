@@ -1,6 +1,6 @@
 import hashlib
-import os
 import stat
+from pathlib import Path
 
 from starlette.requests import Request
 
@@ -16,7 +16,7 @@ def get_etag(file_path: str) -> str:
     NOTE: The Starlette's version is async and uses anyio.
     """
 
-    stat_result = os.stat(file_path)
+    stat_result = Path(file_path).stat()
     mode = stat_result.st_mode
     if not stat.S_ISREG(mode):
         raise RuntimeError(f"File at path {file_path} is not a file.")

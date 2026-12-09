@@ -3,7 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from types import TracebackType
-from typing import Optional, Type
+from typing import Any, Optional, Type
 
 from typing_extensions import Self
 
@@ -46,7 +46,7 @@ def write_drawio_strictdoc_config(
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, format, *args) -> None:  # noqa: A002, ARG002
+    def log_message(self, format, *args: Any) -> None:  # noqa: A002, ARG002
         pass
 
 

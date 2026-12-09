@@ -2,7 +2,6 @@
 @relation(SDOC-SRS-35, scope=file)
 """
 
-import os
 from pathlib import Path
 from typing import List
 
@@ -47,8 +46,8 @@ def test_01_snapshot_has_path_modification_time_and_size(
 
     snapshot = create_source_files_snapshot(source_files)
 
-    a_stat = os.stat(tmp_path / "a.py")
-    b_stat = os.stat(tmp_path / "b.py")
+    a_stat = (tmp_path / "a.py").stat()
+    b_stat = (tmp_path / "b.py").stat()
     assert snapshot == [
         ("a.py", a_stat.st_mtime_ns, a_stat.st_size),
         ("b.py", b_stat.st_mtime_ns, b_stat.st_size),

@@ -430,7 +430,7 @@ CONTENT 3
 
     reader = SourceFileTraceabilityReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocSemanticError) as exc_info:
         _ = reader.read(source_input)
 
     assert exc_info.type is StrictDocSemanticError
@@ -447,7 +447,7 @@ def test_validation_02_one_range_marker_end_without_begin():
 
     reader = SourceFileTraceabilityReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocSemanticError) as exc_info:
         _ = reader.read(source_input)
 
     assert exc_info.type is StrictDocSemanticError
@@ -467,7 +467,7 @@ CONTENT 3
 
     reader = SourceFileTraceabilityReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocSemanticError) as exc_info:
         _ = reader.read(source_input)
 
     assert exc_info.type is StrictDocSemanticError
@@ -484,7 +484,7 @@ def test_validation_04_consecutive_line_markers():
     """
     reader = SourceFileTraceabilityReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocSemanticError) as exc_info:
         _ = reader.read(source_input)
 
     assert exc_info.type is StrictDocSemanticError
@@ -496,7 +496,7 @@ def test_validation_05_line_marker_followed_by_eof():
 
     reader = SourceFileTraceabilityReader()
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(StrictDocSemanticError) as exc_info:
         _ = reader.read(source_input)
 
     assert exc_info.type is StrictDocSemanticError

@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, ClassVar, Dict, List, Optional, Tuple
 
 from docutils import nodes
 from docutils.parsers.rst import Directive, directives
@@ -101,7 +101,7 @@ class MathDirective(Directive):  # type: ignore[misc]
     has_content = True
     optional_arguments = 0
     final_argument_whitespace = False
-    option_spec = {
+    option_spec: ClassVar[Dict[str, Callable[[str], Any]]] = {
         "nowrap": directives.flag,
         "no-wrap": directives.flag,
         "label": directives.unchanged,

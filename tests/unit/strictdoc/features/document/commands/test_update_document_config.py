@@ -1,4 +1,5 @@
 from strictdoc.core.document_tree import DocumentTree
+from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.features.document.commands.update_document_config import (
     UpdateDocumentConfigCommand,
@@ -10,7 +11,7 @@ from strictdoc.features.document.form_objects.document_config_form_object import
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
-def _build_traceability_index(document, project_config):
+def _build_traceability_index(document, project_config) -> TraceabilityIndex:
     document_tree = DocumentTree(
         file_tree=[],
         document_list=[document],
@@ -23,7 +24,9 @@ def _build_traceability_index(document, project_config):
     )
 
 
-def _perform_metadata_update(document, traceability_index, metadata_value):
+def _perform_metadata_update(
+    document, traceability_index, metadata_value
+) -> None:
     form_object = DocumentConfigFormObject(
         document_mid=str(document.reserved_mid),
         document_title=document.title,

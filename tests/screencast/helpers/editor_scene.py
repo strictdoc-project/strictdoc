@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import difflib
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from playwright.sync_api import Page
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 
 from strictdoc.formats.rst.strictdoc_lexer import StrictDocLexer
+
+if TYPE_CHECKING:
+    from playwright.sync_api import Page
 
 # Reuses StrictDoc's own .sdoc syntax highlighter (the same Pygments lexer
 # used to highlight `.. code:: strictdoc` blocks in the docs) and the

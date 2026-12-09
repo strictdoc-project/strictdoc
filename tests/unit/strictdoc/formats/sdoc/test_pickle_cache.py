@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from unittest import mock
 
 from strictdoc.core.project_config import ProjectConfig
@@ -76,7 +77,7 @@ def test_04_cache_hit_via_content_hash_when_mtime_changes_but_content_does_not(
     )
 
     # Simulate a git checkout: mtime changes, content and size do not.
-    future_time = os.stat(input_file).st_mtime + 3600
+    future_time = Path(input_file).stat().st_mtime + 3600
     os.utime(input_file, (future_time, future_time))
 
     with mock.patch(

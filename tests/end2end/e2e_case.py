@@ -4,7 +4,7 @@
 
 import json
 from time import sleep
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 from unittest.mock import patch
 from urllib.parse import urlparse, urlunparse
 
@@ -23,8 +23,8 @@ def selenium_connection_error_retry_handler(times):
     https://github.com/strictdoc-project/strictdoc/issues/1217
     """
 
-    def decorator(func):
-        def newfn(*args, **kwargs):
+    def decorator(func) -> Callable[..., Any]:
+        def newfn(*args: Any, **kwargs: Any) -> Any:
             final_exception = None
             for attempt in range(1, times + 1):
                 try:

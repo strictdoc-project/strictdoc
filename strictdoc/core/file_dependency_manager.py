@@ -100,7 +100,7 @@ class FileDependencyManager:
                 # its modification time. os.path.isfile() and
                 # os.path.getmtime() would call stat() twice.
                 try:
-                    path_stat: Optional[os.stat_result] = os.stat(path)
+                    path_stat: Optional[os.stat_result] = Path(path).stat()
                 except OSError:
                     path_stat = None
                 modification_times[path] = (

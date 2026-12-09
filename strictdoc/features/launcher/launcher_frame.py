@@ -10,7 +10,7 @@ from collections.abc import Callable
 from importlib.resources import files
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-from typing import Any
+from typing import Any, ClassVar, Dict
 
 import toml
 
@@ -41,7 +41,7 @@ else:
 
 
 class StrictDocLauncher(tk.Tk):
-    help_links = {
+    help_links: ClassVar[Dict[str, str]] = {
         "User Guide StrictDoc": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.html",
         "User Guide RST docutils": "https://docutils.sourceforge.io/docs/ref/rst/directives.html",
         "User Guide RST sphinx": "https://sphinx-tutorial.readthedocs.io/step-1/",
@@ -146,7 +146,7 @@ class StrictDocLauncher(tk.Tk):
         # Apply an initial/remembered workspace path, if available.
         if preferred_workspace is not None and str(preferred_workspace).strip():
             workspace_path = os.path.abspath(preferred_workspace)
-            if os.path.isdir(workspace_path):
+            if Path(workspace_path).is_dir():
                 self.workspace_dir = workspace_path
                 if hasattr(self, "workspace_var"):
                     self.workspace_var.set(workspace_path)
@@ -712,7 +712,7 @@ class StrictDocLauncher(tk.Tk):
                 "Workspace missing", "Please select a workspace first."
             )
             return False
-        if not os.path.isdir(self.workspace_dir):
+        if not Path(self.workspace_dir).is_dir():
             messagebox.showerror(
                 "Invalid Workspace",
                 f"Directory does not exist: {self.workspace_dir}",

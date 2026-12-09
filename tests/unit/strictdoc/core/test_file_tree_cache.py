@@ -127,10 +127,10 @@ def test_04_file_that_turns_binary_is_skipped(tmp_path: Path) -> None:
     assert assert_same_as_without_cache(tmp_path) == ["src/a.py", "src/b.py"]
 
     folder = tmp_path / "project" / "src"
-    folder_stat = os.stat(folder)
+    folder_stat = folder.stat()
     (folder / "b.py").write_bytes(b"binary\x00content")
     # Writing a file keeps the mtime of its folder.
-    assert os.stat(folder).st_mtime_ns == folder_stat.st_mtime_ns
+    assert folder.stat().st_mtime_ns == folder_stat.st_mtime_ns
 
     assert assert_same_as_without_cache(tmp_path) == ["src/a.py"]
 
@@ -155,7 +155,7 @@ def test_05_folder_with_symlink_is_never_reused(tmp_path: Path) -> None:
     # The link now points to a folder, and the folder of the link keeps its
     # mtime.
     folder = tmp_path / "project" / "src"
-    folder_stat = os.stat(folder)
+    folder_stat = folder.stat()
     link.unlink()
     link.symlink_to(tmp_path / "project" / "targets" / "folder")
     os.utime(folder, ns=(folder_stat.st_atime_ns, folder_stat.st_mtime_ns))

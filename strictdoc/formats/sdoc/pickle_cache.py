@@ -59,7 +59,7 @@ class PickleCache:
         # entry was written, trust the cache without reading and hashing the
         # file's content. This is the common case on a no-op re-run and
         # turns the cache-freshness check into a single stat() call.
-        file_stat = os.stat(file_path)
+        file_stat = Path(file_path).stat()
         if (
             file_stat.st_mtime_ns == entry.mtime_ns
             and file_stat.st_size == entry.size
@@ -93,7 +93,7 @@ class PickleCache:
         path_to_cached_file_dir: str = os.path.dirname(path_to_cached_file)
         Path(path_to_cached_file_dir).mkdir(parents=True, exist_ok=True)
 
-        file_stat = os.stat(file_path)
+        file_stat = Path(file_path).stat()
         entry = PickleCacheEntry(
             mtime_ns=file_stat.st_mtime_ns,
             size=file_stat.st_size,

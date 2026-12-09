@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from typing import List
+from typing import ClassVar, List
 
 from docutils import nodes
 from docutils.parsers.rst.directives.images import Image
@@ -12,7 +12,7 @@ STRICTDOC_FLAT_ASSETS_SETTING = "strictdoc_flat_assets"
 
 
 class WildcardEnhancedImage(Image):  # type: ignore[misc]
-    WILDCARD_EXTENSIONS = [
+    WILDCARD_EXTENSIONS: ClassVar[List[str]] = [
         extension.lstrip(".") for extension in SUPPORTED_IMAGE_FORMATS
     ]
 

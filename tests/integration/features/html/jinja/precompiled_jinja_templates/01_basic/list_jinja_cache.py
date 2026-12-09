@@ -18,5 +18,5 @@ cache_files = sorted(
 print(f"Jinja bytecode cache files: {len(cache_files)}")  # noqa: T201
 for cache_file_ in cache_files:
     print(  # noqa: T201
-        f"{os.path.basename(cache_file_)} {os.stat(cache_file_).st_mtime_ns}"
+        f"{os.path.basename(cache_file_)} {Path(cache_file_).stat().st_mtime_ns}"
     )

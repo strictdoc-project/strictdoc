@@ -29,7 +29,7 @@ class Test(E2ECase):
             self.open(test_server.get_host_and_port())
             self._test_common_sequence()
 
-    def _test_common_sequence(self):
+    def _test_common_sequence(self) -> None:
         screen_project_index = Screen_ProjectIndex(self)
         screen_project_index.assert_on_screen()
 
@@ -37,7 +37,7 @@ class Test(E2ECase):
 
     def _test_regex_special_character_query(
         self, screen_project_index: Screen_ProjectIndex
-    ):
+    ) -> None:
         # This covers a typical regex-breaking input where a special character
         # is typed together with a known token that still produces results.
         # Similar characters to keep in mind for future coverage: (, [, {, \\

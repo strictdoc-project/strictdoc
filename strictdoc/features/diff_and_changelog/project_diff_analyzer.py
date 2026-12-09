@@ -3,9 +3,7 @@
 import hashlib
 import statistics
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
-
-from markupsafe import Markup
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set, Tuple, Union
 
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -28,6 +26,9 @@ from strictdoc.formats.sdoc.models.reference import (
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.diff import get_colored_html_diff_string, similar
 from strictdoc.helpers.mid import MID
+
+if TYPE_CHECKING:
+    from markupsafe import Markup
 
 
 def calculate_similarity(lhs: SDocNode, rhs: SDocNode) -> float:

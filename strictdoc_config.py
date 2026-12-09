@@ -2,7 +2,7 @@ from strictdoc.api import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_title="StrictDoc Documentation",
         dir_for_sdoc_assets="assets",
         dir_for_sdoc_cache="output/_cache",
@@ -75,4 +75,3 @@ def create_config() -> ProjectConfig:
         section_behavior="[[SECTION]]",
         statistics_generator="docs.sdoc_project_statistics.SDocStatisticsGenerator",
     )
-    return config

@@ -293,10 +293,7 @@ class FileFinder:
 
         listing_cache.save()
 
-        file_tree_structure = FileTree(
-            root_folder_or_file=folder_map[root_path]
-        )
-        return file_tree_structure
+        return FileTree(root_folder_or_file=folder_map[root_path])
 
     @staticmethod
     def _scan_folder(

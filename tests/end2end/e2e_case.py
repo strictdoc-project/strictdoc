@@ -157,10 +157,9 @@ class E2ECase(BaseCase):
 
     def paste_text(self) -> str:
         self.driver.set_permissions("clipboard-read", "granted")
-        pasted_text = self.execute_script(
+        return self.execute_script(
             "const text = await navigator.clipboard.readText(); return text;"
         )
-        return pasted_text
 
     def assert_url_not_contains(self, substring: str) -> None:
         current_url = self.get_current_url()

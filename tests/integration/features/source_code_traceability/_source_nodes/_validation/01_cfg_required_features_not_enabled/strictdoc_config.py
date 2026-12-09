@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig, SourceNodesEntry
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=[],
         exclude_source_paths=["src.itest"],
         source_nodes=[
@@ -13,4 +13,3 @@ def create_config() -> ProjectConfig:
             ),
         ],
     )
-    return config

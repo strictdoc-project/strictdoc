@@ -5998,8 +5998,7 @@ def create_main_router(
             if request_is_for_non_modified_file(request, static_file):
                 return Response(status_code=304)
 
-            response = FileResponse(static_file, media_type=content_type)
-            return response
+            return FileResponse(static_file, media_type=content_type)
 
     def _compute_document_mid_lock_key(document_mid: str) -> str:
         return f"document:{document_mid}"

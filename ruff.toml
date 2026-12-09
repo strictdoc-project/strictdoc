@@ -172,6 +172,9 @@ select = [
   "PYI036",
   "Q",  # Quotes
   # "RET",
+  # Return a value directly instead of assigning the value to a variable
+  # right before the return statement.
+  "RET504",
   # Remove an else or elif branch after a return statement.
   "RET505",
   # Remove an else or elif branch after a raise statement.

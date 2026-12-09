@@ -224,8 +224,7 @@ class SourceFileTraceabilityReader_Ada:
     def read_from_file(self, file_path: str) -> SourceFileTraceabilityInfo:
         with file_open_read_bytes(file_path) as file:
             sdoc_content = file.read()
-            sdoc = self.read(sdoc_content, file_path=file_path)
-            return sdoc
+            return self.read(sdoc_content, file_path=file_path)
 
     def _parse_comment_block(
         self,

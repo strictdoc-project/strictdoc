@@ -136,7 +136,7 @@ class End2EndTestSetup:
             lines1 = [line.rstrip() for line in file1]
         with Path(path_to_file2).open(encoding="utf8") as file2:
             lines2 = [line.rstrip() for line in file2]
-        diff_result = "\n".join(
+        return "\n".join(
             difflib.unified_diff(
                 lines1,
                 lines2,
@@ -145,4 +145,3 @@ class End2EndTestSetup:
                 lineterm="",
             )
         )
-        return diff_result

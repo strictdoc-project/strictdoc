@@ -153,7 +153,7 @@ class DocumentConfigFormObject(ErrorObject):
                 document_custom_metadata_field
             )
 
-        form_object = DocumentConfigFormObject(
+        return DocumentConfigFormObject(
             document_mid=document_mid,
             document_title=document_title,
             document_uid=document_uid,
@@ -162,7 +162,6 @@ class DocumentConfigFormObject(ErrorObject):
             document_requirement_prefix=document_requirement_prefix,
             document_custom_metadata_fields=document_custom_metadata_fields,
         )
-        return form_object
 
     @staticmethod
     def create_from_document(

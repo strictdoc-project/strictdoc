@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig, SourceNodesEntry
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_title="StrictDoc Documentation",
         project_features=[
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
@@ -23,4 +23,3 @@ def create_config() -> ProjectConfig:
             "test.itest"
         ]
     )
-    return config

@@ -123,8 +123,7 @@ class NullParallelizer:
     def run_parallel(
         contents: Iterable[Any], processing_func: Callable[[Any], Any]
     ) -> List[Any]:
-        results = [processing_func(content) for content in contents]
-        return results
+        return [processing_func(content) for content in contents]
 
     def shutdown(self) -> None:
         pass

@@ -352,7 +352,7 @@ class DocumentGrammar(SDocGrammarIF):
                 ),
             ]
         )
-        text_element = GrammarElement(
+        return GrammarElement(
             parent=parent,
             tag="TEXT",
             property_is_composite="",
@@ -361,7 +361,6 @@ class DocumentGrammar(SDocGrammarIF):
             fields=fields,
             relations=[],
         )
-        return text_element
 
     @staticmethod
     def create_default_section_element(
@@ -409,7 +408,7 @@ class DocumentGrammar(SDocGrammarIF):
                 required="True",
             ),
         )
-        section_element = GrammarElement(
+        return GrammarElement(
             parent=parent,
             tag="SECTION",
             property_is_composite="True",
@@ -418,7 +417,6 @@ class DocumentGrammar(SDocGrammarIF):
             fields=fields,
             relations=[],
         )
-        return section_element
 
 
 class DocumentGrammarWrapper:

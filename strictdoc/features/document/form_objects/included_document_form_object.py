@@ -65,13 +65,12 @@ class IncludedDocumentFormObject(ErrorObject):
         )
         document_title = document_title if document_title is not None else ""
 
-        form_object = IncludedDocumentFormObject(
+        return IncludedDocumentFormObject(
             document_mid=document_mid,
             context_document_mid=context_document_mid,
             document_title=document_title,
             jinja_environment=jinja_environment,
         )
-        return form_object
 
     @staticmethod
     def create_from_document(

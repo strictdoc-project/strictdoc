@@ -421,7 +421,7 @@ class RequirementFormObject(ErrorObject):
                 )
                 form_fields.append(form_field)
 
-        form_object = RequirementFormObject(
+        return RequirementFormObject(
             is_new=is_new,
             element_type=element_type,
             revision=int(revision),
@@ -435,7 +435,6 @@ class RequirementFormObject(ErrorObject):
             relation_types=element.get_relation_types(),
             document_markup=document.config.markup or SDocMarkup.RST,
         )
-        return form_object
 
     @staticmethod
     def create_new(

@@ -420,8 +420,7 @@ class SDocNode(SDocNodeIF):
         assert not field.is_multiline(), (
             f"Field {RequirementFieldName.TAGS} must be a single-line field."
         )
-        tags = field.get_text_value().split(", ")
-        return tags
+        return field.get_text_value().split(", ")
 
     @property
     def reserved_title(self) -> Optional[str]:

@@ -203,10 +203,7 @@ class ChangeStats:
         all_node_changes_bucket = self._node_counter.get(node_type)
         if all_node_changes_bucket is None:
             return None
-        this_node_type_changes_bucket = all_node_changes_bucket.get(
-            ChangeType.REQUIREMENT
-        )
-        return this_node_type_changes_bucket
+        return all_node_changes_bucket.get(ChangeType.REQUIREMENT)
 
     def get_changes_requirements_stats_string(self, node_type: str) -> str:
         """

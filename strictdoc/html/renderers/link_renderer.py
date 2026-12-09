@@ -51,8 +51,7 @@ class LinkRenderer:
     # <script type="module">, for example project_index/index.jinja.
     # Otherwise, scripts are not imported correctly.
     def render_static_url_with_prefix(self, url: str) -> str:
-        static_url = "/" + self.static_path + "/" + url
-        return static_url
+        return "/" + self.static_path + "/" + url
 
     def render_local_anchor(
         self, node: Union[Anchor, SDocNode, SDocDocument]
@@ -166,8 +165,7 @@ class LinkRenderer:
 
         local_link = self.render_local_anchor(node)
         document_link = parent_or_including_document.meta.get_html_doc_link()
-        requirement_link = f"{document_link}#{local_link}"
-        return requirement_link
+        return f"{document_link}#{local_link}"
 
     def render_requirement_link_from_source_file(
         self, node: SDocNode, source_file: SourceFile
@@ -208,12 +206,11 @@ class LinkRenderer:
     @staticmethod
     def render_source_file_link_from_root_2(source_file: SourceFile) -> str:
         assert isinstance(source_file, SourceFile)
-        source_file_link = (
+        return (
             "_source_files"
             "/"
             f"{source_file.in_doctree_source_file_rel_path_posix}.html"
         )
-        return source_file_link
 
     @staticmethod
     def render_requirement_in_source_file_link(
@@ -228,13 +225,12 @@ class LinkRenderer:
             return ("../" * level)[:-1]
 
         path_prefix = get_root_path_prefix(context_source_file.level + 1)
-        source_file_link = (
+        return (
             f"{path_prefix}"
             f"/_source_files"
             f"/{source_link}.html"
             f"#{requirement.reserved_uid}"
         )
-        return source_file_link
 
     @staticmethod
     def render_requirement_in_source_file_range_link_using_id(
@@ -255,7 +251,7 @@ class LinkRenderer:
             return ("../" * level)[:-1]
 
         path_prefix = get_root_path_prefix(context_source_file.level + 1)
-        source_file_link = (
+        return (
             f"{path_prefix}"
             f"/_source_files"
             f"/{source_link}.html"
@@ -263,7 +259,6 @@ class LinkRenderer:
             f"#{source_range.ng_range_line_begin}"
             f"#{source_range.ng_range_line_end}"
         )
-        return source_file_link
 
     def render_marker_range_link(
         self,

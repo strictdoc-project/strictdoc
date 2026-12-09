@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=[
             "TRACEABILITY_MATRIX_SCREEN",
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
@@ -11,4 +11,3 @@ def create_config() -> ProjectConfig:
             "**.itest",
         ],
     )
-    return config

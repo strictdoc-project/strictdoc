@@ -82,7 +82,4 @@ class SourceFilesFinder:
             found_source_files.append(source_file)
             map_file_to_source[file] = source_file
 
-        source_tree = SourceTree(
-            file_tree, found_source_files, map_file_to_source
-        )
-        return source_tree
+        return SourceTree(file_tree, found_source_files, map_file_to_source)

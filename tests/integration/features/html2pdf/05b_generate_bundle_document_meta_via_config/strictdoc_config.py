@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=[
             "HTML2PDF",
         ],
@@ -10,4 +10,3 @@ def create_config() -> ProjectConfig:
         bundle_document_version="v1.2.3",
         bundle_document_date="2026-01-01"
     )
-    return config

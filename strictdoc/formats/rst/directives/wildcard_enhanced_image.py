@@ -42,8 +42,6 @@ class WildcardEnhancedImage(Image):  # type: ignore[misc]
         # """,
         # the self.arguments looks like this:
         # ['some_picture.*']  # noqa: ERA001
-        messages: List[nodes.Node] = []
-
         assert len(self.arguments) > 0
         current_reference_path = getattr(
             self.state.document.settings,
@@ -95,6 +93,5 @@ class WildcardEnhancedImage(Image):  # type: ignore[misc]
                 # process.
                 return []
 
-        messages = super().run()
-
+        messages: List[nodes.Node] = super().run()
         return messages

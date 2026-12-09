@@ -341,7 +341,7 @@ class P01_ReqIFToSDocConverter:
                     attribute.attribute_type, attribute
                 ) from None
 
-        requirement_element = GrammarElement(
+        return GrammarElement(
             parent=None,
             tag=create_safe_requirement_tag_string(spec_object_type.long_name),
             property_is_composite="True" if is_composite else "",
@@ -350,7 +350,6 @@ class P01_ReqIFToSDocConverter:
             fields=fields,
             relations=[],
         )
-        return requirement_element
 
     @staticmethod
     def create_document(

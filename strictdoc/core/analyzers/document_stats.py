@@ -46,12 +46,11 @@ class DocumentTreeStats:
         one_prefix_requirements_uid_numbers = (
             single_prefix_requirements.requirements_uid_numbers
         )
-        next_number = (
+        return (
             max(one_prefix_requirements_uid_numbers) + 1
             if len(one_prefix_requirements_uid_numbers) > 0
             else 1
         )
-        return next_number
 
     def get_auto_section_uid(
         self,

@@ -408,7 +408,7 @@ class P01_SDocToReqIFObjectConverter:
             comment=None,
         )
 
-        reqif_bundle = ReqIFBundle(
+        return ReqIFBundle(
             namespace_info=namespace_info,
             req_if_header=req_reqif_header,
             core_content=core_content_or_none,
@@ -421,7 +421,6 @@ class P01_SDocToReqIFObjectConverter:
             ),
             exceptions=[],
         )
-        return reqif_bundle
 
     @classmethod
     def _convert_requirement_to_spec_object(

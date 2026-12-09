@@ -108,7 +108,7 @@ class SDocToSPDXConverter:
             created_using=["SPDXRef-StrictDoc"],
             comment=f"SPDX 3.0 SBOM for {project_config.project_title}'s requirements.",
         )
-        spdx_document = SpdxDocument(
+        return SpdxDocument(
             spdx_id="SPDXRef-DOCUMENT",
             name=f"Requirements for {project_config.project_title}",
             element=[],
@@ -118,7 +118,6 @@ class SDocToSPDXConverter:
             description=None,
             comment=None,
         )
-        return spdx_document
 
     @staticmethod
     def create_package(project_config: ProjectConfig) -> Package:

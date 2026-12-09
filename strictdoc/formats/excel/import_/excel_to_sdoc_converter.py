@@ -46,8 +46,7 @@ def safe_name(dangerous_name: str) -> str:
     dangerous_name = dangerous_name.replace(",", "_")
     dangerous_name = dangerous_name.replace(" ", "_")
     dangerous_name = dangerous_name.replace("-", "_")
-    dangerous_name = dangerous_name.replace("/", "_OR_")
-    return dangerous_name
+    return dangerous_name.replace("/", "_OR_")
 
 
 class ExcelToSDocConverter:
@@ -289,11 +288,9 @@ class ExcelToSDocConverter:
                 template_requirement, parent_uid, role=None
             )
             template_requirement.relations = [reference]
-        requirement = SDocNode(
+        return SDocNode(
             parent=template_requirement.parent,
             node_type=template_requirement.node_type,
             fields=list(template_requirement.enumerate_fields()),
             relations=template_requirement.relations,
         )
-
-        return requirement

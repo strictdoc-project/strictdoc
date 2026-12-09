@@ -13,13 +13,15 @@ from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.string import (
     extract_last_numeric_part,
     extract_numeric_uid_prefix_part,
 )
+
+if typing.TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 
 
 class DocumentUIDAnalyzer:

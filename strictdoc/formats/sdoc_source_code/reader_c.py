@@ -2,7 +2,7 @@
 @relation(SDOC-SRS-142, SDOC-SRS-146, scope=file)
 """
 
-from typing import Final, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Final, List, Optional, Sequence, Tuple
 
 import tree_sitter_c
 import tree_sitter_cpp
@@ -23,7 +23,6 @@ from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.formats.sdoc_source_code.models.source_location import ByteRange
-from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 from strictdoc.formats.sdoc_source_code.parse_context import ParseContext
 from strictdoc.formats.sdoc_source_code.processors.general_language_marker_processors import (
     language_item_marker_processor,
@@ -39,6 +38,9 @@ from strictdoc.formats.sdoc_source_code.tree_sitter_helpers import (
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_stats import SourceFileStats
 from strictdoc.helpers.file_system import file_open_read_bytes
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 
 KNOWN_FUNCTION_DEFINITION_MACROS: Final[frozenset[str]] = frozenset(
     (

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from tests.screencast.helpers.pointer import Pointer
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tests.screencast.helpers.pointer import Pointer
 
 
 class ActionsMenu:

@@ -2,7 +2,7 @@
 @relation(SDOC-SRS-112, scope=file)
 """
 
-from typing import Dict, Optional
+from typing import TYPE_CHECKING, Dict, Optional
 
 from markupsafe import Markup
 
@@ -11,11 +11,13 @@ from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.features.traceability_matrix.view_object import (
     TraceabilityMatrixViewObject,
 )
-from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.html.renderers.markup_renderer import MarkupRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
+    from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 
 
 class TraceabilityMatrixHTMLGenerator:

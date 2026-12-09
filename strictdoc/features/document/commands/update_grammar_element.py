@@ -3,7 +3,7 @@
 """
 
 from collections import OrderedDict
-from typing import Dict, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
 
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
@@ -12,12 +12,14 @@ from strictdoc.features.document.form_objects.grammar_element_form_object import
     GrammarElementFormObject,
 )
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.grammar_element import (
-    GrammarElement,
-    GrammarElementField,
-)
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.helpers.cast import assert_cast
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.grammar_element import (
+        GrammarElement,
+        GrammarElementField,
+    )
 
 
 class UpdateGrammarElementCommand:

@@ -3,17 +3,19 @@
 """
 
 import os
-from typing import ClassVar, List, Tuple
+from typing import TYPE_CHECKING, ClassVar, List, Tuple
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
-from tests.end2end.helpers.screens.project_statistics.project_statistics import (
-    Screen_ProjectStatistics,
-)
-from tests.end2end.helpers.screens.search.search import Screen_SearchResults
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.project_statistics.project_statistics import (
+        Screen_ProjectStatistics,
+    )
+    from tests.end2end.helpers.screens.search.search import Screen_SearchResults
 
 path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 

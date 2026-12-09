@@ -4,7 +4,7 @@
 
 import urllib
 from dataclasses import dataclass
-from typing import List, Optional, Set
+from typing import TYPE_CHECKING, List, Optional, Set
 
 from markupsafe import Markup
 
@@ -20,11 +20,13 @@ from strictdoc.features.diff_and_changelog.project_diff_analyzer import (
     ChangeStats,
     ProjectTreeDiffStats,
 )
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 
 @dataclass

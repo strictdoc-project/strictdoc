@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -8,9 +10,6 @@ from tests.end2end.helpers.document_fixtures import (
     write_long_document_with_tall_chunk_above_viewport,
     write_long_text_document_with_large_section_subtree,
 )
-from tests.end2end.helpers.screens.document.form_edit_grammar_elements import (
-    Form_EditGrammarElements,
-)
 from tests.end2end.helpers.screens.document.screen_document import (
     Screen_Document,
 )
@@ -18,6 +17,11 @@ from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.document.form_edit_grammar_elements import (
+        Form_EditGrammarElements,
+    )
 
 CHUNK_1_ID = "document-chunk-1"
 CHUNK_2_ID = "document-chunk-2"

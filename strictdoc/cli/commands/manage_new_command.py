@@ -2,12 +2,11 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import Optional, Union
+from typing import TYPE_CHECKING, Optional, Union
 
 from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_new_config import ManageNewCLICommandConfig
-from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.file_system.document_finder import DocumentFinder
 from strictdoc.core.project_config import ProjectConfigLoader
@@ -16,12 +15,15 @@ from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.formats.sdoc.document_reference import DocumentReference
 from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer
+
+if TYPE_CHECKING:
+    from strictdoc.core.analyzers.document_stats import DocumentTreeStats
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 
 
 class ManageNewCLICommand(BaseCLICommand):

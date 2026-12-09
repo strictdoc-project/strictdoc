@@ -4,7 +4,16 @@
 
 from collections import defaultdict
 from enum import Enum
-from typing import Dict, Iterator, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 
 from starlette.datastructures import FormData
 
@@ -35,7 +44,6 @@ from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElementFieldSingleChoice,
     RequirementFieldType,
 )
-from strictdoc.formats.sdoc.models.inline_link import InlineLink
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
@@ -50,6 +58,9 @@ from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.form_data import ParsedFormData, parse_form_data
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.string import sanitize_html_form_field
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.inline_link import InlineLink
 
 
 class RequirementFormFieldType(str, Enum):

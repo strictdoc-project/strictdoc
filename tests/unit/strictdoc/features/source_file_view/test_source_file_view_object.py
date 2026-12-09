@@ -5,9 +5,8 @@
 import io
 import pickle
 from pathlib import Path
-from typing import Any, Set, Tuple
+from typing import TYPE_CHECKING, Any, Set, Tuple
 
-from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig, ProjectFeature
 from strictdoc.features.export.export_action import ExportAction
 from strictdoc.features.source_file_view.view_data import (
@@ -18,6 +17,9 @@ from strictdoc.features.source_file_view.view_object import (
 )
 from strictdoc.helpers.parallelizer import NullParallelizer
 from strictdoc.html.html_templates import HTMLTemplates
+
+if TYPE_CHECKING:
+    from strictdoc.core.file_system.source_tree import SourceFile
 
 INPUT_SDOC = """\
 [DOCUMENT]

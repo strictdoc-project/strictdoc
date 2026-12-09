@@ -1,6 +1,7 @@
+from typing import TYPE_CHECKING
+
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.end2end_test_setup import End2EndTestSetup
-from tests.end2end.helpers.components.toc import TOC
 from tests.end2end.helpers.components.viewtype_selector import (
     ViewType_Selector,
 )
@@ -8,6 +9,9 @@ from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.components.toc import TOC
 
 
 class Test(E2ECase):

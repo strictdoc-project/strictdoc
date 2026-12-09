@@ -7,7 +7,7 @@ import urllib
 from contextlib import ExitStack
 from copy import deepcopy
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from fastapi import APIRouter
 from starlette.responses import HTMLResponse, Response
@@ -15,9 +15,6 @@ from starlette.responses import HTMLResponse, Response
 from strictdoc import __version__
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.features.diff_and_changelog.change_container import (
-    ChangeContainer,
-)
 from strictdoc.features.diff_and_changelog.change_generator import (
     ChangeGenerator,
 )
@@ -37,6 +34,11 @@ from strictdoc.server.routers.main_router import (
     HTTP_STATUS_BAD_REQUEST,
     HTTP_STATUS_PRECONDITION_FAILED,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.features.diff_and_changelog.change_container import (
+        ChangeContainer,
+    )
 
 
 def create_other_router(

@@ -4,16 +4,19 @@
 
 import os
 import re
+from typing import TYPE_CHECKING
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
-from tests.end2end.helpers.screens.search.search import (
-    Screen_Search,
-    Screen_SearchResults,
-)
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.search.search import (
+        Screen_Search,
+        Screen_SearchResults,
+    )
 
 path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 

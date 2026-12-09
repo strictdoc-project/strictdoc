@@ -24,6 +24,7 @@ templates call, so the same templates render both.
 
 from dataclasses import dataclass, field
 from typing import (
+    TYPE_CHECKING,
     Any,
     Dict,
     Iterator,
@@ -51,7 +52,6 @@ from strictdoc.formats.rst.rst_to_html_fragment_writer import (
 )
 from strictdoc.formats.sdoc.constants import SDocMarkup
 from strictdoc.formats.sdoc.models.anchor import Anchor
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.inline_link import InlineLink
 from strictdoc.formats.sdoc.models.model import RequirementFieldName
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
@@ -74,6 +74,9 @@ from strictdoc.html.renderers.markup_renderer import (
     flatten_html_block_for_markdown,
 )
 from strictdoc.html.renderers.text_to_html_writer import TextToHtmlWriter
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 #
 # Data classes.

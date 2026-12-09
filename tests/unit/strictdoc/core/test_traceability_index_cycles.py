@@ -2,13 +2,17 @@
 @relation(SDOC-SRS-30, scope=file)
 """
 
+from typing import TYPE_CHECKING
+
 import pytest
 
 from strictdoc.core.document_tree import DocumentTree
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from tests.unit.helpers.document_builder import DocumentBuilder
+
+if TYPE_CHECKING:
+    from strictdoc.core.traceability_index import TraceabilityIndex
 
 
 def test_invalid_01_2_reqs_cycled() -> None:

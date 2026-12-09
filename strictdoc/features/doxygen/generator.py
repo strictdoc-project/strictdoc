@@ -1,12 +1,15 @@
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 
 class DoxygenGenerator:

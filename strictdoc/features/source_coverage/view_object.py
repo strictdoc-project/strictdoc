@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List, Optional, Union
+from typing import TYPE_CHECKING, List, Optional, Union
 
 from markupsafe import Markup
 
@@ -10,12 +10,14 @@ from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.formats.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+        SourceFileTraceabilityInfo,
+    )
 
 
 class SourceCoverageViewObject:

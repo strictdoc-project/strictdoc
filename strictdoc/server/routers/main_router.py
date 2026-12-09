@@ -10,7 +10,17 @@ import uuid
 from collections import defaultdict
 from mimetypes import guess_type
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 from urllib.parse import quote
 
 from fastapi import (
@@ -37,7 +47,6 @@ from starlette.responses import (
 )
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.document_tree import DocumentTree
@@ -177,6 +186,9 @@ from strictdoc.server.helpers.http import request_is_for_non_modified_file
 from strictdoc.server.server_error_view_object import (
     ServerErrorViewObject,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 
 HTTP_STATUS_BAD_REQUEST = 400
 HTTP_STATUS_NOT_FOUND = 404

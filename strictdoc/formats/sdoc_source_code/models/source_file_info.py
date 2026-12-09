@@ -1,9 +1,7 @@
-from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
 from typing_extensions import TypeAlias
 
-from strictdoc.core.file_system.source_tree import SourceFile
-from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
 from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
     LanguageItemMarker,
 )
@@ -12,9 +10,13 @@ from strictdoc.formats.sdoc_source_code.models.range_marker import (
     ForwardRangeMarker,
     RangeMarker,
 )
-from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 from strictdoc.helpers.auto_described import auto_described
 from strictdoc.helpers.file_stats import SourceFileStats
+
+if TYPE_CHECKING:
+    from strictdoc.core.file_system.source_tree import SourceFile
+    from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
+    from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 
 RelationMarkerType: TypeAlias = Union[
     LanguageItemMarker, LineMarker, RangeMarker, ForwardRangeMarker

@@ -4,19 +4,23 @@
 
 # The tests in this file has strings with whitespace that must not be linted.
 # ruff: noqa: W291,W293
-from typing import List
+from typing import TYPE_CHECKING, List
 
 import pytest
 
 from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
 from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
-from strictdoc.formats.sdoc_source_code.models.range_marker import RangeMarker
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.formats.sdoc_source_code.reader_python import (
     SourceFileTraceabilityReader_Python,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.range_marker import (
+        RangeMarker,
+    )
 
 
 def test_00_empty_file() -> None:

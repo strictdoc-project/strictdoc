@@ -2,16 +2,22 @@
 @relation(SDOC-SRS-92, scope=file)
 """
 
+from typing import TYPE_CHECKING
+
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.end2end_test_setup import End2EndTestSetup
-from tests.end2end.helpers.components.collapsible_list import CollapsibleList
-from tests.end2end.helpers.screens.document.screen_document import (
-    Screen_Document,
-)
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.components.collapsible_list import (
+        CollapsibleList,
+    )
+    from tests.end2end.helpers.screens.document.screen_document import (
+        Screen_Document,
+    )
 
 
 class Test(E2ECase):

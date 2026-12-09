@@ -2880,9 +2880,12 @@ def create_main_router(
 
         # @relation(SDOC-LLR-213, scope=range_start)
         mids_enabled = True
-        if hasattr(document, "config") and document.config is not None:
-            if document.config.enable_mid is not True:
-                mids_enabled = False
+        if (
+            hasattr(document, "config")
+            and document.config is not None
+            and document.config.enable_mid is not True
+        ):
+            mids_enabled = False
 
         asset_subfolder_name = resolve_uploaded_asset_subfolder(
             mids_enabled=mids_enabled,
@@ -3913,16 +3916,19 @@ def create_main_router(
         editable_document_extensions = (
             project_config.get_editable_document_extensions()
         )
-        if document_path is not None and len(document_path) > 0:
-            if not document_path.endswith(tuple(editable_document_extensions)):
-                error_object.add_error(
-                    "document_path",
-                    (
-                        "Document path must end with one of the supported "
-                        "document extensions: "
-                        f"{', '.join(editable_document_extensions)}."
-                    ),
-                )
+        if (
+            document_path is not None
+            and len(document_path) > 0
+            and not document_path.endswith(tuple(editable_document_extensions))
+        ):
+            error_object.add_error(
+                "document_path",
+                (
+                    "Document path must end with one of the supported "
+                    "document extensions: "
+                    f"{', '.join(editable_document_extensions)}."
+                ),
+            )
 
         if error_object.any_errors():
             output = env().render_template_as_markup(

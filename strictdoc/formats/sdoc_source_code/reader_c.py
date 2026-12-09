@@ -125,40 +125,39 @@ class SourceFileTraceabilityReader_C:
                     len(node_.children) > 0
                     and node_.children[0].type == "comment"
                     and (comment_node := node_.children[0])
-                ):
-                    if comment_node.text is not None:
-                        comment_text = comment_node.text.decode("utf-8")
-                        source_node = MarkerParser.parse(
-                            input_string=comment_text,
-                            line_start=node_.start_point[0] + 1,
-                            # It is important that +1 is not present here because
-                            # currently StrictDoc does not display the last empty line (\n is 10).
-                            line_end=node_.end_point[0]
-                            if input_buffer[-1] == 10
-                            else node_.end_point[0] + 1,
-                            comment_line_start=node_.start_point[0] + 1,
-                            comment_byte_range=ByteRange.create_from_ts_node(
-                                comment_node
-                            ),
-                            filename=parse_context.filename,
-                            custom_tags=self.custom_tags,
-                        )
-                        for marker_ in source_node.markers:
-                            if not isinstance(marker_, LanguageItemMarker):
-                                continue
-                            # At the top level, only accept the scope=file markers.
-                            # Everything else will be handled by functions and classes.
-                            if marker_.scope != RangeMarkerType.FILE:
-                                continue
-                            if isinstance(marker_, LanguageItemMarker) and (
-                                language_item_marker_ := marker_
-                            ):
-                                language_item_marker_processor(
-                                    language_item_marker_, parse_context
-                                )
-                                traceability_info.markers.append(
-                                    language_item_marker_
-                                )
+                ) and comment_node.text is not None:
+                    comment_text = comment_node.text.decode("utf-8")
+                    source_node = MarkerParser.parse(
+                        input_string=comment_text,
+                        line_start=node_.start_point[0] + 1,
+                        # It is important that +1 is not present here because
+                        # currently StrictDoc does not display the last empty line (\n is 10).
+                        line_end=node_.end_point[0]
+                        if input_buffer[-1] == 10
+                        else node_.end_point[0] + 1,
+                        comment_line_start=node_.start_point[0] + 1,
+                        comment_byte_range=ByteRange.create_from_ts_node(
+                            comment_node
+                        ),
+                        filename=parse_context.filename,
+                        custom_tags=self.custom_tags,
+                    )
+                    for marker_ in source_node.markers:
+                        if not isinstance(marker_, LanguageItemMarker):
+                            continue
+                        # At the top level, only accept the scope=file markers.
+                        # Everything else will be handled by functions and classes.
+                        if marker_.scope != RangeMarkerType.FILE:
+                            continue
+                        if isinstance(marker_, LanguageItemMarker) and (
+                            language_item_marker_ := marker_
+                        ):
+                            language_item_marker_processor(
+                                language_item_marker_, parse_context
+                            )
+                            traceability_info.markers.append(
+                                language_item_marker_
+                            )
 
             elif node_.type in ("declaration", "field_declaration"):
                 # Pointer return types ("SomeType *foo();") and C++

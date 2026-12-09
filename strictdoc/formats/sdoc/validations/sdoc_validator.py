@@ -79,12 +79,15 @@ class SDocValidator:
         document: Optional[SDocDocument] = assert_optional_cast(
             grammar_element.parent.parent, SDocDocument
         )
-        if document is not None and document.config.enable_mid:
-            if "MID" not in grammar_element.fields_map:
-                raise StrictDocSemanticError.grammar_element_has_no_mid_field(
-                    grammar_element,
-                    path_to_grammar,
-                )
+        if (
+            document is not None
+            and document.config.enable_mid
+            and "MID" not in grammar_element.fields_map
+        ):
+            raise StrictDocSemanticError.grammar_element_has_no_mid_field(
+                grammar_element,
+                path_to_grammar,
+            )
 
         if (
             grammar_element.tag == "TEXT"

@@ -164,13 +164,12 @@ added to that document's root level.
             parent = traceability_index.document_tree.document_list[0]
 
         # Validate the parent can hold children.
-        if isinstance(parent, SDocNode):
-            if not parent.is_composite:
-                print(  # noqa: T201
-                    f"error: Node '{parent_uid_or_mid}' is not a document or "
-                    "composite (section) node and cannot hold child nodes."
-                )
-                sys.exit(1)
+        if isinstance(parent, SDocNode) and not parent.is_composite:
+            print(  # noqa: T201
+                f"error: Node '{parent_uid_or_mid}' is not a document or "
+                "composite (section) node and cannot hold child nodes."
+            )
+            sys.exit(1)
 
         # Determine the document that will be written to disk.
         if isinstance(parent, SDocDocument):

@@ -135,9 +135,8 @@ class SourceFileTraceabilityReader_Python:
                 function_block: Optional[Node] = None
 
                 for child_ in node_.children:
-                    if child_.type == "identifier":
-                        if child_.text is not None:
-                            function_name = child_.text.decode("utf-8")
+                    if child_.type == "identifier" and child_.text is not None:
+                        function_name = child_.text.decode("utf-8")
                     if child_.type == "block":
                         function_block = child_
 
@@ -150,46 +149,42 @@ class SourceFileTraceabilityReader_Python:
                 language_item_markers: List[RelationMarkerType] = []
                 block_comment = None
                 if (
-                    function_block is not None
-                    and len(function_block.children) > 0
-                    and function_block.children[0].type
-                    == "expression_statement"
+                    (
+                        function_block is not None
+                        and len(function_block.children) > 0
+                        and function_block.children[0].type
+                        == "expression_statement"
+                    )
+                    and len(function_block.children[0].children) > 0
+                    and (
+                        function_block.children[0].children[0].type == "string"
+                    )
                 ):
-                    if len(function_block.children[0].children) > 0:
-                        if (
-                            function_block.children[0].children[0].type
-                            == "string"
-                        ):
-                            block_comment = function_block.children[0].children[
-                                0
-                            ]
-                            # String contains of three parts:
-                            # (string_start string_content string_end)
-                            string_content = block_comment.children[1]
-                            assert string_content.text is not None
+                    block_comment = function_block.children[0].children[0]
+                    # String contains of three parts:
+                    # (string_start string_content string_end)
+                    string_content = block_comment.children[1]
+                    assert string_content.text is not None
 
-                            block_comment_text = string_content.text.decode(
-                                "utf-8"
+                    block_comment_text = string_content.text.decode("utf-8")
+                    source_node = MarkerParser.parse(
+                        input_string=block_comment_text,
+                        line_start=node_.start_point[0] + 1,
+                        line_end=node_.end_point[0] + 1,
+                        comment_line_start=string_content.start_point[0] + 1,
+                        comment_byte_range=ByteRange.create_from_ts_node(
+                            string_content
+                        ),
+                        filename=parse_context.filename,
+                        entity_name=function_name,
+                    )
+                    for marker_ in source_node.markers:
+                        if isinstance(marker_, LanguageItemMarker):
+                            language_item_marker_processor(
+                                marker_, parse_context
                             )
-                            source_node = MarkerParser.parse(
-                                input_string=block_comment_text,
-                                line_start=node_.start_point[0] + 1,
-                                line_end=node_.end_point[0] + 1,
-                                comment_line_start=string_content.start_point[0]
-                                + 1,
-                                comment_byte_range=ByteRange.create_from_ts_node(
-                                    string_content
-                                ),
-                                filename=parse_context.filename,
-                                entity_name=function_name,
-                            )
-                            for marker_ in source_node.markers:
-                                if isinstance(marker_, LanguageItemMarker):
-                                    language_item_marker_processor(
-                                        marker_, parse_context
-                                    )
-                                    traceability_info.markers.append(marker_)
-                                    language_item_markers.append(marker_)
+                            traceability_info.markers.append(marker_)
+                            language_item_markers.append(marker_)
 
                 new_function = LanguageItem(
                     parent=traceability_info,
@@ -382,10 +377,12 @@ class SourceFileTraceabilityReader_Python:
             start_line = sibling.start_point[0]
             end_line = sibling.end_point[0]
 
-            # If sibling shares the same line as comment
-            if start_line <= comment_line <= end_line:
-                # If it's not a comment (code, punctuation, etc.)
-                if sibling.type != "comment":
-                    return False
+            # Code or punctuation on the same line as the comment means that
+            # the comment is not on a line of its own.
+            if (
+                start_line <= comment_line <= end_line
+                and sibling.type != "comment"
+            ):
+                return False
 
         return True

@@ -81,13 +81,11 @@ class ExportCLICommandConfig:
                 self.input_paths[idx_] = os.path.abspath(input_path_).rstrip(
                     "/"
                 )
-        if self._config_path is not None:
-            if (
-                len(self._config_path) == 0
-                or not Path(self._config_path).exists()
-            ):
-                msg = (
-                    "Provided path to a configuration file does not exist: "
-                    f"{self._config_path}"
-                )
-                raise CLIValidationError(msg)
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
+        ):
+            msg = (
+                "Provided path to a configuration file does not exist: "
+                f"{self._config_path}"
+            )
+            raise CLIValidationError(msg)

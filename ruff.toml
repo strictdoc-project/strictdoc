@@ -208,6 +208,8 @@ select = [
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.
   "SIM101",
+  # Merge nested if statements into one if statement with an and condition.
+  "SIM102",
   # Return a condition directly instead of in an if block that returns
   # True or False.
   "SIM103",

@@ -922,14 +922,13 @@ class TraceabilityIndexBuilder:
                                 len(node.parent.section_contents) - 1
                             ]
                             == node
+                        ) and (
+                            isinstance(node.parent, SDocNode)
+                            and node.parent.node_type == "SECTION"
                         ):
-                            if (
-                                isinstance(node.parent, SDocNode)
-                                and node.parent.node_type == "SECTION"
-                            ):
-                                cls._blacklist_if_needed(
-                                    blacklisted_nodes, node.parent
-                                )
+                            cls._blacklist_if_needed(
+                                blacklisted_nodes, node.parent
+                            )
 
                     elif isinstance(
                         node, SDocNode

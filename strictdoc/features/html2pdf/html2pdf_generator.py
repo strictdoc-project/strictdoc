@@ -56,9 +56,11 @@ class HTML2PDFGenerator:
             assert document_.meta is not None
 
             # Skip generating the included documents, unless the option is provided.
-            if not project_config.export_included_documents:
-                if document_.document_is_included():
-                    continue
+            if (
+                not project_config.export_included_documents
+                and document_.document_is_included()
+            ):
+                continue
 
             root_path = document_.meta.get_root_path_prefix()
 

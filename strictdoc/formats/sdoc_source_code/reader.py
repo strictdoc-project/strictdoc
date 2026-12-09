@@ -50,13 +50,12 @@ def source_file_traceability_info_processor(
     source_file_traceability_info: SourceFileTraceabilityInfo,
     parse_context: ParseContext,
 ) -> None:
-    if len(parse_context.marker_stack) > 0:
-        if any(
-            not marker_.ng_is_nodoc for marker_ in parse_context.marker_stack
-        ):
-            raise create_unmatch_range_error(
-                parse_context.marker_stack, filename=parse_context.filename
-            )
+    if len(parse_context.marker_stack) > 0 and any(
+        not marker_.ng_is_nodoc for marker_ in parse_context.marker_stack
+    ):
+        raise create_unmatch_range_error(
+            parse_context.marker_stack, filename=parse_context.filename
+        )
     source_file_traceability_info.markers = parse_context.markers
     source_file_traceability_info.file_stats = parse_context.file_stats
 

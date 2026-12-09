@@ -565,11 +565,13 @@ class P01_SDocToReqIFObjectConverter:
                 ) from None
             attributes.append(attribute)
 
-        if requirement.reserved_uid is not None:
-            if len(requirement.relations) > 0:
-                context.map_node_uids_to_their_relations[
-                    requirement.reserved_uid
-                ] = requirement.relations
+        if (
+            requirement.reserved_uid is not None
+            and len(requirement.relations) > 0
+        ):
+            context.map_node_uids_to_their_relations[
+                requirement.reserved_uid
+            ] = requirement.relations
 
         spec_object = ReqIFSpecObject(
             identifier=requirement_identifier,

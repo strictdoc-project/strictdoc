@@ -1317,13 +1317,16 @@ class FileTraceabilityIndex:
                     f"Conflicting MID: {sdoc_mid_field} != {sdoc_node_fields['MID']}"
                 )
                 raise StrictDocException(msg)
-        if sdoc_node.reserved_uid is not None and "UID" in sdoc_node_fields:
-            if sdoc_node.reserved_uid != sdoc_node_fields["UID"]:
-                msg = (
-                    f"Can't merge node by MID {sdoc_node.reserved_mid}: "
-                    f"Conflicting UID: {sdoc_node.reserved_uid} != {sdoc_node_fields['UID']}"
-                )
-                raise StrictDocException(msg)
+        if (
+            sdoc_node.reserved_uid is not None
+            and "UID" in sdoc_node_fields
+            and sdoc_node.reserved_uid != sdoc_node_fields["UID"]
+        ):
+            msg = (
+                f"Can't merge node by MID {sdoc_node.reserved_mid}: "
+                f"Conflicting UID: {sdoc_node.reserved_uid} != {sdoc_node_fields['UID']}"
+            )
+            raise StrictDocException(msg)
 
         FileTraceabilityIndex.set_sdoc_node_fields(
             sdoc_node, sdoc_node_fields, source_node

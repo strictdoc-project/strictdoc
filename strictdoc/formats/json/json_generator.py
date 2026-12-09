@@ -56,9 +56,11 @@ class JSONGenerator:
             traceability_index.document_tree, DocumentTree
         )
         for document_ in document_tree.document_list:
-            if not project_config.export_included_documents:
-                if document_.document_is_included():
-                    continue
+            if (
+                not project_config.export_included_documents
+                and document_.document_is_included()
+            ):
+                continue
 
             document_json_dict = self._write_document(document_)
 

@@ -238,11 +238,10 @@ class ExcelGenerator:
         row = 1
 
         for content_node in document_contents:
-            if isinstance(content_node, SDocNode):
-                if content_node.reserved_uid:
-                    # Only export the requirements with uid, allowing tracking.
-                    row += 1
-                    refs[content_node.reserved_uid] = row
+            if isinstance(content_node, SDocNode) and content_node.reserved_uid:
+                # Only export the requirements with uid, allowing tracking.
+                row += 1
+                refs[content_node.reserved_uid] = row
 
         return refs
 

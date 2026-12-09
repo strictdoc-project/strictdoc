@@ -388,9 +388,8 @@ class SPDXGenerator:
                 if not isinstance(node, SDocNode):
                     continue
 
-                if node.is_content_node():
-                    if node.reserved_uid is None:
-                        continue
+                if node.is_content_node() and node.reserved_uid is None:
+                    continue
 
                 requirement: SDocNode = assert_cast(node, SDocNode)
                 assert requirement.reserved_uid is not None

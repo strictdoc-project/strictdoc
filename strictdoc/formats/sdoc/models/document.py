@@ -219,10 +219,12 @@ class SDocDocument(SDocDocumentIF):
             if isinstance(node, SDocDocumentFromFileIF):
                 yield from node.iterate_nodes(element_type)
 
-            if isinstance(node, SDocNodeIF):
-                if node.node_type != "TEXT":
-                    if element_type is None or node.node_type == element_type:
-                        yield node
+            if (
+                isinstance(node, SDocNodeIF)
+                and node.node_type != "TEXT"
+                and (element_type is None or node.node_type == element_type)
+            ):
+                yield node
 
             task_list.extend(node.section_contents)
 

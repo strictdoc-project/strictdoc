@@ -795,30 +795,29 @@ class RequirementFormObject(ErrorObject):
         # Ensure that UID doesn't have any incoming links if it is going to be
         # renamed or removed.
         #
-        if self.existing_requirement_uid is not None:
-            if (
-                new_node_uid_or_none is None
-                or self.existing_requirement_uid != new_node_uid_or_none
-            ):
-                existing_node: SDocNode = traceability_index.get_node_by_mid(
-                    MID(self.requirement_mid)
-                )
+        if self.existing_requirement_uid is not None and (
+            new_node_uid_or_none is None
+            or self.existing_requirement_uid != new_node_uid_or_none
+        ):
+            existing_node: SDocNode = traceability_index.get_node_by_mid(
+                MID(self.requirement_mid)
+            )
 
-                existing_incoming_links: Optional[List[InlineLink]] = (
-                    traceability_index.get_incoming_links(existing_node)
+            existing_incoming_links: Optional[List[InlineLink]] = (
+                traceability_index.get_incoming_links(existing_node)
+            )
+            if (
+                existing_incoming_links is not None
+                and len(existing_incoming_links) > 0
+            ):
+                self.add_error(
+                    "UID",
+                    (
+                        "Renaming a node UID when the node has "
+                        "incoming links is not supported yet. "
+                        "Please delete all incoming links first."
+                    ),
                 )
-                if (
-                    existing_incoming_links is not None
-                    and len(existing_incoming_links) > 0
-                ):
-                    self.add_error(
-                        "UID",
-                        (
-                            "Renaming a node UID when the node has "
-                            "incoming links is not supported yet. "
-                            "Please delete all incoming links first."
-                        ),
-                    )
 
         requirement_element = self.grammar.elements_by_type[self.element_type]
 

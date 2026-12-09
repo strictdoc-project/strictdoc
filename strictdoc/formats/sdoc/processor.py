@@ -91,14 +91,15 @@ class SDocParsingProcessor:
     ) -> None:
         assert self.parse_context.document_config is not None
 
-        if (import_from_file_ := document_grammar.import_from_file) is not None:
-            if re.search(r"\.\.|[/\\]", import_from_file_):
-                msg = (
-                    "[GRAMMAR]: "
-                    "IMPORT_FROM_FILE must not contain any '..', '/', '\\' characters: "
-                    f"{import_from_file_}."
-                )
-                raise StrictDocException(msg)
+        if (
+            import_from_file_ := document_grammar.import_from_file
+        ) is not None and re.search(r"\.\.|[/\\]", import_from_file_):
+            msg = (
+                "[GRAMMAR]: "
+                "IMPORT_FROM_FILE must not contain any '..', '/', '\\' characters: "
+                f"{import_from_file_}."
+            )
+            raise StrictDocException(msg)
 
         preserve_source_location_data(document_grammar)
         # FIXME: It would be great to move forward and remove this.
@@ -204,15 +205,17 @@ class SDocParsingProcessor:
         # FIXME: Refactor to eliminate the need in such assert.
         assert self.parse_context.document_config is not None
 
-        if not self.parse_context.document_config.auto_levels:
-            if not requirement.ng_resolved_custom_level:
-                msg = (
-                    f"[{requirement.node_type}].LEVEL field is not provided. "
-                    "This contradicts to the option "
-                    "[DOCUMENT].OPTIONS.AUTO_LEVELS set to Off. "
-                    f"Node: {requirement}"
-                )
-                raise StrictDocException(msg)
+        if (
+            not self.parse_context.document_config.auto_levels
+            and not requirement.ng_resolved_custom_level
+        ):
+            msg = (
+                f"[{requirement.node_type}].LEVEL field is not provided. "
+                "This contradicts to the option "
+                "[DOCUMENT].OPTIONS.AUTO_LEVELS set to Off. "
+                f"Node: {requirement}"
+            )
+            raise StrictDocException(msg)
 
     def process_node_field(self, node_field: SDocNodeField) -> None:
         node_field_parts = node_field.parts

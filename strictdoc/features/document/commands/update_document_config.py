@@ -129,22 +129,23 @@ class UpdateDocumentConfigCommand:
         # renamed or removed.
         existing_uid = document.reserved_uid
         new_uid = form_object.document_uid
-        if existing_uid is not None:
-            if new_uid is None or existing_uid != new_uid:
-                existing_incoming_links: Optional[List[InlineLink]] = (
-                    self.traceability_index.get_incoming_links(document)
+        if existing_uid is not None and (
+            new_uid is None or existing_uid != new_uid
+        ):
+            existing_incoming_links: Optional[List[InlineLink]] = (
+                self.traceability_index.get_incoming_links(document)
+            )
+            if (
+                existing_incoming_links is not None
+                and len(existing_incoming_links) > 0
+            ):
+                errors["UID"].append(
+                    (
+                        "Renaming a node UID when the node has "
+                        "incoming links is not supported yet. "
+                        "Please delete all incoming links first."
+                    ),
                 )
-                if (
-                    existing_incoming_links is not None
-                    and len(existing_incoming_links) > 0
-                ):
-                    errors["UID"].append(
-                        (
-                            "Renaming a node UID when the node has "
-                            "incoming links is not supported yet. "
-                            "Please delete all incoming links first."
-                        ),
-                    )
 
         for metadata_field in form_object.custom_metadata_fields:
             metadata_error_key = f"METADATA[{metadata_field.field_mid}]"

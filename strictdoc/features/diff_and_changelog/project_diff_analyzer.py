@@ -110,12 +110,13 @@ class ProjectTreeDiffStats:
         if other_requirement is None:
             return False
         for reference_ in other_requirement.relations:
-            if isinstance(reference_, (ParentReqReference, ChildReqReference)):
-                if (
-                    reference_.ref_uid == relation_uid
-                    and reference_.role == relation_role
-                ):
-                    return True
+            if isinstance(
+                reference_, (ParentReqReference, ChildReqReference)
+            ) and (
+                reference_.ref_uid == relation_uid
+                and reference_.role == relation_role
+            ):
+                return True
         return False
 
     def find_requirement(self, requirement: SDocNode) -> Optional[SDocNode]:

@@ -89,9 +89,11 @@ select = [
   # special methods. The other N rules stay disabled.
   "N807",
   # Iterate over values() or a dict itself instead of items() when the loop
-  # uses only the values or only the keys. The other PERF rules stay
-  # disabled.
+  # uses only the values or only the keys.
   "PERF102",
+  # Use a list comprehension or list.extend() instead of a for loop that
+  # appends to a list. The other PERF rules stay disabled.
+  "PERF401",
   "PGH",
   # "PIE",
   # Remove unnecessary pass and ... statements.

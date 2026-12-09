@@ -121,12 +121,14 @@ class UpdateGrammarElementCommand:
                     (relation.relation_type, relation.relation_role)
                 )
             if len(requirement.relations) > 0:
-                new_relations = []
-                for requirement_relation_ in requirement.relations:
+                new_relations = [
+                    requirement_relation_
+                    for requirement_relation_ in requirement.relations
                     if (
                         requirement_relation_.ref_type,
                         requirement_relation_.role,
-                    ) in registered_relation_types:
-                        new_relations.append(requirement_relation_)
+                    )
+                    in registered_relation_types
+                ]
                 requirement.relations = new_relations
             requirement.ordered_fields_lookup = new_ordered_fields_lookup

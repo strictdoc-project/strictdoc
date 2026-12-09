@@ -272,9 +272,8 @@ class ExcelGenerator:
 
     @staticmethod
     def _init_headers(fields: List[str]) -> List[Dict[str, str]]:
-        headers: List[Dict[str, str]] = []
-
-        for field in fields:
-            headers.append({"header": field.upper()})
+        headers: List[Dict[str, str]] = [
+            {"header": field.upper()} for field in fields
+        ]
 
         return headers

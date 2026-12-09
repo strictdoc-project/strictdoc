@@ -92,12 +92,10 @@ class SourceCoverageViewObject:
             # FileFinder already computed for the whole tree.
             if subfolder_.has_sdoc_content:
                 self._add_folder_rows(source_tree, subfolder_, rows)
-        for file_ in folder.files:
-            rows.append(
-                self._create_file_row(
-                    source_tree, file_, indent=str(folder.level)
-                )
-            )
+        rows.extend(
+            self._create_file_row(source_tree, file_, indent=str(folder.level))
+            for file_ in folder.files
+        )
 
     def _create_file_row(
         self, source_tree: SourceTree, file: File, indent: str

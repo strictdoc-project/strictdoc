@@ -91,13 +91,13 @@ def write_long_text_document_with_large_section_subtree(
         )
     ]
 
-    for node_index in range(1, 26):
-        document_parts.append(
-            f"[TEXT]\n"
-            f"MID: {node_index:032x}\n"
-            f"STATEMENT: Section child text {node_index}.\n"
-            f"\n"
-        )
+    document_parts.extend(
+        f"[TEXT]\n"
+        f"MID: {node_index:032x}\n"
+        f"STATEMENT: Section child text {node_index}.\n"
+        f"\n"
+        for node_index in range(1, 26)
+    )
 
     document_parts.append(
         "[[/SECTION]]\n\n"
@@ -107,13 +107,13 @@ def write_long_text_document_with_large_section_subtree(
         "TITLE: Next Sibling Section\n\n"
     )
 
-    for node_index in range(1, 16):
-        document_parts.append(
-            f"[TEXT]\n"
-            f"MID: {100 + node_index:032x}\n"
-            f"STATEMENT: Following section child text {node_index}.\n"
-            f"\n"
-        )
+    document_parts.extend(
+        f"[TEXT]\n"
+        f"MID: {100 + node_index:032x}\n"
+        f"STATEMENT: Following section child text {node_index}.\n"
+        f"\n"
+        for node_index in range(1, 16)
+    )
 
     document_parts.append("[[/SECTION]]\n")
 
@@ -132,14 +132,14 @@ def write_long_document_for_toc_geometry(
         "[DOCUMENT]\nTITLE: TOC Geometry Performance Document\n\n"
     ]
 
-    for node_index in range(1, node_count + 1):
-        document_parts.append(
-            f"[REQUIREMENT]\n"
-            f"UID: TOC-PERF-{node_index:04d}\n"
-            f"TITLE: TOC Geometry Requirement {node_index}\n"
-            f"STATEMENT: This short node provides one ordered TOC anchor.\n"
-            f"\n"
-        )
+    document_parts.extend(
+        f"[REQUIREMENT]\n"
+        f"UID: TOC-PERF-{node_index:04d}\n"
+        f"TITLE: TOC Geometry Requirement {node_index}\n"
+        f"STATEMENT: This short node provides one ordered TOC anchor.\n"
+        f"\n"
+        for node_index in range(1, node_count + 1)
+    )
 
     test_setup.write_to_sandbox_file(
         "toc_geometry_performance.sdoc",

@@ -2462,12 +2462,12 @@ def create_main_router(
 
         rendered_comments: List[str] = []
         if "COMMENT" in node.ordered_fields_lookup:
-            for comment_field_ in node.ordered_fields_lookup["COMMENT"]:
-                rendered_comments.append(
-                    markup_renderer.render_node_field(
-                        DocumentType.DOCUMENT, comment_field_
-                    )
+            rendered_comments.extend(
+                markup_renderer.render_node_field(
+                    DocumentType.DOCUMENT, comment_field_
                 )
+                for comment_field_ in node.ordered_fields_lookup["COMMENT"]
+            )
 
         output = env().render_template_as_markup(
             "features/table/actions/update_node_comments/stream_update.jinja.html",

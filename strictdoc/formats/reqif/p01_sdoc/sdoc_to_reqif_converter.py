@@ -516,9 +516,10 @@ class P01_SDocToReqIFObjectConverter:
                                 data_type_value.identifier
                             )
 
-                field_values_refs = []
-                for field_value_ in field_values:
-                    field_values_refs.append(data_type_lookup[field_value_])
+                field_values_refs = [
+                    data_type_lookup[field_value_]
+                    for field_value_ in field_values
+                ]
 
                 attribute = SpecObjectAttribute(
                     xml_node=None,

@@ -1677,16 +1677,15 @@ class SDMarkdownReader:
             else:
                 parsed_content_fields.append(field)
 
-        requirement_fields: List[SDocNodeField] = []
-        for field in parsed_meta_fields:
-            requirement_fields.append(
-                SDocNodeField.create_from_string(
-                    parent=None,
-                    field_name=field.name,
-                    field_value=field.value,
-                    multiline="\n" in field.value,
-                )
+        requirement_fields: List[SDocNodeField] = [
+            SDocNodeField.create_from_string(
+                parent=None,
+                field_name=field.name,
+                field_value=field.value,
+                multiline="\n" in field.value,
             )
+            for field in parsed_meta_fields
+        ]
         if len(title) > 0:
             requirement_fields.append(
                 SDocNodeField.create_from_string(

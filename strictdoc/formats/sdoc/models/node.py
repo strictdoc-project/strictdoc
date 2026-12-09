@@ -538,9 +538,11 @@ class SDocNode(SDocNodeIF):
     def get_anchors(self) -> List[Anchor]:
         this_node_anchors: List[Anchor] = []
         for field_ in self.enumerate_fields():
-            for field_part_ in field_.parts:
-                if isinstance(field_part_, Anchor):
-                    this_node_anchors.append(field_part_)
+            this_node_anchors.extend(
+                field_part_
+                for field_part_ in field_.parts
+                if isinstance(field_part_, Anchor)
+            )
         return this_node_anchors
 
     def get_comment_fields(self) -> List[SDocNodeField]:

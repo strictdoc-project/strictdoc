@@ -45,11 +45,15 @@ def _build_extension_dispatch_table(
     entries: List[FormatDispatchEntry] = []
     for format_ in project_config.formats:
         if format_.supports_read():
-            for extension_ in format_.read_extensions():
-                entries.append((extension_, format_, False))
+            entries.extend(
+                (extension_, format_, False)
+                for extension_ in format_.read_extensions()
+            )
         if format_.supports_grammar():
-            for extension_ in format_.grammar_extensions():
-                entries.append((extension_, format_, True))
+            entries.extend(
+                (extension_, format_, True)
+                for extension_ in format_.grammar_extensions()
+            )
     entries.sort(key=lambda entry: len(entry[0]), reverse=True)
     return entries
 

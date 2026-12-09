@@ -61,8 +61,9 @@ class ManyToManySet(AbstractBucket):
         all_values: List[Tuple[Any, Optional[str]]] = []
         for edge_, edge_links_ in self._links.setdefault(lhs_node, {}).items():
             if edge in (ALL_EDGES, edge_):
-                for edge_link_ in edge_links_:
-                    all_values.append((edge_link_, edge_))
+                all_values.extend(
+                    (edge_link_, edge_) for edge_link_ in edge_links_
+                )
         return all_values
 
     def get_link_values_reverse(

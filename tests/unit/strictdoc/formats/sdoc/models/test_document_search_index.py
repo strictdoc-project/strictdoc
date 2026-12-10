@@ -124,3 +124,38 @@ def test_05_cache_entry_of_an_earlier_build_is_a_cache_miss() -> None:
             )
 
     assert pickle_load(pickle.dumps(EarlierSearchIndex())) is None
+
+
+def test_06_index_holds_plain_string_mids_for_tokens_prefixes_and_suffixes(
+    tmp_path: Path,
+) -> None:
+    project_config = ProjectConfig.default_config()
+    project_config.output_dir = str(tmp_path / "output")
+    project_config.dir_for_sdoc_cache = str(tmp_path / "cache")
+    input_file = tmp_path / "input.sdoc"
+    input_file.write_text(
+        """
+[DOCUMENT]
+TITLE: Document
+
+[REQUIREMENT]
+UID: REQ-1
+TITLE: Search index
+STATEMENT: Statement
+""".lstrip()
+    )
+
+    document_index = (
+        SDReader()
+        .read_from_file(str(input_file), project_config)
+        .search_index.document_index
+    )
+
+    # The whole token, a prefix and a suffix all point to the node.
+    assert document_index["search"] == document_index["sea"]
+    assert document_index["search"] == document_index["rch"]
+    assert len(document_index["search"]) == 1
+    # Each entry is a plain str, not a MID object.
+    assert all(
+        type(mid_) is str for mids_ in document_index.values() for mid_ in mids_
+    )

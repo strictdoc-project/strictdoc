@@ -68,8 +68,7 @@ def create_config() -> ProjectConfig:
             "reports/tests_integration_html2pdf.lit.junit.xml": "tests/integration",
         },
         document_line_width=80,
-        # Waiting for a fix to be released soon.
-        html2pdf_strict=False,
+        html2pdf_strict=True,
         launcher_logo_path=None,
         reqif_multiline_is_xhtml=True,
         reqif_enable_mid=True,

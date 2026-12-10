@@ -50,6 +50,33 @@ releases:
 <<<
 
 [[SECTION]]
+MID: 418880f99d324ea2a7c2f9a1fd7fc55e
+TITLE: Unreleased
+
+[TEXT]
+MID: e5e8b08e3ebc43888f5cc8dfa3e7f997
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) StrictDoc now uses html2pdf4doc 0.1.2, which contains the html2pdf4doc JS
+release 0.5.2. The HTML2PDF export gets the following fixes:
+
+- A table or grid that moves to the next page with its title no longer
+  overflows the page. Before the fix, Chrome printed the overflow on an extra
+  page, so the PDF had more pages than the page layout.
+- A TOC entry for a heading on page 1 gets the page number 1 instead of 0.
+- An image, a figure, or another block that html2pdf4doc cannot split moves to
+  the next page or shrinks into the space left on the page. The type of the
+  block decides which.
+- The footer of a split table no longer starts a page alone.
+- Rows that a ROWSPAN cell joins move to the next page together.
+
+Some documents can get different page breaks and a different page count.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: c5ff46043833457b92b6edc218c23fe7
 TITLE: 0.33.0 (2026-12-02)
 

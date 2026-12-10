@@ -75,9 +75,9 @@ class Test(E2ECase):
             form_edit_requirement.do_clear_field("UID")
 
             form_edit_requirement.do_form_submit_and_catch_error(
-                "Requirement with parent relations must have an UID. "
-                "Either provide a parent UID, or "
-                "delete the parent requirement relations."
+                "Requirement with parent or child relations must have an UID. "
+                "Either provide its UID, or "
+                "delete the requirement relations."
             )
             form_edit_requirement.assert_error(
                 "Not supported yet: "
@@ -92,7 +92,7 @@ class Test(E2ECase):
 
             form_edit_requirement.assert_uid_field_contains("REQ-002")
             form_edit_requirement.assert_error_not_present(
-                "Requirement with parent relations must have an UID."
+                "Requirement with parent or child relations must have an UID."
             )
             form_edit_requirement.assert_error_not_present(
                 "Not supported yet: "

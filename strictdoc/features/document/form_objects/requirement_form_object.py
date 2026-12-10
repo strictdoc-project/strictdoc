@@ -910,9 +910,9 @@ class RequirementFormObject(ErrorObject):
         ):
             self.add_error(
                 "UID",
-                "Requirement with parent relations must have an UID. "
-                "Either provide a parent UID, or "
-                "delete the parent requirement relations.",
+                "Requirement with parent or child relations must have an UID. "
+                "Either provide its UID, or "
+                "delete the requirement relations.",
             )
 
         if (
@@ -959,8 +959,8 @@ class RequirementFormObject(ErrorObject):
                         continue
                     if not traceability_index.has_node_connections(link_uid):
                         reference_field.validation_messages.append(
-                            f'Parent requirement with an UID "{link_uid}" '
-                            f"does not exist."
+                            f"{reference_field.field_type} requirement with an "
+                            f'UID "{link_uid}" does not exist.'
                         )
                         continue
 

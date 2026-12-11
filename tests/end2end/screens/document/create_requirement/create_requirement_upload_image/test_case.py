@@ -21,7 +21,7 @@ class Test(E2ECase):
     test image upload on newly created node
     """
 
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         # Run server.

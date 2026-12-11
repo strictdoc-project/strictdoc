@@ -30,7 +30,7 @@ class DocumentBuilder:
         )
         self.requirements = []
 
-    def add_requirement(self, uid):
+    def add_requirement(self, uid) -> SDocNode:
         parent = self.document
         statement = "System X shall do Y"
         statement_multiline = None
@@ -67,7 +67,7 @@ class DocumentBuilder:
         target_requirement_id,
         role: Optional[str],
         reverse_role: Optional[str] = None,
-    ):
+    ) -> None:
         assert relation_type in ("Parent", "Child")
         requirement: SDocNode = next(
             r
@@ -110,7 +110,7 @@ class DocumentBuilder:
                 )
                 grammar_element.relations.append(grammar_relation)
 
-    def build(self):
+    def build(self) -> SDocDocument:
         return self.document
 
     @staticmethod

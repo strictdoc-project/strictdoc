@@ -6,7 +6,7 @@ from strictdoc.formats.sdoc.models.anchor import Anchor
 from strictdoc.formats.sdoc.models.free_text import FreeTextContainer
 
 
-def test_001_anchor_without_space():
+def test_001_anchor_without_space() -> None:
     free_text_input = """
 Modified statement.
 
@@ -24,7 +24,7 @@ None:3:13: Expected ', ' or '\\](\\Z|\\r?\\n)' => 'NCHOR: AD1*]!!!GARBAG'\
     )
 
 
-def test_002_anchor_without_newline_before():
+def test_002_anchor_without_newline_before() -> None:
     free_text_input = """
 Modified statement.
 
@@ -39,7 +39,7 @@ Modified statement.
     assert isinstance(free_text_container.parts[1], Anchor)
 
 
-def test_003_anchor_with_only_one_newline():
+def test_003_anchor_with_only_one_newline() -> None:
     free_text_input = """
 Modified statement.
 
@@ -55,7 +55,7 @@ Modified statement.
     assert free_text_container.parts[2] == "!!!GARBAGE!!!\n"
 
 
-def test_010_normal_anchor_end_of_line():
+def test_010_normal_anchor_end_of_line() -> None:
     free_text_input = """
 Section free text.
 
@@ -68,7 +68,7 @@ Section free text.
     assert isinstance(free_text_container.parts[1], Anchor)
 
 
-def test_011_normal_anchor_with_two_newlines():
+def test_011_normal_anchor_with_two_newlines() -> None:
     free_text_input = """
 Modified statement.
 
@@ -84,7 +84,7 @@ Modified statement.
     assert free_text_container.parts[2] == "\n!!!TEXT!!!\n"
 
 
-def test_012_normal_anchor_end_of_line():
+def test_012_normal_anchor_end_of_line() -> None:
     free_text_input = """
 Section free text.
 
@@ -98,7 +98,7 @@ Section free text.
     assert isinstance(free_text_container.parts[1], Anchor)
 
 
-def test_013_normal_anchor_no_other_text():
+def test_013_normal_anchor_no_other_text() -> None:
     free_text_input = """
 [ANCHOR: AD1]
 """.lstrip()
@@ -109,7 +109,7 @@ def test_013_normal_anchor_no_other_text():
     assert isinstance(free_text_container.parts[0], Anchor)
 
 
-def test_014_two_anchors():
+def test_014_two_anchors() -> None:
     free_text_input = """
 Hello world
 
@@ -129,7 +129,7 @@ Hello world
     assert document.parts[3].value == "AD2"
 
 
-def test_015_anchor_lf_line_ending():
+def test_015_anchor_lf_line_ending() -> None:
     free_text_input = "Section free text.\n\n[ANCHOR: AD1]\n"
 
     reader = SDFreeTextReader()
@@ -139,7 +139,7 @@ def test_015_anchor_lf_line_ending():
     assert free_text_container.parts[1].value == "AD1"
 
 
-def test_016_anchor_crlf_line_ending():
+def test_016_anchor_crlf_line_ending() -> None:
     free_text_input = "Section free text.\r\n\r\n[ANCHOR: AD1]\r\n"
 
     reader = SDFreeTextReader()
@@ -148,7 +148,7 @@ def test_016_anchor_crlf_line_ending():
     assert free_text_container.parts[1].value == "AD1"
 
 
-def test_017_anchor_title_with_quoted_comma():
+def test_017_anchor_title_with_quoted_comma() -> None:
     free_text_input = '[ANCHOR: AD1, "Title with, a comma"]\n'
 
     reader = SDFreeTextReader()
@@ -160,7 +160,7 @@ def test_017_anchor_title_with_quoted_comma():
     assert anchor.has_title is True
 
 
-def test_018_anchor_title_with_quoted_closing_bracket():
+def test_018_anchor_title_with_quoted_closing_bracket() -> None:
     free_text_input = '[ANCHOR: AD1, "Title [with] brackets"]\n'
 
     reader = SDFreeTextReader()
@@ -172,7 +172,7 @@ def test_018_anchor_title_with_quoted_closing_bracket():
     assert anchor.has_title is True
 
 
-def test_019_anchor_title_with_unquoted_comma_raises():
+def test_019_anchor_title_with_unquoted_comma_raises() -> None:
     free_text_input = "[ANCHOR: AD1, Unquoted, comma title]\n"
 
     reader = SDFreeTextReader()
@@ -180,7 +180,7 @@ def test_019_anchor_title_with_unquoted_comma_raises():
         reader.read(free_text_input)
 
 
-def test_020_anchor_without_title_has_no_title():
+def test_020_anchor_without_title_has_no_title() -> None:
     free_text_input = "[ANCHOR: AD1]\n"
 
     reader = SDFreeTextReader()
@@ -192,7 +192,7 @@ def test_020_anchor_without_title_has_no_title():
     assert anchor.has_title is False
 
 
-def test_021_link():
+def test_021_link() -> None:
     free_text_input = """
 Hello world [LINK: FOO] Part
 """.lstrip()
@@ -207,7 +207,7 @@ Hello world [LINK: FOO] Part
     assert document.parts[2] == " Part\n"
 
 
-def test_022_link_with_title():
+def test_022_link_with_title() -> None:
     free_text_input = """
 Hello [LINK: unit, units] and [LINK: FOO, "a, b [c]"].
 """.lstrip()
@@ -226,7 +226,7 @@ Hello [LINK: unit, units] and [LINK: FOO, "a, b [c]"].
     assert document.parts[4] == ".\n"
 
 
-def test_023_link_without_title_has_no_title():
+def test_023_link_without_title_has_no_title() -> None:
     free_text_input = "[LINK: FOO]\n"
 
     reader = SDFreeTextReader()

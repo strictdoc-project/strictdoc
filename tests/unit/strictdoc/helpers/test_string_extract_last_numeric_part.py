@@ -3,7 +3,7 @@ import pytest
 from strictdoc.helpers.string import extract_last_numeric_part
 
 
-def test():
+def test() -> None:
     assert extract_last_numeric_part("0") == "0"
     assert extract_last_numeric_part("REQ-0") == "0"
     assert extract_last_numeric_part("REQ-001") == "001"

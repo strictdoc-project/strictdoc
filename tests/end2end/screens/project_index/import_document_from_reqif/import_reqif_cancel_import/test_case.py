@@ -20,7 +20,7 @@ path_to_reqif_sample = os.path.join(
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:

@@ -10,7 +10,7 @@ from strictdoc.formats.sdoc_source_code.reader_c import (
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
-def test_get_req_uids_by_function_names_matches_gcovr_name():
+def test_get_req_uids_by_function_names_matches_gcovr_name() -> None:
     file_traceability_index = FileTraceabilityIndex()
     file_traceability_index.map_file_function_names_to_reqs_uids[
         "functions.cpp"
@@ -33,7 +33,7 @@ def test_get_req_uids_by_function_names_matches_gcovr_name():
     ) == [("GCOV:functions.cpp:test::Adder::add(int const&, int const&)", None)]
 
 
-def test_get_function_matching_names_includes_gcovr_style_cpp_name():
+def test_get_function_matching_names_includes_gcovr_style_cpp_name() -> None:
     source_file_traceability_info = SourceFileTraceabilityReader_C().read(
         b"""\
 namespace test {
@@ -55,7 +55,7 @@ int Adder::add(const int& a, const int& b) {
     ]
 
 
-def test_calculate_code_coverage_counts_non_empty_covered_lines():
+def test_calculate_code_coverage_counts_non_empty_covered_lines() -> None:
     """
     Lines 1-5 are covered, and line 3 is empty, so 4 of the 5 non-empty lines
     are covered.

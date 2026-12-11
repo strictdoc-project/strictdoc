@@ -14,7 +14,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         custom_server_stderr_expectations = [
             "INFO:     Application startup complete.",
             "INFO:     Uvicorn running on http://localhost:5123 (Press CTRL+C to quit)",

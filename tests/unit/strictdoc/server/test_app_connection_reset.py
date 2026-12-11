@@ -12,7 +12,7 @@ class FakeEventLoop(asyncio.AbstractEventLoop):
         self.default_handler_contexts.append(context)
 
 
-def test_connection_reset_error_is_not_reported():
+def test_connection_reset_error_is_not_reported() -> None:
     loop = FakeEventLoop()
     context = {
         "message": (
@@ -30,7 +30,7 @@ def test_connection_reset_error_is_not_reported():
     assert loop.default_handler_contexts == []
 
 
-def test_other_errors_go_to_the_default_handler():
+def test_other_errors_go_to_the_default_handler() -> None:
     loop = FakeEventLoop()
     context_with_other_error = {
         "message": "Exception in callback",

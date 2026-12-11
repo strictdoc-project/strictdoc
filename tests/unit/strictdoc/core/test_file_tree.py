@@ -12,7 +12,7 @@ from strictdoc.core.file_system.file_tree import (
 )
 
 
-def test_01():
+def test_01() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         path_to_file1 = os.path.join(tmp_dir, "file1.py")
         path_to_file2 = os.path.join(tmp_dir, "file2.py")
@@ -49,7 +49,7 @@ def test_01():
         assert found_file3.full_path == path_to_file3
 
 
-def test_50_include_paths():
+def test_50_include_paths() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         path_to_file1 = os.path.join(tmp_dir, "file1.py")
         path_to_file2 = os.path.join(tmp_dir, "file2.py")
@@ -78,7 +78,7 @@ def test_50_include_paths():
         assert found_file1.full_path == path_to_file1
 
 
-def test_52_exclude_paths():
+def test_52_exclude_paths() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         path_to_file1 = os.path.join(tmp_dir, "file1.py")
         path_to_file2 = os.path.join(tmp_dir, "file2.py")
@@ -111,7 +111,7 @@ def test_52_exclude_paths():
         assert found_file2.full_path == path_to_file2
 
 
-def test_53_both_include_and_exclude_paths():
+def test_53_both_include_and_exclude_paths() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         path_to_file1 = os.path.join(tmp_dir, "file1.py")
         path_to_file2 = os.path.join(tmp_dir, "file2.py")
@@ -144,7 +144,7 @@ def test_53_both_include_and_exclude_paths():
         assert found_file2.full_path == path_to_file2
 
 
-def test_54_exclude_paths():
+def test_54_exclude_paths() -> None:
     """
     Verify that spaces in filenames have no effect on the exclusion/inclusion
     of files.
@@ -187,7 +187,7 @@ def test_54_exclude_paths():
         assert len(subfolder.subfolder_trees) == 0
 
 
-def test_55_include_paths_with_parentheses_in_filenames():
+def test_55_include_paths_with_parentheses_in_filenames() -> None:
     """
     Verify that parentheses in file and folder names have no effect on the
     inclusion of files.
@@ -231,7 +231,9 @@ def test_55_include_paths_with_parentheses_in_filenames():
         assert subfolder.files[0].full_path == path_to_file2
 
 
-def test_60_find_directories_with_include_paths_and_windows_separators():
+def test_60_find_directories_with_include_paths_and_windows_separators() -> (
+    None
+):
     """
     Verify that the find_directories method correctly handles include paths with
     Windows-style path separators.
@@ -265,7 +267,7 @@ def test_60_find_directories_with_include_paths_and_windows_separators():
         assert directories == [assets_dir]
 
 
-def test_56_include_paths_skip_folders_without_included_files():
+def test_56_include_paths_skip_folders_without_included_files() -> None:
     """
     The walk does not enter the folders that cannot contain an included file,
     so these folders are not in the file tree.
@@ -311,7 +313,7 @@ def test_56_include_paths_skip_folders_without_included_files():
         ]
 
 
-def test_57_include_paths_not_anchored_keep_all_folders():
+def test_57_include_paths_not_anchored_keep_all_folders() -> None:
     """
     A mask that does not start with "/" can match in any folder, so the walk
     enters all folders.
@@ -338,7 +340,7 @@ def test_57_include_paths_not_anchored_keep_all_folders():
         assert found_files == sorted([path_to_file1, path_to_file2])
 
 
-def test_58_subfolders_and_files_are_sorted():
+def test_58_subfolders_and_files_are_sorted() -> None:
     """
     Subfolders are in alphanumeric order, so "folder2" comes before
     "folder10". Files are in the order of their names.
@@ -373,7 +375,7 @@ def test_58_subfolders_and_files_are_sorted():
             ]
 
 
-def test_59_folder_name_of_paths_that_need_normalization():
+def test_59_folder_name_of_paths_that_need_normalization() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         path_to_folder = os.path.join(tmp_dir, "folder")
         Path(path_to_folder, "subfolder").mkdir(parents=True)

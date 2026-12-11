@@ -18,14 +18,14 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test_search_in_static_html(self):
+    def test_search_in_static_html(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:
             self.open(exporter.get_output_path_as_uri() + "index.html")
             self._test_common_sequence()
 
-    def test_search_on_server(self):
+    def test_search_on_server(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:

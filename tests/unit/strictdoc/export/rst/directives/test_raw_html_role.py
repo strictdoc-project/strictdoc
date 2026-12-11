@@ -10,7 +10,7 @@ FIXTURES_PATH = os.path.abspath(
 )
 
 
-def test_01():
+def test_01() -> None:
     rst_input = """\
 :rawhtml:`<a href="foo.bar">LINK</a>`\
 """

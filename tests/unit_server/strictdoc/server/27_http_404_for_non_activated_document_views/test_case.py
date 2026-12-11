@@ -11,7 +11,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def project_config():
+def project_config() -> ProjectConfig:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -31,7 +31,7 @@ def project_config():
 
 def test_document_views_of_non_activated_screens_return_404(
     project_config: ProjectConfig,
-):
+) -> None:
     client = TestClient(create_app(project_config=project_config))
 
     document_url = f"/{os.path.basename(PATH_TO_THIS_TEST_FOLDER)}/sample.sdoc"

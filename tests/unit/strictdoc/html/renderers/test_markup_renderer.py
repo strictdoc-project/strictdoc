@@ -13,7 +13,7 @@ from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
-def test_01_uses_markdown_fragment_writer_for_markdown_markup():
+def test_01_uses_markdown_fragment_writer_for_markdown_markup() -> None:
     document_builder = DocumentBuilder()
     document = document_builder.build()
     document.config.markup = SDocMarkup.MARKDOWN
@@ -47,7 +47,7 @@ def test_01_uses_markdown_fragment_writer_for_markdown_markup():
     )
 
 
-def test_02_anchor_render_starts_new_block():
+def test_02_anchor_render_starts_new_block() -> None:
     document_builder = DocumentBuilder()
     document = document_builder.build()
     document.config.markup = SDocMarkup.MARKDOWN

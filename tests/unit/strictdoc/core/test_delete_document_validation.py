@@ -32,7 +32,7 @@ def _build_traceability_index(
     )
 
 
-def test_validate_can_remove_document_with_incoming_link():
+def test_validate_can_remove_document_with_incoming_link() -> None:
     document_builder = DocumentBuilder("DOC-1")
     requirement_1 = document_builder.add_requirement("REQ-001")
     requirement_2 = document_builder.add_requirement("REQ-002")
@@ -52,7 +52,7 @@ def test_validate_can_remove_document_with_incoming_link():
         traceability_index.validate_can_remove_document(document)
 
 
-def test_validate_can_remove_document_with_parent_relation():
+def test_validate_can_remove_document_with_parent_relation() -> None:
     document_builder = DocumentBuilder("DOC-1")
     _ = document_builder.add_requirement("REQ-001")
     _ = document_builder.add_requirement("REQ-002")
@@ -72,7 +72,7 @@ def test_validate_can_remove_document_with_parent_relation():
         traceability_index.validate_can_remove_document(document)
 
 
-def test_validate_can_remove_document_included_elsewhere():
+def test_validate_can_remove_document_included_elsewhere() -> None:
     document_builder_1 = DocumentBuilder("DOC-1")
     document_1 = document_builder_1.build()
 

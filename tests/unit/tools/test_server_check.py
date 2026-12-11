@@ -11,7 +11,7 @@ uses when its port is already taken.
 from __future__ import annotations
 
 import subprocess
-from typing import Any
+from typing import Any, Callable
 
 import pytest
 
@@ -82,7 +82,7 @@ def fake_tree(monkeypatch) -> FakeProcessTree:
     return tree
 
 
-def fake_input(answer: str):
+def fake_input(answer: str) -> Callable[[str], str]:
     def _input(prompt: str = "") -> str:
         print(prompt, end="")  # noqa: T201
         return answer
@@ -90,7 +90,7 @@ def fake_input(answer: str):
     return _input
 
 
-def test_is_strictdoc_server_pid_detects_via_ancestor(fake_tree):
+def test_is_strictdoc_server_pid_detects_via_ancestor(fake_tree) -> None:
     fake_tree.commands[300] = (
         "/path/python -m strictdoc.cli.main --debug server . --reload"
     )
@@ -104,20 +104,20 @@ def test_is_strictdoc_server_pid_detects_via_ancestor(fake_tree):
     assert server_check.is_strictdoc_server_pid(301) is True
 
 
-def test_is_strictdoc_server_pid_false_for_unrelated_process(fake_tree):
+def test_is_strictdoc_server_pid_false_for_unrelated_process(fake_tree) -> None:
     fake_tree.commands[400] = "/usr/bin/python3 -m http.server 5111"
 
     assert server_check.is_strictdoc_server_pid(400) is False
 
 
-def test_free_strictdoc_port_when_port_is_free(fake_tree):
+def test_free_strictdoc_port_when_port_is_free(fake_tree) -> None:
     fake_tree.port_pids = []
 
     assert server_check.free_strictdoc_port(5111) is True
     assert fake_tree.killed == []
 
 
-def test_free_strictdoc_port_refuses_foreign_process(fake_tree):
+def test_free_strictdoc_port_refuses_foreign_process(fake_tree) -> None:
     fake_tree.port_pids = [111]
     fake_tree.commands[111] = "/usr/bin/python3 -m http.server 5111"
 
@@ -130,7 +130,9 @@ def test_free_strictdoc_port_refuses_foreign_process(fake_tree):
     assert fake_tree.killed == []
 
 
-def test_free_strictdoc_port_own_server_keep_existing(fake_tree, monkeypatch):
+def test_free_strictdoc_port_own_server_keep_existing(
+    fake_tree, monkeypatch
+) -> None:
     fake_tree.port_pids = [200]
     fake_tree.commands[200] = (
         "/path/python -m strictdoc.cli.main --debug server . "
@@ -144,7 +146,7 @@ def test_free_strictdoc_port_own_server_keep_existing(fake_tree, monkeypatch):
     assert fake_tree.killed == []
 
 
-def test_free_strictdoc_port_own_server_replace(fake_tree, monkeypatch):
+def test_free_strictdoc_port_own_server_replace(fake_tree, monkeypatch) -> None:
     fake_tree.port_pids = [200]
     fake_tree.commands[200] = (
         "/path/python -m strictdoc.cli.main --debug server . "

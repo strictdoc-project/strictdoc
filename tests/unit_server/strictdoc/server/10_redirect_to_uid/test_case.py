@@ -11,7 +11,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def project_config():
+def project_config() -> ProjectConfig:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -29,7 +29,7 @@ def project_config():
 
 def test_redirect_to_existing_and_non_existing_uid(
     project_config: ProjectConfig,
-):
+) -> None:
     client = TestClient(create_app(project_config=project_config))
     response = client.get("/UID/REQ-1", follow_redirects=False)
     assert response.status_code == 302

@@ -8,7 +8,7 @@ from tests.end2end.server import SDocTestServer
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         """
         Regression test: clicking a TOC link in a chunked document, where
         the target is already in the DOM (chunk 0, no lazy chunk needs to

@@ -1,8 +1,15 @@
+from typing import TYPE_CHECKING
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from seleniumbase import BaseCase
 
 from tests.end2end.helpers.components.modal import Modal
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.document.screen_document import (
+        Screen_Document,
+    )
 
 
 class MoveNodeModal(Modal):  # pylint: disable=invalid-name
@@ -454,7 +461,7 @@ class MoveNodeModal(Modal):  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    def do_go_to_new_location(self):
+    def do_go_to_new_location(self) -> "Screen_Document":
         self.test_case.click(
             '//*[@data-testid="move-node-go-to-new-location"]',
             by=By.XPATH,

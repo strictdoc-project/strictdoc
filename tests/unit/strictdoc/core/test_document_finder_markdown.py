@@ -8,7 +8,7 @@ from strictdoc.core.file_system.file_tree import Folder
 
 def test_01_document_finder_build_file_tree_includes_markdown_files(
     default_project_config,
-):
+) -> None:
     with tempfile.TemporaryDirectory() as temp_dir:
         Path(os.path.join(temp_dir, "a.sdoc")).touch()
         Path(os.path.join(temp_dir, "b.md")).touch()

@@ -22,7 +22,7 @@ class Test(E2ECase):
     https://github.com/strictdoc-project/strictdoc/issues/1587#issuecomment-1888486134.
     """
 
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

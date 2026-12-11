@@ -4,17 +4,17 @@ from tests.end2end.helpers.screens.screen import Screen
 
 
 class Screen_SearchResults(Screen):  # pylint: disable=invalid-name
-    def do_click_on_search_requirements(self):
+    def do_click_on_search_requirements(self) -> None:
         self.test_case.click_xpath(
             '//a[@data-testid="node.is_requirement"]',
         )
 
-    def get_search_error_msg(self):
+    def get_search_error_msg(self) -> str:
         return self.test_case.find_element(
             By.XPATH, "//div[@class='sdoc-form-error']"
         ).text
 
-    def assert_nr_results(self, nr_results: int):
+    def assert_nr_results(self, nr_results: int) -> None:
         content = (
             f"Found {nr_results} results."
             if nr_results > 0

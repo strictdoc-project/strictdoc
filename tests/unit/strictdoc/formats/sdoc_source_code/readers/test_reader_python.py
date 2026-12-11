@@ -19,7 +19,7 @@ from strictdoc.formats.sdoc_source_code.reader_python import (
 )
 
 
-def test_00_empty_file():
+def test_00_empty_file() -> None:
     input_string = b""""""
 
     reader = SourceFileTraceabilityReader_Python()
@@ -30,7 +30,7 @@ def test_00_empty_file():
     assert len(info.markers) == 0
 
 
-def test_01_single_string():
+def test_01_single_string() -> None:
     input_string = b"""\
 # Hello
 """
@@ -44,7 +44,7 @@ def test_01_single_string():
     assert len(info.markers) == 0
 
 
-def test_02_functions():
+def test_02_functions() -> None:
     input_string = b"""\
 def hello_1():
     print("1")
@@ -128,7 +128,7 @@ def hello_3():
     assert len(function_3_1_1.child_functions) == 0
 
 
-def test_02_nested_sibling_functions():
+def test_02_nested_sibling_functions() -> None:
     input_string = b"""\
 def outer():
     def wrapper():
@@ -160,7 +160,7 @@ def outer():
     assert wrapper_function.child_functions[2].name == "outer.wrapper.third"
 
 
-def test_001_one_range_marker():
+def test_001_one_range_marker() -> None:
     source_input = b"""\
 # @relation(REQ-001, REQ-002, REQ-003, scope=range_start)
 print("Hello world")
@@ -187,7 +187,7 @@ print("Hello world")
     assert markers[1].ng_range_line_end == 3
 
 
-def test_002_two_range_markers():
+def test_002_two_range_markers() -> None:
     source_input = b"""
 # @relation(REQ-001, scope=range_start)
 CONTENT 1
@@ -226,7 +226,7 @@ CONTENT 6
     assert marker_4.ng_range_line_begin == 6
 
 
-def test_003_one_range_marker_with_offset():
+def test_003_one_range_marker_with_offset() -> None:
     source_input = b"""\
 
 
@@ -255,7 +255,7 @@ def test_003_one_range_marker_with_offset():
     assert markers[1].ng_range_line_end == 6
 
 
-def test_008_three_nested_range_markers():
+def test_008_three_nested_range_markers() -> None:
     source_input = b"""
 CONTENT 1
 # @relation(REQ-001, scope=range_start)
@@ -317,7 +317,7 @@ CONTENT 9
     assert marker_8.ng_range_line_begin == 14
 
 
-def test_010_relation_skip_keyword():
+def test_010_relation_skip_keyword() -> None:
     source_input = b"""
 # @relation(skip, scope=range_start)
 # @relation(REQ-001, scope=range_start)
@@ -334,7 +334,7 @@ CONTENT 3
     assert len(document.markers) == 0
 
 
-def test_011_relation_skip_keyword_then_normal_marker():
+def test_011_relation_skip_keyword_then_normal_marker() -> None:
     source_input = b"""
 # @relation(skip, scope=range_start)
 # @relation(REQ-001, scope=range_start)
@@ -356,7 +356,7 @@ CONTENT 3
     assert len(document.markers) == 2
 
 
-def test_011_relation_skip_keyword_then_normal_marker_4spaces_indent():
+def test_011_relation_skip_keyword_then_normal_marker_4spaces_indent() -> None:
     source_input = b"""
     # @relation(skip, scope=range_start)
     # @relation(REQ-001, scope=range_start)
@@ -378,7 +378,7 @@ def test_011_relation_skip_keyword_then_normal_marker_4spaces_indent():
     assert len(document.markers) == 2
 
 
-def test_011_relation_skip_file():
+def test_011_relation_skip_file() -> None:
     source_input = b"""
 \"\"\"
 @relation(skip, scope=file)
@@ -399,7 +399,7 @@ CONTENT 3
 
 # Testing that correct line location is assigned when the marker is not on the
 # first line.
-def test_012_marker_not_first_line():
+def test_012_marker_not_first_line() -> None:
     source_input = b"""
 
 
@@ -436,7 +436,7 @@ def test_012_marker_not_first_line():
 #
 
 
-def test_050_line_marker():
+def test_050_line_marker() -> None:
     source_input = b"""
 # @relation(REQ-001, scope=line)
 CONTENT 1
@@ -464,7 +464,7 @@ CONTENT 3
     assert markers[2].ng_range_line_end == 6
 
 
-def test_070_function_marker():
+def test_070_function_marker() -> None:
     source_input = b"""\
 # Some offset...
 # Some offset...
@@ -487,7 +487,7 @@ def function_1():
     assert markers[0].reqs_objs[0].ng_source_column == 15
 
 
-def test_071_function_marker_multiline():
+def test_071_function_marker_multiline() -> None:
     source_input = b"""\
 # Some offset...
 # Some offset...
@@ -532,7 +532,7 @@ def function_1():
     assert marker.reqs_objs[1].ng_source_column == 9
 
 
-def test_080_file_marker():
+def test_080_file_marker() -> None:
     """
     Test a basic file range relation marker.
     """
@@ -561,7 +561,9 @@ class SDocDocumentContext:
     assert marker.reqs_objs[0].ng_source_column == 11
 
 
-def test_validation_01_one_range_marker_begin_req_not_equal_to_end_req():
+def test_validation_01_one_range_marker_begin_req_not_equal_to_end_req() -> (
+    None
+):
     source_input = b"""
 # @relation(REQ-001, scope=range_start)
 CONTENT 1
@@ -582,7 +584,7 @@ CONTENT 3
     )
 
 
-def test_validation_02_one_range_marker_end_without_begin():
+def test_validation_02_one_range_marker_end_without_begin() -> None:
     source_input = b"""
 # @relation(REQ-002, scope=range_end)
 """.lstrip()
@@ -599,7 +601,7 @@ def test_validation_02_one_range_marker_end_without_begin():
     )
 
 
-def test_validation_03_range_start_without_range_end():
+def test_validation_03_range_start_without_range_end() -> None:
     source_input = b"""
 # @relation(REQ-001, scope=range_start)
 # @relation(REQ-002, scope=range_start)

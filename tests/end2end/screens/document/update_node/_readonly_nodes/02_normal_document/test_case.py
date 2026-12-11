@@ -12,7 +12,7 @@ class Test(E2ECase):
     inclusions should have all document and node actions fully enabled.
     """
 
-    def test_normal_document_ui_actions(self):
+    def test_normal_document_ui_actions(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

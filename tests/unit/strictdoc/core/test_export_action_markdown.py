@@ -18,7 +18,7 @@ def _create_project_config_for_markdown_export(
     return project_config
 
 
-def test_001_markdown_export_writes_markdown_for_all_supported_inputs():
+def test_001_markdown_export_writes_markdown_for_all_supported_inputs() -> None:
     with tempfile.TemporaryDirectory() as temp_dir:
         input_root = Path(temp_dir) / "input"
         input_nested = input_root / "nested"
@@ -82,7 +82,7 @@ def test_001_markdown_export_writes_markdown_for_all_supported_inputs():
         assert "**UID**: REQ-C" in exported_c_content
 
 
-def test_002_markdown_export_uses_platform_line_endings():
+def test_002_markdown_export_uses_platform_line_endings() -> None:
     with tempfile.TemporaryDirectory() as temp_dir:
         input_root = Path(temp_dir) / "input"
         input_root.mkdir(parents=True)

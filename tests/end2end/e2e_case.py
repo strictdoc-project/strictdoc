@@ -13,7 +13,9 @@ from selenium.webdriver.common.by import By
 from seleniumbase import BaseCase
 
 
-def selenium_connection_error_retry_handler(times):
+def selenium_connection_error_retry_handler(
+    times,
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """
     Catching the Selenium exceptions to fix a sporadic ERR_CONNECTION_REFUSED
     Selenium error.
@@ -61,11 +63,11 @@ def selenium_connection_error_retry_handler(times):
 
 class E2ECase(BaseCase):
     @selenium_connection_error_retry_handler(3)
-    def open(self, url):  # noqa: A003
+    def open(self, url) -> None:  # noqa: A003
         super().open(url)
 
     @selenium_connection_error_retry_handler(3)
-    def assert_element(self, selector, by="css selector", timeout=None):
+    def assert_element(self, selector, by="css selector", timeout=None) -> None:
         super().assert_element(selector, by, timeout)
 
     def assert_no_js_errors(

@@ -298,7 +298,7 @@ def create_config() -> ProjectConfig:
         return grammar
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
 
     parser.add_argument(

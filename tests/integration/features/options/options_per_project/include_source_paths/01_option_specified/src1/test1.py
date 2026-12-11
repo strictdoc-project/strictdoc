@@ -1,2 +1,2 @@
-def hello():
+def hello() -> None:
     print("Hello")  # noqa: T201

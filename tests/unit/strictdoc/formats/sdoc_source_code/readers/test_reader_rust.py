@@ -47,7 +47,7 @@ def _read_one(file_path: str, source_body: bytes, fn_name: str) -> LanguageItem:
     return _function_named(info, fn_name)
 
 
-def test_module_segments_within_crate_mapping():
+def test_module_segments_within_crate_mapping() -> None:
     f = rust_module_segments_within_crate
     assert f(()) == []
     assert f(("src", "lib.rs")) == []
@@ -61,30 +61,30 @@ def test_module_segments_within_crate_mapping():
     assert f(("tests", "it", "main.rs")) == ["it"]
 
 
-def test_crate_root_and_name_finds_enclosing_package(tmp_path):
+def test_crate_root_and_name_finds_enclosing_package(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     found = rust_crate_root_and_name(str(tmp_path / "src"))
     assert found == (str(tmp_path), "my_crate")
 
 
-def test_crate_root_and_name_keeps_hyphenated_package_name(tmp_path):
+def test_crate_root_and_name_keeps_hyphenated_package_name(tmp_path) -> None:
     _crate(tmp_path, "weird-pkg-name")
     found = rust_crate_root_and_name(str(tmp_path / "src"))
     assert found == (str(tmp_path), "weird-pkg-name")
 
 
-def test_crate_root_and_name_skips_workspace_only_manifest(tmp_path):
+def test_crate_root_and_name_skips_workspace_only_manifest(tmp_path) -> None:
     (tmp_path / "Cargo.toml").write_text(
         '[workspace]\nmembers = ["crates/foo"]\n', encoding="utf-8"
     )
     assert rust_crate_root_and_name(str(tmp_path / "src")) is None
 
 
-def test_crate_root_and_name_returns_none_without_manifest(tmp_path):
+def test_crate_root_and_name_returns_none_without_manifest(tmp_path) -> None:
     assert rust_crate_root_and_name(str(tmp_path / "src")) is None
 
 
-def test_canonical_segments_crate_qualified(tmp_path):
+def test_canonical_segments_crate_qualified(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     assert rust_canonical_crate_segments(str(tmp_path / "src" / "lib.rs")) == [
         "my_crate"
@@ -94,22 +94,22 @@ def test_canonical_segments_crate_qualified(tmp_path):
     ) == ["my_crate", "a", "b", "c"]
 
 
-def test_canonical_segments_fall_back_to_stem_without_cargo(tmp_path):
+def test_canonical_segments_fall_back_to_stem_without_cargo(tmp_path) -> None:
     flat = tmp_path / "forward_relations.rs"
     assert rust_canonical_crate_segments(str(flat)) == ["forward_relations"]
 
 
-def test_canonical_segments_none_path():
+def test_canonical_segments_none_path() -> None:
     assert rust_canonical_crate_segments(None) == []
 
 
-def test_empty_file():
+def test_empty_file() -> None:
     info = _read(b"", file_path="src/lib.rs")
     assert isinstance(info, SourceFileTraceabilityInfo)
     assert len(info.markers) == 0
 
 
-def test_relation_marker_is_attached_to_function(tmp_path):
+def test_relation_marker_is_attached_to_function(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     source = b"""\
 /// @relation(REQ-1, scope=function)
@@ -122,7 +122,7 @@ pub fn add(a: i32, b: i32) -> i32 {
     assert function.markers[0].reqs == ["REQ-1"]
 
 
-def test_function_range_folds_in_leading_attributes_and_doc_comment():
+def test_function_range_folds_in_leading_attributes_and_doc_comment() -> None:
     source = b"""\
 #[cfg(test)]
 mod tests {
@@ -142,7 +142,7 @@ mod tests {
     assert module.line_begin == 1
 
 
-def test_canonical_path_crate_root_lib(tmp_path):
+def test_canonical_path_crate_root_lib(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     fn = _read_one(
         str(tmp_path / "src" / "lib.rs"), b"pub fn add() {}\n", "my_crate::add"
@@ -150,7 +150,7 @@ def test_canonical_path_crate_root_lib(tmp_path):
     assert fn.markers[0].reqs == ["REQ-1"]
 
 
-def test_canonical_path_crate_root_main(tmp_path):
+def test_canonical_path_crate_root_main(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "src" / "main.rs"),
@@ -159,7 +159,7 @@ def test_canonical_path_crate_root_main(tmp_path):
     )
 
 
-def test_canonical_path_top_level_module_file(tmp_path):
+def test_canonical_path_top_level_module_file(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "src" / "model.rs"),
@@ -168,7 +168,7 @@ def test_canonical_path_top_level_module_file(tmp_path):
     )
 
 
-def test_canonical_path_nested_module_file(tmp_path):
+def test_canonical_path_nested_module_file(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "src" / "a" / "b" / "c.rs"),
@@ -177,7 +177,7 @@ def test_canonical_path_nested_module_file(tmp_path):
     )
 
 
-def test_canonical_path_mod_rs_uses_directory_name(tmp_path):
+def test_canonical_path_mod_rs_uses_directory_name(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "src" / "model" / "mod.rs"),
@@ -186,7 +186,7 @@ def test_canonical_path_mod_rs_uses_directory_name(tmp_path):
     )
 
 
-def test_canonical_path_submodule_file(tmp_path):
+def test_canonical_path_submodule_file(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "src" / "model" / "tests.rs"),
@@ -195,7 +195,7 @@ def test_canonical_path_submodule_file(tmp_path):
     )
 
 
-def test_canonical_path_inline_mod_nesting(tmp_path):
+def test_canonical_path_inline_mod_nesting(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     source = b"""\
 mod tests {
@@ -208,7 +208,7 @@ mod tests {
     assert fn.markers[0].reqs == ["REQ-3"]
 
 
-def test_canonical_path_integration_test_root(tmp_path):
+def test_canonical_path_integration_test_root(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "tests" / "it.rs"),
@@ -217,7 +217,7 @@ def test_canonical_path_integration_test_root(tmp_path):
     )
 
 
-def test_canonical_path_integration_test_submodule(tmp_path):
+def test_canonical_path_integration_test_submodule(tmp_path) -> None:
     _crate(tmp_path, "my_crate")
     _read_one(
         str(tmp_path / "tests" / "it" / "helper.rs"),
@@ -226,7 +226,7 @@ def test_canonical_path_integration_test_submodule(tmp_path):
     )
 
 
-def test_canonical_path_non_cargo_flat_file_uses_stem(tmp_path):
+def test_canonical_path_non_cargo_flat_file_uses_stem(tmp_path) -> None:
     fn = _read_one(
         str(tmp_path / "forward_relations.rs"),
         b"pub fn parse() {}\n",
@@ -235,7 +235,7 @@ def test_canonical_path_non_cargo_flat_file_uses_stem(tmp_path):
     assert fn.markers[0].reqs == ["REQ-1"]
 
 
-def test_canonical_path_non_cargo_nested_modules(tmp_path):
+def test_canonical_path_non_cargo_nested_modules(tmp_path) -> None:
     source = b"""\
 mod foo_module {
     mod foo {
@@ -249,7 +249,7 @@ mod foo_module {
     assert fn.markers[0].reqs == ["REQ-2"]
 
 
-def test_canonical_path_workspace_members_stay_distinct(tmp_path):
+def test_canonical_path_workspace_members_stay_distinct(tmp_path) -> None:
     (tmp_path / "Cargo.toml").write_text(
         '[workspace]\nmembers = ["crates/foo", "crates/bar"]\n',
         encoding="utf-8",

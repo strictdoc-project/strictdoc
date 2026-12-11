@@ -21,7 +21,7 @@ def statement_text(line_one: str) -> str:
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

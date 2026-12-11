@@ -5,11 +5,11 @@ from strictdoc.features.document.document_chunks import (
 )
 
 
-def test_empty_input_produces_no_chunks():
+def test_empty_input_produces_no_chunks() -> None:
     assert slice_chunks([], 100) == []
 
 
-def test_250_mids_with_chunk_size_100_produce_three_chunks():
+def test_250_mids_with_chunk_size_100_produce_three_chunks() -> None:
     node_entries = [(f"MID_{i_}", f"ANCHOR_{i_}") for i_ in range(250)]
 
     chunks = slice_chunks(node_entries, 100)
@@ -26,7 +26,7 @@ def test_250_mids_with_chunk_size_100_produce_three_chunks():
         assert list(chunk_.anchors) == [entry[1] for entry in entry_slice]
 
 
-def test_exactly_chunk_size_mids_produce_one_chunk():
+def test_exactly_chunk_size_mids_produce_one_chunk() -> None:
     node_entries = [(f"MID_{i_}", f"ANCHOR_{i_}") for i_ in range(100)]
 
     chunks = slice_chunks(node_entries, 100)
@@ -39,11 +39,11 @@ def test_exactly_chunk_size_mids_produce_one_chunk():
     assert list(chunks[0].anchors) == [entry[1] for entry in node_entries]
 
 
-def test_zero_chunk_size_raises_assertion_error():
+def test_zero_chunk_size_raises_assertion_error() -> None:
     with pytest.raises(AssertionError):
         slice_chunks([("MID_0", "ANCHOR_0")], 0)
 
 
-def test_negative_chunk_size_raises_assertion_error():
+def test_negative_chunk_size_raises_assertion_error() -> None:
     with pytest.raises(AssertionError):
         slice_chunks([("MID_0", "ANCHOR_0")], -1)

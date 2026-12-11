@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from selenium.webdriver.common.by import By
 from seleniumbase import BaseCase
 
@@ -10,6 +12,11 @@ from tests.end2end.helpers.screens.document.form_edit_included_document import (
 from tests.end2end.helpers.screens.document.form_edit_requirement import (
     Form_EditRequirement,
 )
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.components.move_node_modal import (
+        MoveNodeModal,
+    )
 
 
 class Node:  # pylint: disable=invalid-name
@@ -144,7 +151,7 @@ class Node:  # pylint: disable=invalid-name
             == "auto"
         )
 
-    def do_open_move_node_modal(self):
+    def do_open_move_node_modal(self) -> "MoveNodeModal":
         from tests.end2end.helpers.components.move_node_modal import (  # noqa: PLC0415
             MoveNodeModal,
         )

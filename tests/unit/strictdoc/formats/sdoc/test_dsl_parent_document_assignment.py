@@ -8,7 +8,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.helpers.cast import assert_cast
 
 
-def test_001_level_1_req():
+def test_001_level_1_req() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -27,7 +27,7 @@ STATEMENT: ...
     assert requirement.get_document() == document
 
 
-def test_002_level_2_req():
+def test_002_level_2_req() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc

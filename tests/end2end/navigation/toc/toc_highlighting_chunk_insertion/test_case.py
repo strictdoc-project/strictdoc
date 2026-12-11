@@ -16,7 +16,7 @@ REPLACED_ANCHOR = "TOC-PERF-0550"
 
 
 class Test(E2ECase):
-    def test_chunk_insertion_observes_only_new_anchors(self):
+    def test_chunk_insertion_observes_only_new_anchors(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_for_toc_geometry(
             test_setup,

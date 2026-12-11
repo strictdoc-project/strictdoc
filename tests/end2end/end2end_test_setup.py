@@ -40,12 +40,12 @@ class End2EndTestSetup:
             os.path.join(self.path_to_sandbox),
         )
 
-    def path_to_sandbox_file(self, file_name):
+    def path_to_sandbox_file(self, file_name) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         assert os.path.isfile(path_to_sandbox_file), path_to_sandbox_file
         return path_to_sandbox_file
 
-    def write_to_sandbox_file(self, file_name, content):
+    def write_to_sandbox_file(self, file_name, content) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         path_to_parent_dir = os.path.dirname(path_to_sandbox_file)
         Path(path_to_parent_dir).mkdir(parents=True, exist_ok=True)
@@ -57,7 +57,7 @@ class End2EndTestSetup:
             output_file.write(content)
         return path_to_sandbox_file
 
-    def path_to_expected_output_dir_file(self, file_name):
+    def path_to_expected_output_dir_file(self, file_name) -> str:
         path_to_expected_output_dir_file = os.path.join(
             self.path_to_expected_output_dir, file_name
         )
@@ -66,7 +66,7 @@ class End2EndTestSetup:
         )
         return path_to_expected_output_dir_file
 
-    def compare_sandbox_and_expected_output(self):
+    def compare_sandbox_and_expected_output(self) -> bool:
         assert Path(self.path_to_expected_output_dir).is_dir(), (
             self.path_to_expected_output_dir
         )

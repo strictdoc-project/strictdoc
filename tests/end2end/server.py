@@ -45,7 +45,7 @@ class ServerStderrReadThread(Thread):
         self.server: SDocTestServer = server
         self.process_stderr = process_stderr
 
-    def run(self):
+    def run(self) -> None:
         # Iteration through the process_stderr.readline is blocking.
         for line in iter(self.process_stderr.readline, b""):
             self.server.stderr_queue.put(line)
@@ -66,7 +66,7 @@ class TestStderrLogThread(Thread):
         self.server: SDocTestServer = server
         self.stderr_queue = server.stderr_queue
 
-    def run(self):
+    def run(self) -> None:
         stderr_log_file = self.server.log_file_err
         while True:
             line_bytes = self.stderr_queue.get()
@@ -175,7 +175,7 @@ class SDocTestServer:
         if reason_exception is not None:
             raise reason_exception from None
 
-    def run(self):
+    def run(self) -> None:
         if self.output_path is None:
             self.output_path = self.exit_stack.enter_context(
                 tempfile.TemporaryDirectory()
@@ -225,7 +225,7 @@ class SDocTestServer:
         # needs a stop marker. Otherwise, Python waits for the thread at exit.
         self._close_logs(exit_due_exception)
 
-    def get_host_and_port(self):
+    def get_host_and_port(self) -> str:
         return f"http://localhost:{self.server_port}"
 
     def _stop_server_process(self) -> None:
@@ -448,7 +448,7 @@ class SDocTestServer:
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
             return sock.connect_ex((host, port)) == 0
 
-    def capture_expected_server_stderr_response(self, expectations):
+    def capture_expected_server_stderr_response(self, expectations) -> None:
         received_input = []
 
         start_time = datetime.datetime.now()

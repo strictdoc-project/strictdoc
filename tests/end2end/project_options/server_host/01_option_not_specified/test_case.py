@@ -14,7 +14,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         # Running this test can eventually cause conflicts when running
         # tests in parallel. Hoping that testing the server_host option is the
         # only case where we have to customize ports.

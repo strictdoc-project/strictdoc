@@ -6,7 +6,7 @@ from strictdoc.formats.sdoc_source_code.marker_parser import MarkerParser
 from strictdoc.formats.sdoc_source_code.marker_writer import MarkerWriter
 
 
-def test_write_doxygen_comment():
+def test_write_doxygen_comment() -> None:
     input_string = """\
 /**
  * Some text.
@@ -42,7 +42,7 @@ def test_write_doxygen_comment():
     assert output_string == bytes(input_string, encoding="utf8")
 
 
-def test_write_node_fields():
+def test_write_node_fields() -> None:
     input_string = """\
 /**
  * FOO: BAR

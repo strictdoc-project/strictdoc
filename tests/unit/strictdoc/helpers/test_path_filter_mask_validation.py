@@ -3,7 +3,7 @@ import pytest
 from strictdoc.helpers.path_filter import validate_mask
 
 
-def test_case_01_empty_mask_allows_everything():
+def test_case_01_empty_mask_allows_everything() -> None:
     # Does not raise is success.
     validate_mask("docs/")
     validate_mask("Docs/")

@@ -9,7 +9,7 @@ from strictdoc.server.app import create_app
 PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
-def test_get_document():
+def test_get_document() -> None:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",

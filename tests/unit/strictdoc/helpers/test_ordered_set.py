@@ -3,7 +3,7 @@ import pytest
 from strictdoc.helpers.ordered_set import OrderedSet
 
 
-def test_basic():
+def test_basic() -> None:
     ordered_set = OrderedSet()
 
     ordered_set.add(1)

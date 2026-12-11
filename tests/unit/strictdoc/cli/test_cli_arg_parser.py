@@ -1,16 +1,17 @@
 from strictdoc.cli.cli_arg_parser import (
     SDocArgsParser,
+    SDocArgumentParser,
 )
 from strictdoc.cli.main import COMMAND_REGISTRY
 
 FAKE_STRICTDOC_ROOT_PATH = "/tmp/strictdoc-123"
 
 
-def cli_args_parser():
+def cli_args_parser() -> SDocArgumentParser:
     return SDocArgsParser.build_argparse(COMMAND_REGISTRY)
 
 
-def test_export_01_minimal():
+def test_export_01_minimal() -> None:
     parser = cli_args_parser()
     args = parser.parse_args(["export", "docs"])
 
@@ -24,7 +25,7 @@ def test_export_01_minimal():
     assert args.enable_mathjax is False
 
 
-def test_export_02_output_dir():
+def test_export_02_output_dir() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(
@@ -39,7 +40,7 @@ def test_export_02_output_dir():
     assert args.output_dir == "custom-output-dir"
 
 
-def test_export_03_parallelization():
+def test_export_03_parallelization() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["export", "docs", "--no-parallelization"])
@@ -52,7 +53,7 @@ def test_export_03_parallelization():
     assert args.output_dir is None
 
 
-def test_export_04_export_format_rst():
+def test_export_04_export_format_rst() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["export", "--formats=rst", "docs"])
@@ -65,7 +66,7 @@ def test_export_04_export_format_rst():
     assert args.output_dir is None
 
 
-def test_export_05_export_format_multiple():
+def test_export_05_export_format_multiple() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["export", "--formats=html,rst", "docs"])
@@ -81,7 +82,7 @@ def test_export_05_export_format_multiple():
     assert args.output_dir is None
 
 
-def test_export_06_export_format_markdown():
+def test_export_06_export_format_markdown() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["export", "--formats=markdown", "docs"])
@@ -94,7 +95,7 @@ def test_export_06_export_format_markdown():
     assert args.output_dir is None
 
 
-def test_export_07_enable_mathjax():
+def test_export_07_enable_mathjax() -> None:
     parser = cli_args_parser()
     args = parser.parse_args(["export", "--enable-mathjax", "docs"])
 
@@ -102,7 +103,7 @@ def test_export_07_enable_mathjax():
     assert args.enable_mathjax is True
 
 
-def test_export_08_project_title():
+def test_export_08_project_title() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["export", "docs", "--project-title", "StrictDoc"])
@@ -110,7 +111,7 @@ def test_export_08_project_title():
     assert args.project_title == "StrictDoc"
 
 
-def test_export_09_config():
+def test_export_09_config() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(
@@ -119,7 +120,7 @@ def test_export_09_config():
     assert args.command == "export"
 
 
-def test_export_10_disable_ssl_check_default_false():
+def test_export_10_disable_ssl_check_default_false() -> None:
     parser = cli_args_parser()
     args = parser.parse_args(["export", "docs"])
 
@@ -127,7 +128,7 @@ def test_export_10_disable_ssl_check_default_false():
     assert args.disable_ssl_check is False
 
 
-def test_export_11_disable_ssl_check_enabled():
+def test_export_11_disable_ssl_check_enabled() -> None:
     parser = cli_args_parser()
     args = parser.parse_args(["export", "docs", "--disable-ssl-check"])
 
@@ -135,7 +136,7 @@ def test_export_11_disable_ssl_check_enabled():
     assert args.disable_ssl_check is True
 
 
-def test_new_01_minimal():
+def test_new_01_minimal() -> None:
     parser = cli_args_parser()
 
     args = parser.parse_args(["new", FAKE_STRICTDOC_ROOT_PATH])
@@ -144,7 +145,7 @@ def test_new_01_minimal():
     assert args.input_path == FAKE_STRICTDOC_ROOT_PATH
 
 
-def test_debug_flag_alone_does_not_imply_development_mode():
+def test_debug_flag_alone_does_not_imply_development_mode() -> None:
     """Regression: --debug must not, by itself, imply --development."""
     parser = cli_args_parser()
     args = parser.parse_args(["--debug", "export", "docs"])
@@ -154,7 +155,9 @@ def test_debug_flag_alone_does_not_imply_development_mode():
     assert sdoc_args_parser.is_development_mode() is False
 
 
-def test_development_flag_sets_development_mode_independently_of_debug():
+def test_development_flag_sets_development_mode_independently_of_debug() -> (
+    None
+):
     parser = cli_args_parser()
     args = parser.parse_args(["--development", "export", "docs"])
     sdoc_args_parser = SDocArgsParser(args, COMMAND_REGISTRY)
@@ -163,6 +166,6 @@ def test_development_flag_sets_development_mode_independently_of_debug():
     assert sdoc_args_parser.is_development_mode() is True
 
 
-def test_development_flag_is_hidden_from_help_text():
+def test_development_flag_is_hidden_from_help_text() -> None:
     parser = cli_args_parser()
     assert "--development" not in parser.format_help()

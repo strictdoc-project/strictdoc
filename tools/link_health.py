@@ -30,7 +30,7 @@ import re
 import sys
 from enum import Enum
 from queue import Empty
-from typing import Any, List, Union
+from typing import Any, Iterator, List, Union
 
 import requests
 import yaml
@@ -57,12 +57,12 @@ class Parallelizer:
     def __del__(self):
         self.shutdown()
 
-    def shutdown(self):
+    def shutdown(self) -> None:
         for process in self.processes:
             process.terminate()
 
     @property
-    def parallelization_enabled(self):
+    def parallelization_enabled(self) -> bool:
         return True
 
     @staticmethod
@@ -71,7 +71,7 @@ class Parallelizer:
             return Parallelizer()
         return NullParallelizer()
 
-    def run_parallel(self, contents, processing_func):
+    def run_parallel(self, contents, processing_func) -> Iterator[Any]:
         size = 0
         for content_idx, content in enumerate(contents):
             self.input_queue.put((content_idx, content, processing_func))
@@ -110,11 +110,11 @@ class NullParallelizer:
             results.append(processing_func(content))
         return results
 
-    def shutdown(self):
+    def shutdown(self) -> None:
         pass
 
     @property
-    def parallelization_enabled(self):
+    def parallelization_enabled(self) -> bool:
         return False
 
 
@@ -198,25 +198,25 @@ class ResponseData:
             link, Status.SUCCESS_READ_TIMEOUT_EXPECTED, str(exception)
         )
 
-    def is_success(self):
+    def is_success(self) -> bool:
         return self.status in (
              Status.SUCCESS, Status.SUCCESS_READ_TIMEOUT_EXPECTED
         )
 
-    def is_ssl_error(self):
+    def is_ssl_error(self) -> bool:
         return self.status == Status.SSL_ERROR
 
-    def get_error_message(self):
+    def get_error_message(self) -> str:
         if self.payload is not None:
             return f"{self.status.value} {self.payload!s}"
         return str(self.status.value)
 
-    def get_error_message_with_link(self):
+    def get_error_message_with_link(self) -> str:
         if self.payload is not None:
             return f"{self.status.value} {self.payload} {self.link!s}"
         return f"{self.status.value} {self.link!s}"
 
-    def promote_to_expected(self):
+    def promote_to_expected(self) -> None:
         self.expected = True
 
 
@@ -291,7 +291,7 @@ def check_link(link_and_exceptions) -> ResponseData:
     return get_response
 
 
-def find_links(input_content):
+def find_links(input_content) -> List[str]:
     # This regex is extremely simple, but it does the job for the links
     # encountered and put under test so far.
     part_regex = r"[A-Za-z0-9_\-%+]+"
@@ -311,7 +311,7 @@ def find_links(input_content):
     return links
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Description of your program")
     parser.add_argument("input_path")
 

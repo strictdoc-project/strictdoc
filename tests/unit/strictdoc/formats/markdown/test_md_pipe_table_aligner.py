@@ -3,7 +3,7 @@ from strictdoc.formats.markdown.md_pipe_table_aligner import (
 )
 
 
-def test_01_misaligned_table_is_aligned():
+def test_01_misaligned_table_is_aligned() -> None:
     text = """\
 Text before.
 
@@ -30,7 +30,7 @@ Text after.
     )
 
 
-def test_02_aligned_table_stays_as_is():
+def test_02_aligned_table_stays_as_is() -> None:
     text = """\
 | A         | B   |
 | --------- | --- |
@@ -40,7 +40,7 @@ def test_02_aligned_table_stays_as_is():
     assert format_pipe_tables(text) == text
 
 
-def test_03_alignment_markers_are_kept():
+def test_03_alignment_markers_are_kept() -> None:
     text = """\
 | Left | Center | Right | None |
 |:-|:-:|-:|-|
@@ -57,7 +57,7 @@ def test_03_alignment_markers_are_kept():
     )
 
 
-def test_04_rows_without_outer_pipes_and_missing_cells():
+def test_04_rows_without_outer_pipes_and_missing_cells() -> None:
     text = """\
 A | B | C
 --- | --- | ---
@@ -74,7 +74,7 @@ A | B | C
     )
 
 
-def test_05_escaped_pipes_and_line_breaks():
+def test_05_escaped_pipes_and_line_breaks() -> None:
     text = """\
 | Code | Text |
 |---|---|
@@ -91,7 +91,7 @@ def test_05_escaped_pipes_and_line_breaks():
     )
 
 
-def test_06_table_in_fenced_code_block_stays_as_is():
+def test_06_table_in_fenced_code_block_stays_as_is() -> None:
     text = """\
 ```
 | A | B |
@@ -103,7 +103,7 @@ def test_06_table_in_fenced_code_block_stays_as_is():
     assert format_pipe_tables(text) == text
 
 
-def test_07_extra_cells_of_a_row_become_columns():
+def test_07_extra_cells_of_a_row_become_columns() -> None:
     text = """\
 | A | B |
 |---|---|
@@ -120,7 +120,7 @@ def test_07_extra_cells_of_a_row_become_columns():
     )
 
 
-def test_08_table_ends_at_block_start():
+def test_08_table_ends_at_block_start() -> None:
     text = """\
 | A | B |
 |-|-|
@@ -139,7 +139,7 @@ def test_08_table_ends_at_block_start():
     )
 
 
-def test_09_indented_table_keeps_indent():
+def test_09_indented_table_keeps_indent() -> None:
     text = """\
   | A | B |
   |-|-|
@@ -156,7 +156,7 @@ def test_09_indented_table_keeps_indent():
     )
 
 
-def test_10_wide_character_takes_width_of_two_characters():
+def test_10_wide_character_takes_width_of_two_characters() -> None:
     text = """\
 | A | B |
 |-|-|
@@ -175,7 +175,7 @@ def test_10_wide_character_takes_width_of_two_characters():
     )
 
 
-def test_11_aligned_table_with_wide_characters_stays_as_is():
+def test_11_aligned_table_with_wide_characters_stays_as_is() -> None:
     text = """\
 | A   | B    |
 | --- | ---- |

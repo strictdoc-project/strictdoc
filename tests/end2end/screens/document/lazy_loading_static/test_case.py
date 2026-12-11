@@ -28,7 +28,7 @@ LAST_TOC_LINK_XPATH = "(//turbo-frame[@id='frame-toc']//a[@anchor])[last()]"
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:

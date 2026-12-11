@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     """
     Some text.
 
@@ -12,5 +12,5 @@ def hello_world():
     print("hello world")  # noqa: T201
     # @relation(REQ-1, scope=range_end)
 
-def non_covered_function():
+def non_covered_function() -> None:
     pass

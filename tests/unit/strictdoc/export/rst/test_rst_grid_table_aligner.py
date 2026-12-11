@@ -14,7 +14,7 @@ def assert_docutils_accepts(text: str) -> None:
     )
 
 
-def test_01_misaligned_table_is_aligned():
+def test_01_misaligned_table_is_aligned() -> None:
     text = """\
 Text before.
 
@@ -47,7 +47,7 @@ Text after.
     )
 
 
-def test_02_aligned_table_stays_as_is():
+def test_02_aligned_table_stays_as_is() -> None:
     text = """\
 +-----------+-----+
 | A         | B   |
@@ -57,7 +57,7 @@ def test_02_aligned_table_stays_as_is():
     assert align_grid_tables(text) == text
 
 
-def test_03_table_with_spans_stays_as_is():
+def test_03_table_with_spans_stays_as_is() -> None:
     text = """\
 +-------+-------+
 | A spanning    |
@@ -69,7 +69,7 @@ def test_03_table_with_spans_stays_as_is():
     assert align_grid_tables(text) == text
 
 
-def test_04_cell_with_several_lines_and_paragraphs():
+def test_04_cell_with_several_lines_and_paragraphs() -> None:
     text = """\
    +-----+-----+
    | :ref:`X <UID>` | First |
@@ -92,7 +92,7 @@ def test_04_cell_with_several_lines_and_paragraphs():
     )
 
 
-def test_05_cell_with_pipe_in_misaligned_line_stays_as_is():
+def test_05_cell_with_pipe_in_misaligned_line_stays_as_is() -> None:
     text = """\
 +-----+-----+
 | :ref:`A | B <UID>` | C |
@@ -102,7 +102,7 @@ def test_05_cell_with_pipe_in_misaligned_line_stays_as_is():
     assert align_grid_tables(text) == text
 
 
-def test_06_format_fits_columns_to_text():
+def test_06_format_fits_columns_to_text() -> None:
     text = """\
 +------------+-------+
 | Name | Value |
@@ -123,7 +123,7 @@ def test_06_format_fits_columns_to_text():
     )
 
 
-def test_07_format_leaves_out_empty_header_row():
+def test_07_format_leaves_out_empty_header_row() -> None:
     text = """\
 +-----+-----+
 |     |  |
@@ -142,7 +142,7 @@ def test_07_format_leaves_out_empty_header_row():
     )
 
 
-def test_08_format_keeps_aligned_table():
+def test_08_format_keeps_aligned_table() -> None:
     text = """\
 +-----------+-----+
 | A         | B   |
@@ -152,7 +152,7 @@ def test_08_format_keeps_aligned_table():
     assert format_grid_tables(text) == text
 
 
-def test_09_format_skips_literal_blocks():
+def test_09_format_skips_literal_blocks() -> None:
     text = """\
 Example::
 
@@ -207,7 +207,7 @@ Example::
     )
 
 
-def test_10_format_aligns_table_in_table_directive():
+def test_10_format_aligns_table_in_table_directive() -> None:
     text = """\
 .. table:: Caption
    :widths: 40 60
@@ -242,7 +242,7 @@ def test_10_format_aligns_table_in_table_directive():
     )
 
 
-def test_11_wide_character_takes_width_of_two_characters():
+def test_11_wide_character_takes_width_of_two_characters() -> None:
     text = """\
 +--+--+
 | A | B |
@@ -270,7 +270,7 @@ def test_11_wide_character_takes_width_of_two_characters():
     assert format_grid_tables(output) == output
 
 
-def test_12_table_aligned_with_wide_characters_stays_as_is():
+def test_12_table_aligned_with_wide_characters_stays_as_is() -> None:
     text = """\
 +----+---+
 | A  | B |
@@ -284,7 +284,7 @@ def test_12_table_aligned_with_wide_characters_stays_as_is():
     assert align_grid_tables(text) == text
 
 
-def test_13_align_counts_wide_characters():
+def test_13_align_counts_wide_characters() -> None:
     text = """\
 +------+-----+
 | 中文 :ref:`T <X>` | A |

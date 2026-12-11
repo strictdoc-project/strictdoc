@@ -10,7 +10,7 @@ from strictdoc.formats.sdoc.models.node import SDocNodeField
 from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 
 
-def test_01_empty_requirement_as_starting_point():
+def test_01_empty_requirement_as_starting_point() -> None:
     document = SDocObjectFactory.create_document("TestDoc")
     document.grammar = DocumentGrammar.create_default(document)
 
@@ -20,7 +20,7 @@ def test_01_empty_requirement_as_starting_point():
     assert len(requirement.ordered_fields_lookup) == 0
 
 
-def test_02_mutating_with_a_field():
+def test_02_mutating_with_a_field() -> None:
     def enumerate_field_titles(requirement) -> List[str]:
         return list(map(lambda f: f.field_name, requirement.enumerate_fields()))
 
@@ -61,7 +61,7 @@ def test_02_mutating_with_a_field():
     ]
 
 
-def test_04_meta_multilines_not_nones():
+def test_04_meta_multilines_not_nones() -> None:
     document_config = DocumentConfig.default_config(None)
     document = SDocDocument(
         mid=None,

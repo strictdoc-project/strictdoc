@@ -7,7 +7,7 @@ from strictdoc.api import (
 
 
 class UserPlugin(StrictDocPlugin):
-    def traceability_index_build_finished(self, traceability: TraceabilityIndex):
+    def traceability_index_build_finished(self, traceability: TraceabilityIndex) -> None:
         print("warning: traceability_index_build_finished() is called.")  # noqa: T201
 
         for document in traceability.document_tree.document_list:

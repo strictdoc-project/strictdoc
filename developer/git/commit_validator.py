@@ -20,7 +20,7 @@ def is_github_ci() -> bool:
     return os.environ.get("GITHUB_ACTIONS") == "true"
 
 
-def get_last_10_non_merge_commits():
+def get_last_10_non_merge_commits() -> List[str]:
     result = subprocess.run(
         [
             "git",
@@ -58,7 +58,7 @@ def validate_commits_locally_or_ci() -> None:
     validate_commits(commit_messages)
 
 
-def validate_commits(commit_messages: List[str]):
+def validate_commits(commit_messages: List[str]) -> None:
     """
     Validate a commit message against conventional commit rules:
 

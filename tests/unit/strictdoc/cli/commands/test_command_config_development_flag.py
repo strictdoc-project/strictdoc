@@ -20,7 +20,7 @@ ALL_COMMAND_CONFIGS = [
 ]
 
 
-def test_every_command_config_accepts_the_global_development_flag():
+def test_every_command_config_accepts_the_global_development_flag() -> None:
     """
     --development is a top-level argparse flag
     (strictdoc/cli/cli_arg_parser.py), so it is present in vars(args)

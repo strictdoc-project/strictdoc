@@ -17,7 +17,7 @@ PATH_TO_OUTPUT_FOLDER = os.path.join(PATH_TO_THIS_TEST_FOLDER, "output")
 
 
 @pytest.fixture(scope="module")
-def project_config():
+def project_config() -> ProjectConfig:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -33,7 +33,7 @@ def project_config():
     return project_config
 
 
-def test(project_config: ProjectConfig):
+def test(project_config: ProjectConfig) -> None:
     client = TestClient(create_app(project_config=project_config))
 
     path_to_index = os.path.join(PATH_TO_OUTPUT_FOLDER, "html", "index.html")

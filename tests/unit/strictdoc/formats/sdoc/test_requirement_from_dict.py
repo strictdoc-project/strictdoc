@@ -3,7 +3,7 @@ from strictdoc.formats.sdoc.models.model import RequirementFieldName
 from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 
 
-def test_010_full_dict():
+def test_010_full_dict() -> None:
     requirement_dict = {
         RequirementFieldName.TITLE: "REQ TITLE",
         RequirementFieldName.STATEMENT: "REQ STATEMENT",
@@ -33,7 +33,7 @@ def test_010_full_dict():
     )
 
 
-def test_020_empty_dict():
+def test_020_empty_dict() -> None:
     requirement_dict = {}
     document = SDocObjectFactory.create_document(title=None)
     document.grammar = DocumentGrammar.create_default(document)

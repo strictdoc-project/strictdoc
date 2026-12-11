@@ -7,13 +7,13 @@ from tests.unit.helpers.view_object_builder import (
 )
 
 
-def test_threshold_zero_disables_chunked_rendering():
+def test_threshold_zero_disables_chunked_rendering() -> None:
     view_object = create_view_object(node_count=30, threshold=0)
 
     assert view_object.is_chunked_rendering() is False
 
 
-def test_static_export_also_activates_chunked_rendering():
+def test_static_export_also_activates_chunked_rendering() -> None:
     # Static HTML export has no FastAPI server to fetch a chunk fragment
     # from, but it still activates chunked rendering: DocumentHTMLGenerator
     # delivers each chunk as a generated .js file instead (see
@@ -25,25 +25,25 @@ def test_static_export_also_activates_chunked_rendering():
     assert view_object.is_chunked_rendering() is True
 
 
-def test_chunked_rendering_activates_above_threshold():
+def test_chunked_rendering_activates_above_threshold() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
 
     assert view_object.is_chunked_rendering() is True
 
 
-def test_threshold_greater_than_node_count_disables_chunked_rendering():
+def test_threshold_greater_than_node_count_disables_chunked_rendering() -> None:
     view_object = create_view_object(node_count=30, threshold=50)
 
     assert view_object.is_chunked_rendering() is False
 
 
-def test_node_count_exactly_at_threshold_disables_chunked_rendering():
+def test_node_count_exactly_at_threshold_disables_chunked_rendering() -> None:
     view_object = create_view_object(node_count=10, threshold=10)
 
     assert view_object.is_chunked_rendering() is False
 
 
-def test_non_document_screen_disables_chunked_rendering():
+def test_non_document_screen_disables_chunked_rendering() -> None:
     view_object = create_view_object(
         node_count=30, threshold=10, document_type=DocumentType.TABLE
     )
@@ -51,7 +51,7 @@ def test_non_document_screen_disables_chunked_rendering():
     assert view_object.is_chunked_rendering() is False
 
 
-def test_move_node_tree_title_uses_content_for_a_titleless_node():
+def test_move_node_tree_title_uses_content_for_a_titleless_node() -> None:
     view_object = create_view_object(node_count=1, threshold=0)
     node = view_object.document.section_contents[0]
     assert isinstance(node, SDocNode)
@@ -67,7 +67,7 @@ def test_move_node_tree_title_uses_content_for_a_titleless_node():
     )
 
 
-def test_move_node_tree_title_truncates_content_preview():
+def test_move_node_tree_title_truncates_content_preview() -> None:
     view_object = create_view_object(node_count=1, threshold=0)
     node = view_object.document.section_contents[0]
     assert isinstance(node, SDocNode)
@@ -94,7 +94,7 @@ def test_move_node_tree_title_truncates_content_preview():
 )
 def test_move_node_tree_title_uses_filename_for_an_image_only_field(
     image_markup: str,
-):
+) -> None:
     view_object = create_view_object(node_count=1, threshold=0)
     node = view_object.document.section_contents[0]
     assert isinstance(node, SDocNode)
@@ -108,7 +108,9 @@ def test_move_node_tree_title_uses_filename_for_an_image_only_field(
     assert view_object.get_move_node_tree_title(node) == "system-context.png"
 
 
-def test_move_node_tree_title_uses_uid_when_no_content_field_has_a_value():
+def test_move_node_tree_title_uses_uid_when_no_content_field_has_a_value() -> (
+    None
+):
     view_object = create_view_object(node_count=1, threshold=0)
     node = view_object.document.section_contents[0]
     assert isinstance(node, SDocNode)
@@ -118,7 +120,7 @@ def test_move_node_tree_title_uses_uid_when_no_content_field_has_a_value():
     assert view_object.get_move_node_tree_title(node) == "REQ-000"
 
 
-def test_document_content_chunks_cover_all_nodes_in_order():
+def test_document_content_chunks_cover_all_nodes_in_order() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
     node_mids = [
         node_.reserved_mid
@@ -149,7 +151,7 @@ def test_document_content_chunks_cover_all_nodes_in_order():
     assert chunks[0].size == 30
 
 
-def test_document_content_chunks_custom_size_produces_multiple_chunks():
+def test_document_content_chunks_custom_size_produces_multiple_chunks() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
     node_mids = [
         node_.reserved_mid
@@ -169,7 +171,7 @@ def test_document_content_chunks_custom_size_produces_multiple_chunks():
     ]
 
 
-def test_chunk_content_iterator_yields_first_count_nodes():
+def test_chunk_content_iterator_yields_first_count_nodes() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
     node_mids = [
         node_.reserved_mid
@@ -186,7 +188,7 @@ def test_chunk_content_iterator_yields_first_count_nodes():
     assert chunk_mids == node_mids[0:10]
 
 
-def test_chunk_content_iterator_yields_nodes_from_middle_cursor():
+def test_chunk_content_iterator_yields_nodes_from_middle_cursor() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
     node_mids = [
         node_.reserved_mid
@@ -210,7 +212,7 @@ def test_chunk_content_iterator_yields_nodes_from_middle_cursor():
     assert chunk_uids == [f"REQ-{node_idx_:03d}" for node_idx_ in range(10, 20)]
 
 
-def test_chunk_content_iterator_yields_remainder_when_count_past_end():
+def test_chunk_content_iterator_yields_remainder_when_count_past_end() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
     node_mids = [
         node_.reserved_mid
@@ -227,7 +229,7 @@ def test_chunk_content_iterator_yields_remainder_when_count_past_end():
     assert chunk_mids == node_mids[24:30]
 
 
-def test_static_chunk_naming_helpers_are_keyed_by_document_and_index():
+def test_static_chunk_naming_helpers_are_keyed_by_document_and_index() -> None:
     view_object = create_view_object(
         node_count=30, threshold=10, is_running_on_server=False
     )
@@ -247,7 +249,7 @@ def test_static_chunk_naming_helpers_are_keyed_by_document_and_index():
     ]
 
 
-def test_chunk_content_iterator_yields_nothing_for_unknown_cursor():
+def test_chunk_content_iterator_yields_nothing_for_unknown_cursor() -> None:
     view_object = create_view_object(node_count=30, threshold=10)
 
     chunk_nodes = list(

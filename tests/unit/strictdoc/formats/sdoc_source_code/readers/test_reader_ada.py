@@ -11,7 +11,7 @@ from strictdoc.formats.sdoc_source_code.reader_ada import (
 )
 
 
-def test_00_empty_file():
+def test_00_empty_file() -> None:
     reader = SourceFileTraceabilityReader_Ada()
 
     info = reader.read(b"", file_path="NOT_RELEVANT")
@@ -21,7 +21,7 @@ def test_00_empty_file():
     assert len(info.markers) == 0
 
 
-def test_01_subprogram_bodies():
+def test_01_subprogram_bodies() -> None:
     input_string = b"""\
 with Ada.Text_IO;
 
@@ -57,7 +57,7 @@ end Hello;
     assert info.functions[0].attributes == {FunctionAttribute.DEFINITION}
 
 
-def test_02_package_spec_declarations():
+def test_02_package_spec_declarations() -> None:
     input_string = b"""\
 package Hello.Child is
    -- @relation(REQ-1, scope=function)
@@ -85,7 +85,7 @@ end Hello.Child;
     assert info.markers[1].ng_range_line_end == 7
 
 
-def test_03_nested_subprogram():
+def test_03_nested_subprogram() -> None:
     input_string = b"""\
 package body Hello is
    procedure Outer is
@@ -108,7 +108,7 @@ end Hello;
     assert info.functions[1].markers[0].reqs == ["REQ-1"]
 
 
-def test_04_file_and_range_markers():
+def test_04_file_and_range_markers() -> None:
     input_string = b"""\
 -- @relation(REQ-1, scope=file)
 
@@ -134,7 +134,9 @@ end Hello;
     assert "REQ-3" not in info.ng_map_reqs_to_markers
 
 
-def test_05_warning_for_scope_function_marker_without_subprogram(capsys):
+def test_05_warning_for_scope_function_marker_without_subprogram(
+    capsys,
+) -> None:
     input_string = b"""\
 package Hello is
    -- @relation(REQ-1, scope=function)
@@ -154,7 +156,7 @@ end Hello;
     )
 
 
-def test_06_lower_case_name_and_overloads():
+def test_06_lower_case_name_and_overloads() -> None:
     input_string = b"""\
 package body Hello is
    procedure DO_IT is null;
@@ -174,7 +176,7 @@ end Hello;
     assert info.functions[1].name == info.functions[2].name == "hello.put"
 
 
-def test_07_marked_overloads_keep_all_markers():
+def test_07_marked_overloads_keep_all_markers() -> None:
     input_string = b"""\
 package body Hello is
    -- @relation(REQ-1, scope=function)
@@ -194,7 +196,7 @@ end Hello;
     assert info.functions[1].markers[0].reqs == ["REQ-2"]
 
 
-def test_08_file_marker_directly_above_subprogram_is_not_duplicated():
+def test_08_file_marker_directly_above_subprogram_is_not_duplicated() -> None:
     input_string = b"""\
 -- @relation(REQ-1, scope=file)
 procedure Hello is
@@ -213,7 +215,7 @@ end Hello;
     assert len(info.functions[0].markers) == 0
 
 
-def test_09_markers_in_dash_dash_bang_and_triple_dash_comments():
+def test_09_markers_in_dash_dash_bang_and_triple_dash_comments() -> None:
     input_string = b"""\
 --! @relation(REQ-1, scope=file)
 

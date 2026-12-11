@@ -65,7 +65,7 @@ class Test(E2ECase):
     # stable after already-loaded chunks are rendered again as placeholders.
     #
 
-    def test_tall_chunk_replacement_has_no_paint_frame_jump(self):
+    def test_tall_chunk_replacement_has_no_paint_frame_jump(self) -> None:
         # A chunk above the visible text loads and grows by more than 1000px.
         # The viewport restoration code must compensate for this growth so
         # that the visible text does not jump in any painted frame, not only
@@ -113,7 +113,9 @@ class Test(E2ECase):
             )
             screen_document.assert_document_chunk_loaded(CHUNK_2_ID)
 
-    def test_slow_upward_scroll_does_not_jump_when_oversized_chunk_loads(self):
+    def test_slow_upward_scroll_does_not_jump_when_oversized_chunk_loads(
+        self,
+    ) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_with_tall_chunk_above_viewport(
             test_setup,
@@ -462,23 +464,25 @@ class Test(E2ECase):
                 f"detailed_samples={state['detailedSamples']}."
             )
 
-    def test_very_slow_upward_scroll_preserves_short_last_node(self):
+    def test_very_slow_upward_scroll_preserves_short_last_node(self) -> None:
         self._assert_upward_scroll_preserves_short_last_node(8)
 
-    def test_50px_upward_scroll_preserves_short_last_node(self):
+    def test_50px_upward_scroll_preserves_short_last_node(self) -> None:
         # The complete regression contract and the required mutation checks
         # for any instrumentation change are documented in:
         # developer/tasks/20260728_pr3071_testing_lazy_loading/
         # test_50px_upward_scroll_regression.md
         self._assert_upward_scroll_preserves_short_last_node(50)
 
-    def test_60px_upward_scroll_preserves_delayed_chunk_height_change(self):
+    def test_60px_upward_scroll_preserves_delayed_chunk_height_change(
+        self,
+    ) -> None:
         self._assert_upward_scroll_preserves_short_last_node(
             60,
             delayed_height_change=120,
         )
 
-    def test_arrow_up_scroll_does_not_reverse_when_chunk_loads(self):
+    def test_arrow_up_scroll_does_not_reverse_when_chunk_loads(self) -> None:
         # The user scrolls up with real ArrowUp key presses, sent through
         # Selenium, while chunk 1 loads above the visible content. The test
         # checks that the viewport controller compensates the chunk's height
@@ -512,7 +516,7 @@ class Test(E2ECase):
             scroll_key=Keys.ARROW_UP,
         )
 
-    def test_near_simultaneous_upper_chunk_loads_compose_stably(self):
+    def test_near_simultaneous_upper_chunk_loads_compose_stably(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_with_tall_chunk_above_viewport(test_setup)
 
@@ -566,7 +570,9 @@ class Test(E2ECase):
             screen_document.assert_document_chunk_loaded(CHUNK_1_ID)
             screen_document.assert_document_chunk_loaded(CHUNK_2_ID)
 
-    def test_delayed_chunk_height_change_above_viewport_stays_stable(self):
+    def test_delayed_chunk_height_change_above_viewport_stays_stable(
+        self,
+    ) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_with_tall_chunk_above_viewport(test_setup)
 
@@ -611,7 +617,9 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_user_scroll_during_chunk_request_supersedes_old_position(self):
+    def test_user_scroll_during_chunk_request_supersedes_old_position(
+        self,
+    ) -> None:
         # This is the deterministic lifecycle-ordering companion to the
         # production-shaped continuous-wheel tests. See the complete contract:
         # developer/tasks/20260728_pr3071_testing_lazy_loading/
@@ -653,7 +661,7 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_arrow_up_during_chunk_request_keeps_compensation(self):
+    def test_arrow_up_during_chunk_request_keeps_compensation(self) -> None:
         # This test checks the same problem as
         # test_arrow_up_scroll_does_not_reverse_when_chunk_loads, but makes
         # it happen on every run. For wheel input,
@@ -713,7 +721,7 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_natural_downward_wheel_scroll_does_not_step_backward(self):
+    def test_natural_downward_wheel_scroll_does_not_step_backward(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(
@@ -757,7 +765,7 @@ class Test(E2ECase):
                 f"downward wheel gesture: {opposing_steps}."
             )
 
-    def test_create_scrolls_to_new_node(self):
+    def test_create_scrolls_to_new_node(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -787,7 +795,7 @@ class Test(E2ECase):
                 "Injected Node", CONTENT_VIEWPORT_TOP, tolerance=24
             )
 
-    def test_create_from_second_open_form_scrolls_to_its_new_node(self):
+    def test_create_from_second_open_form_scrolls_to_its_new_node(self) -> None:
         # Several create forms can be open at the same time. After creation,
         # the new node must appear at the viewport top. The controller finds
         # that node through the submitted form: the server gives the created
@@ -916,7 +924,7 @@ class Test(E2ECase):
                 tolerance=24,
             )
 
-    def test_explicit_navigation_supersedes_pending_create_target(self):
+    def test_explicit_navigation_supersedes_pending_create_target(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1025,7 +1033,9 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_create_text_below_large_section_scrolls_to_distant_new_node(self):
+    def test_create_text_below_large_section_scrolls_to_distant_new_node(
+        self,
+    ) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_text_document_with_large_section_subtree(test_setup)
 
@@ -1048,7 +1058,7 @@ class Test(E2ECase):
                 tolerance=24,
             )
 
-    def test_created_node_stays_stable_when_chunk_above_loads(self):
+    def test_created_node_stays_stable_when_chunk_above_loads(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1098,7 +1108,7 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_delete_keeps_removed_node_boundary_in_place(self):
+    def test_delete_keeps_removed_node_boundary_in_place(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1128,7 +1138,7 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_delete_untitled_text_keeps_removed_boundary_in_place(self):
+    def test_delete_untitled_text_keeps_removed_boundary_in_place(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_text_document_with_large_section_subtree(test_setup)
 
@@ -1169,7 +1179,7 @@ class Test(E2ECase):
                 duration=1.0,
             )
 
-    def test_delete_last_node_falls_back_to_end_of_document(self):
+    def test_delete_last_node_falls_back_to_end_of_document(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1189,7 +1199,7 @@ class Test(E2ECase):
             self.assert_text_not_visible("STMT-035")
             screen_document.assert_node_in_viewport_by_anchor("REQ-034")
 
-    def test_move_preserves_top_visible_node_position(self):
+    def test_move_preserves_top_visible_node_position(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1216,7 +1226,7 @@ class Test(E2ECase):
                 MID_CHUNK_TARGET, top_before
             )
 
-    def test_grammar_edit_preserves_top_visible_node_position(self):
+    def test_grammar_edit_preserves_top_visible_node_position(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox
@@ -1260,7 +1270,9 @@ class Test(E2ECase):
     # These actions must not collapse an already-loaded chunk.
     #
 
-    def test_edit_in_isolated_middle_chunk_keeps_neighbors_unloaded(self):
+    def test_edit_in_isolated_middle_chunk_keeps_neighbors_unloaded(
+        self,
+    ) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         with SDocTestServer(
             input_path=test_setup.path_to_sandbox

@@ -5,7 +5,7 @@ from strictdoc.formats.rst.rst_inline_link_placeholders import (
 LINK_HTML = '<a href="#UID-1">UID-1</a>'
 
 
-def test_01_placeholder_has_source_length():
+def test_01_placeholder_has_source_length() -> None:
     placeholders = RstInlineLinkPlaceholders(["Text."])
 
     placeholder = placeholders.create_placeholder(
@@ -18,7 +18,7 @@ def test_01_placeholder_has_source_length():
     assert len(placeholder) == len("[LINK: UID-1]")
 
 
-def test_02_placeholder_followed_by_letter_is_not_escaped():
+def test_02_placeholder_followed_by_letter_is_not_escaped() -> None:
     placeholders = RstInlineLinkPlaceholders([])
 
     placeholder = placeholders.create_placeholder(
@@ -28,7 +28,7 @@ def test_02_placeholder_followed_by_letter_is_not_escaped():
     assert placeholder == "Lka0xxxxx"
 
 
-def test_03_placeholder_followed_by_markup_character_is_escaped():
+def test_03_placeholder_followed_by_markup_character_is_escaped() -> None:
     placeholders = RstInlineLinkPlaceholders([])
 
     placeholder = placeholders.create_placeholder(
@@ -39,7 +39,7 @@ def test_03_placeholder_followed_by_markup_character_is_escaped():
     assert len(placeholder) == 9
 
 
-def test_04_prefix_does_not_occur_in_text():
+def test_04_prefix_does_not_occur_in_text() -> None:
     placeholders = RstInlineLinkPlaceholders(["Lka and Lkb are in the text."])
 
     placeholder = placeholders.create_placeholder(
@@ -49,7 +49,7 @@ def test_04_prefix_does_not_occur_in_text():
     assert placeholder == "Lkc0xxxxx"
 
 
-def test_05_replace_placeholders():
+def test_05_replace_placeholders() -> None:
     placeholders = RstInlineLinkPlaceholders([])
     placeholder_1 = placeholders.create_placeholder(
         source_length=9, link_html='<a href="#A">A</a>', text_after=""

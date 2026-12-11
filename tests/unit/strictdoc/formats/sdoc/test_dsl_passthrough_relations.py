@@ -7,7 +7,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 
 
-def test_001_parent_relation_without_role(default_project_config):
+def test_001_parent_relation_without_role(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -47,7 +47,7 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_002_parent_relation_with_refines_role(default_project_config):
+def test_002_parent_relation_with_refines_role(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -89,7 +89,7 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_003_file_relations(default_project_config):
+def test_003_file_relations(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -141,7 +141,7 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_004_file_relations_element_and_id(default_project_config):
+def test_004_file_relations_element_and_id(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc

@@ -1,7 +1,7 @@
 from strictdoc.helpers.string import extract_numeric_uid_prefix_part
 
 
-def test():
+def test() -> None:
     assert extract_numeric_uid_prefix_part("REQ-0") == "REQ-"
     assert extract_numeric_uid_prefix_part("REQ-001") == "REQ-"
     assert extract_numeric_uid_prefix_part("REQ.001") == "REQ."

@@ -8,7 +8,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.helpers.exception import StrictDocException
 
 
-def test_010_multiple_sections():
+def test_010_multiple_sections() -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc

@@ -19,7 +19,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test_document_link_from_nested_document(self):
+    def test_document_link_from_nested_document(self) -> None:
         # The source document lives one folder below the project root
         # (input/nested_document.sdoc), so its exported HTML page is not at
         # the output root. The Tree Map's static links must still resolve to

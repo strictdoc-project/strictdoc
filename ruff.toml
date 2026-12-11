@@ -13,6 +13,8 @@ select = [
   "ANN002",
   # Annotate the type of **kwargs parameters.
   "ANN003",
+  # Annotate the return type of public functions.
+  "ANN201",
   # Annotate the return type of private functions.
   "ANN202",
   # Annotate the return type of static methods. The other ANN rules stay

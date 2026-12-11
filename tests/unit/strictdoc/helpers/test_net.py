@@ -1,7 +1,7 @@
 from strictdoc.helpers.net import is_valid_host
 
 
-def test_is_valid_host():
+def test_is_valid_host() -> None:
     assert is_valid_host("192.168.1.1") is True  # Valid IPv4
     assert is_valid_host("::1") is True  # Valid IPv6
     assert is_valid_host("example.com") is True  # Valid hostname

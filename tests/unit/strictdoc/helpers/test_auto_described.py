@@ -1,7 +1,7 @@
 from strictdoc.helpers.auto_described import auto_described
 
 
-def test_auto_described():
+def test_auto_described() -> None:
     class Example_OtherClass:
         pass
 

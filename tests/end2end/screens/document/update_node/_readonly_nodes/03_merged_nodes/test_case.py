@@ -16,7 +16,7 @@ class Test(E2ECase):
     disabled, but constructive actions (Edit, Add Child) remain enabled.
     """
 
-    def test_merged_node_ui_actions(self):
+    def test_merged_node_ui_actions(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

@@ -177,7 +177,7 @@ def run_invoke_with_uv(
 
 
 @task(default=True)
-def list_tasks(context):
+def list_tasks(context) -> None:
     list_command = """
         invoke --list
     """
@@ -185,7 +185,7 @@ def list_tasks(context):
 
 
 @task
-def clean(context):
+def clean(context) -> None:
     # https://unix.stackexchange.com/a/689930/77389
     clean_command = r"""
         rm -rf output/ &&
@@ -195,7 +195,7 @@ def clean(context):
 
 
 @task(aliases=["s"])
-def server(context, input_path=".", config=None, port=None):
+def server(context, input_path=".", config=None, port=None) -> None:
     assert Path(input_path).is_dir(), input_path
     if config is not None:
         assert os.path.isfile(config), config
@@ -233,7 +233,7 @@ def server(context, input_path=".", config=None, port=None):
 
 
 @task(aliases=["scs"])
-def screencast_server(context, focus=None, edit=False):
+def screencast_server(context, focus=None, edit=False) -> None:
     """
     Manual dev server for tests/screencast scenarios: starts StrictDoc on a
     scenario's project (the shared demo fixture by default, or another
@@ -256,7 +256,7 @@ def screencast_server(context, focus=None, edit=False):
 
 
 @task(aliases=["d"])
-def docs(context):
+def docs(context) -> None:
     run_invoke_with_uv(
         context,
         UvEnvironment.DOCUMENTATION,
@@ -271,7 +271,7 @@ def docs(context):
 
 
 @task(clean, aliases=["tus"])
-def test_unit_server(context, focus=None):
+def test_unit_server(context, focus=None) -> None:
     focus_argument = f"-k {focus}" if focus is not None else ""
 
     Path(TEST_REPORTS_DIR).mkdir(parents=True, exist_ok=True)
@@ -298,7 +298,7 @@ def test_unit_server(context, focus=None):
 
 
 @task(test_unit_server, aliases=["tusc"])
-def test_unit_server_report(context):
+def test_unit_server_report(context) -> None:
     cwd = str(Path.cwd())
 
     path_to_coverage_file = f"{cwd}/build/coverage/unit_server/.coverage"
@@ -328,7 +328,7 @@ def test_end2end(
     shard=None,
     test_path=None,
     coverage: bool = False,
-):
+) -> None:
     """
     @relation(SDOC-SRS-46, scope=function)
 
@@ -424,7 +424,7 @@ def test_end2end(
 
 
 @task(aliases=["tsc"])
-def test_screencast(context, *, focus=None, record_video=False):
+def test_screencast(context, *, focus=None, record_video=False) -> None:
     """
     Runs the tests/screencast scenarios: fast pass/fail checks by default,
     or (re)recording of the corresponding .webm videos with --record-video.
@@ -450,7 +450,7 @@ def test_screencast(context, *, focus=None, record_video=False):
 
 
 @task(aliases=["scov"])
-def screencast_optimize_video(context, focus=None):
+def screencast_optimize_video(context, focus=None) -> None:
     """
     Converts recorded tests/screencast/output/*.webm into muted,
     web-optimized .webm (VP9) and .mp4 (H.264) pairs under
@@ -468,7 +468,9 @@ def screencast_optimize_video(context, focus=None):
 
 
 @task(aliases=["tu"])
-def test_unit(context, coverage=False, focus=None, path=None, output=False):
+def test_unit(
+    context, coverage=False, focus=None, path=None, output=False
+) -> None:
     """
     @relation(SDOC-SRS-44, scope=function)
     """
@@ -526,7 +528,7 @@ def test_unit(context, coverage=False, focus=None, path=None, output=False):
 
 
 @task(test_unit, aliases=["tuc"])
-def test_unit_report(context):
+def test_unit_report(context) -> None:
     cwd = str(Path.cwd())
 
     path_to_coverage_file = f"{cwd}/build/coverage/unit/.coverage"
@@ -596,7 +598,7 @@ def test_integration(
     html2pdf=False,
     shard=None,
     environment=UvEnvironment.CHECK,
-):
+) -> None:
     """
     @relation(SDOC-SRS-45, scope=function)
     """
@@ -711,7 +713,7 @@ def test_integration(
 
 
 @task
-def coverage_combine(context):
+def coverage_combine(context) -> None:
     run_invoke_with_uv(
         context,
         UvEnvironment.CHECK,
@@ -749,7 +751,7 @@ def coverage_combine(context):
 
 
 @task
-def lint_ruff_format(context):
+def lint_ruff_format(context) -> None:
     """
     @relation(SDOC-SRS-42, scope=function)
     """
@@ -780,7 +782,7 @@ def lint_ruff_format(context):
 
 
 @task(aliases=["lr"])
-def lint_ruff(context):
+def lint_ruff(context) -> None:
     """
     @relation(SDOC-SRS-42, scope=function)
     """
@@ -795,7 +797,7 @@ def lint_ruff(context):
 
 
 @task(aliases=["lm"])
-def lint_mypy(context):
+def lint_mypy(context) -> None:
     """
     @relation(SDOC-SRS-41, SDOC-SRS-43, scope=function)
     """
@@ -846,7 +848,7 @@ def lint_mypy(context):
 
 
 @task
-def lint_format_js(context):
+def lint_format_js(context) -> None:
     # NOTE: Could not find the '--' equivalent for -w80.
     result: invoke.runners.Result = run_invoke_with_uv(
         context,
@@ -886,7 +888,7 @@ def lint_format_js(context):
 
 
 @task(aliases=["lc"])
-def lint_commit(context):  # noqa: ARG001
+def lint_commit(context) -> None:  # noqa: ARG001
     try:
         validate_commits_locally_or_ci()
     except ValueError as e:
@@ -894,7 +896,7 @@ def lint_commit(context):  # noqa: ARG001
 
 
 @task(aliases=["lf"])
-def lint_fixit(context, fix=False, auto=False, path="strictdoc/"):
+def lint_fixit(context, fix=False, auto=False, path="strictdoc/") -> None:
     if fix:
         auto_argument = "--automatic" if auto else ""
         run_invoke_with_uv(
@@ -916,7 +918,7 @@ def lint_fixit(context, fix=False, auto=False, path="strictdoc/"):
 
 
 @task(aliases=["l"])
-def lint(context):
+def lint(context) -> None:
     lint_commit(context)
     lint_ruff_format(context)
     lint_ruff(context)
@@ -924,14 +926,14 @@ def lint(context):
 
 
 @task(aliases=["t"])
-def test(context, shard=None):
+def test(context, shard=None) -> None:
     test_unit(context)
     test_unit_server(context)
     test_integration(context, shard=shard)
 
 
 @task(aliases=["ta"])
-def test_all(context, coverage=False, headless=False):
+def test_all(context, coverage=False, headless=False) -> None:
     test_unit(context, coverage=coverage)
     test_unit_server(context)
     test_integration(context, coverage=coverage)
@@ -940,7 +942,7 @@ def test_all(context, coverage=False, headless=False):
 
 
 @task(aliases=["c"])
-def check(context):
+def check(context) -> None:
     lint(context)
     test(context)
 
@@ -948,7 +950,7 @@ def check(context):
 # https://github.com/github-changelog-generator/github-changelog-generator
 # gem install github_changelog_generator
 @task
-def changelog(context, github_token):
+def changelog(context, github_token) -> None:
     # The alpha release tags are excluded from the changelog.
     command = f"""
         github_changelog_generator
@@ -961,7 +963,7 @@ def changelog(context, github_token):
 
 
 @task
-def check_dead_links(context):
+def check_dead_links(context) -> None:
     run_invoke_with_uv(
         context,
         UvEnvironment.CHECK,
@@ -1063,7 +1065,7 @@ def check_dead_links(context):
 
 
 @task
-def release_local(context):
+def release_local(context) -> None:
     run_invoke(
         context,
         """
@@ -1103,7 +1105,7 @@ def release_local(context):
 
 
 @task
-def release(context, test_pypi=False, username=None, password=None):
+def release(context, test_pypi=False, username=None, password=None) -> None:
     """
     A release can be made to PyPI or test package index (TestPyPI):
     https://pypi.org/project/strictdoc/
@@ -1175,7 +1177,7 @@ def release(context, test_pypi=False, username=None, password=None):
 
 
 @task
-def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
+def release_pyinstaller(context, output_dir="/tmp/strictdoc") -> None:
     """
     Build a onedir StrictDoc binary with PyInstaller and zip it.
 
@@ -1247,7 +1249,7 @@ def release_pyinstaller(context, output_dir="/tmp/strictdoc"):
 
 
 @task
-def watch(context, sdocs_path="."):
+def watch(context, sdocs_path=".") -> None:
     strictdoc_command = f"""
         python -m strictdoc.cli.main
             export
@@ -1280,7 +1282,7 @@ def watch(context, sdocs_path="."):
 
 
 @task
-def run(context, command):
+def run(context, command) -> None:
     run_invoke_with_uv(
         context,
         UvEnvironment.DEVELOPMENT,
@@ -1291,7 +1293,7 @@ def run(context, command):
 
 
 @task
-def nuitka(context):
+def nuitka(context) -> None:
     html_template_data_options = get_nuitka_html_template_data_options()
     html_static_data_options = get_nuitka_html_static_data_options()
 
@@ -1319,7 +1321,7 @@ def nuitka(context):
 # https://github.com/jrfonseca/gprof2dot
 # pip install gprof2dot
 @task()
-def performance(context):
+def performance(context) -> None:
     command = """
         python -m cProfile -o output/profile.prof
             -m strictdoc.cli.main export . --no-parallelization &&
@@ -1329,7 +1331,7 @@ def performance(context):
 
 
 @task(performance)
-def performance_snakeviz(context):
+def performance_snakeviz(context) -> None:
     command = """
         snakeviz output/profile.prof
     """
@@ -1342,7 +1344,7 @@ def build_docker(
     image: str = "strictdoc:latest",
     no_cache: bool = False,
     source="pypi",
-):
+) -> None:
     no_cache_argument = "--no-cache" if no_cache else ""
     run_invoke(
         context,
@@ -1358,7 +1360,7 @@ def build_docker(
 @task(aliases=["rd"])
 def run_docker(
     context, image: str = "strictdoc:latest", command: Optional[str] = None
-):
+) -> None:
     command_argument = (
         f'/bin/bash -c "{command}"' if command is not None else ""
     )
@@ -1380,7 +1382,7 @@ def run_docker(
 
 
 @task(aliases=["td"])
-def test_docker(context, image: str = "strictdoc:latest"):
+def test_docker(context, image: str = "strictdoc:latest") -> None:
     run_invoke(
         context,
         """
@@ -1406,13 +1408,13 @@ def test_docker(context, image: str = "strictdoc:latest"):
 
 
 @task(aliases=["q"])
-def qualification(context):
+def qualification(context) -> None:
     test_all(context, coverage=True, headless=True)
     coverage_combine(context)
 
 
 @task()
-def drawio(context):
+def drawio(context) -> None:
     if sys.platform == "darwin":
         path_to_drawio = "/Applications/draw.io.app/Contents/MacOS/draw.io"
     elif sys.platform.startswith("linux"):

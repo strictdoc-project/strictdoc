@@ -2,7 +2,7 @@ from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.helpers.paths import SDocRelativePath
 
 
-def create_fake_document_meta():
+def create_fake_document_meta() -> DocumentMeta:
     return DocumentMeta(
         level=1,
         file_tree_mount_folder="root_folder",

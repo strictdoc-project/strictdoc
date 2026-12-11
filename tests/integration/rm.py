@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 
-def rm_dir(directory):
+def rm_dir(directory) -> None:
     for root, dirs, files in os.walk(directory, topdown=False):
         for name in files:
             Path(root, name).unlink()

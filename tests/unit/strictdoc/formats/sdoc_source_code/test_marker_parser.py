@@ -13,7 +13,7 @@ from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
 from strictdoc.formats.sdoc_source_code.models.line_marker import LineMarker
 
 
-def test_01_basic_nominal():
+def test_01_basic_nominal() -> None:
     input_strings = [
         "@relation(REQ-1, scope=function)\n",
         "@relation(REQ_1, scope=function)\n",
@@ -38,7 +38,7 @@ def test_01_basic_nominal():
         assert function_range.reqs_objs[0].ng_source_column == 11
 
 
-def test_10_parses_with_leading_newlines():
+def test_10_parses_with_leading_newlines() -> None:
     input_string = """\
 
 
@@ -62,7 +62,7 @@ def test_10_parses_with_leading_newlines():
     assert function_range.reqs_objs[0].ng_source_column == 11
 
 
-def test_11_parses_with_leading_whitespace():
+def test_11_parses_with_leading_whitespace() -> None:
     input_string = """\
 
 
@@ -86,7 +86,7 @@ def test_11_parses_with_leading_whitespace():
     assert function_range.reqs_objs[0].ng_source_column == 15
 
 
-def test_20_parses_within_doxygen_comment():
+def test_20_parses_within_doxygen_comment() -> None:
     input_string = """\
 /**
  * Some text.
@@ -112,7 +112,7 @@ def test_20_parses_within_doxygen_comment():
     assert function_range.reqs_objs[0].ng_source_column == 14
 
 
-def test_21_parses_within_doxygen_comment_two_markers():
+def test_21_parses_within_doxygen_comment_two_markers() -> None:
     input_string = """\
 /**
  * Some text.
@@ -139,7 +139,7 @@ def test_21_parses_within_doxygen_comment_two_markers():
     assert function_range.reqs_objs[0].ng_source_column == 14
 
 
-def test_22_parses_within_doxygen_comment_curly_braces():
+def test_22_parses_within_doxygen_comment_curly_braces() -> None:
     input_string = """\
 /**
  * Some text.
@@ -165,7 +165,7 @@ def test_22_parses_within_doxygen_comment_curly_braces():
     assert function_range.reqs_objs[0].ng_source_column == 14
 
 
-def test_23_parses_within_doxygen_comment():
+def test_23_parses_within_doxygen_comment() -> None:
     input_string = """\
 /**
  * Some text.
@@ -224,7 +224,7 @@ def test_23_parses_within_doxygen_comment():
     assert function_range.reqs_objs[2].ng_source_column == 8
 
 
-def test_24_parses_multiline_marker():
+def test_24_parses_multiline_marker() -> None:
     input_string = """\
 /**
  * Some text.
@@ -263,7 +263,7 @@ def test_24_parses_multiline_marker():
     assert function_range.reqs_objs[2].ng_source_column == 8
 
 
-def test_30_parser_dedents_field_lines():
+def test_30_parser_dedents_field_lines() -> None:
     """
     Since source code fields will likely opt for text rendering (instead of RST),
     ensure that ASCII formating is preserved reasonably.
@@ -322,7 +322,7 @@ def test_30_parser_dedents_field_lines():
         "override default with user value",
     ],
 )
-def test_40_default_scope(input_string, default_scope, expected_type):
+def test_40_default_scope(input_string, default_scope, expected_type) -> None:
     source_node = MarkerParser.parse(
         input_string=input_string,
         line_start=1,
@@ -334,7 +334,7 @@ def test_40_default_scope(input_string, default_scope, expected_type):
     assert isinstance(source_node.markers[0], expected_type)
 
 
-def test_41_omitted_scope_with_role():
+def test_41_omitted_scope_with_role() -> None:
     input_string = "@relation(REQ-1, role=implementation)\n"
     source_node = MarkerParser.parse(
         input_string=input_string,
@@ -348,7 +348,7 @@ def test_41_omitted_scope_with_role():
     assert source_node.markers[0].role == "implementation"
 
 
-def test_42_error_on_missing_scope():
+def test_42_error_on_missing_scope() -> None:
     input_string = "some comment\n@relation(REQ-1)\n"
 
     excinfo: pytest.ExceptionInfo
@@ -377,7 +377,7 @@ def test_42_error_on_missing_scope():
     assert excinfo.value.line == 11
 
 
-def test_80_linux_spdx_example():
+def test_80_linux_spdx_example() -> None:
     input_string = """\
 /**
  * Some text.
@@ -423,7 +423,7 @@ And this is the same statement's another paragraph.\
     )
 
 
-def test_43_component_scope():
+def test_43_component_scope() -> None:
     """
     @relation(SDOC-LLR-220, scope=function)
     """

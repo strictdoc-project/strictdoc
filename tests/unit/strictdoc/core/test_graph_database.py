@@ -9,7 +9,7 @@ from strictdoc.core.graph_database import (
 )
 
 
-def test_01_basic():
+def test_01_basic() -> None:
     class Relation:
         INLINE_LINK_TO_ANCHOR = 1
 
@@ -80,7 +80,7 @@ def test_01_basic():
     )
 
 
-def test_02_basic():
+def test_02_basic() -> None:
     class Relation:
         INLINE_LINK_TO_ANCHOR = 1
 

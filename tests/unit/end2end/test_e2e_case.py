@@ -11,7 +11,7 @@ def _assert_no_js_errors(base_case, *, exclude=None) -> None:  # noqa: ARG001
     raise AssertionError("Failed to load resource")
 
 
-def test_assert_no_js_errors_preserves_no_buffer_space_in_exception():
+def test_assert_no_js_errors_preserves_no_buffer_space_in_exception() -> None:
     test_case = E2ECase()
     test_case.driver = Mock()
     test_case.driver.get_log.return_value = [
@@ -30,7 +30,7 @@ def test_assert_no_js_errors_preserves_no_buffer_space_in_exception():
         test_case.assert_no_js_errors()
 
 
-def test_assert_no_js_errors_does_not_change_other_failures():
+def test_assert_no_js_errors_does_not_change_other_failures() -> None:
     test_case = E2ECase()
     test_case.driver = Mock()
     test_case.driver.get_log.return_value = [

@@ -16,7 +16,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 PATH_TO_OUTPUT_FOLDER = os.path.join(PATH_TO_THIS_TEST_FOLDER, "output")
 
 
-def test_export_document_to_reqif():
+def test_export_document_to_reqif() -> None:
     shutil.rmtree(PATH_TO_OUTPUT_FOLDER, ignore_errors=True)
 
     server_config = ServerCLICommandConfig(

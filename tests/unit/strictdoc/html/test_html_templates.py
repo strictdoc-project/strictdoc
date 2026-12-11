@@ -4,7 +4,7 @@ from jinja2 import DictLoader, Environment, TemplateRuntimeError
 from strictdoc.html.jinja.assert_extension import AssertExtension
 
 
-def test_assert():
+def test_assert() -> None:
     template_string = """\
 {% assert 0, "TEST ASSERT" %}
     """

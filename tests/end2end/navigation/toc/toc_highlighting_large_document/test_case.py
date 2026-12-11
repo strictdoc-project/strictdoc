@@ -13,7 +13,7 @@ SCROLL_TARGET = "TOC-PERF-0500"
 
 
 class Test(E2ECase):
-    def test_toc_highlighting_reads_only_near_viewport_geometry(self):
+    def test_toc_highlighting_reads_only_near_viewport_geometry(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_for_toc_geometry(
             test_setup,

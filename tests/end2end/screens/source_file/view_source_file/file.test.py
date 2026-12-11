@@ -3,7 +3,7 @@
 #
 
 
-def foo():
+def foo() -> None:
     """
     @relation(REQ-001, scope=function)
     """

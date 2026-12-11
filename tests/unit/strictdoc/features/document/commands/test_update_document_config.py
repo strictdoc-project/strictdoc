@@ -49,7 +49,7 @@ def _perform_metadata_update(
     ).perform()
 
 
-def test_metadata_link_resolves_to_owning_document_after_save():
+def test_metadata_link_resolves_to_owning_document_after_save() -> None:
     """
     Regression test: saving a document METADATA field containing
     [LINK: UID] through the web-form transform must wire the
@@ -83,7 +83,7 @@ def test_metadata_link_resolves_to_owning_document_after_save():
     assert inline_link in incoming_links
 
 
-def test_metadata_link_is_replaced_on_subsequent_save():
+def test_metadata_link_is_replaced_on_subsequent_save() -> None:
     document_builder = DocumentBuilder("DOC-1")
     document_builder.add_requirement("REQ-001")
     document_builder.add_requirement("REQ-002")

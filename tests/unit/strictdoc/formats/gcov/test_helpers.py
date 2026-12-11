@@ -7,7 +7,7 @@ from strictdoc.formats.gcov.helpers import (
 FUNCTIONS_CPP_HASH = "c5e71015e270864c89a8b6e26afb227b"
 
 
-def test_create_gcovr_html_details_link_from_url():
+def test_create_gcovr_html_details_link_from_url() -> None:
     assert create_gcovr_html_details_link(
         gcovr_html_report="https://ci.example.com/coverage/index.html",
         source_file_path="src/functions.cpp",
@@ -19,7 +19,7 @@ def test_create_gcovr_html_details_link_from_url():
     )
 
 
-def test_create_gcovr_html_details_link_from_path():
+def test_create_gcovr_html_details_link_from_path() -> None:
     assert create_gcovr_html_details_link(
         gcovr_html_report="/project/build/coverage.html",
         source_file_path="src/functions.cpp",
@@ -28,7 +28,7 @@ def test_create_gcovr_html_details_link_from_path():
     ) == (f"../../../build/coverage.functions.cpp.{FUNCTIONS_CPP_HASH}.html")
 
 
-def test_create_gcovr_html_details_link_from_path_for_nested_document():
+def test_create_gcovr_html_details_link_from_path_for_nested_document() -> None:
     assert create_gcovr_html_details_link(
         gcovr_html_report="/project/output/html/gcovr/coverage.html",
         source_file_path="src/functions.cpp",
@@ -37,7 +37,7 @@ def test_create_gcovr_html_details_link_from_path_for_nested_document():
     ) == (f"../../../gcovr/coverage.functions.cpp.{FUNCTIONS_CPP_HASH}.html")
 
 
-def test_normalize_gcovr_file_path():
+def test_normalize_gcovr_file_path() -> None:
     assert normalize_gcovr_file_path("src\\functions.cpp") == (
         "src/functions.cpp"
     )
@@ -53,7 +53,7 @@ def test_normalize_gcovr_file_path():
     )
 
 
-def test_convert_function_name_to_gcovr_style():
+def test_convert_function_name_to_gcovr_style() -> None:
     assert (
         convert_function_name_to_gcovr_style(
             "test::Adder::add(const int& a, const int& b)"

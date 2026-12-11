@@ -18,7 +18,7 @@ from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.paths import SDocRelativePath
 
 
-def test_01_ctest():
+def test_01_ctest() -> None:
     source_input = """
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="(empty)"
@@ -63,7 +63,7 @@ def test_01_ctest():
         )
 
 
-def test_02_testcase_properties_are_mapped_to_fields():
+def test_02_testcase_properties_are_mapped_to_fields() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="Test suite" tests="1" failures="0" skipped="0">
@@ -117,7 +117,7 @@ def test_02_testcase_properties_are_mapped_to_fields():
         )
 
 
-def test_03_property_names_may_repeat_across_testcases():
+def test_03_property_names_may_repeat_across_testcases() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="Test suite" tests="2" failures="0" skipped="0">
@@ -201,7 +201,7 @@ def test_03_property_names_may_repeat_across_testcases():
 )
 def test_04_invalid_testcase_properties_are_rejected(
     property_xml: str, expected_error: str
-):
+) -> None:
     source_input = f"""\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuite name="Test suite" tests="1" failures="0" skipped="0">
@@ -220,7 +220,7 @@ def test_04_invalid_testcase_properties_are_rejected(
     assert expected_error == str(exc_info.value)
 
 
-def test__90__error_handling__empty_xml():
+def test__90__error_handling__empty_xml() -> None:
     source_input = ""
 
     project_config: ProjectConfig = ProjectConfig.default_config()

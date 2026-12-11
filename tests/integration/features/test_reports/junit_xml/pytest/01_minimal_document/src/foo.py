@@ -1,4 +1,4 @@
-def foo():
+def foo() -> bool:
     """
     @relation(REQ-1, scope=function)
     """

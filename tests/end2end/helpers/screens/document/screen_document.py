@@ -1302,7 +1302,9 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         )
         return state
 
-    def do_set_future_node_heights(self, heights_by_anchor: dict[str, int]):
+    def do_set_future_node_heights(
+        self, heights_by_anchor: dict[str, int]
+    ) -> None:
         # Add fixed heights before lazy chunks render, so replacing their
         # placeholders produces the exact vertical geometry required by the
         # test instead of depending on font metrics or statement wrapping.
@@ -1422,14 +1424,14 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             f'(//*[@data-testid="tree-document-link"])[{doc_order}]'
         )
 
-    def assert_document_config_edit_is_locked(self):
+    def assert_document_config_edit_is_locked(self) -> None:
         """Verifies the document-level edit button is disabled."""
         element_class = self.test_case.get_attribute(
             '[data-testid="document-edit-config-action-disabled"]', "class"
         )
         assert "action_button--disabled" in element_class
 
-    def assert_document_config_edit_is_unlocked(self):
+    def assert_document_config_edit_is_unlocked(self) -> None:
         """Verifies the document-level edit button is fully interactive."""
         self.test_case.assert_element_present(
             '[data-testid="document-edit-config-action"]'

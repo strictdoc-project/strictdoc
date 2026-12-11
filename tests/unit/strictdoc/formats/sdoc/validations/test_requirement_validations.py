@@ -10,19 +10,19 @@ from strictdoc.formats.sdoc.validations.sdoc_validator import (
 from tests.unit.helpers.fake_document_meta import create_fake_document_meta
 
 
-def test_01_positive():
+def test_01_positive() -> None:
     assert multi_choice_regex_match("A, B") is True
 
 
-def test_02_positive():
+def test_02_positive() -> None:
     assert multi_choice_regex_match("TAG1, TAG2, TAG3") is True
 
 
-def test_03_negative():
+def test_03_negative() -> None:
     assert multi_choice_regex_match("A,B") is False
 
 
-def test_10_single_choice_tbd_accepted():
+def test_10_single_choice_tbd_accepted() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -54,7 +54,7 @@ CHOICE_FIELD: TBD
         )
 
 
-def test_11_single_choice_tbc_accepted():
+def test_11_single_choice_tbc_accepted() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -86,7 +86,7 @@ CHOICE_FIELD: TBC
         )
 
 
-def test_12_multiple_choice_tbd_accepted():
+def test_12_multiple_choice_tbd_accepted() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -118,7 +118,7 @@ CHOICE_FIELD: TBD
         )
 
 
-def test_13_multiple_choice_tbc_accepted():
+def test_13_multiple_choice_tbc_accepted() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -150,7 +150,7 @@ CHOICE_FIELD: TBC
         )
 
 
-def test_14_multiple_choice_mixed_with_tbd_accepted():
+def test_14_multiple_choice_mixed_with_tbd_accepted() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -182,7 +182,7 @@ CHOICE_FIELD: A, TBD
         )
 
 
-def test_21_validate_unregistered_child_relation_type():
+def test_21_validate_unregistered_child_relation_type() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -233,7 +233,7 @@ RELATIONS:
     assert exception.hint == "Problematic requirement: ID-002."
 
 
-def test_21_validate_unregistered_role():
+def test_21_validate_unregistered_role() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -272,7 +272,7 @@ RELATIONS:
     assert exception.hint == "Problematic requirement: REQ-001."
 
 
-def test_22_validate_reverse_role_requires_role():
+def test_22_validate_reverse_role_requires_role() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -310,7 +310,7 @@ STATEMENT: This is a statement.
     )
 
 
-def test_23_validate_text_element_must_not_be_composite():
+def test_23_validate_text_element_must_not_be_composite() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -351,7 +351,7 @@ STATEMENT: This is a statement.
     )
 
 
-def test_24_validate_section_element_must_be_composite():
+def test_24_validate_section_element_must_be_composite() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc

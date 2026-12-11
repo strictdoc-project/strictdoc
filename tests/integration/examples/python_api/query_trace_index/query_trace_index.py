@@ -23,6 +23,7 @@ Collect all hardware modules for all requirements linked to a single SG.
 import re
 import sys
 from pathlib import Path
+from typing import List, Union
 
 from strictdoc.api import (
     DocumentTreeError,
@@ -35,7 +36,7 @@ from strictdoc.api import (
 )
 
 
-def alphanumeric_sort_key(s: str):
+def alphanumeric_sort_key(s: str) -> List[Union[int, str]]:
     """
     Sorting key for alphanumeric sorting of elements.
     """
@@ -44,7 +45,7 @@ def alphanumeric_sort_key(s: str):
             for part in re.split(r"(\d+)", s)]
 
 
-def main():
+def main() -> None:
     cwd = str(Path.cwd())
 
     project_config = ProjectConfig(input_paths=[cwd])

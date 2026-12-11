@@ -1,2 +1,2 @@
-def new_function():
+def new_function() -> int:
     return 1

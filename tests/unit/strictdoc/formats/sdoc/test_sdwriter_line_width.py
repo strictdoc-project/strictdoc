@@ -14,7 +14,9 @@ def _make_project_config(line_width: int) -> ProjectConfig:
     return config
 
 
-def test_sdwriter_no_wrap_when_line_width_not_set(default_project_config):
+def test_sdwriter_no_wrap_when_line_width_not_set(
+    default_project_config,
+) -> None:
     long_line = "A" * 100
     input_sdoc = f"""\
 [DOCUMENT]
@@ -34,7 +36,7 @@ STATEMENT: >>>
     assert long_line in output
 
 
-def test_sdwriter_wraps_long_paragraph():
+def test_sdwriter_wraps_long_paragraph() -> None:
     # 100-char line that should be wrapped at 80
     long_line = "word " * 20  # 100 chars
     input_sdoc = f"""\
@@ -62,7 +64,7 @@ STATEMENT: >>>
         assert len(line) <= 80, f"Line exceeds 80 chars: {line!r}"
 
 
-def test_sdwriter_preserves_short_lines():
+def test_sdwriter_preserves_short_lines() -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test
@@ -86,7 +88,7 @@ Another short line.
     assert "Another short line." in output
 
 
-def test_sdwriter_preserves_list_paragraphs():
+def test_sdwriter_preserves_list_paragraphs() -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test

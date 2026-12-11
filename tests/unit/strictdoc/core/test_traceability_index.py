@@ -9,7 +9,7 @@ from strictdoc.helpers.mid import MID
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
-def test_valid_01_one_document_with_1req():
+def test_valid_01_one_document_with_1req() -> None:
     document_builder = DocumentBuilder()
     requirement = document_builder.add_requirement("REQ-001")
     document_1 = document_builder.build()
@@ -33,7 +33,7 @@ def test_valid_01_one_document_with_1req():
     assert parent_requirements == []
 
 
-def test_valid_02_one_document_with_4reqs_and_parent_relations():
+def test_valid_02_one_document_with_4reqs_and_parent_relations() -> None:
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")
@@ -100,7 +100,7 @@ def test_valid_02_one_document_with_4reqs_and_parent_relations():
     assert requirement4_parents == [requirement3]
 
 
-def test_reverse_role_display_label_for_parent_relation():
+def test_reverse_role_display_label_for_parent_relation() -> None:
     document_builder = DocumentBuilder()
     parent_requirement = document_builder.add_requirement("REQ-001")
     child_requirement = document_builder.add_requirement("REQ-002")
@@ -138,7 +138,7 @@ def test_reverse_role_display_label_for_parent_relation():
     )
 
 
-def test_reverse_role_display_label_for_child_relation():
+def test_reverse_role_display_label_for_child_relation() -> None:
     document_builder = DocumentBuilder()
     parent_requirement = document_builder.add_requirement("REQ-001")
     child_requirement = document_builder.add_requirement("REQ-002")
@@ -176,7 +176,9 @@ def test_reverse_role_display_label_for_child_relation():
     )
 
 
-def test_relation_display_label_falls_back_to_role_for_parent_relation():
+def test_relation_display_label_falls_back_to_role_for_parent_relation() -> (
+    None
+):
     document_builder = DocumentBuilder()
     parent_requirement = document_builder.add_requirement("REQ-001")
     child_requirement = document_builder.add_requirement("REQ-002")
@@ -213,7 +215,7 @@ def test_relation_display_label_falls_back_to_role_for_parent_relation():
     )
 
 
-def test_relation_display_label_falls_back_to_role_for_child_relation():
+def test_relation_display_label_falls_back_to_role_for_child_relation() -> None:
     document_builder = DocumentBuilder()
     parent_requirement = document_builder.add_requirement("REQ-001")
     child_requirement = document_builder.add_requirement("REQ-002")
@@ -250,7 +252,7 @@ def test_relation_display_label_falls_back_to_role_for_child_relation():
     )
 
 
-def test__adding_parent_link__01__two_requirements_in_one_document():
+def test__adding_parent_link__01__two_requirements_in_one_document() -> None:
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")
@@ -288,7 +290,7 @@ def test__adding_parent_link__01__two_requirements_in_one_document():
     assert req1_child_requirements == [requirement2]
 
 
-def test__adding_parent_link__02__two_requirements_in_two_documents():
+def test__adding_parent_link__02__two_requirements_in_two_documents() -> None:
     document_builder_1 = DocumentBuilder("DOC-1")
     requirement1 = document_builder_1.add_requirement("REQ-001")
     document_1 = document_builder_1.build()
@@ -329,7 +331,7 @@ def test__adding_parent_link__02__two_requirements_in_two_documents():
     assert req1_child_requirements == [requirement2]
 
 
-def test__adding_parent_link__04__two_requirements_remove_parent_link():
+def test__adding_parent_link__04__two_requirements_remove_parent_link() -> None:
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")
@@ -371,7 +373,7 @@ def test__adding_parent_link__04__two_requirements_remove_parent_link():
     assert req1_child_requirements == []
 
 
-def test_get_node_by_mid():
+def test_get_node_by_mid() -> None:
     document_builder = DocumentBuilder()
     document_1 = document_builder.build()
 
@@ -399,7 +401,9 @@ def test_get_node_by_mid():
 # Regression test: update_disconnect_two_documents_if_no_links_left used to
 # iterate children as (node, _) tuples and access .document instead of
 # .get_document(), crashing when a requirement in doc-A has a child in doc-B.
-def test__disconnect_two_documents__child_in_other_document_does_not_crash():
+def test__disconnect_two_documents__child_in_other_document_does_not_crash() -> (
+    None
+):
     document_builder_1 = DocumentBuilder("DOC-1")
     requirement1 = document_builder_1.add_requirement("REQ-001")
     document_1 = document_builder_1.build()
@@ -446,7 +450,9 @@ def test__disconnect_two_documents__child_in_other_document_does_not_crash():
 # Regression test: delete_requirement previously left stale NODE_TO_CHILD_NODES
 # entries on parent nodes, so after deletion the parent still reported the
 # deleted requirement as one of its children.
-def test__delete_requirement__parent_child_links_cleaned_up_symmetrically():
+def test__delete_requirement__parent_child_links_cleaned_up_symmetrically() -> (
+    None
+):
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")

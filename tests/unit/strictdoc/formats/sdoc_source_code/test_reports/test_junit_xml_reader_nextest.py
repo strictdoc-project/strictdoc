@@ -25,7 +25,7 @@ from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.paths import SDocRelativePath
 
 
-def test_01_passed_testcase():
+def test_01_passed_testcase() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="nextest-run" tests="1" failures="0" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2025-03-10T10:30:39+00:00" time="0.013">
@@ -72,7 +72,7 @@ def test_01_passed_testcase():
         )
 
 
-def test_02_failed_testcase():
+def test_02_failed_testcase() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="nextest-run" tests="1" failures="1" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2025-03-10T10:30:39+00:00" time="0.000">
@@ -133,7 +133,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
         )
 
 
-def test_03_nested_module_test_uses_leaf_function_name():
+def test_03_nested_module_test_uses_leaf_function_name() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="nextest-run" tests="1" failures="0" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2025-03-10T10:30:39+00:00" time="0.013">
@@ -171,7 +171,7 @@ def test_03_nested_module_test_uses_leaf_function_name():
         )
 
 
-def test_04_integration_test_binary_uses_classname_with_double_colon():
+def test_04_integration_test_binary_uses_classname_with_double_colon() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="nextest-run" tests="1" failures="0" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2025-03-10T10:30:39+00:00" time="0.013">
@@ -209,7 +209,7 @@ def test_04_integration_test_binary_uses_classname_with_double_colon():
         )
 
 
-def test_05_multiple_testsuites_one_per_binary():
+def test_05_multiple_testsuites_one_per_binary() -> None:
     source_input = """\
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="nextest-run" tests="2" failures="0" errors="0" uuid="00000000-0000-0000-0000-000000000000" timestamp="2025-03-10T10:30:39+00:00" time="0.013">

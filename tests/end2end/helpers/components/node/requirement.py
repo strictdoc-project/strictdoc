@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from selenium.webdriver.common.by import By
 from seleniumbase import BaseCase
 
@@ -6,6 +8,11 @@ from tests.end2end.helpers.components.node.node import Node
 from tests.end2end.helpers.screens.document.form_edit_requirement import (
     Form_EditRequirement,
 )
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.document.screen_document import (
+        Screen_Document,
+    )
 
 
 class Requirement(Node):  # pylint: disable=invalid-name
@@ -258,7 +265,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
         modal.assert_in_modal("//sdoc-node-content")
         return modal
 
-    def do_go_to_this_requirement_in_document_view(self):
+    def do_go_to_this_requirement_in_document_view(self) -> "Screen_Document":
         self.test_case.hover_and_click(
             hover_selector=f"{self.node_xpath}",
             click_selector=(
@@ -363,26 +370,26 @@ class Requirement(Node):  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    def assert_add_action_is_locked(self):
+    def assert_add_action_is_locked(self) -> None:
         self._assert_action_is_locked("node-menu-handler")
 
-    def assert_add_action_is_unlocked(self):
+    def assert_add_action_is_unlocked(self) -> None:
         self._assert_action_is_unlocked("node-menu-handler")
 
-    def assert_edit_node_action_is_locked(self):
+    def assert_edit_node_action_is_locked(self) -> None:
         self._assert_action_is_locked("node-edit-action")
 
-    def assert_edit_node_action_is_unlocked(self):
+    def assert_edit_node_action_is_unlocked(self) -> None:
         self._assert_action_is_unlocked("node-edit-action")
 
-    def assert_clone_node_action_is_locked(self):
+    def assert_clone_node_action_is_locked(self) -> None:
         self._assert_action_is_locked("node-clone-action")
 
-    def assert_clone_node_action_is_unlocked(self):
+    def assert_clone_node_action_is_unlocked(self) -> None:
         self._assert_action_is_unlocked("node-clone-action")
 
-    def assert_delete_node_action_is_locked(self):
+    def assert_delete_node_action_is_locked(self) -> None:
         self._assert_action_is_locked("node-delete-action")
 
-    def assert_delete_node_action_is_unlocked(self):
+    def assert_delete_node_action_is_unlocked(self) -> None:
         self._assert_action_is_unlocked("node-delete-action")

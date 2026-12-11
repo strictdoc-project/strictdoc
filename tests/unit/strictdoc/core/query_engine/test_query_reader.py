@@ -26,7 +26,7 @@ def assert_query_rejected(query: str) -> None:
     raise AssertionError(f"Query was expected to be rejected: {query}")
 
 
-def test_30_equal_expression_two_node_field_expressions():
+def test_30_equal_expression_two_node_field_expressions() -> None:
     query = """\
 node["TITLE"] == node["TITLE2"]\
 """
@@ -43,7 +43,7 @@ node["TITLE"] == node["TITLE2"]\
     assert query_object.root_expression.rhs_expr.field_name == "TITLE2"
 
 
-def test_31_equal_expression_node_field_expression_and_string():
+def test_31_equal_expression_node_field_expression_and_string() -> None:
     query = """\
 node["TITLE"] == "FOO"\
 """
@@ -58,7 +58,7 @@ node["TITLE"] == "FOO"\
     assert query_object.root_expression.rhs_expr.string == "FOO"
 
 
-def test_40_non_equal_expression():
+def test_40_non_equal_expression() -> None:
     query = """\
 node["TITLE"] != node["TITLE2"]\
 """
@@ -75,7 +75,7 @@ node["TITLE"] != node["TITLE2"]\
     assert query_object.root_expression.rhs_expr.field_name == "TITLE2"
 
 
-def test_50_in_expression_two_node_field_expressions():
+def test_50_in_expression_two_node_field_expressions() -> None:
     query = """\
 node["TITLE"] in node["TITLE2"]\
 """
@@ -92,7 +92,7 @@ node["TITLE"] in node["TITLE2"]\
     assert query_object.root_expression.rhs_expr.field_name == "TITLE2"
 
 
-def test_51_in_expression_node_field_expression_and_string():
+def test_51_in_expression_node_field_expression_and_string() -> None:
     query = """\
 node["TITLE"] in "FOO"\
 """
@@ -107,7 +107,7 @@ node["TITLE"] in "FOO"\
     assert query_object.root_expression.rhs_expr.string == "FOO"
 
 
-def test_52_in_expression_with_string_and_node_field_expression():
+def test_52_in_expression_with_string_and_node_field_expression() -> None:
     query = """\
 "CRUD" in node["TITLE"]\
 """
@@ -122,7 +122,9 @@ def test_52_in_expression_with_string_and_node_field_expression():
     assert query_object.root_expression.rhs_expr.field_name == "TITLE"
 
 
-def test_53_any_in_expression_with_string_list_and_node_field_expression():
+def test_53_any_in_expression_with_string_list_and_node_field_expression() -> (
+    None
+):
     query = """\
 any(["A", "B"]) in node["TAGS"]\
 """
@@ -139,7 +141,9 @@ any(["A", "B"]) in node["TAGS"]\
     assert query_object.root_expression.rhs_expr.field_name == "TAGS"
 
 
-def test_54_all_in_expression_with_string_list_and_node_field_expression():
+def test_54_all_in_expression_with_string_list_and_node_field_expression() -> (
+    None
+):
     query = """\
 all(["A", "B"]) in node["TAGS"]\
 """
@@ -156,7 +160,9 @@ all(["A", "B"]) in node["TAGS"]\
     assert query_object.root_expression.rhs_expr.field_name == "TAGS"
 
 
-def test_55_none_in_expression_with_string_list_and_node_field_expression():
+def test_55_none_in_expression_with_string_list_and_node_field_expression() -> (
+    None
+):
     query = """\
 none(["A", "B"]) in node["TAGS"]\
 """
@@ -173,15 +179,15 @@ none(["A", "B"]) in node["TAGS"]\
     assert query_object.root_expression.rhs_expr.field_name == "TAGS"
 
 
-def test_56_bare_list_items_are_not_supported():
+def test_56_bare_list_items_are_not_supported() -> None:
     assert_query_rejected('any([A, B]) in node["TAGS"]')
 
 
-def test_57_reverse_list_field_semantics_are_not_supported():
+def test_57_reverse_list_field_semantics_are_not_supported() -> None:
     assert_query_rejected('all(node["TAGS"]) in ["A", "B"]')
 
 
-def test_61_node_has_parent_requirements():
+def test_61_node_has_parent_requirements() -> None:
     query = """\
 node.has_parent_requirements\
 """
@@ -192,7 +198,7 @@ node.has_parent_requirements\
     )
 
 
-def test_62_node_is_requirement():
+def test_62_node_is_requirement() -> None:
     query = """\
 node.is_requirement\
 """
@@ -201,7 +207,7 @@ node.is_requirement\
     assert isinstance(query_object.root_expression, NodeIsRequirementExpression)
 
 
-def test_63_node_is_section():
+def test_63_node_is_section() -> None:
     query = """\
 node.is_section\
 """
@@ -210,7 +216,7 @@ node.is_section\
     assert isinstance(query_object.root_expression, NodeIsSectionExpression)
 
 
-def test_81_or_expression():
+def test_81_or_expression() -> None:
     query = """\
 (node["TITLE"] == "FOO" or node["TITLE2"] == "BAR")\
 """
@@ -225,7 +231,7 @@ def test_81_or_expression():
     )
 
 
-def test_82_nested_or_expression():
+def test_82_nested_or_expression() -> None:
     query = """\
 ("FOO" == "FOO" or ("FOO" == "FOO" or "FOO" == "FOO"))\
 """
@@ -238,7 +244,7 @@ def test_82_nested_or_expression():
     assert isinstance(query_object.root_expression.expressions[1], OrExpression)
 
 
-def test_90_not_expression():
+def test_90_not_expression() -> None:
     query = """\
 not node["TITLE"] == "FOO"\
 """
@@ -248,7 +254,7 @@ not node["TITLE"] == "FOO"\
     assert isinstance(query_object.root_expression.expression, EqualExpression)
 
 
-def test_95_contains_any_free_text():
+def test_95_contains_any_free_text() -> None:
     query = """\
 node.contains_any_text\
 """

@@ -40,26 +40,26 @@ def _project_config(
 # function's inputs/outputs. See
 # tests/unit/strictdoc/cli/test_cli_arg_parser.py for coverage of the
 # actual CLI-flag wiring.
-def test_get_favicon_variant_test_env_takes_priority():
+def test_get_favicon_variant_test_env_takes_priority() -> None:
     project_config = _project_config(is_development_mode=True, is_test_env=True)
     assert project_config.get_favicon_variant() == "test"
 
 
-def test_get_favicon_variant_dev_server():
+def test_get_favicon_variant_dev_server() -> None:
     project_config = _project_config(
         is_development_mode=True, is_test_env=False
     )
     assert project_config.get_favicon_variant() == "dev"
 
 
-def test_get_favicon_variant_user_deployed_server():
+def test_get_favicon_variant_user_deployed_server() -> None:
     project_config = _project_config(
         is_development_mode=False, is_test_env=False
     )
     assert project_config.get_favicon_variant() == "default"
 
 
-def test_get_favicon_variant_static_export():
+def test_get_favicon_variant_static_export() -> None:
     project_config = _project_config(
         is_development_mode=False,
         is_test_env=False,
@@ -70,7 +70,7 @@ def test_get_favicon_variant_static_export():
 
 # Checks get_favicon_filename()/get_favicon_mime_type() branching
 # (custom file vs. rendered SVG default).
-def test_favicon_filename_and_mime_type_default_to_the_svg_template():
+def test_favicon_filename_and_mime_type_default_to_the_svg_template() -> None:
     project_config = _project_config(
         is_development_mode=False, is_test_env=False
     )
@@ -79,7 +79,7 @@ def test_favicon_filename_and_mime_type_default_to_the_svg_template():
     assert project_config.get_favicon_mime_type() == "image/svg+xml"
 
 
-def test_custom_favicon_is_used_for_the_default_variant():
+def test_custom_favicon_is_used_for_the_default_variant() -> None:
     project_config = _project_config(
         is_development_mode=False,
         is_test_env=False,
@@ -90,7 +90,7 @@ def test_custom_favicon_is_used_for_the_default_variant():
     assert project_config.get_favicon_mime_type() == "image/png"
 
 
-def test_custom_favicon_overrides_dev_and_test_variants_too():
+def test_custom_favicon_overrides_dev_and_test_variants_too() -> None:
     for is_development_mode, is_test_env in ((True, False), (False, True)):
         project_config = _project_config(
             is_development_mode=is_development_mode,
@@ -117,13 +117,13 @@ def _render_favicon_template(*, variant: str) -> str:
 # Actually renders the real .jinja file through Jinja (not a stub), so
 # this catches template syntax errors and a missing/renamed data-testid
 # attribute - real rendering, not just Python-side logic.
-def test_favicon_template_tags_output_with_the_given_variant():
+def test_favicon_template_tags_output_with_the_given_variant() -> None:
     for variant in ("default", "dev", "test", "export"):
         svg = _render_favicon_template(variant=variant)
         assert f'data-testid="{variant}-favicon"' in svg
 
 
-def test_render_favicon_svg_wires_resolved_variant_into_the_template():
+def test_render_favicon_svg_wires_resolved_variant_into_the_template() -> None:
     """Guards the Python -> Jinja handoff, not just each half separately."""
     project_config = _project_config(
         is_development_mode=True, is_test_env=False
@@ -137,7 +137,7 @@ def test_render_favicon_svg_wires_resolved_variant_into_the_template():
 # mocked calls.
 def test_export_strictdoc_assets_copies_custom_favicon_for_default_variant(
     tmp_path,
-):
+) -> None:
     favicon_source = tmp_path / "logo.png"
     favicon_source.write_bytes(b"fake-png-bytes")
 
@@ -160,7 +160,9 @@ def test_export_strictdoc_assets_copies_custom_favicon_for_default_variant(
     assert not (static_dir / "favicon.svg").exists()
 
 
-def test_export_assets_uses_custom_favicon_for_dev_variant_too(tmp_path):
+def test_export_assets_uses_custom_favicon_for_dev_variant_too(
+    tmp_path,
+) -> None:
     favicon_source = tmp_path / "logo.png"
     favicon_source.write_bytes(b"fake-png-bytes")
 

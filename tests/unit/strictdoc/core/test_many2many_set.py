@@ -5,7 +5,7 @@ from strictdoc.core.graph.many_to_many_set import ManyToManySet
 from strictdoc.helpers.ordered_set import OrderedSet
 
 
-def test_01_basic():
+def test_01_basic() -> None:
     many2many_set = ManyToManySet(int, int)
 
     assert many2many_set.get_link_values(lhs_node=1) == OrderedSet()
@@ -34,7 +34,7 @@ def test_01_basic():
     assert not many2many_set.has_any_link(lhs_node=1)
 
 
-def test_02_basic():
+def test_02_basic() -> None:
     many2many_set = ManyToManySet(int, int)
     many2many_set.delete_link_weak(lhs_node=1, rhs_node=2)
 
@@ -45,14 +45,14 @@ def test_02_basic():
     assert many2many_set.get_link_values(lhs_node=1) == OrderedSet()
 
 
-def test_03_basic():
+def test_03_basic() -> None:
     many2many_set = ManyToManySet(int, int)
 
     with pytest.raises(TypeError):
         many2many_set.create_link(lhs_node="WRONG", rhs_node=2)
 
 
-def test_10_edges():
+def test_10_edges() -> None:
     many2many_set = ManyToManySet(int, int)
 
     many2many_set.create_link(lhs_node=1, rhs_node=2, edge="refines")
@@ -65,7 +65,7 @@ def test_10_edges():
     )
 
 
-def test_12_working_with_all_edges():
+def test_12_working_with_all_edges() -> None:
     many2many_set = ManyToManySet(int, int)
 
     assert many2many_set.get_count(edge="refines") == 0

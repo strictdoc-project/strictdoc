@@ -46,14 +46,16 @@ OPTIONAL_PACKAGES: Dict[str, str] = {
 }
 
 
-def test_01_cli_startup_does_not_import_optional_packages():
+def test_01_cli_startup_does_not_import_optional_packages() -> None:
     imported_packages = _get_imported_optional_packages(
         "import strictdoc.cli.main"
     )
     assert imported_packages == []
 
 
-def test_02_format_and_feature_registries_do_not_import_optional_packages():
+def test_02_format_and_feature_registries_do_not_import_optional_packages() -> (
+    None
+):
     imported_packages = _get_imported_optional_packages(
         "from strictdoc.core.project_config import ProjectConfig\n"
         "ProjectConfig.default_formats()\n"
@@ -62,7 +64,7 @@ def test_02_format_and_feature_registries_do_not_import_optional_packages():
     assert imported_packages == []
 
 
-def test_03_server_startup_imports_only_the_server_packages():
+def test_03_server_startup_imports_only_the_server_packages() -> None:
     """
     The server routers import the packages of ReqIF, HTML2PDF, and the
     Markdown writer only in the routes that use them.
@@ -94,7 +96,7 @@ def test_03_server_startup_imports_only_the_server_packages():
     ] == []
 
 
-def test_04_api_imports_excel_export_on_first_access():
+def test_04_api_imports_excel_export_on_first_access() -> None:
     """
     Every export loads the project config, which usually imports
     strictdoc.api. The Excel export of strictdoc.api loads only on access.
@@ -112,7 +114,7 @@ def test_04_api_imports_excel_export_on_first_access():
 
 def test_05_markdown_document_from_cache_does_not_import_the_parser(
     tmp_path: Path,
-):
+) -> None:
     """
     An export without changes reads the Markdown documents from the cache.
     The cache entry does not need the Markdown parser or PyYAML.
@@ -150,7 +152,7 @@ def test_05_markdown_document_from_cache_does_not_import_the_parser(
 
 def test_06_export_without_changes_does_not_import_the_page_generators(
     tmp_path: Path,
-):
+) -> None:
     """
     An export without changes writes no pages, so it does not need the page
     generators of the HTML export and the packages of MarkupRenderer.

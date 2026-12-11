@@ -12,7 +12,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test_01_nonexistent_document_shows_404(self):
+    def test_01_nonexistent_document_shows_404(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
@@ -23,7 +23,7 @@ class Test(E2ECase):
             screen.assert_on_screen()
             screen.assert_error_code(404)
 
-    def test_02_nonexistent_asset_shows_404(self):
+    def test_02_nonexistent_asset_shows_404(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
@@ -32,7 +32,7 @@ class Test(E2ECase):
             screen.assert_on_screen()
             screen.assert_error_code(404)
 
-    def test_03_no_extension_url_shows_404(self):
+    def test_03_no_extension_url_shows_404(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
@@ -41,7 +41,7 @@ class Test(E2ECase):
             screen.assert_on_screen()
             screen.assert_error_code(404)
 
-    def test_04_home_page_link_navigates_to_project_index(self):
+    def test_04_home_page_link_navigates_to_project_index(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
@@ -64,7 +64,7 @@ class Test(E2ECase):
             )
             self.wait_for_ready_state_complete()
 
-    def test_05_nav_project_index_link_navigates_to_project_index(self):
+    def test_05_nav_project_index_link_navigates_to_project_index(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:

@@ -17,7 +17,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def client():
+def client() -> TestClient:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -47,7 +47,7 @@ def found_uids(
     return re.findall(r'data-autocompletable-value="([^"]+)"', response.text)
 
 
-def test_all_kinds_of_targets(client: TestClient):
+def test_all_kinds_of_targets(client: TestClient) -> None:
     assert found_uids(client, "") == [
         "DOC-1",
         "SECT-1",
@@ -59,13 +59,13 @@ def test_all_kinds_of_targets(client: TestClient):
     ]
 
 
-def test_exact_uid_first(client: TestClient):
+def test_exact_uid_first(client: TestClient) -> None:
     assert found_uids(client, "SECOND-1") == ["SECOND-1", "SECOND-10"]
     assert found_uids(client, " SECOND-1 ") == ["SECOND-1", "SECOND-10"]
     assert found_uids(client, "second-1") == ["SECOND-10", "SECOND-1"]
 
 
-def test_current_document_first(client: TestClient):
+def test_current_document_first(client: TestClient) -> None:
     assert found_uids(client, "", document_mid=SECOND_DOCUMENT_MID) == [
         "SECOND-10",
         "SECOND-1",
@@ -82,7 +82,7 @@ def test_current_document_first(client: TestClient):
     ]
 
 
-def test_match_by_uid_and_title(client: TestClient):
+def test_match_by_uid_and_title(client: TestClient) -> None:
     assert found_uids(client, "sect") == ["SECT-1"]
     assert found_uids(client, "overview") == ["SECT-1"]
     assert found_uids(client, "anchor title") == ["ANCHOR-1"]
@@ -91,7 +91,7 @@ def test_match_by_uid_and_title(client: TestClient):
     assert found_uids(client, "missing") == []
 
 
-def test_kind_of_each_target(client: TestClient):
+def test_kind_of_each_target(client: TestClient) -> None:
     response = client.get("/autocomplete/link", params={"q": ""})
     kinds = re.findall(r'data-autocompletable-kind="([^"]+)"', response.text)
     assert kinds == [
@@ -105,7 +105,7 @@ def test_kind_of_each_target(client: TestClient):
     ]
 
 
-def test_no_query_returns_nothing(client: TestClient):
+def test_no_query_returns_nothing(client: TestClient) -> None:
     response = client.get("/autocomplete/link")
     assert response.status_code == 200
     assert response.text == ""

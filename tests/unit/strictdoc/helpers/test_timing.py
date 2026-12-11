@@ -6,7 +6,7 @@ from strictdoc import environment
 from strictdoc.helpers.timing import measure_performance_loop
 
 
-def test_debug_mode_prints_one_full_line_per_item(monkeypatch, capsys):
+def test_debug_mode_prints_one_full_line_per_item(monkeypatch, capsys) -> None:
     monkeypatch.setattr(environment, "is_debug_mode", True)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
 
@@ -26,7 +26,7 @@ def test_debug_mode_prints_one_full_line_per_item(monkeypatch, capsys):
     assert "\x1b[K" not in captured.out
 
 
-def test_tty_overwrites_progress_in_place(monkeypatch, capsys):
+def test_tty_overwrites_progress_in_place(monkeypatch, capsys) -> None:
     monkeypatch.setattr(environment, "is_debug_mode", False)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
 
@@ -49,7 +49,7 @@ def test_tty_overwrites_progress_in_place(monkeypatch, capsys):
 
 def test_tty_trailing_newline_is_emitted_even_if_loop_raises(
     monkeypatch, capsys
-):
+) -> None:
     monkeypatch.setattr(environment, "is_debug_mode", False)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
 
@@ -72,7 +72,9 @@ def test_tty_trailing_newline_is_emitted_even_if_loop_raises(
     assert captured.out.count("\n") == 1
 
 
-def test_non_tty_prints_summary_line_then_a_dot_per_item(monkeypatch, capsys):
+def test_non_tty_prints_summary_line_then_a_dot_per_item(
+    monkeypatch, capsys
+) -> None:
     monkeypatch.setattr(environment, "is_debug_mode", False)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
 
@@ -88,7 +90,7 @@ def test_non_tty_prints_summary_line_then_a_dot_per_item(monkeypatch, capsys):
 
 def test_non_tty_trailing_newline_is_emitted_even_if_loop_raises(
     monkeypatch, capsys
-):
+) -> None:
     monkeypatch.setattr(environment, "is_debug_mode", False)
     monkeypatch.setattr(sys.stdout, "isatty", lambda: False)
 

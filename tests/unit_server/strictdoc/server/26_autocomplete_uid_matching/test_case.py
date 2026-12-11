@@ -17,7 +17,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def client():
+def client() -> TestClient:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -39,9 +39,9 @@ def found_uids(client: TestClient, query: str) -> List[str]:
     return re.findall(r'data-autocompletable-value="([^"]+)"', response.text)
 
 
-def test_exact_uid_comes_first(client: TestClient):
+def test_exact_uid_comes_first(client: TestClient) -> None:
     assert found_uids(client, "REQ-1") == ["REQ-1", "REQ-10"]
 
 
-def test_exact_uid_of_section_is_not_an_option(client: TestClient):
+def test_exact_uid_of_section_is_not_an_option(client: TestClient) -> None:
     assert found_uids(client, "REQ-1-SECTION") == []

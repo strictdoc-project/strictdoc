@@ -79,7 +79,7 @@ def mutate_and_print(path_to_input_file) -> bool:
             raise TimeoutError from None
     return True
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
 
     parser.add_argument("input_file", type=str, help="TODO")

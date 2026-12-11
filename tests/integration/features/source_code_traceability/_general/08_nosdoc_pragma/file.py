@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     # @relation(skip, scope=range_start)
     # @relation(REQ-001, scope=range_start)
     print("ignored hello world")  # noqa: T201

@@ -11,7 +11,7 @@ from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
-def test_invalid_01_2_reqs_cycled():
+def test_invalid_01_2_reqs_cycled() -> None:
     document_builder = DocumentBuilder()
     document_builder.add_requirement("REQ-001")
     document_builder.add_requirement("REQ-002")
@@ -45,7 +45,7 @@ def test_invalid_01_2_reqs_cycled():
         )
 
 
-def test_invalid_02_4_reqs_cycled():
+def test_invalid_02_4_reqs_cycled() -> None:
     document_builder = DocumentBuilder()
     _ = document_builder.add_requirement("REQ-001")
     _ = document_builder.add_requirement("REQ-002")
@@ -94,7 +94,7 @@ def test_invalid_02_4_reqs_cycled():
         )
 
 
-def test_invalid_03_3_reqs_cycled():
+def test_invalid_03_3_reqs_cycled() -> None:
     document_builder = DocumentBuilder()
     _ = document_builder.add_requirement("REQ-001")
     _ = document_builder.add_requirement("REQ-002")
@@ -136,7 +136,7 @@ def test_invalid_03_3_reqs_cycled():
         )
 
 
-def test_invalid_04_5_reqs_cycled():
+def test_invalid_04_5_reqs_cycled() -> None:
     document_builder = DocumentBuilder()
     _ = document_builder.add_requirement("REQ-001")
     _ = document_builder.add_requirement("REQ-002")
@@ -202,7 +202,7 @@ def test_invalid_04_5_reqs_cycled():
     ]
 
 
-def test_invalid_05_4_reqs_good_then_3_cycled():
+def test_invalid_05_4_reqs_good_then_3_cycled() -> None:
     document_builder = DocumentBuilder()
     _ = document_builder.add_requirement("REQ-001")
     _ = document_builder.add_requirement("REQ-002")
@@ -269,7 +269,7 @@ def test_invalid_05_4_reqs_good_then_3_cycled():
         )
 
 
-def test__adding_parent_link__03__two_requirements_disallow_cycle():
+def test__adding_parent_link__03__two_requirements_disallow_cycle() -> None:
     document_builder = DocumentBuilder()
     requirement1 = document_builder.add_requirement("REQ-001")
     requirement2 = document_builder.add_requirement("REQ-002")

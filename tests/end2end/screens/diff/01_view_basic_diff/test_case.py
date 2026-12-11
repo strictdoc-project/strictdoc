@@ -17,7 +17,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.realpath(__file__))
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         path_to_sdoc_config = os.path.join(
             path_to_this_test_file_folder, "strictdoc_config.py"
         )

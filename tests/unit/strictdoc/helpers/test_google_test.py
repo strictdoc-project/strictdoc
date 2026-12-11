@@ -3,7 +3,7 @@ import pytest
 from strictdoc.helpers.google_test import convert_function_name_to_gtest_macro
 
 
-def test_convert_function_name_to_gtest_macro():
+def test_convert_function_name_to_gtest_macro() -> None:
     assert convert_function_name_to_gtest_macro(
         "TestPrtMath.TransitionDistance"
     ) == [

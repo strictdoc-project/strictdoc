@@ -170,7 +170,7 @@ class ConfluenceHTMLTableImport:
         return "\n\n".join(paragraphs)
 
 
-def main():
+def main() -> None:
     root_path = os.path.join(os.path.dirname(__file__), "..")
     sys.path.append(root_path)
 

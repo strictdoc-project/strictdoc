@@ -41,7 +41,7 @@ class ExportQuestionnaires:
             print(exc.to_print_message())  # noqa: T201
             sys.exit(1)
 
-    def export(self):
+    def export(self) -> None:
         assert self.traceability_index
 
         tsrm_path = os.path.join(project_config.output_dir, "tsrm_questionnaires.xlsx")
@@ -91,12 +91,12 @@ class ExportQuestionnaires:
                 # enforce columns width
                 ExcelGenerator._set_columns_width(workbook, worksheet, column_widths, fields)
 
-    def get_parent_criticality(self, node):
+    def get_parent_criticality(self, node) -> str:
         parent = self.get_parent(node)
         parent_criticality = parent.get_field_by_name("CRITICALITY").get_text_value().strip()
         return parent_criticality
 
-    def get_parent_statement(self, node):
+    def get_parent_statement(self, node) -> str:
         parent = self.get_parent(node)
         parent_statement = parent.get_field_by_name("STATEMENT").get_text_value().strip()
         return parent_statement
@@ -110,7 +110,7 @@ class ExportQuestionnaires:
         )[0]
         return parent
 
-    def find_doc(self, name):
+    def find_doc(self, name) -> Optional[SDocDocument]:
         document: SDocDocument
         applicable_doc = None
         for document in self.traceability_index.document_tree.document_list:

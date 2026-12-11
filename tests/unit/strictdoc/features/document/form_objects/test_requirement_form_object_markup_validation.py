@@ -65,7 +65,7 @@ def _make_form_object_with_statement(
     return form_object
 
 
-def test_markdown_document_validates_field_as_markdown():
+def test_markdown_document_validates_field_as_markdown() -> None:
     """
     In a Markdown document, a field containing a Markdown table validates
     without errors.
@@ -89,7 +89,7 @@ def test_markdown_document_validates_field_as_markdown():
     assert form_object.get_errors("STATEMENT") == []
 
 
-def test_rst_document_validates_field_as_rst():
+def test_rst_document_validates_field_as_rst() -> None:
     """
     In an RST document, a field is validated as RST. The pipe table is not
     valid RST, so validation reports an error against the field.

@@ -11,7 +11,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def project_config():
+def project_config() -> ProjectConfig:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -27,7 +27,7 @@ def project_config():
     return project_config
 
 
-def test_get_non_existing_resource(project_config: ProjectConfig):
+def test_get_non_existing_resource(project_config: ProjectConfig) -> None:
     client = TestClient(create_app(project_config=project_config))
     response = client.get("/does_not_exist/sample.html")
     assert response.status_code == 404

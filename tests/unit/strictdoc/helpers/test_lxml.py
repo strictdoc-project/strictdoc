@@ -1,7 +1,7 @@
 from strictdoc.helpers.lxml import convert_xhtml_to_multiline_string
 
 
-def test_convert_xhtml_to_multiline_string():
+def test_convert_xhtml_to_multiline_string() -> None:
     output = convert_xhtml_to_multiline_string("""\
 <div>foo</div>
 """)

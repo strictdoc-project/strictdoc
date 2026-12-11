@@ -17,7 +17,7 @@ assert os.path.exists(PATH_TO_CONFIG)
 
 
 @pytest.fixture(scope="module")
-def project_config():
+def project_config() -> ProjectConfig:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -34,7 +34,7 @@ def project_config():
     return project_config
 
 
-def test(project_config: ProjectConfig):
+def test(project_config: ProjectConfig) -> None:
     client = TestClient(create_app(project_config=project_config))
     response = client.get("/diff?tab=foo")
     assert response.status_code == 400

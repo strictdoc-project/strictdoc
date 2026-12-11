@@ -22,7 +22,7 @@ class Test(E2ECase):
     def node_with_anchor(self, anchor: str) -> Node:
         return Node(self, node_xpath=f"//sdoc-node[.//*[@id='{anchor}']]")
 
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

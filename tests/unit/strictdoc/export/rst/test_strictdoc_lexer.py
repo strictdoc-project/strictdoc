@@ -6,7 +6,7 @@ from strictdoc.formats.rst.strictdoc_lexer import (
 )
 
 
-def test_01_document_tag_only():
+def test_01_document_tag_only() -> None:
     code = """\
 [DOCUMENT]
 """
@@ -18,7 +18,7 @@ def test_01_document_tag_only():
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_02_document_with_title():
+def test_02_document_with_title() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -35,7 +35,7 @@ TITLE: Test
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_03_basic_requirement():
+def test_03_basic_requirement() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -94,7 +94,7 @@ STATEMENT: Baz
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_04_multiline_value():
+def test_04_multiline_value() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -143,7 +143,7 @@ Bar2
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_05_text_node():
+def test_05_text_node() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -192,7 +192,7 @@ String 5.
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_06_section():
+def test_06_section() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -225,7 +225,7 @@ TITLE: Foo
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_07_mix_of_leaf_and_composite_nodes():
+def test_07_mix_of_leaf_and_composite_nodes() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -270,7 +270,7 @@ TITLE: Leaf node 2
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_20_document_options():
+def test_20_document_options() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -302,7 +302,7 @@ OPTIONS:
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_23_document_metadata():
+def test_23_document_metadata() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Test
@@ -326,7 +326,7 @@ METADATA:
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_24_document_options_and_metadata():
+def test_24_document_options_and_metadata() -> None:
     code = """\
 [DOCUMENT]
 TITLE: Hello world
@@ -361,7 +361,7 @@ METADATA:
     assert list(lexer.get_tokens(code)) == tokens
 
 
-def test_30_grammar_block():
+def test_30_grammar_block() -> None:
     code = """\
 [DOCUMENT]
 TITLE: How to declare a grammar with different field types

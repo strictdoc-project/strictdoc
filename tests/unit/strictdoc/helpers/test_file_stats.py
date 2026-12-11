@@ -1,7 +1,7 @@
 from strictdoc.helpers.file_stats import SourceFileStats
 
 
-def test_create():
+def test_create() -> None:
     input_string = "Line 1\n\nLine 3\n  \nLine 5"
     stats = SourceFileStats.create(input_string)
 

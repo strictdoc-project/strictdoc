@@ -4,7 +4,7 @@ from strictdoc.formats.sdoc.models.document_grammar import (
 )
 
 
-def test_grammar_element_boundary_between_single_and_multiline_fields():
+def test_grammar_element_boundary_between_single_and_multiline_fields() -> None:
     fields = [
         GrammarElementFieldString(
             parent=None,
@@ -69,7 +69,9 @@ def test_grammar_element_boundary_between_single_and_multiline_fields():
     assert element.is_field_multiline("NOTE") is True
 
 
-def test_grammar_element_boundary_between_single_and_multiline_fields_when_no_content_and_title_is_last():
+def test_grammar_element_boundary_between_single_and_multiline_fields_when_no_content_and_title_is_last() -> (
+    None
+):
     fields = [
         GrammarElementFieldString(
             parent=None,

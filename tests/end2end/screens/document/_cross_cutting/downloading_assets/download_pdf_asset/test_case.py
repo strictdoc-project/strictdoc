@@ -23,7 +23,7 @@ path_to_expected_downloaded_file = os.path.join(
 
 @DOWNLOADED_FILES_XDIST_GROUP
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:

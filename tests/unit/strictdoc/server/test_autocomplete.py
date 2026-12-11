@@ -17,7 +17,7 @@ def find(
     return [uid_ for uid_, _ in matches]
 
 
-def test_every_query_word_in_uid_or_title():
+def test_every_query_word_in_uid_or_title() -> None:
     candidates = [("REQ-1", "Export to PDF"), ("REQ-2", "Export to HTML")]
     assert find("export pdf", candidates) == ["REQ-1"]
     assert find("REQ html", candidates) == ["REQ-2"]
@@ -25,12 +25,12 @@ def test_every_query_word_in_uid_or_title():
     assert find("missing", candidates) == []
 
 
-def test_limit():
+def test_limit() -> None:
     candidates = [(f"REQ-{index_}", "") for index_ in range(10)]
     assert len(find("REQ", candidates, limit=3)) == 3
 
 
-def test_exact_match_comes_first_and_once():
+def test_exact_match_comes_first_and_once() -> None:
     candidates = [(f"REQ-1{index_}", "") for index_ in range(10)]
     exact_match = ("REQ-1", "")
     candidates.append(exact_match)

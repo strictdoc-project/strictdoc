@@ -46,7 +46,7 @@ class Test(E2ECase):
     strictdoc_config.py for why chunk size matters here).
     """
 
-    def test_uid(self):
+    def test_uid(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:
@@ -63,7 +63,7 @@ class Test(E2ECase):
                 f"{CHUNK_1_XPATH}//sdoc-node", by=By.XPATH
             )
 
-    def test_mid(self):
+    def test_mid(self) -> None:
         with SDocTestServer(
             input_path=path_to_this_test_file_folder
         ) as test_server:

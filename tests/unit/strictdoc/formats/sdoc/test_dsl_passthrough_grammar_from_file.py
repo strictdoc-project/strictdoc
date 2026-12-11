@@ -7,7 +7,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 
 
-def test_001_minimal_doc(default_project_config):
+def test_001_minimal_doc(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Fragment

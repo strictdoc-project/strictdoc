@@ -10,7 +10,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 
 
 class Test(E2ECase):
-    def test_uid(self):
+    def test_uid(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:
@@ -25,7 +25,7 @@ class Test(E2ECase):
             screen_document = Screen_Document(self)
             screen_document.assert_target_by_anchor(target)
 
-    def test_mid(self):
+    def test_mid(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:

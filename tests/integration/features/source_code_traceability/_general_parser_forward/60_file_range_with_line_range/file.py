@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     print("start range")  # noqa: T201
     print("hello world")  # noqa: T201
     print("end range")  # noqa: T201

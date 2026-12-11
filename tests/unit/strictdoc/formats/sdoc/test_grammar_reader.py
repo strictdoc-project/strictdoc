@@ -5,7 +5,7 @@ from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.helpers.exception import StrictDocException
 
 
-def test_health_grammar():
+def test_health_grammar() -> None:
     input_sdoc = """
 [GRAMMAR]
 ELEMENTS:
@@ -25,7 +25,7 @@ ELEMENTS:
     assert isinstance(grammar, DocumentGrammar)
 
 
-def test_grammar_from_file_supports_reverse_role():
+def test_grammar_from_file_supports_reverse_role() -> None:
     input_sdoc = """
 [GRAMMAR]
 ELEMENTS:
@@ -63,7 +63,7 @@ ELEMENTS:
     assert child_relation.reverse_relation_role == "Verified by"
 
 
-def test_faulty_grammar():
+def test_faulty_grammar() -> None:
     input_sdoc = """
 [GRAMMAR MISTAKE]
 """.lstrip()

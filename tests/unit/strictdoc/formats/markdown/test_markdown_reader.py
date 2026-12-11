@@ -14,7 +14,7 @@ from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.formats.sdoc.validations.sdoc_validator import SDocValidator
 
 
-def test_001_markdown_reader_requires_h1_heading_first():
+def test_001_markdown_reader_requires_h1_heading_first() -> None:
     markdown_content = """\
 ## Requirement title
 
@@ -28,7 +28,7 @@ System shall do X.
         reader.read(markdown_content, file_path=None)
 
 
-def test_002_markdown_reader_rejects_content_before_h1():
+def test_002_markdown_reader_rejects_content_before_h1() -> None:
     markdown_content = """\
 Hello world.
 
@@ -40,7 +40,7 @@ Hello world.
         reader.read(markdown_content, file_path=None)
 
 
-def test_003_markdown_reader_rejects_second_h1():
+def test_003_markdown_reader_rejects_second_h1() -> None:
     markdown_content = """\
 # Document title
 
@@ -58,7 +58,7 @@ Statement 1.
         reader.read(markdown_content, file_path=None)
 
 
-def test_004_markdown_reader_rejects_forward_jump():
+def test_004_markdown_reader_rejects_forward_jump() -> None:
     markdown_content = """\
 # Document
 
@@ -74,7 +74,7 @@ Statement 3.
         reader.read(markdown_content, file_path=None)
 
 
-def test_005_markdown_reader_rejects_duplicate_root_metadata_fields():
+def test_005_markdown_reader_rejects_duplicate_root_metadata_fields() -> None:
     markdown_content = "# Document title\n\n**UID**: DOC-1 \\\n**UID**: DOC-2\n"
 
     reader = SDMarkdownReader()
@@ -82,7 +82,9 @@ def test_005_markdown_reader_rejects_duplicate_root_metadata_fields():
         reader.read(markdown_content, file_path=None)
 
 
-def test_006_markdown_reader_raises_for_duplicate_fields_in_valid_node():
+def test_006_markdown_reader_raises_for_duplicate_fields_in_valid_node() -> (
+    None
+):
     markdown_content = """\
 # Document title
 
@@ -99,7 +101,7 @@ System shall do X.
         reader.read(markdown_content, file_path=None)
 
 
-def test_007_markdown_reader_rejects_two_empty_lines():
+def test_007_markdown_reader_rejects_two_empty_lines() -> None:
     markdown_content = """\
 # Document title
 
@@ -118,7 +120,9 @@ Line 2.
         reader.read(markdown_content, file_path=None)
 
 
-def test_008_markdown_reader_raises_error_on_missing_relation_type_key():
+def test_008_markdown_reader_raises_error_on_missing_relation_type_key() -> (
+    None
+):
     markdown_content = """\
 # Document title
 
@@ -137,7 +141,7 @@ Requirement shall do A.
     assert "Type" in exc_info.value.title
 
 
-def test_009_markdown_reader_raises_error_on_unknown_relation_type():
+def test_009_markdown_reader_raises_error_on_unknown_relation_type() -> None:
     markdown_content = """\
 # Document title
 
@@ -157,7 +161,7 @@ Requirement shall do A.
     assert "Unknown" in exc_info.value.title
 
 
-def test_010_markdown_reader_raises_error_on_missing_id_key():
+def test_010_markdown_reader_raises_error_on_missing_id_key() -> None:
     markdown_content = """\
 # Document title
 
@@ -176,7 +180,7 @@ Requirement shall do A.
     assert "ID" in exc_info.value.title
 
 
-def test_011_markdown_reader_raises_error_on_unknown_key_in_relation():
+def test_011_markdown_reader_raises_error_on_unknown_key_in_relation() -> None:
     markdown_content = """\
 # Document title
 
@@ -197,7 +201,7 @@ Requirement shall do A.
     assert "Bogus" in exc_info.value.title
 
 
-def test_012_markdown_reader_preserves_multiline_crlf_field_value():
+def test_012_markdown_reader_preserves_multiline_crlf_field_value() -> None:
     markdown_content = (
         "# Document title\r\n"
         "\r\n"
@@ -220,7 +224,9 @@ def test_012_markdown_reader_preserves_multiline_crlf_field_value():
     assert requirement.reserved_statement == "Line 1\r\nLine 2\r\n"
 
 
-def test_013_markdown_reader_treats_invalid_field_pattern_as_statement_text():
+def test_013_markdown_reader_treats_invalid_field_pattern_as_statement_text() -> (
+    None
+):
     markdown_content = """\
 # Document title
 
@@ -242,7 +248,7 @@ System shall do X.
     assert "**BAD.NAME**: value" in requirement.reserved_statement
 
 
-def test_014_rejects_blank_line_between_meta_and_relations():
+def test_014_rejects_blank_line_between_meta_and_relations() -> None:
     input_markdown = """\
 # Document title
 
@@ -266,7 +272,7 @@ Requirement shall do B.
     assert "Relations must directly follow" in exc_info.value.title
 
 
-def test_015_document_level_prefix_sets_requirement_prefix():
+def test_015_document_level_prefix_sets_requirement_prefix() -> None:
     markdown_content = """\
 # Requirements specification
 
@@ -285,7 +291,7 @@ System shall do B.
     assert document.config.requirement_prefix == "MYDOC-"
 
 
-def test_016_link_tag_in_statement_creates_inline_link_part():
+def test_016_link_tag_in_statement_creates_inline_link_part() -> None:
     markdown_content = """\
 # Document
 
@@ -311,7 +317,7 @@ System shall do X. See also [LINK: REQ-2].
     assert stmt_field.parent is requirement
 
 
-def test_017_anchor_tag_in_statement_creates_anchor_part():
+def test_017_anchor_tag_in_statement_creates_anchor_part() -> None:
     markdown_content = """\
 # Document
 
@@ -337,7 +343,7 @@ This section describes the introduction.
     assert stmt_field.parent is text_node
 
 
-def test_018_anchor_tag_with_title_creates_anchor_with_title():
+def test_018_anchor_tag_with_title_creates_anchor_with_title() -> None:
     markdown_content = """\
 # Document
 
@@ -360,7 +366,7 @@ This section describes the introduction.
     assert anchor_parts[0].has_title is True
 
 
-def test_019_link_tag_in_requirement_statement_wires_parent_correctly():
+def test_019_link_tag_in_requirement_statement_wires_parent_correctly() -> None:
     markdown_content = """\
 # Document
 
@@ -385,7 +391,7 @@ Statement with [LINK: SOME-ANCHOR] inline.
     assert link.parent_node() is requirement
 
 
-def test_020_link_tag_inside_inline_code_span_is_not_parsed():
+def test_020_link_tag_inside_inline_code_span_is_not_parsed() -> None:
     # [LINK: ...] inside backtick code spans must be treated as plain text,
     # not as InlineLink objects (the referenced UID may not exist).
     markdown_content = """\
@@ -412,7 +418,7 @@ A `[LINK: NONEXISTENT]` token is written like this.
     assert "[LINK: NONEXISTENT]" in full_text
 
 
-def test_021_link_tag_inside_fenced_code_block_is_not_parsed():
+def test_021_link_tag_inside_fenced_code_block_is_not_parsed() -> None:
     # [LINK: ...] inside a fenced code block must not become an InlineLink.
     markdown_content = """\
 # Document
@@ -438,7 +444,9 @@ See also [LINK: NONEXISTENT].
     assert len(inline_links) == 0
 
 
-def test_022_link_tag_outside_code_is_still_parsed_when_code_also_present():
+def test_022_link_tag_outside_code_is_still_parsed_when_code_also_present() -> (
+    None
+):
     # [LINK: REAL] outside a code fence must still become an InlineLink even
     # when there is also a [LINK: FAKE] inside a fenced code block.
     markdown_content = """\
@@ -466,7 +474,7 @@ Do NOT parse [LINK: FAKE].
     assert inline_links[0].link == "REAL-1"
 
 
-def test_023_anchor_tag_inside_inline_code_span_is_not_parsed():
+def test_023_anchor_tag_inside_inline_code_span_is_not_parsed() -> None:
     # [ANCHOR: ...] inside a backtick span must not become an Anchor object.
     markdown_content = """\
 # Document
@@ -487,7 +495,7 @@ Use `[ANCHOR: FAKE-ANCHOR]` to place an anchor.
     assert len(anchors) == 0
 
 
-def test_016_section_level_prefix_is_stored_on_section_node():
+def test_016_section_level_prefix_is_stored_on_section_node() -> None:
     markdown_content = """\
 # Requirements specification
 
@@ -512,7 +520,9 @@ System shall do B.
     assert section.get_prefix() == "LEVEL2-REQ-"
 
 
-def test_017_section_immediately_followed_by_child_section_has_no_empty_text_node():
+def test_017_section_immediately_followed_by_child_section_has_no_empty_text_node() -> (
+    None
+):
     # Regression: a blank line between a section heading and its first child
     # heading was captured as the section body ("\n"), which passed the
     # `len > 0` guard and produced a spurious empty TEXT node.
@@ -542,7 +552,7 @@ def test_017_section_immediately_followed_by_child_section_has_no_empty_text_nod
     assert child.node_type == "REQUIREMENT"
 
 
-def test_024_markdown_reader_registers_document_config():
+def test_024_markdown_reader_registers_document_config() -> None:
     markdown_content = """\
 # Document title
 
@@ -565,7 +575,7 @@ def test_024_markdown_reader_registers_document_config():
     assert document.config.get_custom_metadata() == []
 
 
-def test_026_markdown_reader_registers_document_metadata():
+def test_026_markdown_reader_registers_document_metadata() -> None:
     markdown_content = """\
 # Document title
 
@@ -582,7 +592,7 @@ def test_026_markdown_reader_registers_document_metadata():
     ]
 
 
-def test_025_markdown_reader_empty_heading_produces_no_title_field():
+def test_025_markdown_reader_empty_heading_produces_no_title_field() -> None:
     markdown_content = """\
 # Document title
 
@@ -603,7 +613,7 @@ def test_025_markdown_reader_empty_heading_produces_no_title_field():
     assert "TITLE" not in requirement.ordered_fields_lookup
 
 
-def test_027_section_level_fields():
+def test_027_section_level_fields() -> None:
     markdown_content = """\
 # Document title
 
@@ -634,7 +644,9 @@ Some prose.
     ]
 
 
-def test_028_section_level_uid_without_explicit_type_has_no_duplicated_prose():
+def test_028_section_level_uid_without_explicit_type_has_no_duplicated_prose() -> (
+    None
+):
     markdown_content = """\
 # Document title
 
@@ -657,7 +669,7 @@ Some prose.
     assert [c.node_type for c in section.section_contents] == ["SECTION"]
 
 
-def test_029_markdown_reader_supports_headings_deeper_than_h6():
+def test_029_markdown_reader_supports_headings_deeper_than_h6() -> None:
     markdown_content = """\
 # Document title
 
@@ -703,7 +715,7 @@ def test_029_markdown_reader_supports_headings_deeper_than_h6():
     assert node.reserved_uid == "REQ-DEEP-1"
 
 
-def test_030_markdown_reader_hashes_without_space_are_not_a_heading():
+def test_030_markdown_reader_hashes_without_space_are_not_a_heading() -> None:
     # CommonMark requires a space after the hashes; this must stay true for
     # the extended 7+ hash headings as well.
     markdown_content = """\
@@ -728,7 +740,9 @@ def test_030_markdown_reader_hashes_without_space_are_not_a_heading():
     assert "#######Not a heading." in text_node.reserved_statement
 
 
-def test_032_markdown_reader_rejects_flat_requirement_blocks_without_section_marker():
+def test_032_markdown_reader_rejects_flat_requirement_blocks_without_section_marker() -> (
+    None
+):
     # A generator (e.g. an Excel importer) may emit multiple
     # Type/UID/statement blocks flatly under one heading instead of giving
     # each requirement its own subheading (SDOC-MD-35). Without an explicit
@@ -775,7 +789,9 @@ s_text_3
     assert "**Type**: SECTION" in str(exc_info.value.hint)
 
 
-def test_033_markdown_reader_rejects_single_record_with_own_title_without_section_marker():
+def test_033_markdown_reader_rejects_single_record_with_own_title_without_section_marker() -> (
+    None
+):
     # A single flat record (no second **Type**: boundary) that carries its
     # own explicit **Title**: field is rejected the same way as multiple
     # flat records (SDOC-MD-35): it is unclear whether the heading text is
@@ -801,7 +817,9 @@ No single point failure shall lead to the loss of the equipment/instrument.
     assert "**Type**: SECTION" in str(exc_info.value.hint)
 
 
-def test_035_markdown_reader_explicit_section_type_resolves_multiple_flat_records():
+def test_035_markdown_reader_explicit_section_type_resolves_multiple_flat_records() -> (
+    None
+):
     # Adding **Type**: SECTION to "system_section_1", as recommended by the
     # error in test_032, resolves it: the heading becomes an explicit
     # container and its flat records become untitled REQUIREMENT children
@@ -879,7 +897,9 @@ s_text_3
     assert unsectioned_requirement.reserved_uid == "MIS-REQ-001"
 
 
-def test_034_markdown_reader_explicit_section_type_resolves_single_record_ambiguity():
+def test_034_markdown_reader_explicit_section_type_resolves_single_record_ambiguity() -> (
+    None
+):
     # Adding **Type**: SECTION to the heading, as recommended by the error in
     # test_033, resolves the ambiguity: the heading becomes an explicit
     # container and the flat record below becomes its child, keeping its own
@@ -915,7 +935,7 @@ No single point failure shall lead to the loss of the equipment/instrument.
     assert requirement.reserved_uid == "RFLX-RWH-ARO-011"
 
 
-def test_031_markdown_reader_rejects_forward_jump_beyond_h6():
+def test_031_markdown_reader_rejects_forward_jump_beyond_h6() -> None:
     # Forward-jump validation must keep working in the extended range.
     markdown_content = """\
 # Document title
@@ -939,7 +959,9 @@ def test_031_markdown_reader_rejects_forward_jump_beyond_h6():
     assert "forward jumps" in str(exc_info.value.title)
 
 
-def test_036_markdown_reader_unregistered_field_error_reports_correct_location():
+def test_036_markdown_reader_unregistered_field_error_reports_correct_location() -> (
+    None
+):
     # Regression test: a semantic error raised against a Markdown-derived
     # node used to always report "Location: file:None:None" because
     # SDMarkdownReader never populated SDocNode.ng_line_start/ng_col_start
@@ -1006,7 +1028,7 @@ Section body text.
     )
 
 
-def test_037_markdown_reader_accepts_multiple_comment_fields():
+def test_037_markdown_reader_accepts_multiple_comment_fields() -> None:
     markdown_content = """\
 # Document title
 
@@ -1033,7 +1055,7 @@ def test_037_markdown_reader_accepts_multiple_comment_fields():
     ]
 
 
-def test_038_collapse_redundant_empty_lines_outside_code_blocks():
+def test_038_collapse_redundant_empty_lines_outside_code_blocks() -> None:
     markdown_content = "First.\n\n\nSecond.\n\n\n\nThird."
 
     assert (
@@ -1042,7 +1064,9 @@ def test_038_collapse_redundant_empty_lines_outside_code_blocks():
     )
 
 
-def test_039_collapse_redundant_empty_lines_keeps_code_blocks_and_blockquotes():
+def test_039_collapse_redundant_empty_lines_keeps_code_blocks_and_blockquotes() -> (
+    None
+):
     markdown_content = """\
 ```
 code
@@ -1062,7 +1086,9 @@ code
     )
 
 
-def test_040_fixup_composite_nodes_skips_unresolved_document_from_file():
+def test_040_fixup_composite_nodes_skips_unresolved_document_from_file() -> (
+    None
+):
     # Regression: the included document is resolved later by the traceability
     # index builder, so walking into it used to trip an assertion.
     markdown_content = """\
@@ -1096,7 +1122,7 @@ System shall do X.
     assert requirement.is_composite is True
 
 
-def test_041_front_matter_sets_document_metadata():
+def test_041_front_matter_sets_document_metadata() -> None:
     markdown_content = """\
 ---
 name: example-guide
@@ -1125,7 +1151,7 @@ Intro text.
     assert len(document.section_contents) == 1
 
 
-def test_042_front_matter_grammar_key_imports_grammar():
+def test_042_front_matter_grammar_key_imports_grammar() -> None:
     markdown_content = """\
 ---
 Grammar: requirements.gra.md
@@ -1153,7 +1179,7 @@ Grammar: requirements.gra.md
 )
 def test_043_front_matter_rejects_invalid_yaml(
     front_matter, expected_error, expected_line
-):
+) -> None:
     markdown_content = f"---\n{front_matter}---\n\n# Document title\n"
 
     with pytest.raises(StrictDocSemanticError) as exc_info:
@@ -1163,7 +1189,7 @@ def test_043_front_matter_rejects_invalid_yaml(
     assert exc_info.value.line == expected_line
 
 
-def test_044_front_matter_and_h1_meta_block_are_read_together():
+def test_044_front_matter_and_h1_meta_block_are_read_together() -> None:
     markdown_content = """\
 ---
 name: example-guide
@@ -1189,7 +1215,7 @@ name: example-guide
     assert layout.h1_metadata_block_keys == {"UID", "Author"}
 
 
-def test_044b_rejects_field_in_front_matter_and_h1_meta_block():
+def test_044b_rejects_field_in_front_matter_and_h1_meta_block() -> None:
     markdown_content = """\
 ---
 UID: DOC-1
@@ -1206,7 +1232,7 @@ UID: DOC-1
     assert "the field 'UID' is in both" in exc_info.value.title
 
 
-def test_045_unclosed_front_matter_is_content_before_h1():
+def test_045_unclosed_front_matter_is_content_before_h1() -> None:
     markdown_content = "---\nUID: DOC-1\n\n# Document title\n"
 
     with pytest.raises(StrictDocSemanticError) as exc_info:

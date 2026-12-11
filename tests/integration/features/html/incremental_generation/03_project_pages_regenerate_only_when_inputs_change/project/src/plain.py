@@ -1,2 +1,2 @@
-def plain_function():
+def plain_function() -> int:
     return 1

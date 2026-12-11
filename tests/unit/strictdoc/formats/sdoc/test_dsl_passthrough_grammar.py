@@ -14,7 +14,7 @@ from strictdoc.helpers.exception import StrictDocException
 from tests.unit.helpers.fake_document_meta import create_fake_document_meta
 
 
-def test_01_grammar_minimal_doc(default_project_config):
+def test_01_grammar_minimal_doc(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -61,7 +61,7 @@ ELEMENTS:
     assert expected_sdoc == output
 
 
-def test_10_grammar_single_choice(default_project_config):
+def test_10_grammar_single_choice(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -115,7 +115,9 @@ SINGLE_CHOICE_FIELD_4: A(B)
     assert input_sdoc == output
 
 
-def test_15_grammar_single_choice_with_branches_but_no_quotes_raises_exception():
+def test_15_grammar_single_choice_with_branches_but_no_quotes_raises_exception() -> (
+    None
+):
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -143,7 +145,9 @@ ELEMENTS:
         _ = reader.read(input_sdoc)
 
 
-def test_16_grammar_single_choice_with_unmatched_quotes_raises_exception():
+def test_16_grammar_single_choice_with_unmatched_quotes_raises_exception() -> (
+    None
+):
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -171,7 +175,7 @@ ELEMENTS:
         _ = reader.read(input_sdoc)
 
 
-def test_152_grammar_multiple_choice(default_project_config):
+def test_152_grammar_multiple_choice(default_project_config) -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc
@@ -232,7 +236,7 @@ MULTIPLE_CHOICE_FIELD_5: review-of-design, hardware-test
     assert input_sdoc == output
 
 
-def test_153_grammar_tag(default_project_config):
+def test_153_grammar_tag(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -292,7 +296,7 @@ TAG_FIELD: A, C
     assert expected_sdoc == output
 
 
-def test_154_grammar_multiline_custom_field(default_project_config):
+def test_154_grammar_multiline_custom_field(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -360,7 +364,7 @@ Some text here...
     assert expected_sdoc == output
 
 
-def test_170_grammar_relations(default_project_config):
+def test_170_grammar_relations(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -399,7 +403,9 @@ STATEMENT: This is a statement.
     assert input_sdoc == output
 
 
-def test_171_grammar_relations_with_reverse_role(default_project_config):
+def test_171_grammar_relations_with_reverse_role(
+    default_project_config,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -439,7 +445,7 @@ STATEMENT: This is a statement.
     assert input_sdoc == output
 
 
-def test_180_additional_field_in_grammar():
+def test_180_additional_field_in_grammar() -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Document
@@ -500,7 +506,7 @@ Yes
         assert value.get_text_value() is not None
 
 
-def test_190_element_properties(default_project_config):
+def test_190_element_properties(default_project_config) -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Document
@@ -573,7 +579,7 @@ the foo must bar
 )
 def test_200_grammar_tag_starting_with_reserved_keyword(
     default_project_config, tag
-):
+) -> None:
     input_sdoc = f"""
 [DOCUMENT]
 TITLE: Test Doc
@@ -611,7 +617,9 @@ STATEMENT: Text
     "tag",
     ["DOCUMENT", "GRAMMAR", "DOCUMENT_FROM_FILE"],
 )
-def test_201_grammar_tag_that_is_a_reserved_keyword_raises_exception(tag):
+def test_201_grammar_tag_that_is_a_reserved_keyword_raises_exception(
+    tag,
+) -> None:
     input_sdoc = f"""
 [DOCUMENT]
 TITLE: Test Doc

@@ -11,7 +11,7 @@ from strictdoc.formats.sdoc_source_code.reader_c import (
 from strictdoc.formats.sdoc_source_code.source_writer import SourceWriter
 
 
-def test_02_c_functions():
+def test_02_c_functions() -> None:
     input_string = b"""\
 #include <stdio.h>
 

@@ -9,7 +9,7 @@ FIXTURES_PATH = os.path.abspath(
 )
 
 
-def test_01():
+def test_01() -> None:
     html_file = os.path.join(
         FIXTURES_PATH,
         (
@@ -56,7 +56,7 @@ def test_01():
     )
 
 
-def test_02():
+def test_02() -> None:
     html_file = os.path.join(
         FIXTURES_PATH,
         (
@@ -86,7 +86,7 @@ def test_02():
     )
 
 
-def test_fragments_01():
+def test_fragments_01() -> None:
     html_content = "<html><td>REQ-1-1 Statement</td></html>"
     soup = BeautifulSoup(html_content, "xml")
     td = soup.find("td")
@@ -97,7 +97,7 @@ def test_fragments_01():
     assert text == "REQ-1-1 Statement"
 
 
-def test_fragments_02():
+def test_fragments_02() -> None:
     html_content = "<html><td><p>REQ-1-1</p><p>Statement</p></td></html>"
     soup = BeautifulSoup(html_content, "xml")
     td = soup.find("td")
@@ -108,7 +108,7 @@ def test_fragments_02():
     assert text == "REQ-1-1\n\nStatement"
 
 
-def test_fragments_03():
+def test_fragments_03() -> None:
     html_content = (
         "<html><td><ul><li>Item 1</li><li>Item 2</li></ul></td></html>"
     )

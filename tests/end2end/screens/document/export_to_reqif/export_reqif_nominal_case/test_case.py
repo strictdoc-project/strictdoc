@@ -30,7 +30,7 @@ path_to_expected_downloaded_file = os.path.join(
 
 @DOWNLOADED_FILES_XDIST_GROUP
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         shutil.rmtree(DOWNLOADED_FILES_PATH, ignore_errors=True)
 
         with SDocTestServer(

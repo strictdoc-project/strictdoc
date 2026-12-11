@@ -3,7 +3,7 @@ import pytest
 from strictdoc.helpers.form_data import parse_form_data
 
 
-def test_01():
+def test_01() -> None:
     form_data = [
         ("document_mid", "b7dc9679bd77416cb8205c6b8f73d66f"),
     ]
@@ -14,7 +14,7 @@ def test_01():
     }
 
 
-def test_01_02():
+def test_01_02() -> None:
     form_data = [
         ("document_mid[0][name]", "b7dc9679bd77416cb8205c6b8f73d66f"),
     ]
@@ -29,7 +29,7 @@ def test_01_02():
     }
 
 
-def test_02():
+def test_02() -> None:
     form_data = [
         ("document_grammar_field[UID][UIE]", "Value"),
     ]
@@ -40,7 +40,7 @@ def test_02():
     }
 
 
-def test_03():
+def test_03() -> None:
     form_data = [
         ("document_grammar_field[0][UIE]", "Value"),
     ]
@@ -51,7 +51,7 @@ def test_03():
     }
 
 
-def test_04():
+def test_04() -> None:
     form_data = [
         ("document_grammar_field[0][relation_type]", "Parent"),
         ("document_grammar_field[1][relation_type]", "Parent"),
@@ -70,7 +70,7 @@ def test_04():
     }
 
 
-def test_05():
+def test_05() -> None:
     form_data = [
         ("document_grammar_field[0][relation_type]", "Parent"),
         ("document_grammar_field[0][relation_type_two]", "Child"),
@@ -87,7 +87,7 @@ def test_05():
     }
 
 
-def test_06():
+def test_06() -> None:
     form_data = [
         ("document_grammar_relation[0][type]", "Parent"),
         ("document_grammar_relation[0][role]", "Refines"),
@@ -111,7 +111,7 @@ def test_06():
     }
 
 
-def test_07():
+def test_07() -> None:
     form_data = [
         ("document_grammar_relation[0][type]", "Parent"),
         ("document_grammar_relation[0][role]", "Refines"),
@@ -141,7 +141,7 @@ def test_07():
     }
 
 
-def test_08():
+def test_08() -> None:
     form_data = [
         ("document_grammar_relation[0][type]", "Parent"),
         ("document_grammar_relation[0][role]", "Refines"),
@@ -169,7 +169,7 @@ def test_08():
     }
 
 
-def test_20():
+def test_20() -> None:
     form_data = [
         ("document_mid[1][name]", "b7dc9679bd77416cb8205c6b8f73d66f"),
     ]
@@ -185,7 +185,7 @@ b7dc9679bd77416cb8205c6b8f73d66f.\
     )
 
 
-def test_21():
+def test_21() -> None:
     form_data = [
         ("document_mid[2][name]", "b7dc9679bd77416cb8205c6b8f73d66f"),
     ]
@@ -201,7 +201,7 @@ b7dc9679bd77416cb8205c6b8f73d66f.\
     )
 
 
-def test_22():
+def test_22() -> None:
     form_data = [
         ("document_mid[0][name]", "ABC"),
         ("document_mid[2][name]", "XYZ"),
@@ -218,7 +218,7 @@ The ordering [0], [1], ... is broken in this form data: \
     )
 
 
-def test_30():
+def test_30() -> None:
     form_data = [
         ("document_mid[0][name]", "ABC"),
         ("document_mid[new][name]", "XYZ"),
@@ -227,7 +227,7 @@ def test_30():
         parse_form_data(form_data)
 
 
-def test_100():
+def test_100() -> None:
     form_data = [
         ("document_mid", "b7dc9679bd77416cb8205c6b8f73d66f"),
         ("document_grammar_field[UID]", "UID"),

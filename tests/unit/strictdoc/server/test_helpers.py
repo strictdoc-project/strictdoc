@@ -4,7 +4,7 @@ from strictdoc import environment
 from strictdoc.server.helpers.http import get_etag
 
 
-def test_get_etag_file_does_not_exist():
+def test_get_etag_file_does_not_exist() -> None:
     with pytest.raises(FileNotFoundError):
         get_etag("DOES-NOT-EXIST")
 

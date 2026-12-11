@@ -22,7 +22,7 @@ def _project_config(
     return project_config
 
 
-def test_custom_css_is_not_configured_by_default():
+def test_custom_css_is_not_configured_by_default() -> None:
     project_config = _project_config()
     assert project_config.custom_css_path is None
 
@@ -30,7 +30,7 @@ def test_custom_css_is_not_configured_by_default():
 # Exercises the real HTMLGenerator.export_strictdoc_assets() and real filesystem
 # I/O (tmp_path), asserting on actual bytes written to disk rather than
 # mocked calls.
-def test_export_strictdoc_assets_copies_custom_css(tmp_path):
+def test_export_strictdoc_assets_copies_custom_css(tmp_path) -> None:
     css_source = tmp_path / "my_styles.css"
     css_source.write_text("body { background: hotpink; }")
 
@@ -51,7 +51,7 @@ def test_export_strictdoc_assets_copies_custom_css(tmp_path):
 
 def test_export_strictdoc_assets_writes_no_custom_css_when_not_configured(
     tmp_path,
-):
+) -> None:
     project_config = _project_config()
     output_root = tmp_path / "output"
     output_root.mkdir()
@@ -71,7 +71,7 @@ def test_export_strictdoc_assets_writes_no_custom_css_when_not_configured(
 # via super() (e.g. move_node_tree.css for the document screen). Renders
 # the actual document screen template rather than asserting on template
 # source, so it catches a future head_css/head_custom_css block reordering.
-def test_custom_css_loads_after_screen_specific_stylesheets():
+def test_custom_css_loads_after_screen_specific_stylesheets() -> None:
     view_object = create_document_screen_view_object(
         custom_css_path="/tmp/some/custom.css",
     )

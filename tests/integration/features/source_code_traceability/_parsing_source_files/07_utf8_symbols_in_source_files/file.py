@@ -3,5 +3,5 @@
 # if not properly handled
 
 
-def hello_world():
+def hello_world() -> None:
     print("hello world")  # noqa: T201

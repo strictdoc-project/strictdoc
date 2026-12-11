@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     # @relation(REQ-001, scope=line)
     print("Line marker")  # noqa: T201
 

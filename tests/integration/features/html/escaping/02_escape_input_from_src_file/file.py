@@ -1,5 +1,5 @@
 # <b>"escaping"&nbsp;'line mark'</b> @relation(REQ-1, scope=line)
-def print_test():
+def print_test() -> None:
     test1 = """
     <b>"escaping"&nbsp;'normal src line'</b>
     """
@@ -10,6 +10,6 @@ def print_test():
 
 
 # <b>"escaping"&nbsp;'range mark before'</b> @relation(REQ-1, scope=range_start)
-def hello_world():
+def hello_world() -> None:
     print("hello world")  # noqa: T201
 # <b>"escaping"&nbsp;'range mark after'</b> @relation(REQ-1, scope=range_end)

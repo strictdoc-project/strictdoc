@@ -7,7 +7,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 
 
-def test_01_integrated_example(default_project_config):
+def test_01_integrated_example(default_project_config) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc

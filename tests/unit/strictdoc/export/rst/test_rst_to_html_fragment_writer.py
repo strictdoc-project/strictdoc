@@ -10,7 +10,7 @@ FIXTURES_PATH = os.path.abspath(
 )
 
 
-def test_01():
+def test_01() -> None:
     rst_input = """
 .. list-table:: Title
    :widths: 25 25 50
@@ -34,7 +34,7 @@ def test_01():
     assert '<table border="1"' in html_output
 
 
-def test_02():
+def test_02() -> None:
     rst_input = """\
 - First item is a bullet point.
 """.lstrip()
@@ -46,7 +46,7 @@ def test_02():
     assert "<li>First item is a bullet point.</li>" in html_output
 
 
-def test_image_01():
+def test_image_01() -> None:
     rst_input = """
 .. image:: _assets/picture.svg
 """.lstrip()
@@ -65,7 +65,7 @@ def test_image_01():
     )
 
 
-def test_with_validation_01_tables():
+def test_with_validation_01_tables() -> None:
     rst_input = """
 .. list-table:: Title
    :widths: 25 25 50
@@ -89,7 +89,7 @@ def test_with_validation_01_tables():
     assert '<table border="1"' in html_output
 
 
-def test_with_validation_02_warning_message():
+def test_with_validation_02_warning_message() -> None:
     rst_input = """
 - Broken RST markup
 
@@ -108,7 +108,7 @@ def test_with_validation_02_warning_message():
     )
 
 
-def test_with_validation_03_severe_errors():
+def test_with_validation_03_severe_errors() -> None:
     rst_input = """
 This is an **introduction**.
 

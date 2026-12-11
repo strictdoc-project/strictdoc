@@ -6,7 +6,7 @@ from strictdoc.helpers.text_width import (
 )
 
 
-def test_01_text_width():
+def test_01_text_width() -> None:
     assert text_width("abc") == 3
     assert text_width("中文") == 4
     assert text_width("😀") == 2
@@ -14,7 +14,7 @@ def test_01_text_width():
     assert text_width("𝔸") == 1
 
 
-def test_02_double_width_ranges_match_is_double_width():
+def test_02_double_width_ranges_match_is_double_width() -> None:
     ranges = double_width_ranges()
 
     previous_last = -2

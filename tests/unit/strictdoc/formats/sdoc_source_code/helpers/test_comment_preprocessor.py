@@ -5,7 +5,7 @@ from strictdoc.formats.sdoc_source_code.helpers.comment_preprocessor import (
 )
 
 
-def test_001_doxygen_slashes_and_stars():
+def test_001_doxygen_slashes_and_stars() -> None:
     """
     NOTE: The expected output contains invisible whitespaces.
     """
@@ -28,7 +28,7 @@ def test_001_doxygen_slashes_and_stars():
     )
 
 
-def test_002_doxygen_three_slashes():
+def test_002_doxygen_three_slashes() -> None:
     """
     NOTE: The expected output contains invisible whitespaces.
     """
@@ -51,7 +51,7 @@ def test_002_doxygen_three_slashes():
     )
 
 
-def test_003_doxygen_two_slashes():
+def test_003_doxygen_two_slashes() -> None:
     """
     NOTE: The expected output contains invisible whitespaces.
     """
@@ -75,7 +75,7 @@ def test_003_doxygen_two_slashes():
     )
 
 
-def test_004_python():
+def test_004_python() -> None:
     """
     NOTE: The expected output contains invisible whitespaces.
     """

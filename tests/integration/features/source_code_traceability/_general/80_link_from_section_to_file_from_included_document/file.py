@@ -2,7 +2,7 @@
 @relation(SECT-1, scope=file)
 """
 
-def hello_world():
+def hello_world() -> None:
     """
     @relation(SECT-1, scope=function)
     """

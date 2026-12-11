@@ -13,5 +13,5 @@ sys.path.append(strictdoc_root_path)
 
 
 @pytest.fixture
-def default_project_config():
+def default_project_config() -> ProjectConfig:
     return ProjectConfig.default_config()

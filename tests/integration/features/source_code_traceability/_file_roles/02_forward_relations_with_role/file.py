@@ -2,15 +2,15 @@ class Foo:
     pass
 
 
-def foo():
+def foo() -> None:
     pass
 
 
-def bar1():
+def bar1() -> None:
     pass
 
 
-def bar2():
+def bar2() -> None:
     pass
 
 

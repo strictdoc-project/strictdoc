@@ -14,7 +14,7 @@ DOC_PATH = "copy_to_clipboard/input/index.sdoc.html"
 
 
 class Test(E2ECase):
-    def test_copy_to_clipboard(self):
+    def test_copy_to_clipboard(self) -> None:
         with SDocTestHTMLExporter(
             input_path=path_to_this_test_file_folder
         ) as exporter:

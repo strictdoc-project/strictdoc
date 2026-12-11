@@ -10,7 +10,7 @@ class Screen_Deep_Traceability(Screen):  # pylint: disable=invalid-name
 
     # overridden for Screen_Deep_Traceability
 
-    def assert_on_screen_deep_traceability(self):
+    def assert_on_screen_deep_traceability(self) -> None:
         super().assert_on_screen("deep_traceability")
 
     # Specific methods

@@ -21,7 +21,7 @@ path_to_reqif_sample = os.path.join(
 
 
 class Test(E2ECase):
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         with SDocTestServer(

@@ -1,7 +1,7 @@
 from strictdoc.helpers.shard import get_shard
 
 
-def test_get_shard():
+def test_get_shard() -> None:
     assert get_shard(10, 10, 1) == (0, 1)
     assert get_shard(10, 10, 10) == (9, 10)
 

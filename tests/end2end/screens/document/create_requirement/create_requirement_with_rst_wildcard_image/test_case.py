@@ -14,7 +14,7 @@ from tests.end2end.server import SDocTestServer
 
 
 class Test_UC03_T09_CreateSectionWithRSTImage(E2ECase):
-    def test(self):
+    def test(self) -> None:
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
 
         # Run server.

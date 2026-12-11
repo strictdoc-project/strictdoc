@@ -38,7 +38,7 @@ class Screen:
 
     # body
 
-    def assert_on_screen(self, viewtype: str):
+    def assert_on_screen(self, viewtype: str) -> None:
         self.test_case.assert_element(
             f'//body[@data-viewtype="{viewtype}"]',
             by=By.XPATH,

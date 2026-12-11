@@ -17,7 +17,7 @@ PATH_TO_THIS_TEST_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 
 @pytest.fixture(scope="module")
-def client():
+def client() -> TestClient:
     server_config = ServerCLICommandConfig(
         debug=False,
         command="server",
@@ -47,14 +47,14 @@ def found_options(client: TestClient, query: str) -> List[Tuple[str, str]]:
     )
 
 
-def test_nodes_without_sections(client: TestClient):
+def test_nodes_without_sections(client: TestClient) -> None:
     assert found_options(client, "") == [
         ("REQ-1", "First requirement"),
         ("REQ-2", ""),
     ]
 
 
-def test_match_by_uid_and_title(client: TestClient):
+def test_match_by_uid_and_title(client: TestClient) -> None:
     assert found_options(client, "first") == [("REQ-1", "First requirement")]
     assert found_options(client, "req-2") == [("REQ-2", "")]
     assert found_options(client, "missing") == []

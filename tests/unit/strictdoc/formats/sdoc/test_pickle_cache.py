@@ -14,7 +14,7 @@ def create_project_config(tmp_path) -> ProjectConfig:
     return project_config
 
 
-def test_01_cache_miss_when_no_cache_file_exists(tmp_path):
+def test_01_cache_miss_when_no_cache_file_exists(tmp_path) -> None:
     project_config = create_project_config(tmp_path)
     input_file = tmp_path / "document.sdoc"
     input_file.write_text("content")
@@ -27,7 +27,7 @@ def test_01_cache_miss_when_no_cache_file_exists(tmp_path):
 
 def test_02_cache_hit_reuses_content_and_does_not_rehash_when_unchanged(
     tmp_path,
-):
+) -> None:
     project_config = create_project_config(tmp_path)
     input_file = tmp_path / "document.sdoc"
     input_file.write_text("content")
@@ -48,7 +48,7 @@ def test_02_cache_hit_reuses_content_and_does_not_rehash_when_unchanged(
     get_file_md5_mock.assert_not_called()
 
 
-def test_03_cache_miss_when_file_content_changes(tmp_path):
+def test_03_cache_miss_when_file_content_changes(tmp_path) -> None:
     project_config = create_project_config(tmp_path)
     input_file = tmp_path / "document.sdoc"
     input_file.write_text("content")
@@ -67,7 +67,7 @@ def test_03_cache_miss_when_file_content_changes(tmp_path):
 
 def test_04_cache_hit_via_content_hash_when_mtime_changes_but_content_does_not(
     tmp_path,
-):
+) -> None:
     project_config = create_project_config(tmp_path)
     input_file = tmp_path / "document.sdoc"
     input_file.write_text("content")

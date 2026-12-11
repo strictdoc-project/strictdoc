@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     print("hello world")  # noqa: T201
 
     # @relation(LREQ-1, scope=range_start)

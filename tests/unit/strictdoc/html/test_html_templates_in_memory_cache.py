@@ -9,7 +9,7 @@ from strictdoc.html.html_templates import HTMLTemplates
 TEMPLATE = "features/document/index.jinja"
 
 
-def test_templates_use_unbounded_cache():
+def test_templates_use_unbounded_cache() -> None:
     environment = HTMLTemplates.create().jinja_environment().environment
 
     assert type(environment.cache) is dict

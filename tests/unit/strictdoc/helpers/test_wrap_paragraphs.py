@@ -5,19 +5,19 @@ Tests for RST and Markdown text formatters.
 from strictdoc.formats.rst.formatter import wrap_rst_text
 
 
-def test_short_text_unchanged():
+def test_short_text_unchanged() -> None:
     text = "Short line."
     assert wrap_rst_text(text, 80) == text
 
 
-def test_long_paragraph_wrapped():
+def test_long_paragraph_wrapped() -> None:
     text = "word " * 20  # ~100 chars
     result = wrap_rst_text(text.strip(), 80)
     for line in result.split("\n"):
         assert len(line) <= 80
 
 
-def test_paragraph_boundary_preserved():
+def test_paragraph_boundary_preserved() -> None:
     text = "First paragraph.\n\nSecond paragraph."
     result = wrap_rst_text(text, 80)
     assert "\n\n" in result
@@ -25,7 +25,7 @@ def test_paragraph_boundary_preserved():
     assert "Second paragraph." in result
 
 
-def test_unordered_list_long_item_wrapped():
+def test_unordered_list_long_item_wrapped() -> None:
     long_item = "- " + "word " * 20
     text = long_item.strip()
     result = wrap_rst_text(text, 80)
@@ -38,7 +38,7 @@ def test_unordered_list_long_item_wrapped():
         assert len(line) <= 80
 
 
-def test_ordered_list_long_item_wrapped():
+def test_ordered_list_long_item_wrapped() -> None:
     long_item = "1. " + "word " * 20
     text = long_item.strip()
     result = wrap_rst_text(text, 80)
@@ -51,21 +51,21 @@ def test_ordered_list_long_item_wrapped():
         assert len(line) <= 80
 
 
-def test_indented_block_not_wrapped():
+def test_indented_block_not_wrapped() -> None:
     long_item = "    " + "word " * 20
     text = long_item.rstrip()
     result = wrap_rst_text(text, 80)
     assert result == text
 
 
-def test_rst_directive_not_wrapped():
+def test_rst_directive_not_wrapped() -> None:
     text = ".. note:: " + "word " * 15
     text = text.strip()
     result = wrap_rst_text(text, 80)
     assert result == text
 
 
-def test_multiple_long_paragraphs():
+def test_multiple_long_paragraphs() -> None:
     para1 = "word " * 20
     para2 = "text " * 20
     text = para1.strip() + "\n\n" + para2.strip()
@@ -75,11 +75,11 @@ def test_multiple_long_paragraphs():
         assert len(line) <= 80
 
 
-def test_empty_string():
+def test_empty_string() -> None:
     assert wrap_rst_text("", 80) == ""
 
 
-def test_link_keyword_not_split():
+def test_link_keyword_not_split() -> None:
     # [LINK: some_uid] must never be broken at the space after the colon.
     prefix = "word " * 14  # ~70 chars — pushes the keyword near the limit
     text = prefix.rstrip() + " [LINK: SOME_UID]"
@@ -89,7 +89,7 @@ def test_link_keyword_not_split():
         assert "[LINK:" not in line or "SOME_UID]" in line
 
 
-def test_anchor_keyword_not_split():
+def test_anchor_keyword_not_split() -> None:
     prefix = "word " * 14
     text = prefix.rstrip() + " [ANCHOR: MY_ANCHOR]"
     result = wrap_rst_text(text, 80)
@@ -98,7 +98,7 @@ def test_anchor_keyword_not_split():
         assert "[ANCHOR:" not in line or "MY_ANCHOR]" in line
 
 
-def test_link_keyword_not_split_real_world():
+def test_link_keyword_not_split_real_world() -> None:
     # Real paragraph from the user guide where [LINK: SECTION-UG-Host-and-port]
     # was previously broken across two lines by textwrap.
     text = (
@@ -115,7 +115,7 @@ def test_link_keyword_not_split_real_world():
         assert "[LINK:" not in line or "SECTION-UG-Host-and-port]" in line
 
 
-def test_rst_hyperlink_not_split():
+def test_rst_hyperlink_not_split() -> None:
     # RST hyperlink `text <url>`_ must not be broken at the space or at a
     # hyphen inside the URL.
     text = (
@@ -135,7 +135,7 @@ def test_rst_hyperlink_not_split():
         )
 
 
-def test_markdown_link_not_split():
+def test_markdown_link_not_split() -> None:
     # Markdown inline link [text](url) must not be broken mid-link.
     text = (
         "See the full documentation at"
@@ -149,7 +149,7 @@ def test_markdown_link_not_split():
             assert ")" in line
 
 
-def test_list_item_starting_with_rst_link_stays_on_marker_line():
+def test_list_item_starting_with_rst_link_stays_on_marker_line() -> None:
     # When an RST hyperlink is the FIRST content of a list item, it must stay
     # on the same line as the list marker even if the line exceeds line_width.
     long_link = "`StrictDoc user guide <https://strictdoc-project.github.io/strictdoc/strictdoc_01_user_guide.html>`_"
@@ -161,7 +161,7 @@ def test_list_item_starting_with_rst_link_stays_on_marker_line():
     assert lines[0].endswith("`_")
 
 
-def test_list_item_starting_with_link_then_prose_wraps_prose():
+def test_list_item_starting_with_link_then_prose_wraps_prose() -> None:
     # When an RST link opens the list item and prose follows, the prose after
     # the link must be wrapped with proper continuation indentation.
     long_link = "`Guide <https://strictdoc-project.github.io/strictdoc/strictdoc_01_user_guide.html>`_"

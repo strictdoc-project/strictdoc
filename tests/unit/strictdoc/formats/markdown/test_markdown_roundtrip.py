@@ -47,7 +47,7 @@ def _assert_sdoc_to_markdown_roundtrip(
     return output_markdown
 
 
-def test_001_roundtrip_canonical_markdown():
+def test_001_roundtrip_canonical_markdown() -> None:
     input_markdown = """\
 # Document title
 
@@ -67,7 +67,7 @@ Intro text.
     _assert_markdown_roundtrip(input_markdown)
 
 
-def test_002_roundtrip_normalizes_crlf_to_lf():
+def test_002_roundtrip_normalizes_crlf_to_lf() -> None:
     input_markdown = """\
 # Document title
 
@@ -90,7 +90,7 @@ def test_002_roundtrip_normalizes_crlf_to_lf():
     _assert_markdown_roundtrip(input_markdown, expected_markdown)
 
 
-def test_003_roundtrip_root_metadata_text_and_requirement():
+def test_003_roundtrip_root_metadata_text_and_requirement() -> None:
     input_markdown = """\
 # Document title
 
@@ -146,7 +146,7 @@ Intro text.
     assert requirement.reserved_uid == "REQ-1"
 
 
-def test_003_1_roundtrip_root_metadata_link():
+def test_003_1_roundtrip_root_metadata_link() -> None:
     input_markdown = """\
 # Document title
 
@@ -176,7 +176,7 @@ def test_003_1_roundtrip_root_metadata_link():
     assert owner_entry.parts[0].parent_node() is document
 
 
-def test_005_roundtrip_keeps_detected_backslash_meta_style():
+def test_005_roundtrip_keeps_detected_backslash_meta_style() -> None:
     input_markdown = """\
 # Document title
 
@@ -201,7 +201,7 @@ System shall do X.
     _assert_markdown_roundtrip(input_markdown, expected_markdown)
 
 
-def test_007_roundtrip_requirements_nested_in_three_sections():
+def test_007_roundtrip_requirements_nested_in_three_sections() -> None:
     input_markdown = """\
 # Document title
 
@@ -227,7 +227,7 @@ def test_007_roundtrip_requirements_nested_in_three_sections():
     _assert_markdown_roundtrip(input_markdown)
 
 
-def test_008_roundtrip_allows_backward_heading_jump():
+def test_008_roundtrip_allows_backward_heading_jump() -> None:
     input_markdown = """\
 # Document
 
@@ -277,7 +277,7 @@ Statement 3.
     assert titles == ["Req 1", "Req 3", "Req 2"]
 
 
-def test_009_roundtrip_invalid_root_metadata_as_text():
+def test_009_roundtrip_invalid_root_metadata_as_text() -> None:
     input_markdown = """\
 # Document title
 
@@ -297,7 +297,7 @@ Hello world.
     assert "Hello world." in root_text.reserved_statement
 
 
-def test_010_roundtrip_invalid_node_as_section_and_text():
+def test_010_roundtrip_invalid_node_as_section_and_text() -> None:
     input_markdown = """\
 # Document title
 
@@ -320,7 +320,7 @@ Informative text only.
     assert text_node.reserved_statement.strip() == "Informative text only."
 
 
-def test_011_roundtrip_duplicate_fields_in_invalid_node_as_section():
+def test_011_roundtrip_duplicate_fields_in_invalid_node_as_section() -> None:
     input_markdown = """\
 # Document title
 
@@ -337,7 +337,7 @@ def test_011_roundtrip_duplicate_fields_in_invalid_node_as_section():
     assert section_node.node_type == "SECTION"
 
 
-def test_012_roundtrip_allows_two_empty_lines_in_code_block():
+def test_012_roundtrip_allows_two_empty_lines_in_code_block() -> None:
     input_markdown = """\
 # Document title
 
@@ -376,7 +376,7 @@ line 2
     assert requirement.node_type == "REQUIREMENT"
 
 
-def test_014_roundtrip_explicit_and_implicit_content_fields():
+def test_014_roundtrip_explicit_and_implicit_content_fields() -> None:
     input_markdown = """\
 # Document title
 
@@ -410,7 +410,7 @@ System shall do X.
     assert requirement.rationale == "Because it is needed."
 
 
-def test_015b_roundtrip_relation_with_role():
+def test_015b_roundtrip_relation_with_role() -> None:
     input_markdown = """\
 # Document title
 
@@ -445,7 +445,7 @@ Requirement shall do B.
     _assert_markdown_roundtrip(input_markdown, expected_markdown)
 
 
-def test_016_roundtrip_all_relation_types():
+def test_016_roundtrip_all_relation_types() -> None:
     input_markdown = """\
 # Relations all types
 
@@ -723,7 +723,7 @@ RELATIONS:
 )
 def test_017_sdoc_to_markdown_roundtrip(
     input_sdoc: str, expected_markdown: str
-):
+) -> None:
     _assert_sdoc_to_markdown_roundtrip(input_sdoc, expected_markdown)
 
 
@@ -732,7 +732,7 @@ def test_017_sdoc_to_markdown_roundtrip(
 # ---------------------------------------------------------------------------
 
 
-def test_018_type_section_input_is_parsed_as_section():
+def test_018_type_section_input_is_parsed_as_section() -> None:
     """**Type**: SECTION in input creates a SECTION; writer drops TYPE for default grammar."""
     input_markdown = """\
 # Document title
@@ -757,7 +757,7 @@ def test_018_type_section_input_is_parsed_as_section():
     assert len(section.section_contents) == 0
 
 
-def test_019_type_section_with_body_strips_type_line():
+def test_019_type_section_with_body_strips_type_line() -> None:
     """**Type**: SECTION with a body: TYPE is dropped in output, body text is preserved."""
     input_markdown = """\
 # Document title
@@ -791,7 +791,7 @@ Informative text.
     assert "**TYPE**" not in text_node.reserved_statement
 
 
-def test_020_type_requirement_in_default_grammar_strips_type():
+def test_020_type_requirement_in_default_grammar_strips_type() -> None:
     """
     **Type**: REQUIREMENT in a default-grammar doc is accepted by the reader
     but not written back (TYPE is only emitted for custom-grammar documents).
@@ -823,7 +823,7 @@ System shall do X.
     assert requirement.reserved_uid == "REQ-1"
 
 
-def test_021_type_custom_grammar_preserves_node_type():
+def test_021_type_custom_grammar_preserves_node_type() -> None:
     """Custom-grammar documents: TYPE is written for every non-SECTION/TEXT node."""
     input_markdown = """\
 # Document title
@@ -859,7 +859,7 @@ Some assumption text.
     assert node.reserved_title == "Some Assumption"
 
 
-def test_022_type_section_emitted_in_custom_grammar():
+def test_022_type_section_emitted_in_custom_grammar() -> None:
     """
     With a custom grammar, the writer emits **Type**: SECTION for SECTION nodes.
 
@@ -911,7 +911,7 @@ Some assumption text.
     assert assumption.reserved_title == "Some Assumption"
 
 
-def test_023_type_section_mid_preserved():
+def test_023_type_section_mid_preserved() -> None:
     """
     SECTION MID from meta block is preserved as the section's reserved_mid
     (MD-27). A leading **STATEMENT**: label in the TEXT child's body is a
@@ -960,7 +960,7 @@ This is a TEXT node statement, not a SECTION node statement.
     )
 
 
-def test_024_type_section_mid_with_text_mid_body():
+def test_024_type_section_mid_with_text_mid_body() -> None:
     r"""
     SECTION MID is preserved; **Type**: TEXT \\ **MID**: ... prefix in the section
     body is parsed as the TEXT node's machine identifier (MD-28). A leading
@@ -1023,7 +1023,9 @@ This is a text statement.
     )
 
 
-def test_025_statement_body_with_fenced_code_block_containing_field_patterns():
+def test_025_statement_body_with_fenced_code_block_containing_field_patterns() -> (
+    None
+):
     """
     A multiline STATEMENT whose body contains a fenced code block with
     **KEY**: value lines must NOT have those lines interpreted as duplicate
@@ -1065,7 +1067,7 @@ A second example shows the TEXT prefix:
     assert len(statement_fields) == 1
 
 
-def test_026_document_level_prefix_roundtrips():
+def test_026_document_level_prefix_roundtrips() -> None:
     """Document-level PREFIX is preserved across read/write cycles."""
     input_markdown = """\
 # Requirements specification
@@ -1082,7 +1084,7 @@ def test_026_document_level_prefix_roundtrips():
     assert document.config.requirement_prefix == "MYDOC-"
 
 
-def test_027_section_prefix_without_type_roundtrips():
+def test_027_section_prefix_without_type_roundtrips() -> None:
     """Section-level PREFIX (no explicit TYPE) is preserved across read/write cycles."""
     input_markdown = """\
 # Requirements specification
@@ -1111,7 +1113,7 @@ def test_027_section_prefix_without_type_roundtrips():
     )
 
 
-def test_029_document_config_roundtrip():
+def test_029_document_config_roundtrip() -> None:
     """
     Document-level config data survives a full write-then-read cycle.
     """
@@ -1134,7 +1136,7 @@ def test_029_document_config_roundtrip():
     assert document_from_output.config.classification == "Confidential"
 
 
-def test_030_document_level_metadata_roundtrip():
+def test_030_document_level_metadata_roundtrip() -> None:
     """
     User-defined custom metadata survives a full write-then-read cycle.
     """
@@ -1155,7 +1157,7 @@ def test_030_document_level_metadata_roundtrip():
     ]
 
 
-def test_028_section_prefix_with_type_drops_type_on_output():
+def test_028_section_prefix_with_type_drops_type_on_output() -> None:
     """
     Section-level PREFIX written with explicit TYPE: SECTION is accepted;
     the writer drops TYPE on output for default-grammar documents (matches
@@ -1196,7 +1198,7 @@ def test_028_section_prefix_with_type_drops_type_on_output():
     assert section.get_prefix() == "LEVEL2-REQ-"
 
 
-def test_031_roundtrip_headings_deeper_than_h6():
+def test_031_roundtrip_headings_deeper_than_h6() -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Document title
@@ -1260,7 +1262,7 @@ STATEMENT: Statement nested seven levels below the document.
     _assert_sdoc_to_markdown_roundtrip(input_sdoc, expected_markdown)
 
 
-def test_032_root_level_type_text_mid_body_is_parsed_as_text_node():
+def test_032_root_level_type_text_mid_body_is_parsed_as_text_node() -> None:
     r"""
     A **Type**: TEXT \\ **MID**: ... prefix directly under the H1 (before any
     subsection) is parsed as the document's root-level TEXT node's machine
@@ -1318,7 +1320,7 @@ This is a sample root-level text statement.
     assert section.reserved_title == "Example section"
 
 
-def test_033_roundtrip_multiple_comments_roundtrip():
+def test_033_roundtrip_multiple_comments_roundtrip() -> None:
     input_markdown = """\
 # Document title
 
@@ -1344,7 +1346,7 @@ def test_033_roundtrip_multiple_comments_roundtrip():
     ]
 
 
-def test_034_roundtrip_front_matter():
+def test_034_roundtrip_front_matter() -> None:
     input_markdown = """\
 ---
 Version: 1.10
@@ -1382,7 +1384,7 @@ Intro text.
     ]
 
 
-def test_035_roundtrip_front_matter_normalizes_yaml_style():
+def test_035_roundtrip_front_matter_normalizes_yaml_style() -> None:
     input_markdown = """\
 ---
 UID: "DOC-1"
@@ -1406,7 +1408,7 @@ Multiline: |-
     _assert_markdown_roundtrip(input_markdown, expected_markdown)
 
 
-def test_036_roundtrip_front_matter_with_new_metadata_entry():
+def test_036_roundtrip_front_matter_with_new_metadata_entry() -> None:
     input_markdown = """\
 ---
 name: example-guide
@@ -1449,7 +1451,7 @@ def _assert_markdown_rewrite(
     _assert_markdown_roundtrip(output_markdown)
 
 
-def test_037_h1_metadata_block_writes_reserved_fields_first():
+def test_037_h1_metadata_block_writes_reserved_fields_first() -> None:
     # Without front matter, all fields go to the H1 metadata block. The
     # reserved fields go first and keep their capitalization.
     _assert_markdown_rewrite(
@@ -1472,7 +1474,7 @@ def test_037_h1_metadata_block_writes_reserved_fields_first():
     )
 
 
-def test_038_front_matter_writes_reserved_fields_first():
+def test_038_front_matter_writes_reserved_fields_first() -> None:
     # With front matter and without an H1 metadata block, all fields go to
     # the front matter. The reserved fields go first and keep their
     # capitalization.
@@ -1500,7 +1502,9 @@ version: lowercase-is-custom
     )
 
 
-def test_039_front_matter_and_h1_block_write_reserved_fields_to_h1_block():
+def test_039_front_matter_and_h1_block_write_reserved_fields_to_h1_block() -> (
+    None
+):
     # With front matter and an H1 metadata block, the reserved fields go to
     # the H1 metadata block, also the reserved fields from the front matter.
     # Each custom field goes back to the place it was read from.
@@ -1530,7 +1534,9 @@ name: example-guide
     )
 
 
-def test_040_front_matter_and_h1_block_write_new_custom_field_to_front_matter():
+def test_040_front_matter_and_h1_block_write_new_custom_field_to_front_matter() -> (
+    None
+):
     input_markdown = """\
 ---
 name: example-guide
@@ -1572,7 +1578,7 @@ OWNER: Documentation team
     _assert_markdown_roundtrip(output_markdown)
 
 
-def test_041_front_matter_writes_new_reserved_field_to_front_matter():
+def test_041_front_matter_writes_new_reserved_field_to_front_matter() -> None:
     input_markdown = """\
 ---
 name: example-guide
@@ -1598,7 +1604,7 @@ name: example-guide
     _assert_markdown_roundtrip(output_markdown)
 
 
-def test_042_type_section_uid_preserved():
+def test_042_type_section_uid_preserved() -> None:
     """
     A SECTION with a UID and no MID keeps its **Type**: SECTION marker.
     Without the marker, a re-read classifies the heading with a UID and

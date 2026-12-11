@@ -1,4 +1,4 @@
-def hello_world():
+def hello_world() -> None:
     """
     @relation(REQ-GRANDCHILD, scope=function)
     """

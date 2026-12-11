@@ -1,7 +1,7 @@
 from strictdoc.helpers.string import is_uppercase_underscore_string
 
 
-def test_is_uppercase_underscore_string():
+def test_is_uppercase_underscore_string() -> None:
     assert is_uppercase_underscore_string("HELLO")
     assert is_uppercase_underscore_string("HELLO_WORLD")
     assert is_uppercase_underscore_string("HELLO1_WORLD2")

@@ -23,7 +23,8 @@ from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
 from time import sleep
-from typing import Dict, List, Optional, Tuple
+from types import TracebackType
+from typing import IO, Dict, List, Optional, Tuple, Type
 
 import psutil
 from psutil import NoSuchProcess
@@ -35,13 +36,15 @@ from tests.end2end.conftest import test_environment
 
 
 class ReadTimeout(Exception):
-    def __init__(self, seconds_passed) -> None:
+    def __init__(self, seconds_passed: float) -> None:
         assert isinstance(seconds_passed, float)
         self.seconds_passed = round(seconds_passed, 2)
 
 
 class ServerStderrReadThread(Thread):
-    def __init__(self, server: "SDocTestServer", process_stderr) -> None:
+    def __init__(
+        self, server: "SDocTestServer", process_stderr: IO[bytes]
+    ) -> None:
         super().__init__(daemon=True)
         self.server: SDocTestServer = server
         self.process_stderr = process_stderr
@@ -171,7 +174,10 @@ class SDocTestServer:
             raise
 
     def __exit__(
-        self, type__, reason_exception: Optional[BaseException], traceback
+        self,
+        type__: Optional[Type[BaseException]],
+        reason_exception: Optional[BaseException],
+        traceback: Optional[TracebackType],
     ) -> None:
         self.close(exit_due_exception=reason_exception)
         if reason_exception is not None:
@@ -451,11 +457,13 @@ class SDocTestServer:
         return base_server_test_port + int(match.group(1))
 
     @staticmethod
-    def check_existing_connection(host, port) -> bool:
+    def check_existing_connection(host: str, port: int) -> bool:
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
             return sock.connect_ex((host, port)) == 0
 
-    def capture_expected_server_stderr_response(self, expectations) -> None:
+    def capture_expected_server_stderr_response(
+        self, expectations: List[str]
+    ) -> None:
         received_input = []
 
         start_time = datetime.datetime.now(datetime.timezone.utc)

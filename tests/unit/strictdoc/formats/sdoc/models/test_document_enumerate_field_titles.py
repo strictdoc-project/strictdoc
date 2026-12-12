@@ -1,3 +1,5 @@
+from typing import List
+
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
@@ -6,7 +8,7 @@ from strictdoc.formats.sdoc.models.document_grammar import (
 )
 
 
-def _make_field(title) -> GrammarElementFieldString:
+def _make_field(title: str) -> GrammarElementFieldString:
     return GrammarElementFieldString(
         parent=None,
         title=title,
@@ -15,7 +17,7 @@ def _make_field(title) -> GrammarElementFieldString:
     )
 
 
-def _make_element(tag, field_titles) -> GrammarElement:
+def _make_element(tag: str, field_titles: List[str]) -> GrammarElement:
     return GrammarElement(
         parent=None,
         tag=tag,
@@ -27,7 +29,9 @@ def _make_element(tag, field_titles) -> GrammarElement:
     )
 
 
-def _make_document_with_elements(elements) -> SDocDocument:
+def _make_document_with_elements(
+    elements: List[GrammarElement],
+) -> SDocDocument:
     document = SDocDocument(
         mid=None,
         title="Test",

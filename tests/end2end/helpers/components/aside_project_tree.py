@@ -90,7 +90,7 @@ class AsideProjectTree:  # pylint: disable=invalid-name
 
     # TREE links
 
-    def do_tree_go_to_document(self, title) -> None:
+    def do_tree_go_to_document(self, title: str) -> None:
         self.test_case.click_xpath(
             "//*[@data-testid='aside-project-tree']"
             "//a[@data-testid='tree-document-link']"

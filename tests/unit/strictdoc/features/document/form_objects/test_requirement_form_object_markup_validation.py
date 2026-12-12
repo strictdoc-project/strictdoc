@@ -51,7 +51,7 @@ def _build_index_with_single_requirement() -> Tuple[
 
 
 def _make_form_object_with_statement(
-    requirement, document, statement_value
+    requirement: SDocNode, document: SDocDocument, statement_value: str
 ) -> RequirementFormObject:
     form_object: RequirementFormObject = (
         RequirementFormObject.create_from_requirement(

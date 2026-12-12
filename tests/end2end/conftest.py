@@ -6,7 +6,7 @@
 import os
 import sys
 from pathlib import Path
-from typing import Any, Generator
+from typing import Any, Generator, List
 
 import pytest
 from seleniumbase.config import settings
@@ -32,9 +32,9 @@ test_environment: SDocTestEnvironment = SDocTestEnvironment.create_default()
 # pytest_collection_modifyitems hook. This hook must add the markers before.
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(
-    session,
-    config,
-    items,
+    session: pytest.Session,
+    config: pytest.Config,
+    items: List[pytest.Item],
 ) -> None:
     """
     Called after collection has been performed, may filter or re-order
@@ -71,7 +71,7 @@ def pytest_collection_modifyitems(
     )
 
 
-def pytest_addoption(parser) -> None:
+def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--strictdoc-long-timeouts", action="store_true", default=False
     )
@@ -82,7 +82,7 @@ def pytest_addoption(parser) -> None:
     parser.addoption("--strictdoc-shard", type=str, default=None)
 
 
-def pytest_configure(config) -> None:
+def pytest_configure(config: pytest.Config) -> None:
     long_timeouts = config.getoption("--strictdoc-long-timeouts")
     parallelize = config.getoption("--strictdoc-parallelize")
     coverage = config.getoption("--strictdoc-coverage")
@@ -121,7 +121,7 @@ test_counter = GlobalTestCounter()
 
 # How to get the count of tests collected?
 # https://stackoverflow.com/a/66515819/598057
-def pytest_runtestloop(session) -> None:
+def pytest_runtestloop(session: pytest.Session) -> None:
     test_counter.total = len(session.items)
 
 
@@ -139,7 +139,9 @@ def run_around_tests() -> None:
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item, call) -> Generator[None, Any, None]:  # pylint: disable=unused-argument
+def pytest_runtest_makereport(
+    item: pytest.Item, call: pytest.CallInfo[None]
+) -> Generator[None, Any, None]:  # pylint: disable=unused-argument
     """
     The actual wrapper that gets called before and after every test.
     https://stackoverflow.com/a/61526101/598057

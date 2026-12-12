@@ -4,6 +4,7 @@
 
 import pytest
 
+from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.grammar_element import ReferenceType
 from strictdoc.formats.sdoc.models.inline_link import InlineLink
@@ -18,7 +19,7 @@ from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.exception import StrictDocException
 
 
-def test_001_minimal_doc(default_project_config) -> None:
+def test_001_minimal_doc(default_project_config: ProjectConfig) -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc
@@ -44,7 +45,7 @@ STATEMENT: ...
     assert input_sdoc == output
 
 
-def test_002_minimal_req(default_project_config) -> None:
+def test_002_minimal_req(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -65,7 +66,7 @@ TITLE: Hello
 
 
 def test_005_requirement_UID_supports_special_characters(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -107,7 +108,9 @@ TITLE: Hello
     assert input_sdoc == output
 
 
-def test_003_comments_01_several_comments(default_project_config) -> None:
+def test_003_comments_01_several_comments(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -130,7 +133,7 @@ COMMENT: Comment #3
     assert input_sdoc == output
 
 
-def test_004_several_tags(default_project_config) -> None:
+def test_004_several_tags(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -151,7 +154,7 @@ TITLE: Hello
     assert input_sdoc == output
 
 
-def test_010_multiple_sections(default_project_config) -> None:
+def test_010_multiple_sections(default_project_config: ProjectConfig) -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc
@@ -191,7 +194,7 @@ This is a statement 3
     assert input_sdoc == output
 
 
-def test_020_requirement_mid(default_project_config) -> None:
+def test_020_requirement_mid(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -234,7 +237,9 @@ This is a statement 3
     assert input_sdoc == output
 
 
-def test_021_section_and_document_mid(default_project_config) -> None:
+def test_021_section_and_document_mid(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 MID: xyz09876
@@ -260,7 +265,9 @@ TITLE: Test Section
     assert input_sdoc == output
 
 
-def test_022_requirement_uid_and_link(default_project_config) -> None:
+def test_022_requirement_uid_and_link(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -287,7 +294,7 @@ STATEMENT: >>>
     assert input_sdoc == output
 
 
-def test_023_link_with_title(default_project_config) -> None:
+def test_023_link_with_title(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -316,7 +323,7 @@ STATEMENT: >>>
 
 
 def test_024_link_with_quoted_title_keeps_quotes(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     """
     The writer keeps the quotes of a title that does not need them, so the
@@ -352,7 +359,7 @@ STATEMENT: >>>
     assert input_sdoc == output
 
 
-def test_030_multiline_statement(default_project_config) -> None:
+def test_030_multiline_statement(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -390,7 +397,9 @@ This is a statement 3
     assert input_sdoc == output
 
 
-def test_036_rationale_single_line(default_project_config) -> None:
+def test_036_rationale_single_line(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -422,7 +431,9 @@ RATIONALE: This is a Rationale
     assert requirement_1.rationale == "This is a Rationale"
 
 
-def test_037_rationale_multi_line(default_project_config) -> None:
+def test_037_rationale_multi_line(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -465,7 +476,7 @@ This is a Rationale line 3
 # This test is needed to make sure that the grammar details related
 # to the difference of parting single vs multiline strings are covered.
 def test_050_requirement_single_line_statement_one_symbol(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -490,7 +501,7 @@ STATEMENT: 1
     assert input_sdoc == output
 
 
-def test_060_file_ref(default_project_config) -> None:
+def test_060_file_ref(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -522,7 +533,9 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_070_document_config_version(default_project_config) -> None:
+def test_070_document_config_version(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -546,7 +559,9 @@ STATEMENT: ...
     assert input_sdoc == output
 
 
-def test_071_document_config_number(default_project_config) -> None:
+def test_071_document_config_number(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -570,7 +585,9 @@ STATEMENT: ...
     assert input_sdoc == output
 
 
-def test_072_document_config_classification(default_project_config) -> None:
+def test_072_document_config_classification(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -596,7 +613,9 @@ STATEMENT: ...
     assert input_sdoc == output
 
 
-def test_073_document_config_requirement_prefix(default_project_config) -> None:
+def test_073_document_config_requirement_prefix(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -622,7 +641,9 @@ STATEMENT: ...
     assert input_sdoc == output
 
 
-def test_074_document_config_metadata(default_project_config) -> None:
+def test_074_document_config_metadata(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -657,7 +678,9 @@ UID: FOO
     assert input_sdoc == output
 
 
-def test_090_document_config_all_fields(default_project_config) -> None:
+def test_090_document_config_all_fields(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -713,7 +736,7 @@ STATEMENT: ABC
     assert input_sdoc == output
 
 
-def test_100_basic_test(default_project_config) -> None:
+def test_100_basic_test(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -763,7 +786,7 @@ COMMENT: This requirement is very important
 
 
 def test_081_document_config_markup_not_specified(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -789,7 +812,9 @@ TITLE: ...
     assert input_sdoc == output
 
 
-def test_081_document_config_markup_specified(default_project_config) -> None:
+def test_081_document_config_markup_specified(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -816,7 +841,7 @@ STATEMENT: ...
 
 
 def test_082_document_config_auto_levels_specified_to_false(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -840,7 +865,7 @@ OPTIONS:
     assert input_sdoc == output
 
 
-def test_083_requirement_level(default_project_config) -> None:
+def test_083_requirement_level(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -879,7 +904,9 @@ STATEMENT: ABC
     assert input_sdoc == output
 
 
-def test_085_options_requirement_style(default_project_config) -> None:
+def test_085_options_requirement_style(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -902,7 +929,9 @@ OPTIONS:
     assert input_sdoc == output
 
 
-def test_087_options_requirement_in_toc(default_project_config) -> None:
+def test_087_options_requirement_in_toc(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -925,7 +954,9 @@ OPTIONS:
     assert input_sdoc == output
 
 
-def test_089_document_config_use_mid(default_project_config) -> None:
+def test_089_document_config_use_mid(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 MID: foobar
@@ -987,7 +1018,9 @@ UID: TITLE
     )
 
 
-def test_edge_case_01_minimal_requirement(default_project_config) -> None:
+def test_edge_case_01_minimal_requirement(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -1197,7 +1230,7 @@ TITLE:
 
 
 def test_edge_case_23_leading_spaces_do_not_imply_empy_field(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -1334,7 +1367,7 @@ def test_crlf_multiline_field() -> None:
 
 
 def test_anchor_title_with_quoted_comma_roundtrip(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]
@@ -1358,7 +1391,7 @@ STATEMENT: >>>
 
 
 def test_anchor_title_with_quoted_bracket_roundtrip(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """
 [DOCUMENT]

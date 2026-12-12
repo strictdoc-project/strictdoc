@@ -1,4 +1,5 @@
 import copy
+from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -136,7 +137,7 @@ def test_render_favicon_svg_wires_resolved_variant_into_the_template() -> None:
 # I/O (tmp_path), asserting on actual bytes written to disk rather than
 # mocked calls.
 def test_export_strictdoc_assets_copies_custom_favicon_for_default_variant(
-    tmp_path,
+    tmp_path: Path,
 ) -> None:
     favicon_source = tmp_path / "logo.png"
     favicon_source.write_bytes(b"fake-png-bytes")
@@ -161,7 +162,7 @@ def test_export_strictdoc_assets_copies_custom_favicon_for_default_variant(
 
 
 def test_export_assets_uses_custom_favicon_for_dev_variant_too(
-    tmp_path,
+    tmp_path: Path,
 ) -> None:
     favicon_source = tmp_path / "logo.png"
     favicon_source.write_bytes(b"fake-png-bytes")

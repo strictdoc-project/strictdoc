@@ -10,7 +10,8 @@ import tempfile
 from contextlib import ExitStack
 from pathlib import Path
 from time import sleep
-from typing import Optional
+from types import TracebackType
+from typing import Optional, Type
 
 from typing_extensions import Self
 
@@ -55,7 +56,10 @@ class SDocTestHTMLExporter:
         return self
 
     def __exit__(
-        self, type__, reason_exception: Optional[BaseException], traceback
+        self,
+        type__: Optional[Type[BaseException]],
+        reason_exception: Optional[BaseException],
+        traceback: Optional[TracebackType],
     ) -> None:
         self.close()
 

@@ -17,7 +17,7 @@ from tests.screencast.fixture import OUTPUT_DIR  # noqa: E402
 VIEWPORT_SIZE = {"width": 1024, "height": 768}
 
 
-def pytest_addoption(parser) -> None:
+def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--strictdoc-record-video",
         action="store_true",
@@ -31,7 +31,7 @@ def pytest_addoption(parser) -> None:
 
 
 @pytest.fixture
-def page(request) -> Iterator[Page]:
+def page(request: pytest.FixtureRequest) -> Iterator[Page]:
     record_video = request.config.getoption("--strictdoc-record-video")
 
     with sync_playwright() as playwright:

@@ -11,7 +11,7 @@ from typing import List
 
 
 class End2EndTestSetup:
-    def __init__(self, path_to_test_file) -> None:
+    def __init__(self, path_to_test_file: str) -> None:
         assert Path(path_to_test_file).is_file(), path_to_test_file
 
         path_to_test_dir = os.path.dirname(os.path.abspath(path_to_test_file))
@@ -40,12 +40,12 @@ class End2EndTestSetup:
             os.path.join(self.path_to_sandbox),
         )
 
-    def path_to_sandbox_file(self, file_name) -> str:
+    def path_to_sandbox_file(self, file_name: str) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         assert Path(path_to_sandbox_file).is_file(), path_to_sandbox_file
         return path_to_sandbox_file
 
-    def write_to_sandbox_file(self, file_name, content) -> str:
+    def write_to_sandbox_file(self, file_name: str, content: str) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         path_to_parent_dir = os.path.dirname(path_to_sandbox_file)
         Path(path_to_parent_dir).mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ class End2EndTestSetup:
             output_file.write(content)
         return path_to_sandbox_file
 
-    def path_to_expected_output_dir_file(self, file_name) -> str:
+    def path_to_expected_output_dir_file(self, file_name: str) -> str:
         path_to_expected_output_dir_file = os.path.join(
             self.path_to_expected_output_dir, file_name
         )
@@ -115,7 +115,7 @@ class End2EndTestSetup:
         return True
 
     @staticmethod
-    def find_files(path_to_dir) -> List[str]:
+    def find_files(path_to_dir: str) -> List[str]:
         assert Path(path_to_dir).is_dir(), path_to_dir
         matches = []
         for root, dirs, filenames in os.walk(path_to_dir, topdown=True):
@@ -131,7 +131,7 @@ class End2EndTestSetup:
         return matches
 
     @staticmethod
-    def get_diff(path_to_file1, path_to_file2) -> str:
+    def get_diff(path_to_file1: str, path_to_file2: str) -> str:
         with Path(path_to_file1).open(encoding="utf8") as file1:
             lines1 = [line.rstrip() for line in file1]
         with Path(path_to_file2).open(encoding="utf8") as file2:

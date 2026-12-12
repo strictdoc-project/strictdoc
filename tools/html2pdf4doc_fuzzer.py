@@ -16,7 +16,7 @@ from lxml import etree, html
 from strictdoc.helpers.timing import measure_performance
 
 
-def mutate_and_print(path_to_input_file) -> bool:
+def mutate_and_print(path_to_input_file: str) -> bool:
     assert Path(path_to_input_file).is_file(), path_to_input_file
 
     text = Path(path_to_input_file).open(encoding="utf-8").read()

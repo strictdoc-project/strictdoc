@@ -1,5 +1,6 @@
 from strictdoc.core.query_engine.query_object import QueryObject
 from strictdoc.core.query_engine.query_reader import QueryReader
+from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 from tests.unit.helpers.document_builder import DocumentBuilder
 
@@ -9,7 +10,7 @@ def evaluate_query(query: str) -> bool:
     return QueryObject(parsed_query, None).evaluate(None)
 
 
-def evaluate_node_query(query: str, node) -> bool:
+def evaluate_node_query(query: str, node: SDocNode) -> bool:
     parsed_query = QueryReader.read(query)
     return QueryObject(parsed_query, None).evaluate(node)
 

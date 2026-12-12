@@ -1,6 +1,7 @@
 import os
 import tempfile
 from pathlib import Path
+from typing import Optional
 from unittest.mock import patch
 
 from strictdoc.core.file_system.file_tree import (
@@ -250,7 +251,9 @@ def test_60_find_directories_with_include_paths_and_windows_separators() -> (
 
         original_relpath = os.path.relpath
 
-        def relpath_with_windows_separators(path, start=None) -> str:
+        def relpath_with_windows_separators(
+            path: str, start: Optional[str] = None
+        ) -> str:
             return original_relpath(path, start=start).replace("/", "\\")
 
         with patch(

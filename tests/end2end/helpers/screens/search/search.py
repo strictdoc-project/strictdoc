@@ -45,7 +45,7 @@ class Screen_Search(Screen):  # pylint: disable=invalid-name
         )
         return Screen_SearchResults(self.test_case)
 
-    def do_search(self, query) -> Screen_SearchResults:
+    def do_search(self, query: str) -> Screen_SearchResults:
         text_box = self.test_case.driver.find_element(
             By.XPATH, "//input[@id='q']"
         )

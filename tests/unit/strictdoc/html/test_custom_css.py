@@ -1,4 +1,5 @@
 import copy
+from pathlib import Path
 
 from strictdoc import environment as strictdoc_environment
 from strictdoc.core.project_config import ProjectConfig
@@ -30,7 +31,7 @@ def test_custom_css_is_not_configured_by_default() -> None:
 # Exercises the real HTMLGenerator.export_strictdoc_assets() and real filesystem
 # I/O (tmp_path), asserting on actual bytes written to disk rather than
 # mocked calls.
-def test_export_strictdoc_assets_copies_custom_css(tmp_path) -> None:
+def test_export_strictdoc_assets_copies_custom_css(tmp_path: Path) -> None:
     css_source = tmp_path / "my_styles.css"
     css_source.write_text("body { background: hotpink; }")
 
@@ -50,7 +51,7 @@ def test_export_strictdoc_assets_copies_custom_css(tmp_path) -> None:
 
 
 def test_export_strictdoc_assets_writes_no_custom_css_when_not_configured(
-    tmp_path,
+    tmp_path: Path,
 ) -> None:
     project_config = _project_config()
     output_root = tmp_path / "output"

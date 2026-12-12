@@ -2,12 +2,13 @@
 @relation(SDOC-SRS-136, scope=file)
 """
 
+from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 
 
-def test_001_minimal_doc(default_project_config) -> None:
+def test_001_minimal_doc(default_project_config: ProjectConfig) -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc

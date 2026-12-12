@@ -4,6 +4,7 @@ from typing import List
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 from seleniumbase import BaseCase
 
@@ -131,7 +132,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
         """
         last_scroll_top = [None]
 
-        def caret_in_viewport(_) -> bool:
+        def caret_in_viewport(_: WebDriver) -> bool:
             in_viewport, scroll_top = self.test_case.execute_script(
                 self.CARET_MARKER_SCRIPT
                 % """(marker) => {
@@ -323,7 +324,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
         """
         last_position = [None]
 
-        def menu_still(_) -> bool:
+        def menu_still(_: WebDriver) -> bool:
             menu = self.test_case.find_element(self.INSERT_MENU, by=By.XPATH)
             position = self.test_case.execute_script(
                 """

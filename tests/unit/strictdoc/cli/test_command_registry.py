@@ -1,8 +1,10 @@
+import pytest
+
 from strictdoc.cli import main
 
 
 def test_command_registry_does_not_include_launcher_when_tkinter_is_missing(
-    monkeypatch,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(main, "is_launcher_available", lambda: False)
 
@@ -12,7 +14,7 @@ def test_command_registry_does_not_include_launcher_when_tkinter_is_missing(
 
 
 def test_command_registry_includes_launcher_when_tkinter_is_available(
-    monkeypatch,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(main, "is_launcher_available", lambda: True)
 

@@ -18,7 +18,8 @@ from tests.unit.helpers.document_builder import DocumentBuilder
 
 
 def _build_two_document_index(
-    doc1_requirements=("REQ-001",), doc2_requirements=("REQ-002",)
+    doc1_requirements: Tuple[str, ...] = ("REQ-001",),
+    doc2_requirements: Tuple[str, ...] = ("REQ-002",),
 ) -> Tuple[
     TraceabilityIndex,
     SDocDocument,

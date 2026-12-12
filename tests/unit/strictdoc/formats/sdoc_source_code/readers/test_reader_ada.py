@@ -2,6 +2,8 @@
 @relation(SDOC-SRS-209, scope=file)
 """
 
+import pytest
+
 from strictdoc.formats.sdoc_source_code.constants import FunctionAttribute
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
@@ -135,7 +137,7 @@ end Hello;
 
 
 def test_05_warning_for_scope_function_marker_without_subprogram(
-    capsys,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     input_string = b"""\
 package Hello is

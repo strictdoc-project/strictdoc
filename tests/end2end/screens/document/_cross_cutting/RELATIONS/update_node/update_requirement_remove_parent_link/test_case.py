@@ -46,7 +46,7 @@ class Test(E2ECase):
             requirement2.assert_requirement_uid_contains("REQ-002")
             requirement2.assert_requirement_has_parent_relation("REQ-001")
 
-            # edit the second requirement
+            # Edit the second requirement.
 
             form_edit_requirement: Form_EditRequirement = (
                 requirement2.do_open_form_edit_requirement()

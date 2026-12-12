@@ -16,7 +16,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     MODAL = "//*[@data-testid='table-editor-modal']"
 
-    # field
+    # Field.
 
     def assert_highlighted_tables(self, count: int) -> None:
         actual = self.test_case.execute_script(
@@ -66,7 +66,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
             )
         )
 
-    # button
+    # Button.
 
     def do_open_insert(self) -> None:
         """
@@ -82,7 +82,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         self.test_case.click_xpath(self.button_xpath)
         self.assert_open()
 
-    # modal
+    # Modal.
 
     def assert_open(self) -> None:
         self.test_case.assert_element(self.MODAL, by=By.XPATH)

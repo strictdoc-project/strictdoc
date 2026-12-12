@@ -32,7 +32,7 @@ class Form_EditConfig(Form):  # pylint: disable=invalid-name
         assert isinstance(field_value, str)
         super().do_fill_in(f"document[{field_name}]", field_value, field_order)
 
-    # Fill in: named methods
+    # Fill in: named methods.
 
     def do_fill_in_document_uid(
         self, field_value: str, field_order: int = 1
@@ -70,7 +70,7 @@ class Form_EditConfig(Form):  # pylint: disable=invalid-name
         assert isinstance(field_value, str)
         super().do_fill_in("document[FREETEXT]", field_value, field_order)
 
-    # METADATA actions
+    # METADATA actions.
 
     def do_form_add_field_metadata(self) -> MID:
         any_relation_xpath = (
@@ -109,7 +109,7 @@ class Form_EditConfig(Form):  # pylint: disable=invalid-name
     ) -> None:
         super().do_clear_field(f"document[{field_name}]", field_order)
 
-    # Clear: named methods
+    # Clear: named methods.
 
     def do_clear_document_uid(self, field_order: int = 1) -> None:
         super().do_clear_field("document[UID]", field_order)

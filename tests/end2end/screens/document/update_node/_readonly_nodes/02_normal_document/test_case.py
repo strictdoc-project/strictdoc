@@ -28,10 +28,10 @@ class Test(E2ECase):
 
             screen_document.assert_on_screen_document()
 
-            # VERIFY: Document Level Unlocked
+            # VERIFY: Document Level Unlocked.
             screen_document.assert_document_config_edit_is_unlocked()
 
-            # VERIFY: Node Level Unlocked
+            # VERIFY: Node Level Unlocked.
             node = screen_document.get_node()
             node.assert_add_action_is_unlocked()
             node.assert_edit_node_action_is_unlocked()

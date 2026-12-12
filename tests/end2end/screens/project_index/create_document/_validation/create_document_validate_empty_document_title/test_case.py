@@ -33,7 +33,7 @@ class Test(E2ECase):
             form_add_document: Form_AddDocument = (
                 screen_project_index.do_open_modal_form_add_document()
             )
-            form_add_document.do_fill_in_title("")  # Empty document
+            form_add_document.do_fill_in_title("")  # Empty document.
             form_add_document.do_fill_in_path("docs/document1.sdoc")
             form_add_document.do_form_submit_and_catch_error(
                 "Document title must not be empty."

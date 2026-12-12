@@ -31,34 +31,34 @@ class Test(E2ECase):
 
             viewtype_selector = ViewType_Selector(self)
 
-            # menu is on the page and closed
+            # Menu is on the page and closed.
             viewtype_selector.assert_viewtype_handler()
             viewtype_selector.assert_viewtype_menu_closed()
-            # open menu
+            # Open menu.
             viewtype_selector.do_click_viewtype_handler()
-            # menu is opened
+            # Menu is opened.
             viewtype_selector.assert_viewtype_menu_opened()
 
-            # close menu
+            # Close menu.
             viewtype_selector.do_click_viewtype_handler()
-            # menu is closed
+            # Menu is closed.
             viewtype_selector.assert_viewtype_menu_closed()
 
-            # go to deep traceability
+            # Go to deep traceability.
             screen_deep_traceability = (
                 viewtype_selector.do_go_to_deep_traceability()
             )
             screen_deep_traceability.assert_on_screen_deep_traceability()
 
-            # go to traceability
+            # Go to traceability.
             screen_traceability = viewtype_selector.do_go_to_traceability()
             screen_traceability.assert_on_screen_traceability()
 
-            # go to table
+            # Go to table.
             screen_table = viewtype_selector.do_go_to_table()
             screen_table.assert_on_screen_table()
 
-            # go back to document
+            # Go back to document.
             screen_document_2step = viewtype_selector.do_go_to_document()
             screen_document_2step.assert_on_screen_document()
 

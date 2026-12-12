@@ -47,7 +47,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
             test_case=test_case, node_xpath=xpath, node_order=node_order
         )
 
-    # Specific methods
+    # Specific methods.
 
     def assert_is_requirement(self) -> None:
         self.test_case.assert_element(
@@ -77,7 +77,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    # requirement named fields
+    # Requirement named fields.
 
     def assert_requirement_title(
         self,
@@ -230,7 +230,7 @@ class Requirement(Node):  # pylint: disable=invalid-name
             f"[contains(., '{parent_uid}')]"
         )
 
-    # clone
+    # Clone.
 
     def do_clone_requirement(self) -> Form_EditRequirement:
         self.test_case.hover_and_click(
@@ -243,9 +243,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         )
         return Form_EditRequirement(self.test_case)
 
-    # in CARD view:
+    # In CARD view:
 
-    # modal
+    # Modal
 
     def _hover_and_click_to_open_modal_requirement(self) -> None:
         self.test_case.hover_and_click(

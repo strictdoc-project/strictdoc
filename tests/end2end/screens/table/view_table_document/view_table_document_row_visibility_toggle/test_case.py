@@ -36,7 +36,7 @@ class Test(E2ECase):
             screen_table.assert_rows_toolbar_btn_label("NODES")
             screen_table.assert_rows_toolbar_panel_closed()
 
-            # Open rows panel: Show all disabled, both types present
+            # Open rows panel: Show all disabled, both types present.
             screen_table.do_open_rows_toolbar_panel()
             screen_table.assert_rows_show_all_disabled()
             self.assert_element('[data-testid="row-checkbox-SECTION"]')

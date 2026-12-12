@@ -32,7 +32,7 @@ class Test(E2ECase):
             screen_table = viewtype_selector.do_go_to_table()
             screen_table.assert_on_screen_table()
 
-            # REQ-002 is in row 2
+            # REQ-002 is in row 2.
             node_mid = screen_table.get_node_mid_from_row(row_order=2)
             assert node_mid is not None
 

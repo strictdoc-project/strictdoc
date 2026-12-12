@@ -16,7 +16,7 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         super().__init__(test_case)
 
-    # comment actions
+    # Comment actions.
 
     def assert_form_has_no_comments(self) -> None:
         self.test_case.assert_element_not_present(
@@ -190,7 +190,7 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
         assert isinstance(field_value, str)
         super().do_fill_in("RATIONALE", field_value)
 
-    # Reset UID button
+    # Reset UID button.
 
     def assert_uid_field_contains(self, string: str) -> None:
         self.test_case.assert_element_present(
@@ -238,7 +238,7 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
             staleness_of(field_element_before_reset)
         )
 
-    # Restore UID button
+    # Restore UID button.
 
     def assert_uid_field_has_restore_button(self) -> None:
         self.test_case.assert_element_present(

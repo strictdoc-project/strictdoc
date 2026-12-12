@@ -40,7 +40,7 @@ class Test(E2ECase):
     ) -> None:
         # This covers a typical regex-breaking input where a special character
         # is typed together with a known token that still produces results.
-        # Similar characters to keep in mind for future coverage: (, [, {, \\
+        # Similar characters to keep in mind for future coverage: (, [, {, \\.
         screen_project_index.do_enter_search_query("( COMMON")
         screen_project_index.assert_search_results(1, 5, 15)
         screen_project_index.assert_no_js_errors()

@@ -33,7 +33,7 @@ class Test(E2ECase):
 
             section = screen_document.get_node(2)
             section.assert_requirement_title("First section")
-            section.do_delete_node()  # confirm is inside
+            section.do_delete_node()  # Confirm is inside.
 
             screen_document.assert_no_text("First section")
             screen_document.assert_toc_contains_not("First section")

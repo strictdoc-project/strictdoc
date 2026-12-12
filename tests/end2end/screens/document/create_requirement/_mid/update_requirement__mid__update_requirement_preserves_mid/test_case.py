@@ -36,7 +36,7 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Requirement 1
+            # Requirement 1.
             requirement_node = screen_document.get_node()
             form_edit_requirement: Form_EditRequirement = (
                 requirement_node.do_open_form_edit_requirement()

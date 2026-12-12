@@ -36,7 +36,7 @@ class Test(E2ECase):
             requirement1 = screen_document1.get_node()
             requirement1.assert_requirement_has_child_relation("REQ-002")
 
-            # Go back to tree
+            # Go back to tree.
             self.open(test_server.get_host_and_port())
 
             # Go to second document and check that the first document's
@@ -45,7 +45,7 @@ class Test(E2ECase):
             requirement2 = screen_document2.get_node()
             requirement2.assert_requirement_has_parent_relation("REQ-001")
 
-            # and remove the parent relation to REQ-001.
+            # And remove the parent relation to REQ-001.
             form_edit_requirement: Form_EditRequirement = (
                 requirement2.do_open_form_edit_requirement()
             )

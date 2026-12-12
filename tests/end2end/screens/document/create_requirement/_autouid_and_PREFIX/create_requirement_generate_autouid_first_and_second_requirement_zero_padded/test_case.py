@@ -36,7 +36,7 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Requirement 1
+            # Requirement 1.
             root_node = screen_document.get_root_node()
             root_node_menu = root_node.do_open_node_menu()
             form_edit_requirement: Form_EditRequirement = (
@@ -60,7 +60,7 @@ class Test(E2ECase):
             requirement_1.assert_requirement_uid_contains("REQ-0001")
             screen_document.assert_toc_contains("Requirement title #1")
 
-            # Requirement 2
+            # Requirement 2.
             requirement_1_node_menu = requirement_1.do_open_node_menu()
             form_edit_requirement: Form_EditRequirement = (
                 requirement_1_node_menu.do_node_add_requirement_below()

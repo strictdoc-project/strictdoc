@@ -44,7 +44,7 @@ class Test(E2ECase):
                 "Requirement 3", "3"
             )
 
-            # Remove title from the second requirement
+            # Remove title from the second requirement.
             requirement = screen_document.get_node(2)
             form_edit_requirement: Form_EditRequirement = (
                 requirement.do_open_form_edit_requirement()

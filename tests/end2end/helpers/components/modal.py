@@ -8,7 +8,7 @@ class Modal:  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         self.test_case: BaseCase = test_case
 
-    # base actions
+    # Base actions.
 
     @staticmethod
     def get(test_case: BaseCase) -> "Modal":

@@ -16,12 +16,12 @@ class Test(E2ECase):
         ) as exporter:
             target = "REQ-WITHIN-SECTION-3-1"
 
-            # open the project index with a UID reference
+            # Open the project index with a UID reference.
             self.open(
                 exporter.get_output_path_as_uri() + "index.html#" + target
             )
 
-            # check that we are forwarded on the correct requirement
+            # Check that we are forwarded on the correct requirement.
             screen_document = Screen_Document(self)
             screen_document.assert_target_by_anchor(target)
 
@@ -32,9 +32,9 @@ class Test(E2ECase):
             target = "REQ-WITHIN-SECTION-3-1"
             mid = "3e06d65b527d4cab87680232880a3430"
 
-            # open the project index with a UID reference
+            # Open the project index with a UID reference.
             self.open(exporter.get_output_path_as_uri() + "index.html#" + mid)
 
-            # check that we are forwarded on the correct requirement
+            # Check that we are forwarded on the correct requirement.
             screen_document = Screen_Document(self)
             screen_document.assert_target_by_anchor(target)

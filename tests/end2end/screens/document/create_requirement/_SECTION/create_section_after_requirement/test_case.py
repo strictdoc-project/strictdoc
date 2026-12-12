@@ -36,12 +36,12 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Check Requirement
+            # Check Requirement.
 
             requirement = screen_document.get_node()
             requirement.assert_requirement_title("Requirement title", "1")
 
-            # Create Section after
+            # Create Section after.
 
             node_menu = requirement.do_open_node_menu()
 

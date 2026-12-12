@@ -32,7 +32,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
             "*[@data-testid='field-widgets-extra-button']"
         )
 
-    # field
+    # Field.
 
     def do_place_caret_after(self, text: str) -> None:
         """
@@ -232,7 +232,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
         )
         assert actual == text, f"{actual!r} != {text!r}"
 
-    # button
+    # Button.
 
     def assert_button(self, mode: str) -> None:
         """`mode` is "insert" or "edit"."""
@@ -263,7 +263,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
         self.test_case.click_xpath(self.button_xpath)
         self.assert_insert_menu_open()
 
-    # insert menu
+    # Insert menu.
 
     def assert_insert_menu_open(self) -> None:
         self.test_case.assert_element(self.INSERT_MENU, by=By.XPATH)

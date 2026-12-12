@@ -36,7 +36,7 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Requirement 1
+            # Requirement 1.
             node_requirement1 = screen_document.get_node(1)
             node_menu_requirement1 = node_requirement1.do_open_node_menu()
             form_edit_requirement: Form_EditRequirement = (
@@ -56,7 +56,7 @@ class Test(E2ECase):
             )
             form_edit_requirement.do_fill_in_field_relation_and_autocomplete(
                 requirement_parent_mid,
-                "REQ-",  # autocompletes to 'REQ-001'
+                "REQ-",  # Autocompletes to 'REQ-001'.
             )
             form_edit_requirement.do_select_relation_role(
                 requirement_parent_mid, "Parent,Refines"

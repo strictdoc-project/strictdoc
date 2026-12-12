@@ -922,9 +922,9 @@ class RequirementFormObject(ErrorObject):
                 self.add_error(
                     "UID",
                     "Not supported yet: "
-                    "Renaming a node UID when the node has parent relations. "
-                    "For now, manually delete the relations, rename the UID, "
-                    "recreate the relations.",
+                    "Renaming a node UID when the node has parent or child "
+                    "relations. For now, manually delete the relations, "
+                    "rename the UID, recreate the relations.",
                 )
                 self.uid_rename_blocked_by_relations = True
 

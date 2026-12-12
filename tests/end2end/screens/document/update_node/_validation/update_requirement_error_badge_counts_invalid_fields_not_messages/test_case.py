@@ -49,9 +49,9 @@ class Test(E2ECase):
 
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Not supported yet: "
-                "Renaming a node UID when the node has parent relations. "
-                "For now, manually delete the relations, rename the UID, "
-                "recreate the relations."
+                "Renaming a node UID when the node has parent or child "
+                "relations. For now, manually delete the relations, "
+                "rename the UID, recreate the relations."
             )
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Not supported yet: "

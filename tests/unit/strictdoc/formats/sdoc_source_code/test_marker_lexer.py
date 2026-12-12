@@ -495,7 +495,9 @@ FIELD1:
 
 
 def test_35a_node_value_newline_lf() -> None:
-    """Verify that LF goes into a separate NEWLINE token."""
+    """
+    Verify that LF goes into a separate NEWLINE token.
+    """
     input_string = "FIELD: value1\nvalue2\n"
     tree = MarkerLexer.parse(input_string, custom_tags={"FIELD"})
 
@@ -514,7 +516,9 @@ def test_35a_node_value_newline_lf() -> None:
 
 
 def test_35b_node_value_newline_crlf() -> None:
-    """Verify that CR LF goes into a separate NEWLINE token."""
+    """
+    Verify that CR LF goes into a separate NEWLINE token.
+    """
     input_string = "FIELD: value1\r\nvalue2\r\n"
     tree = MarkerLexer.parse(input_string, custom_tags={"FIELD"})
 

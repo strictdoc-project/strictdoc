@@ -944,7 +944,9 @@ class DocumentScreenViewObject:
     def is_table_cell_editable(
         self, element_type: str, field_name: str
     ) -> bool:
-        """Return True if the field is declared in grammar and can be edited on TABLE screen."""
+        """
+        Return True if the field is declared in grammar and can be edited on TABLE screen.
+        """
         if field_name == "RELATIONS":
             grammar = self.document.grammar
             if grammar is None:

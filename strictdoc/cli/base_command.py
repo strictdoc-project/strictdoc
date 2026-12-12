@@ -9,13 +9,19 @@ class CLIValidationError(Exception):
 
 
 class BaseCLICommand(ABC):
-    """Abstract base class for all StrictDoc CLI commands."""
+    """
+    Abstract base class for all StrictDoc CLI commands.
+    """
 
     @classmethod
     @abstractmethod
     def add_arguments(cls, parser: argparse.ArgumentParser) -> None:
-        """Add command-specific arguments to the parser."""
+        """
+        Add command-specific arguments to the parser.
+        """
 
     @abstractmethod
     def run(self, parallelizer: Parallelizer) -> None:
-        """Execute the command."""
+        """
+        Execute the command.
+        """

@@ -46,7 +46,9 @@ class Feature(ABC):
         raise NotImplementedError
 
     def export(self, context: FeatureContext) -> None:
-        """Only called if supports_export() is True."""
+        """
+        Only called if supports_export() is True.
+        """
         msg = f"{self.__class__.__name__} does not support export."
         raise NotImplementedError(msg)
 

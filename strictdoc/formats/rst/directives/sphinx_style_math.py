@@ -14,7 +14,9 @@ def eq_role(
     _options: Optional[Dict[str, Any]] = None,
     _content: Optional[List[str]] = None,
 ) -> Tuple[List[nodes.Node], List[nodes.system_message]]:
-    """Handle rst :eq: role, producing a link to an equation."""
+    """
+    Handle rst :eq: role, producing a link to an equation.
+    """
     eqref = f"\\( \\eqref{{{text}}} \\)"
     node = nodes.raw(
         "",
@@ -33,7 +35,9 @@ def eq_role_for_server(
     _options: Optional[Dict[str, Any]] = None,
     _content: Optional[List[str]] = None,
 ) -> Tuple[List[nodes.Node], List[nodes.system_message]]:
-    """Handle rst :eq: role, producing a link to an equation. (server edition)."""
+    """
+    Handle rst :eq: role, producing a link to an equation. (server edition).
+    """
     eqref = f"\\( \\eqref{{{text}}} \\)"
 
     node = nodes.raw(
@@ -53,7 +57,9 @@ def math_role(
     _options: Optional[Dict[str, Any]] = None,
     _content: Optional[List[str]] = None,
 ) -> Tuple[List[nodes.Node], List[nodes.system_message]]:
-    """Handle rst :math: role, rendering a formula inline with text."""
+    """
+    Handle rst :math: role, rendering a formula inline with text.
+    """
     if rawtext.startswith(":math:`") and rawtext.endswith("`"):
         extracted = rawtext[len(":math:`") : -1]
     else:
@@ -78,7 +84,9 @@ def math_role_for_server(
     _options: Optional[Dict[str, Any]] = None,
     _content: Optional[List[str]] = None,
 ) -> Tuple[List[nodes.Node], List[nodes.system_message]]:
-    """Handle rst :math: role, rendering a formula inline with text. (server edition)."""
+    """
+    Handle rst :math: role, rendering a formula inline with text. (server edition).
+    """
     if rawtext.startswith(":math:`") and rawtext.endswith("`"):
         extracted = rawtext[len(":math:`") : -1]
     else:
@@ -95,7 +103,9 @@ def math_role_for_server(
 
 
 class MathDirective(Directive):  # type: ignore[misc]
-    """Docutils directive emulating Sphinx-style math syntax."""
+    """
+    Docutils directive emulating Sphinx-style math syntax.
+    """
 
     is_running_in_server: bool = False
     has_content = True
@@ -109,12 +119,16 @@ class MathDirective(Directive):  # type: ignore[misc]
     }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Constuct a MathDirective."""
+        """
+        Construct a MathDirective.
+        """
         self.is_running_in_server = False
         super().__init__(*args, **kwargs)
 
     def run(self) -> List[nodes.Node]:
-        """Handle ..math :: directive, rendering a formula centered, optionally with eq number."""
+        """
+        Handle ..math :: directive, rendering a formula centered, optionally with eq number.
+        """
 
         nowrap = "no-wrap" in self.options or "nowrap" in self.options
         label = self.options.get("label")
@@ -171,9 +185,13 @@ class MathDirective(Directive):  # type: ignore[misc]
 
 
 class MathDirectiveForServer(MathDirective):
-    """Docutils directive emulating Sphinx-style math syntax. (server edition)"""
+    """
+    Docutils directive emulating Sphinx-style math syntax. (server edition).
+    """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Constuct a MathDirective, and set flag for running in server-mode."""
+        """
+        Construct a MathDirective, and set flag for running in server-mode.
+        """
         super().__init__(*args, **kwargs)
         self.is_running_in_server = True

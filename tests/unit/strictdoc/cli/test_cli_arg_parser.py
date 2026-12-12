@@ -146,7 +146,9 @@ def test_new_01_minimal() -> None:
 
 
 def test_debug_flag_alone_does_not_imply_development_mode() -> None:
-    """Regression: --debug must not, by itself, imply --development."""
+    """
+    Regression: --debug must not, by itself, imply --development.
+    """
     parser = cli_args_parser()
     args = parser.parse_args(["--debug", "export", "docs"])
     sdoc_args_parser = SDocArgsParser(args, COMMAND_REGISTRY)

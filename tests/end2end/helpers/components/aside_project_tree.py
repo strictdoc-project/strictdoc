@@ -3,7 +3,9 @@ from seleniumbase import BaseCase
 
 
 class AsideProjectTree:  # pylint: disable=invalid-name
-    """Table of contents"""
+    """
+    Table of contents.
+    """
 
     def __init__(self, test_case: BaseCase) -> None:
         assert isinstance(test_case, BaseCase)
@@ -58,7 +60,9 @@ class AsideProjectTree:  # pylint: disable=invalid-name
         self.test_case.click_xpath("//*[@data-testid='tree-handler-button']")
 
     def assert_tree_contains(self, string: str) -> None:
-        """Assert the tree contains the string, visible or hidden."""
+        """
+        Assert the tree contains the string, visible or hidden.
+        """
         self.test_case.assert_element_present(
             (
                 "//*[@data-testid='aside-project-tree']"
@@ -68,7 +72,9 @@ class AsideProjectTree:  # pylint: disable=invalid-name
         )
 
     def assert_tree_contains_not(self, string: str) -> None:
-        """Assert the tree does not contain the string, visible or hidden."""
+        """
+        Assert the tree does not contain the string, visible or hidden.
+        """
         self.test_case.assert_element_not_present(
             (
                 "//*[@data-testid='aside-project-tree']"
@@ -78,7 +84,9 @@ class AsideProjectTree:  # pylint: disable=invalid-name
         )
 
     def assert_tree_contains_document_title(self, title: str) -> None:
-        """Assert the tree contains the title, visible or hidden."""
+        """
+        Assert the tree contains the title, visible or hidden.
+        """
         self.test_case.assert_element_present(
             (
                 "//*[@data-testid='aside-project-tree']"

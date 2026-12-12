@@ -85,7 +85,9 @@ if TYPE_CHECKING:
 
 @dataclass
 class InlineLinkData:
-    """An inline link in a node field, resolved in the main process."""
+    """
+    An inline link in a node field, resolved in the main process.
+    """
 
     title: str
     href: str
@@ -97,7 +99,9 @@ class InlineLinkData:
 
 @dataclass
 class AnchorLinkSourceData:
-    """The node that contains an inline link to an anchor."""
+    """
+    The node that contains an inline link to an anchor.
+    """
 
     display_title: str
     # The link from the document of the anchor to this node.
@@ -117,7 +121,9 @@ class AnchorIncomingLinkData:
 
 @dataclass
 class AnchorData:
-    """An anchor in a node field."""
+    """
+    An anchor in a node field.
+    """
 
     local_anchor: str
     # None if no node links to the anchor, like
@@ -151,7 +157,9 @@ class FieldData:
 
 @dataclass
 class MarkerData:
-    """A marker of a file relation of a node."""
+    """
+    A marker of a file relation of a node.
+    """
 
     ng_range_line_begin: Optional[int]
     ng_range_line_end: Optional[int]
@@ -199,7 +207,9 @@ class NodeLinkData:
 
 @dataclass
 class NodeIncomingLinkData:
-    """An inline link in another node that points to a node."""
+    """
+    An inline link in another node that points to a node.
+    """
 
     source: NodeLinkData
 
@@ -362,7 +372,9 @@ class SourceFileViewDataCollector:
         )
 
     def get_source_file_node_uids(self, source_file: SourceFile) -> List[str]:
-        """Return the UIDs of the nodes of the "Nodes" tab of the aside."""
+        """
+        Return the UIDs of the nodes of the "Nodes" tab of the aside.
+        """
         nodes = self.traceability_index.get_source_file_reqs(
             source_file.in_doctree_source_file_rel_path_posix
         )

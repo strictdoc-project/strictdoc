@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 class Test(E2ECase):
     """
-    test image upload on newly created node
+    Test image upload on newly created node.
     """
 
     def test(self) -> None:

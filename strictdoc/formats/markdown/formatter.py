@@ -38,7 +38,9 @@ _MD_PRESERVE_LINE_RE = re.compile(
 
 
 def wrap_md_text(text: str, line_width: int) -> str:
-    """Wrap Markdown text to *line_width* columns, preserving Markdown structure."""
+    """
+    Wrap Markdown text to *line_width* columns, preserving Markdown structure.
+    """
     paragraphs = re.split(r"(\n{2,})", text)
     result: List[str] = []
     for chunk in paragraphs:

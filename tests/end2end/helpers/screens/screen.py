@@ -90,7 +90,7 @@ class Screen:
 
     def get_node(self, node_order: int = 1) -> Requirement:
         """
-        Based on "//sdoc-node[@data-testid='node-requirement']"
+        Based on "//sdoc-node[@data-testid='node-requirement']".
         """
         requirement = Requirement.with_node(self.test_case, node_order)
         requirement.assert_is_requirement()

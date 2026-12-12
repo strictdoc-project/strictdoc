@@ -36,7 +36,9 @@ class FrontMatterError(Exception):
 
 
 def add_front_matter_rule(markdown_parser: MarkdownIt) -> MarkdownIt:
-    """Register the front matter rule before all other block rules."""
+    """
+    Register the front matter rule before all other block rules.
+    """
     first_rule_name = markdown_parser.block.ruler.get_all_rules()[0]
     markdown_parser.block.ruler.before(
         first_rule_name, FRONT_MATTER_TOKEN_TYPE, front_matter_rule
@@ -50,7 +52,9 @@ def front_matter_rule(
     end_line: int,
     silent: bool,
 ) -> bool:
-    """Recognize a YAML front matter block at the start of a document."""
+    """
+    Recognize a YAML front matter block at the start of a document.
+    """
     if start_line != 0 or state.blkIndent != 0:
         return False
     if _get_line(state, start_line) != FRONT_MATTER_DELIMITER:
@@ -152,7 +156,9 @@ def parse_front_matter(
 
 
 def serialize_front_matter(entries: Sequence[Tuple[str, str]]) -> str:
-    """Serialize key-value pairs into a front matter block."""
+    """
+    Serialize key-value pairs into a front matter block.
+    """
     front_matter_mapping: Dict[str, str] = dict(entries)
     yaml_text = yaml.dump(
         front_matter_mapping,

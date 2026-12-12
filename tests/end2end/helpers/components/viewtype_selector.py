@@ -34,7 +34,9 @@ class ViewType_Selector:  # pylint: disable=invalid-name
         )
 
     def assert_viewtype_menu(self) -> None:
-        """Can be closed"""
+        """
+        Can be closed.
+        """
         self.test_case.assert_element_present(
             "//*[@id='viewtype_menu']",
             by=By.XPATH,

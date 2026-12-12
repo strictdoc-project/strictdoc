@@ -70,7 +70,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         )
 
     def assert_requirement_style_table(self) -> None:
-        """Make sure that the table-based requirement is rendered."""
+        """
+        Make sure that the table-based requirement is rendered.
+        """
         self.test_case.assert_element(
             f"{self.node_xpath}"
             '//sdoc-node-content[@data-testid="requirement-style-table"]',
@@ -92,14 +94,18 @@ class Requirement(Node):  # pylint: disable=invalid-name
         )
 
     def assert_requirement_has_mid(self) -> None:
-        """Use it with full requirement. <sdoc-node-field ...>"""
+        """
+        Use it with full requirement. <sdoc-node-field ...>
+        """
         self.test_case.assert_element(
             f"{self.node_xpath}//sdoc-node-field[@data-field-label='MID']",
             by=By.XPATH,
         )
 
     def assert_requirement_has_no_uid(self) -> None:
-        """Use it with full requirement. <sdoc-node-field ...>"""
+        """
+        Use it with full requirement. <sdoc-node-field ...>
+        """
         self.test_case.assert_element_not_present(
             f"{self.node_xpath}//sdoc-node-field[@data-field-label='UID']",
             by=By.XPATH,
@@ -121,7 +127,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         self,
         uid: str,
     ) -> None:
-        """Use it with full requirement. <sdoc-node-field ...>"""
+        """
+        Use it with full requirement. <sdoc-node-field ...>
+        """
         self.test_case.assert_element(
             f"{self.node_xpath}"
             "//sdoc-node-field[@data-field-label='UID']"
@@ -133,7 +141,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         self,
         uid: str,
     ) -> None:
-        """Use it on card. <sdoc-node-uid>"""
+        """
+        Use it on card. <sdoc-node-uid>
+        """
         self.test_case.assert_element(
             f"{self.node_xpath}//sdoc-node-uid//*[contains(., '{uid}')]",
             by=By.XPATH,
@@ -347,7 +357,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         )
 
     def _assert_action_is_locked(self, testid: str) -> None:
-        """Verify the action identified by testid is locked."""
+        """
+        Verify the action identified by testid is locked.
+        """
         self.test_case.assert_element_absent(
             f"{self.node_xpath}//sdoc-node-controls//*[@data-testid='{testid}']",
             by=By.XPATH,
@@ -360,7 +372,9 @@ class Requirement(Node):  # pylint: disable=invalid-name
         assert "action_button--disabled" in action_btn_class
 
     def _assert_action_is_unlocked(self, testid: str) -> None:
-        """Verify the action identified by testid is unlocked."""
+        """
+        Verify the action identified by testid is unlocked.
+        """
         self.test_case.assert_element_present(
             f"{self.node_xpath}//sdoc-node-controls//*[@data-testid='{testid}']",
             by=By.XPATH,

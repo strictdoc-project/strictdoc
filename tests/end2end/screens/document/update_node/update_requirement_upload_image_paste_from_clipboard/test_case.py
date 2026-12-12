@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 class Test(E2ECase):
     """
-    test uploading an image pasted from the clipboard
+    Test uploading an image pasted from the clipboard.
     """
 
     def test(self) -> None:

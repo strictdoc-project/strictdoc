@@ -195,7 +195,9 @@ TS_QUERY = """
 
 
 class RustTsQuery(IntEnum):
-    """Give the queries from TS_QUERY a friendly name."""
+    """
+    Give the queries from TS_QUERY a friendly name.
+    """
 
     OUTER_DOC_COMMENT = 0
     INNER_DOC_COMMENT = 1

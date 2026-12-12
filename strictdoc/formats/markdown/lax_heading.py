@@ -75,7 +75,9 @@ def lax_heading(
 
 
 def create_lax_heading_markdown_parser() -> MarkdownIt:
-    """Create the CommonMark parser used by the reader, with deep headings."""
+    """
+    Create the CommonMark parser used by the reader, with deep headings.
+    """
     markdown_parser = MarkdownIt("commonmark")
     markdown_parser.block.ruler.at("heading", lax_heading)
     return markdown_parser

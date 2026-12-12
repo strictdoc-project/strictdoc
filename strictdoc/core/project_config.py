@@ -174,7 +174,9 @@ class ProjectConfigDefault:
 def resolve_favicon_variant(
     environment: SDocRuntimeEnvironment, is_running_on_server: bool
 ) -> str:
-    """Resolve which favicon.svg.jinja variant identifies this process."""
+    """
+    Resolve which favicon.svg.jinja variant identifies this process.
+    """
     if environment.is_test_env:
         return "test"
     if environment.is_development_mode:

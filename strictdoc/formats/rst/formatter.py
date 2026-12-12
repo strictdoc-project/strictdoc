@@ -39,7 +39,9 @@ _RST_PRESERVE_LINE_RE = re.compile(
 
 
 def wrap_rst_text(text: str, line_width: int) -> str:
-    """Wrap RST text to *line_width* columns, preserving RST structure."""
+    """
+    Wrap RST text to *line_width* columns, preserving RST structure.
+    """
     paragraphs = re.split(r"(\n{2,})", text)
     result: List[str] = []
     for chunk in paragraphs:

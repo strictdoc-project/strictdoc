@@ -3,7 +3,9 @@ from seleniumbase import BaseCase
 
 
 class TOC:  # pylint: disable=invalid-name
-    """Table of contents"""
+    """
+    Table of contents.
+    """
 
     def __init__(self, test_case: BaseCase) -> None:
         assert isinstance(test_case, BaseCase)
@@ -59,14 +61,18 @@ class TOC:  # pylint: disable=invalid-name
         self.test_case.click_xpath("//*[@data-testid='toc-handler-button']")
 
     def assert_toc_contains(self, string: str) -> None:
-        """Assert the TOC contains the string, visible or hidden."""
+        """
+        Assert the TOC contains the string, visible or hidden.
+        """
         self.test_case.assert_element_present(
             f"//*[@data-testid='toc-list']//*[contains(., '{string}')]",
             by=By.XPATH,
         )
 
     def assert_toc_contains_not(self, string: str) -> None:
-        """Assert the TOC does not contain the string, visible or hidden."""
+        """
+        Assert the TOC does not contain the string, visible or hidden.
+        """
         self.test_case.assert_element_not_present(
             f"//*[@data-testid='toc-list']//*[contains(., '{string}')]",
             by=By.XPATH,

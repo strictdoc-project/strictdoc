@@ -1312,9 +1312,9 @@ class StrictDocLauncher(tk.Tk):
 
         editor = tk.Toplevel(self)
         if mode == "py":
-            editor.title("strictdoc_config.py – Advanced")
+            editor.title("strictdoc_config.py – Advanced")  # noqa: RUF001
         else:
-            editor.title("strictdoc.toml – Advanced")
+            editor.title("strictdoc.toml – Advanced")  # noqa: RUF001
         editor.transient(self)
         editor.grab_set()
         editor.geometry("800x500")

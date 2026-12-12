@@ -322,10 +322,6 @@ ignore = [
     # Path.with_suffix("").
     "PTH122",
 
-    # RUF001: ambiguous Unicode characters in strings. 19 violations, all of
-    # them deliberate: no-break spaces and Cyrillic letters in test data, and
-    # en dashes in user-facing text.
-    "RUF001",
     # RUF100: unused noqa comments. 81 violations: 37 noqa comments for
     # enabled rules that no longer report the line, and 44 noqa comments for
     # rules that ruff.toml does not enable, for example BLE001.

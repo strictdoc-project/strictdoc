@@ -45,7 +45,7 @@ class Test(E2ECase):
             form_config.do_form_submit()
 
             root_node.assert_document_metadata_contains(
-                "OWNER", "🔗 1. Requirement title"
+                "OWNER", "🔗\u00a01. Requirement title"
             )
             screen_document.assert_no_text("[LINK")
 

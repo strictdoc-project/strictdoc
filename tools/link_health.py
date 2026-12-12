@@ -294,7 +294,7 @@ def check_link(
             f"\nGET {link} [{get_response.get_error_message()}]", end="\n"
         )  # noqa: T201
         print(  # noqa: T201
-            f"\nGET {link} – Trying again without SSL verification...", end="\n"
+            f"\nGET {link} - Trying again without SSL verification...", end="\n"
         )
 
         get_response = get_request(link=link, verify=False)

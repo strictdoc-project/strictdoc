@@ -90,7 +90,7 @@ the document's PREFIX (if provided or "REQ-" by default).
             ManageAutoUIDCLICommandConfig(**vars(args))
         )
 
-    def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
+    def run(self, parallelizer: Parallelizer) -> None:
         """
         @relation(SDOC-SRS-85, scope=function)
         """

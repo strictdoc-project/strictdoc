@@ -173,8 +173,8 @@ class SourceFileTraceabilityReader_C:
 
                 # For normal C functions the identifier is "identifier".
                 # For C++, there are:
-                # Class function declarations: bool CanSend(const CanFrame &frame);         # noqa: ERA001
-                # Operators:                   TrkVertex& operator-=(const TrkVertex& c);   # noqa: ERA001
+                # Class function declarations: bool CanSend(const CanFrame &frame);
+                # Operators:                   TrkVertex& operator-=(const TrkVertex& c);
                 # Destructors:                 ~TrkVertex();                                # noqa: ERA001
                 function_identifier_node = self._get_function_name_node(
                     function_declarator_node,

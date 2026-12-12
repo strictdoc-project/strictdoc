@@ -76,7 +76,7 @@ class SourceFileTraceabilityCachingReader:
     @staticmethod
     def _get_reader(
         path_to_file: str,
-        project_config: ProjectConfig,  # noqa: ARG004
+        project_config: ProjectConfig,
         source_node_tags: Optional[set[str]] = None,
     ) -> Union[
         SourceFileTraceabilityReader,

@@ -61,7 +61,7 @@ def compile_regex_mask(path_mask: str) -> str:
     regex_mask = regex_mask.replace("**", "XXXX")
     regex_mask = regex_mask.replace("*", REGEX_WILDCARD)
     regex_mask = regex_mask.replace("XXXX", REGEX_DOUBLE_WILDCARD)
-    return "^" + regex_mask + "$"  # noqa: ISC003
+    return "^" + regex_mask + "$"
 
 
 class PathFilter:

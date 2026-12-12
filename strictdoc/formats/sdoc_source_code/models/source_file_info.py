@@ -47,8 +47,8 @@ class SourceFileTraceabilityInfo:
 
         #
         # {                                              # noqa: ERA001
-        #  "REQ-001": [RangeMarker(...), ...],           # noqa: ERA001
-        #  "REQ-002": [RangeMarker(...), ...],           # noqa: ERA001
+        #  "REQ-001": [RangeMarker(...), ...],
+        #  "REQ-002": [RangeMarker(...), ...],
         # }                                              # noqa: ERA001
         self.ng_map_reqs_to_markers: Dict[str, List[RelationMarkerType]] = {}
 

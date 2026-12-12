@@ -96,7 +96,7 @@ class _DrawWarServer:
                 server.requests += 1
                 super().do_GET()
 
-            def log_message(self, format: str, *args: Any) -> None:  # noqa: A002, ARG002
+            def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
                 pass
 
         self.http_server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)

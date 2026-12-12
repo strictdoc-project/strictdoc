@@ -98,7 +98,7 @@ class FileTraceabilityIndex:
         # source tree (overloads). These are not linked.
         self.ada_overloaded_function_names: Set[str] = set()
 
-        # "file.py" -> [SDocNode]  # noqa: ERA001
+        # "file.py" -> [SDocNode]
         self.source_file_reqs_cache: Dict[str, Optional[List[SDocNode]]] = {}
 
         self.requirements_with_forward_links: OrderedSet[SDocNode] = (

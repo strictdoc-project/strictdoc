@@ -19,7 +19,7 @@ class LauncherCLICommand(BaseCLICommand):
     DETAILED_HELP = HELP
 
     @classmethod
-    def add_arguments(cls, parser: argparse.ArgumentParser) -> None:  # noqa: ARG003
+    def add_arguments(cls, parser: argparse.ArgumentParser) -> None:
         # No additional arguments for now. If needed, they can be
         # added here later (for example, to pass a default workspace).
         pass

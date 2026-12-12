@@ -141,7 +141,7 @@ class UpdateDocumentConfigCommand:
             ):
                 errors["UID"].append(
                     (
-                        "Renaming a node UID when the node has "
+                        "Renaming a document UID when the document has "
                         "incoming links is not supported yet. "
                         "Please delete all incoming links first."
                     ),

@@ -910,9 +910,8 @@ class RequirementFormObject(ErrorObject):
         ):
             self.add_error(
                 "UID",
-                "Requirement with parent relations must have an UID. "
-                "Either provide a parent UID, or "
-                "delete the parent requirement relations.",
+                "Node with parent or child relations must have a UID. "
+                "Either provide its UID, or delete the relations.",
             )
 
         if (
@@ -923,9 +922,9 @@ class RequirementFormObject(ErrorObject):
                 self.add_error(
                     "UID",
                     "Not supported yet: "
-                    "Renaming a requirement UID when the requirement has "
-                    "parent requirement relations. For now, manually delete the "
-                    "relations, rename the UID, recreate the relations.",
+                    "Renaming a node UID when the node has parent or child "
+                    "relations. For now, manually delete the relations, "
+                    "rename the UID, recreate the relations.",
                 )
                 self.uid_rename_blocked_by_relations = True
 
@@ -940,9 +939,9 @@ class RequirementFormObject(ErrorObject):
                 self.add_error(
                     "UID",
                     "Not supported yet: "
-                    "Renaming a requirement UID when the requirement has "
-                    "child requirement relations. For now, manually delete the "
-                    "relations, rename the UID, recreate the relations.",
+                    "Renaming a node UID when the node has child relations. "
+                    "For now, manually delete the relations, rename the UID, "
+                    "recreate the relations.",
                 )
                 self.uid_rename_blocked_by_relations = True
                 return
@@ -954,22 +953,22 @@ class RequirementFormObject(ErrorObject):
                     link_uid = reference_field.field_value
                     if len(link_uid) == 0:
                         reference_field.validation_messages.append(
-                            "Requirement relation UID must not be empty."
+                            "Relation UID must not be empty."
                         )
                         continue
                     if not traceability_index.has_node_connections(link_uid):
                         reference_field.validation_messages.append(
-                            f'Parent requirement with an UID "{link_uid}" '
-                            f"does not exist."
+                            f"{reference_field.field_type.value} node with a "
+                            f'UID "{link_uid}" does not exist.'
                         )
                         continue
 
                     # Validate that every UID can be only referenced once.
                     if link_uid in relation_target_uids_so_far:
                         reference_field.validation_messages.append(
-                            f'A target requirement with a UID "{link_uid}" '
+                            f'A target node with a UID "{link_uid}" '
                             "is referenced more than once. Multiple relations "
-                            "to the same target requirement are not allowed."
+                            "to the same target node are not allowed."
                         )
                         continue
                     relation_target_uids_so_far.add(link_uid)

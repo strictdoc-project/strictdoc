@@ -78,9 +78,9 @@ class Test(E2ECase):
                 new_relation_mid, "Parent"
             )
             form_edit_requirement.do_form_submit_and_catch_error(
-                'A target requirement with a UID "REQ-001" is referenced '
+                'A target node with a UID "REQ-001" is referenced '
                 "more than once. Multiple relations to the same target "
-                "requirement are not allowed."
+                "node are not allowed."
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

@@ -291,7 +291,7 @@ class GrammarElementFormObject(ErrorObject):
             if len(field.field_name) == 0:
                 self.add_error(
                     field.get_input_field_name(),
-                    f"Grammar field {field.field_name} must not be empty.",
+                    "Grammar field name must not be empty.",
                 )
                 continue
 

@@ -31,9 +31,9 @@ class Test(E2ECase):
             form.do_fill_in_field_uid("Modified UID")
             form.do_form_submit_and_catch_error(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has child "
-                "requirement relations. For now, manually delete the relations,"
-                " rename the UID, recreate the relations.",
+                "Renaming a node UID when the node has child relations. "
+                "For now, manually delete the relations, rename the UID, "
+                "recreate the relations.",
             )
             form.do_restore_uid_field()
 

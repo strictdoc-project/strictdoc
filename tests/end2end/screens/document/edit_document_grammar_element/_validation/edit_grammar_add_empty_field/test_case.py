@@ -59,7 +59,7 @@ class Test(E2ECase):
             )
 
             form_edit_grammar_element.do_form_submit_and_catch_error(
-                "Grammar field must not be empty."
+                "Grammar field name must not be empty."
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

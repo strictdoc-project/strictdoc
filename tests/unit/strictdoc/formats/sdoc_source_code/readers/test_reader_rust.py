@@ -142,7 +142,7 @@ mod tests {
 }
 """
     info = _read(source, file_path="lib.rs")
-    # doc comment = 3, #[test] = 4, fn = 5, closing brace = 7.
+    # Doc comment = 3, #[test] = 4, fn = 5, closing brace = 7.
     fn = _function_named(info, "lib::tests::add_works")
     assert fn.line_begin == 3
     assert fn.line_end == 7

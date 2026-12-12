@@ -654,7 +654,7 @@ def test_integration(
         else "--xunit-xml-output build/test_reports/tests_integration.lit.junit.xml"
     )
 
-    # Allow partitioning of integration and html2pdf tests
+    # Allow partitioning of integration and html2pdf tests.
     partition_opts = ""
     if shard is not None:
         match = re.match(r"([1-9][0-9]*)/([1-9][0-9]*)", shard)
@@ -996,7 +996,8 @@ def check(context: invoke.Context) -> None:
 
 
 # https://github.com/github-changelog-generator/github-changelog-generator
-# gem install github_changelog_generator
+# Install with:
+#   gem install github_changelog_generator
 @task
 def changelog(context: invoke.Context, github_token: str) -> None:
     # The alpha release tags are excluded from the changelog.

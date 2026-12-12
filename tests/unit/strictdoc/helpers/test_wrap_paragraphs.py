@@ -11,7 +11,7 @@ def test_short_text_unchanged() -> None:
 
 
 def test_long_paragraph_wrapped() -> None:
-    text = "word " * 20  # ~100 chars
+    text = "word " * 20  # ~100 chars.
     result = wrap_rst_text(text.strip(), 80)
     for line in result.split("\n"):
         assert len(line) <= 80
@@ -32,7 +32,7 @@ def test_unordered_list_long_item_wrapped() -> None:
     assert result != text
     lines = result.split("\n")
     assert len(lines) > 1
-    # Continuation must be indented to align with item content (2 spaces for "- ")
+    # Continuation must be indented to align with item content (2 spaces for "- ").
     assert lines[1].startswith("  ")
     for line in lines:
         assert len(line) <= 80
@@ -45,7 +45,7 @@ def test_ordered_list_long_item_wrapped() -> None:
     assert result != text
     lines = result.split("\n")
     assert len(lines) > 1
-    # Continuation must be indented to align with item content (3 spaces for "1. ")
+    # Continuation must be indented to align with item content (3 spaces for "1. ").
     assert lines[1].startswith("   ")
     for line in lines:
         assert len(line) <= 80
@@ -81,7 +81,7 @@ def test_empty_string() -> None:
 
 def test_link_keyword_not_split() -> None:
     # [LINK: some_uid] must never be broken at the space after the colon.
-    prefix = "word " * 14  # ~70 chars: pushes the keyword near the limit
+    prefix = "word " * 14  # ~70 chars: pushes the keyword near the limit.
     text = prefix.rstrip() + " [LINK: SOME_UID]"
     result = wrap_rst_text(text, 80)
     assert "[LINK: SOME_UID]" in result
@@ -165,12 +165,12 @@ def test_list_item_starting_with_link_then_prose_wraps_prose() -> None:
     # When an RST link opens the list item and prose follows, the prose after
     # the link must be wrapped with proper continuation indentation.
     long_link = "`Guide <https://strictdoc-project.github.io/strictdoc/strictdoc_01_user_guide.html>`_"
-    prose = "word " * 15  # enough to exceed 80 chars when combined
+    prose = "word " * 15  # Enough to exceed 80 chars when combined.
     text = f"- {long_link} {prose.strip()}"
     result = wrap_rst_text(text, 80)
     lines = result.split("\n")
-    # First line: marker + link (may exceed width: that is the allowed exception)
+    # First line: marker + link (may exceed width: that is the allowed exception).
     assert lines[0].startswith("- `")
-    # Continuation lines must be indented by 2 spaces (the "- " marker width)
+    # Continuation lines must be indented by 2 spaces (the "- " marker width).
     for line in lines[1:]:
         assert line.startswith("  ")

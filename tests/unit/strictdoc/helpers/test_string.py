@@ -47,7 +47,7 @@ def test_sanitize_04_single_line_removes_all_newlines() -> None:
 
 
 def test_sanitize_10_removes_all_trailing_whitespace_in_initializer() -> None:
-    # section statement below contains newlines:
+    # Section statement below contains newlines:
     field = """
 Hello world!    
 

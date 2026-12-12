@@ -54,15 +54,15 @@ def _wrap_chunk(chunk: str, line_width: int) -> str:
     lines = chunk.split("\n")
     non_empty = [line for line in lines if line]
 
-    # Already within width — nothing to do.
+    # Already within width: nothing to do.
     if all(len(line) <= line_width for line in lines):
         return chunk
 
-    # Blocks containing preserved lines — keep as-is.
+    # Blocks containing preserved lines: keep as-is.
     if any(_RST_PRESERVE_LINE_RE.match(line) for line in non_empty):
         return chunk
 
-    # Pure list block — wrap each item individually with correct continuation.
+    # Pure list block: wrap each item individually with correct continuation.
     if non_empty and all(_RST_LIST_ITEM_RE.match(line) for line in non_empty):
         return _wrap_list_block(lines, line_width)
 

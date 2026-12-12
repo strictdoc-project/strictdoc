@@ -940,12 +940,29 @@ def lint_fixit(
         )
 
 
+@task
+def lint_long_dashes(
+    context: invoke.Context,
+    path: str = "strictdoc/ developer/",
+) -> None:
+    # Ruff reports the en dash but not the em dash, so this Fixit rule checks
+    # both. The other Fixit rules of lint-fixit do not run here.
+    run_invoke_with_uv(
+        context,
+        UvEnvironment.CHECK,
+        f"""
+            fixit --rules .developer.fixit.check_long_dashes lint {path}
+        """,
+    )
+
+
 @task(aliases=["l"])
 def lint(context: invoke.Context) -> None:
     lint_commit(context)
     lint_ruff_format(context)
     lint_ruff(context)
     lint_mypy(context)
+    lint_long_dashes(context)
 
 
 @task(aliases=["t"])

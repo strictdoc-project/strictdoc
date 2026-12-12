@@ -10,7 +10,7 @@ from typing import List
 
 from strictdoc.helpers.string import _protect_inline, _restore_inline
 
-# Markdown list item markers (task lists matched first — more specific)
+# Markdown list item markers (task lists first, because they are more specific)
 #   group 1: leading whitespace
 #   group 2: marker including trailing space(s)
 #   group 3: content
@@ -53,15 +53,15 @@ def _wrap_chunk(chunk: str, line_width: int) -> str:
     lines = chunk.split("\n")
     non_empty = [line for line in lines if line]
 
-    # Already within width — nothing to do.
+    # Already within width: nothing to do.
     if all(len(line) <= line_width for line in lines):
         return chunk
 
-    # Blocks containing preserved lines — keep as-is.
+    # Blocks containing preserved lines: keep as-is.
     if any(_MD_PRESERVE_LINE_RE.match(line) for line in non_empty):
         return chunk
 
-    # Pure list block — wrap each item individually with correct continuation.
+    # Pure list block: wrap each item individually with correct continuation.
     if non_empty and all(_MD_LIST_ITEM_RE.match(line) for line in non_empty):
         return _wrap_list_block(lines, line_width)
 

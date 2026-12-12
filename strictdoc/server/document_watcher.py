@@ -201,7 +201,7 @@ class DocumentWatcher:
 
         Must be called **before** writing the file.  Because the inhibition is
         registered before the write, the debounce timer always fires into an
-        already-inhibited state — there is no race window between the write and
+        already-inhibited state: there is no race window between the write and
         the hash update that exists with a post-write approach.
         """
         with self._lock:

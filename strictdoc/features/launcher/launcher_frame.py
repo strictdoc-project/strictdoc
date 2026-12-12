@@ -311,7 +311,7 @@ class StrictDocLauncher(tk.Tk):
         self.open_browser_btn.grid(row=0, column=1, sticky="w", **padding)
 
         # Auto-open browser option. Use a BooleanVar so checking the box
-        # only sets the preference — it must not immediately open the browser.
+        # only sets the preference: it must not immediately open the browser.
         self.auto_open_browser_var = tk.BooleanVar(value=False)
         self.auto_open_browser = ttk.Checkbutton(
             work_frame,
@@ -1312,8 +1312,10 @@ class StrictDocLauncher(tk.Tk):
 
         editor = tk.Toplevel(self)
         if mode == "py":
+            # lint-ignore: StrictDoc_NoLongDashes
             editor.title("strictdoc_config.py – Advanced")  # noqa: RUF001
         else:
+            # lint-ignore: StrictDoc_NoLongDashes
             editor.title("strictdoc.toml – Advanced")  # noqa: RUF001
         editor.transient(self)
         editor.grab_set()

@@ -431,7 +431,7 @@ def create_main_router(
         assert isinstance(document, SDocDocument)
 
         # Inhibit before writing so the watcher's debounce always fires into
-        # an already-suppressed state — no race window between write and hash.
+        # an already-suppressed state: no race window between write and hash.
         if document.meta is not None:
             document_watcher = getattr(app.state, "document_watcher", None)
             if document_watcher is not None:
@@ -1679,7 +1679,7 @@ def create_main_router(
             export_action.traceability_index.get_parent_requirements(node)
             + export_action.traceability_index.get_children_requirements(node)
         )
-        # Nodes present in traceability but not declared on this node —
+        # Nodes present in traceability but not declared on this node:
         # derived connections (e.g. other nodes that reference this one as parent).
         derived_nodes = [
             req

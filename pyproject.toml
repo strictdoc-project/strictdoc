@@ -251,6 +251,7 @@ pythonpath = [
 enable = [
     ".developer.fixit.check_comments",
     ".developer.fixit.check_docstrings",
+    ".developer.fixit.check_long_dashes",
 ]
 
 # FIXME: Remove disable.

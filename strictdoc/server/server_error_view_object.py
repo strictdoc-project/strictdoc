@@ -31,10 +31,14 @@ class ServerErrorViewObject:
     def get_error_title(self) -> str:
         if self.error_code == 404:
             if self.path_type == "asset":
+                # lint-ignore: StrictDoc_NoLongDashes
                 return "404 — File Not Found"
+            # lint-ignore: StrictDoc_NoLongDashes
             return "404 — Page Not Found"
         if self.error_code == 500:
+            # lint-ignore: StrictDoc_NoLongDashes
             return "500 — Internal Server Error"
+        # lint-ignore: StrictDoc_NoLongDashes
         return f"{self.error_code} — Error"
 
     def get_error_text(self) -> str:

@@ -423,8 +423,13 @@ class SDWriter:
 
         output = ""
 
-        current_view: ViewElement = document.view.get_current_view(
-            self.project_config.view
+        # Only an explicitly requested view (export --view) filters the fields.
+        # Otherwise, e.g., when the server saves a document, all fields are
+        # written because a view only affects what is displayed.
+        current_view: Optional[ViewElement] = (
+            document.view.get_current_view(self.project_config.view)
+            if self.project_config.view is not None
+            else None
         )
         element = document.grammar.elements_by_type[section_content.node_type]
 
@@ -436,7 +441,7 @@ class SDWriter:
                     output += section_content.reserved_mid
                     output += "\n"
                 continue
-            if not current_view.includes_field(
+            if current_view is not None and not current_view.includes_field(
                 section_content.node_type, field_name
             ):
                 continue

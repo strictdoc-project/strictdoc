@@ -143,6 +143,7 @@ def pytest_runtest_makereport(
 ) -> Generator[None, Any, None]:  # pylint: disable=unused-argument
     """
     Wrap every test: pytest calls this hook before and after the test.
+
     https://stackoverflow.com/a/61526101/598057
     """
 

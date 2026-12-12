@@ -242,6 +242,8 @@ def screencast_server(
     context: invoke.Context, focus: Optional[str] = None, edit: bool = False
 ) -> None:
     """
+    Start a manual dev server for the tests/screencast scenarios.
+
     Manual dev server for tests/screencast scenarios: starts StrictDoc on a
     scenario's project (the shared demo fixture by default, or another
     scenario's project via --focus), for inspecting it in the browser.
@@ -440,6 +442,8 @@ def test_screencast(
     record_video: bool = False,
 ) -> None:
     """
+    Run the tests/screencast scenarios.
+
     Runs the tests/screencast scenarios: fast pass/fail checks by default,
     or (re)recording of the corresponding .webm videos with --record-video.
     """
@@ -468,6 +472,8 @@ def screencast_optimize_video(
     context: invoke.Context, focus: Optional[str] = None
 ) -> None:
     """
+    Convert the recorded screencast videos for the product website.
+
     Convert recorded tests/screencast/output/*.webm into muted,
     web-optimized .webm (VP9) and .mp4 (H.264) pairs under
     tests/screencast/output/web/, ready to hand off to the product website.
@@ -1162,6 +1168,7 @@ def release(
 ) -> None:
     """
     Make a release to PyPI or test package index (TestPyPI):
+
     https://pypi.org/project/strictdoc/
     https://test.pypi.org/project/strictdoc/
     """

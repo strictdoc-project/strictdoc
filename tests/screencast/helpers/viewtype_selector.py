@@ -7,6 +7,8 @@ from tests.screencast.helpers.screen import Screen
 
 class ViewTypeSelector:
     """
+    Drive the view type selector in the screencast scenarios.
+
     Playwright counterpart of
     tests/end2end/helpers/components/viewtype_selector.py, covering only
     what the screencast scenarios currently need.

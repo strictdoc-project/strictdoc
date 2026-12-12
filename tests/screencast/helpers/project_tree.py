@@ -13,6 +13,8 @@ if TYPE_CHECKING:
 
 class ProjectTree:
     """
+    Drive the project tree in the screencast scenarios.
+
     Playwright counterpart of
     tests/end2end/helpers/screens/project_index/screen_project_index.py,
     covering only what the screencast scenarios currently need.

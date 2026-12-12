@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 
 class Test(E2ECase):
     """
+    Check that a new requirement cannot reuse an existing UID.
+
     The test checks that StrictDoc validates the UID uniqueness when a
     requirement is being created. It is not a regression, we have simply not
     covered this validation case as we were implementing the Create Requirement

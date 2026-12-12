@@ -1,5 +1,7 @@
 """
-Screencast scenario: creating a project from scratch with `strictdoc new`,
+Screencast scenario: create a project and add a Rationale in the web UI.
+
+The scenario creates a project from scratch with `strictdoc new`,
 adding a Rationale to an existing Requirement through the web UI, then
 revealing the real resulting .sdoc source in an editor-style scene.
 
@@ -63,6 +65,7 @@ def wait_for_stable_scroll_height(
 ) -> None:
     """
     Wait until `locator.scrollHeight` stops changing between polls.
+
     Content that just appeared (e.g. a form that was just opened) can
     keep growing for a bit as it settles, so reading scrollHeight too
     early undershoots a "scroll to the bottom".

@@ -149,6 +149,14 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         ),
         Valid(
             """
+            \"\"\"
+            @relation(REQ-1, scope=file)
+            @relation(REQ-2, scope=file)
+            \"\"\"
+            """
+        ),
+        Valid(
+            """
             def f():
                 \"\"\"
                 Use it on a card. <sdoc-node-uid>
@@ -249,10 +257,12 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                 node_strings[-1] = node_strings[-1][:-3]
                 node_strings.append(" " * column + '"""')
 
-            if (
-                node_strings[2].strip() not in ('"""', "")
-                and "FIXME" not in node_strings[1]
-            ):
+            # A first line with a marker, for example @relation, is not a
+            # summary, so it needs no empty line after it.
+            if node_strings[2].strip() not in (
+                '"""',
+                "",
+            ) and should_check_string(node_strings[1]):
                 self.report(
                     node,
                     "The first line of a docstring must be separated "

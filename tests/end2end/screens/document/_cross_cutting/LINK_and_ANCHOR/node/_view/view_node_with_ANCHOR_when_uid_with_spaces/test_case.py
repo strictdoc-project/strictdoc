@@ -9,6 +9,8 @@ from tests.end2end.server import SDocTestServer
 class Test(E2ECase):
     def test(self) -> None:
         """
+        Check a LINK to an ANCHOR whose UID has a space.
+
         The basic test ensures that an ANCHOR that has a UID with a space character
         can be followed to by clicking a LINK that points to it.
         The HTML anchors should have all space characters replaced with "-".

@@ -7,8 +7,9 @@ from tests.end2end.helpers.components.field_widgets import FieldWidgets
 
 class AnchorWidget(FieldWidgets):  # pylint: disable=invalid-name
     """
-    The anchor widget of a multiline form field: the form with the UID and
-    the title of a new anchor.
+    Drive the anchor widget of a multiline form field.
+
+    The widget is the form with the UID and the title of a new anchor.
     """
 
     FORM = "//*[@data-testid='field-widgets-anchor-form']"

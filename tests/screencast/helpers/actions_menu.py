@@ -8,6 +8,8 @@ if TYPE_CHECKING:
 
 class ActionsMenu:
     """
+    Drive the actions menu in the screencast scenarios.
+
     Playwright counterpart of
     tests/end2end/helpers/components/actions_menu.py, covering only what
     the screencast scenarios currently need.

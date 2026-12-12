@@ -1,4 +1,6 @@
 """
+Register the screencast scenarios for a manual preview.
+
 Registry of screencast scenarios that can be previewed manually in a real
 browser via `invoke screencast-server --focus=<scenario>` (see
 tests/screencast/run_server.py and README.md).

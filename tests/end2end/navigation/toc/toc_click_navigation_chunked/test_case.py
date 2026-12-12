@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 class Test(E2ECase):
     def test(self) -> None:
         """
+        Check a TOC link click to a loaded chunk of a chunked document.
+
         Regression test: clicking a TOC link in a chunked document, where
         the target is already in the DOM (chunk 0, no lazy chunk needs to
         be force-loaded - see strictdoc_config.py), must produce the same

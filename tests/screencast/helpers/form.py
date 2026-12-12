@@ -10,6 +10,8 @@ if TYPE_CHECKING:
 
 class Form:
     """
+    Drive the forms in the screencast scenarios.
+
     Playwright counterpart of tests/end2end/helpers/form/form.py, covering
     only what the screencast scenarios currently need.
     """

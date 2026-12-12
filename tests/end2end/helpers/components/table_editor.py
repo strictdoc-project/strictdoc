@@ -10,8 +10,10 @@ from tests.end2end.helpers.components.field_widgets import FieldWidgets
 
 class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
     """
-    The table editor of a multiline form field: the table highlights, the
-    field's button in table mode, and the editor modal.
+    Drive the table editor of a multiline form field.
+
+    The table editor is the table highlights, the field's button in table
+    mode, and the editor modal.
     """
 
     MODAL = "//*[@data-testid='table-editor-modal']"
@@ -31,7 +33,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         assert actual == count, f"{actual} != {count}"
 
     def assert_overflow_cells(self, texts: List[str]) -> None:
-        """Assert the texts of the extra cells that have their own highlight."""
+        """
+        Assert the texts of the extra cells that have their own highlight.
+        """
         actual = self.test_case.execute_script(
             """
             const highlight = CSS.highlights.get('sdoc-table-overflow-cells');
@@ -43,7 +47,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
     LINK_POPUP = "//*[@data-testid='field-widgets-link-popup']"
 
     def wait_for_link_popup(self) -> None:
-        """Wait until the first list of targets arrives and the popup shows."""
+        """
+        Wait until the first list of targets arrives and the popup shows.
+        """
         self.test_case.assert_element(self.LINK_POPUP, by=By.XPATH)
 
     def assert_link_popup_closed(self) -> None:
@@ -70,8 +76,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     def do_open_insert(self) -> None:
         """
-        Open the editor with a new 3 x 3 table, a header and 2 rows, through
-        the insert menu.
+        Open the editor with a new 3 x 3 table through the insert menu.
+
+        The table has a header and 2 rows.
         """
         self.do_open_insert_menu()
         self.do_choose_insert_item("table")
@@ -122,8 +129,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     def do_paste_in_cell(self, row: int, column: int, text: str) -> None:
         """
-        Pastes the text at the caret of the cell, as do_paste_at_caret() does
-        in the field.
+        Paste the text at the caret of the cell.
+
+        The paste works as do_paste_at_caret() does in the field.
         """
         cell = self.test_case.find_element(
             self._cell_xpath(row, column), by=By.XPATH
@@ -156,7 +164,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         )
 
     def do_insert_column(self, at: int) -> None:
-        """Clicks the "+" that inserts a column at `at`."""
+        """
+        Click the "+" that inserts a column at `at`.
+        """
         self.test_case.click_xpath(
             f"{self.MODAL}//*[@data-testid='table-editor-insert-column'"
             f" and @data-column='{at}']"
@@ -164,8 +174,10 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     def do_menu_action(self, target: str, index: int, action: str) -> None:
         """
-        Clicks the grip of a body row or a column and an item of its menu:
-        insert-above, insert-below, insert-left, insert-right, delete.
+        Click the grip of a body row or a column and an item of its menu.
+
+        The menu items are insert-above, insert-below, insert-left,
+        insert-right and delete.
         """
         self.test_case.click_xpath(self._grip_xpath(target, index))
         self.test_case.click_xpath(
@@ -176,16 +188,19 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         self.do_menu_action("row", row, "delete")
 
     def do_click_extend(self, target: str) -> None:
-        """Clicks the bar below ("row") or right of ("column") the table."""
+        """
+        Click the bar below ("row") or right of ("column") the table.
+        """
         self.test_case.click_xpath(
             f"{self.MODAL}//*[@data-testid='table-editor-extend-{target}s']"
         )
 
     def do_drag_extend(self, target: str, steps: int) -> None:
         """
-        Drags the bar below ("row") or right of ("column") the table by
-        `steps` sizes of the last row or column; a negative count removes
-        empty ones.
+        Drag the bar below ("row") or right of ("column") the table.
+
+        The bar moves by `steps` sizes of the last row or column; a negative
+        count removes empty ones.
         """
         bar = self.test_case.find_element(
             f"{self.MODAL}//*[@data-testid='table-editor-extend-{target}s']",
@@ -209,9 +224,10 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     def _do_drag(self, target: str, index: int, before: int) -> None:
         """
-        Drags the grip of row or column `index` and drops it before the
-        row or column `before` (the header row is row 0), or after the last
-        one if `before` is the count.
+        Drag the grip of row or column `index` and drop it.
+
+        The drop is before the row or column `before` (the header row is row
+        0), or after the last one if `before` is the count.
         """
         source = self.test_case.find_element(
             self._grip_xpath(target, index), by=By.XPATH
@@ -261,6 +277,8 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         self.assert_not_open()
 
     def do_close_by_escape(self) -> None:
-        """Presses Escape in the focused editor cell."""
+        """
+        Press Escape in the focused editor cell.
+        """
         ActionChains(self.test_case.driver).send_keys(Keys.ESCAPE).perform()
         self.assert_not_open()

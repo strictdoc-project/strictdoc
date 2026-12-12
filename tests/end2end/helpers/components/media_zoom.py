@@ -32,10 +32,11 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def get_stage_scale(self) -> float:
         """
-        Read the scale factor off the stage's "matrix(a, b, c, d, tx, ty)"
-        transform. Only meaningful here because the stage is never
-        rotated/skewed, so the leading coefficient "a" is the uniform
-        scale.
+        Read the scale factor off the transform of the stage.
+
+        The transform is "matrix(a, b, c, d, tx, ty)". Only meaningful here
+        because the stage is never rotated/skewed, so the leading coefficient
+        "a" is the uniform scale.
         """
         transform = self.get_stage_transform()
         match = re.match(r"matrix\(([^,]+),", transform)
@@ -44,8 +45,9 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def get_stage_translate(self) -> tuple:
         """
-        Read (tx, ty) off the stage's "matrix(a, b, c, d, tx, ty)"
-        transform.
+        Read (tx, ty) off the transform of the stage.
+
+        The transform is "matrix(a, b, c, d, tx, ty)".
         """
         transform = self.get_stage_transform()
         match = re.match(
@@ -64,7 +66,8 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def do_close_with_backdrop_click(self) -> None:
         """
-        Clicks a corner of the overlay, away from the centered stage.
+        Click a corner of the overlay, away from the centered stage.
+
         Includes assert_not_open.
         """
         self.test_case.click_with_offset("sdoc-media-zoom", 10, 10)
@@ -77,14 +80,15 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def dispatch_click(self, element: WebElement) -> None:
         """
-        Fire a plain, script-dispatched "click" on the element, as
-        opposed to WebElement.click()'s real, trusted click. A trusted
-        click's own mousedown clears any existing selection as a browser
-        default action before the click handler under test ever runs,
-        which would erase a selection set up via the Range API in the
-        same test right before calling this. A dispatched, untrusted
-        click carries no such default action, so a selection set up just
-        before this call is still there when the click listener runs.
+        Fire a plain, script-dispatched "click" on the element.
+
+        This click is the opposite of WebElement.click()'s real, trusted
+        click. A trusted click's own mousedown clears any existing selection
+        as a browser default action before the click handler under test ever
+        runs, which would erase a selection set up via the Range API in the
+        same test right before calling this. A dispatched, untrusted click
+        carries no such default action, so a selection set up just before
+        this call is still there when the click listener runs.
         """
         self.test_case.execute_script(
             "arguments[0].dispatchEvent("

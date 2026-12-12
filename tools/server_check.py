@@ -1,4 +1,6 @@
 """
+Check whether a previous StrictDoc server occupies a port.
+
 Checks whether a port is occupied by a previous strictdoc.cli.main server
 process (walking process ancestry, so a --reload supervisor's
 multiprocessing worker/tracker children count too), and offers to stop it.
@@ -65,6 +67,8 @@ def command_is_strictdoc_server(command: str) -> bool:
 
 def is_strictdoc_server_pid(pid: int) -> bool:
     """
+    Return True if `pid` belongs to a strictdoc.cli.main server process tree.
+
     Return True if `pid` is a strictdoc.cli.main server process, or a descendant
     of one (e.g. a --reload supervisor's multiprocessing worker/tracker,
     which doesn't have "strictdoc.cli.main" in its own command line but is
@@ -132,6 +136,8 @@ def stop_pids(pids: list[int]) -> None:
 
 def free_strictdoc_port(port: int) -> bool:
     """
+    Stop a previous StrictDoc server on the port after a confirmation.
+
     If `port` is occupied by a previous strictdoc.cli.main server process,
     ask whether to stop it (and its child processes) and returns whether
     the caller should proceed with starting a new server. If it's occupied

@@ -365,6 +365,8 @@ class Form:  # pylint: disable=invalid-name
         self, mid: MID, test_id: str, field_value: str
     ) -> None:
         """
+        Select an option that is not the first option.
+
         field_value is the value of an option that is not the first option.
         That option becomes the active option, so Enter selects it.
         """

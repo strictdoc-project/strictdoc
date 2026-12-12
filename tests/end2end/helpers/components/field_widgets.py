@@ -11,8 +11,10 @@ from seleniumbase import BaseCase
 
 class FieldWidgets:  # pylint: disable=invalid-name
     """
-    The field widgets of a multiline form field: the caret, the field's
-    button, and the insert menu with its placeholder at the caret.
+    Drive the field widgets of a multiline form field.
+
+    The widgets are the caret, the field's button, and the insert menu with
+    its placeholder at the caret.
     """
 
     INSERT_MENU = "//*[@data-testid='field-widgets-insert-menu']"
@@ -36,8 +38,9 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def do_place_caret_after(self, text: str) -> None:
         """
-        Places the caret right after the first occurrence of `text` in the
-        field. A real click cannot target a character reliably.
+        Place the caret right after the first occurrence of `text`.
+
+        A real click cannot target a character reliably.
         """
         field = self.test_case.find_element(self.field_xpath, by=By.XPATH)
         found = self.test_case.execute_script(
@@ -62,7 +65,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def do_place_caret_on_next_line(self, text: str) -> None:
         """
-        Places the caret at the start of the line that follows `text`.
+        Place the caret at the start of the line that follows `text`.
+
         `text` must end its line.
         """
         self.do_place_caret_after(text)
@@ -113,6 +117,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def do_scroll_caret_to_viewport_center(self) -> None:
         """
+        Scroll the caret line away from the edges of the viewport.
+
         Away from the edges of the viewport, the whole caret line is in
         view, so typing does not make the browser scroll to the caret.
         do_scroll_caret_to_viewport_bottom() does not give this: it leaves
@@ -163,8 +169,10 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def do_paste_at_caret(self, text: str) -> None:
         """
-        Pastes the text as the browser would on Ctrl+V, with a paste event
-        that carries the text. A real Ctrl+V needs the system clipboard.
+        Paste the text as the browser would on Ctrl+V.
+
+        The paste event carries the text. A real Ctrl+V needs the system
+        clipboard.
         """
         field = self.test_case.find_element(self.field_xpath, by=By.XPATH)
         self.test_case.execute_script(
@@ -218,6 +226,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def wait_for_field_text(self, text: str, timeout: float = 5) -> None:
         """
+        Wait until the browser reports the caret move.
+
         For changes that come after a caret move: the browser reports the
         move with a delay (selectionchange).
         """
@@ -295,8 +305,10 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def assert_on_top(self, xpath: str) -> None:
         """
-        Nothing covers the center of the element, for example a modal. A
-        click does not prove it: SeleniumBase falls back to a script click.
+        Assert that nothing covers the center of the element.
+
+        An example of a cover is a modal. A click does not prove it:
+        SeleniumBase falls back to a script click.
         """
         element = self.test_case.find_element(xpath, by=By.XPATH)
         on_top = self.test_case.execute_script(

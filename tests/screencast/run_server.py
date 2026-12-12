@@ -66,6 +66,8 @@ def collect_pid_tree(pid: int) -> list[int]:
 
 def free_dev_port(port: int) -> None:
     """
+    Stop a previous run of this demo server on the port.
+
     If `port` is occupied by a previous run of this same demo server
     (matched by the fixture path in its command line), stop it. If it's
     occupied by anything else, raise instead of touching it.
@@ -120,6 +122,8 @@ def free_dev_port(port: int) -> None:
 
 def _display_width(text: str) -> int:
     """
+    Return the terminal column width of `text`.
+
     Terminal column width of `text`: wide characters (most emoji, CJK)
     render as 2 columns despite `len()` counting them as 1, which throws
     off plain `.center()`/`.ljust()` for a fixed-width box.
@@ -142,6 +146,8 @@ def _ljust(text: str, width: int) -> str:
 
 def print_banner(*, scenario: str, mode_label: str, url: str) -> None:
     """
+    Print a banner in the style of the StrictDoc server startup banner.
+
     Print a banner in the same ASCII-box style as StrictDoc's own server
     startup banner (strictdoc/server/app.py::print_welcome_message), so this
     reads as part of the same product rather than a one-off print.

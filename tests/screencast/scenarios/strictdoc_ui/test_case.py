@@ -1,6 +1,5 @@
 """
-Screencast scenario: browsing a StrictDoc document and switching to the
-table view.
+Screencast scenario: browse a StrictDoc document and switch to the table view.
 
 If this test fails, the "strictdoc-ui" screencast video is stale and must
 be re-recorded (see tests/screencast/README.md).

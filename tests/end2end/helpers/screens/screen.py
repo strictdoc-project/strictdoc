@@ -98,6 +98,8 @@ class Screen:
 
     def get_requirement_modal(self, node_order: int = -1) -> Requirement:
         """
+        Assert the text of an <sdoc-node-content>.
+
         Based on "//sdoc-node-content". Searches for an <sdoc-node-content>
         without taking the node <sdoc-node> into account.
 

@@ -8,7 +8,9 @@ from tests.end2end.server import SDocTestServer
 
 class Test(E2ECase):
     """
-    Verify that a standard document parsed from an .sdoc file with no source-code
+    Verify that a normal document has all actions enabled.
+
+    A standard document parsed from an .sdoc file with no source-code
     inclusions should have all document and node actions fully enabled.
     """
 

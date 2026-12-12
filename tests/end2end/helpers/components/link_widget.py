@@ -11,8 +11,9 @@ from tests.end2end.helpers.components.field_widgets import FieldWidgets
 
 class LinkWidget(FieldWidgets):  # pylint: disable=invalid-name
     """
-    The link widget of a multiline form field: the popup of link targets at
-    the caret.
+    Drive the link widget of a multiline form field.
+
+    The widget is the popup of link targets at the caret.
     """
 
     POPUP = "//*[@data-testid='field-widgets-link-popup']"

@@ -17,9 +17,11 @@ def write_drawio_strictdoc_config(
     path_to_project: str, option_name: str, option_value: str
 ) -> str:
     """
-    Write a strictdoc_config.py with the default features, the DRAWIO
-    feature, and the option that names the editor, drawio_url or
-    drawio_path. Return the path of the file.
+    Write a strictdoc_config.py with the DRAWIO feature.
+
+    The file has the default features, the DRAWIO feature, and the option
+    that names the editor, drawio_url or drawio_path. Return the path of the
+    file.
 
     The value is written with repr(), which escapes the backslashes of a
     Windows path. Without it, Python reads them as escape sequences when it
@@ -53,9 +55,10 @@ class _QuietHandler(SimpleHTTPRequestHandler):
 
 class FakeDrawioServer:
     """
-    Serves a test double of the draw.io editor (fake_drawio/index.html) on
-    a free port of its own. The editor has another origin than the
-    StrictDoc server, the same as the real draw.io editor.
+    Serve a test double of the draw.io editor on a free port of its own.
+
+    The test double is fake_drawio/index.html. The editor has another origin
+    than the StrictDoc server, the same as the real draw.io editor.
     """
 
     def __init__(self) -> None:
@@ -70,8 +73,9 @@ class FakeDrawioServer:
 
     def write_strictdoc_config(self, path_to_project: str) -> str:
         """
-        Write a strictdoc_config.py with the address of this editor (see
-        write_drawio_strictdoc_config()).
+        Write a strictdoc_config.py with the address of this editor.
+
+        See write_drawio_strictdoc_config().
         """
         return write_drawio_strictdoc_config(
             path_to_project, "drawio_url", self.get_url()

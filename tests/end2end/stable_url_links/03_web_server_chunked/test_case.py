@@ -23,6 +23,8 @@ CHUNK_1_XPATH = "//turbo-frame[@id='document-chunk-1']"
 
 class Test(E2ECase):
     """
+    Check a stable link to an anchor in a chunk that is not loaded.
+
     Regression test: a stable UID/MID link that resolves (via
     stable_uri_forwarder.js and the server's /UID/{uid_or_mid} redirect) to
     an anchor whose chunk is not loaded at initial page load must still end

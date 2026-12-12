@@ -37,6 +37,7 @@ def test_ends_with_closing_parenthesis_without_dot() -> None:
     assert ends_with_closing_parenthesis_without_dot("# Block (tilde)")
     assert not ends_with_closing_parenthesis_without_dot("# See render()")
     assert not ends_with_closing_parenthesis_without_dot("# (See this.)")
+    assert not ends_with_closing_parenthesis_without_dot("# (path, size)")
     assert not ends_with_closing_parenthesis_without_dot("# A sentence.")
 
 

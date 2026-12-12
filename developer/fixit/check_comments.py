@@ -74,12 +74,18 @@ def ends_with_closing_parenthesis_without_dot(text: str) -> bool:
     Check if a comment ends with a parenthesis that needs a dot after it.
 
     "# Fenced code block (tilde)" needs a dot. An empty call such as
-    "# See render()" or a sentence that ends inside the parentheses such
-    as "# (See the guide.)" does not.
+    "# See render()", a sentence that ends inside the parentheses such as
+    "# (See the guide.)" and a comment that is one parenthesized expression
+    such as "# (path, modification time, size)" do not.
     """
 
     text = text.rstrip()
-    return text.endswith(")") and not text.endswith(("()", ".)", "?)", "!)"))
+    body = text.lstrip("# \t")
+    return (
+        text.endswith(")")
+        and not text.endswith(("()", ".)", "?)", "!)"))
+        and not body.startswith("(")
+    )
 
 
 def find_last_significant_char_index(text: str) -> Optional[int]:
@@ -101,6 +107,7 @@ class StrictDoc_CheckCommentsRule(LintRule):
         Valid("# It works!"),
         Valid("# See render()"),
         Valid("# (See the guide.)"),
+        Valid("# (path, modification time in nanoseconds, size in bytes)"),
         Valid("# The sentence continues after the code,"),
         Valid("# The sentence continues after the code;"),
         Valid("# os.path.normpath() changes the last component."),

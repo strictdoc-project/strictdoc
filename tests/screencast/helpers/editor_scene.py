@@ -71,6 +71,8 @@ _INSERT_LINE_JS = """
 
 def _highlight_lines(text: str) -> list[str]:
     """
+    Return one highlighted HTML fragment per source line.
+
     One highlighted HTML fragment per source line (StrictDocLexer's rules
     each match exactly one line, so this lines up 1:1 with `text`'s lines).
     """
@@ -93,6 +95,8 @@ def reveal_change(
     page: Page, original_text: str, final_text: str, *, line_delay_ms: int = 350
 ) -> None:
     """
+    Reveal the changes between the original and the final text.
+
     Reveals whatever changed between `original_text` (already rendered by
     `render_original`) and `final_text`, one new line at a time, inserted
     at its real position (not just appended), so an edit in the middle

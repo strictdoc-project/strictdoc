@@ -5,6 +5,8 @@ from playwright.sync_api import Page, expect
 
 class Screen:
     """
+    Drive a screen in the screencast scenarios.
+
     Playwright counterpart of tests/end2end/helpers/screens/screen.py,
     covering only what the screencast scenarios currently need.
     """

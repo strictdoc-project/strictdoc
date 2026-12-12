@@ -1722,8 +1722,9 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         self, field_name: str, field_order: int = 1
     ) -> str:
         """
-        Return the value that the form sends for the field: the hidden input
-        next to it.
+        Return the value that the form sends for the field.
+
+        The value is in the hidden input next to the field.
         """
         field_order_str = "last()" if field_order == -1 else str(field_order)
         xpath_field = (
@@ -1752,8 +1753,9 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         self, field_name: str, field_order: int = 1
     ) -> None:
         """
-        Select the first upload placeholder of the field and deletes it
-        with Backspace, as the user would.
+        Select the first upload placeholder of the field and delete it.
+
+        The deletion uses Backspace, as the user would.
         """
         field_order_str = "last()" if field_order == -1 else str(field_order)
         xpath_field = (

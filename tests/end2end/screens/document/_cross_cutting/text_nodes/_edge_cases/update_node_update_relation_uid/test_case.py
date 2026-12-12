@@ -19,6 +19,7 @@ path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 class Test(E2ECase):
     """
     Ensures that this does no longer happen:
+
     AssertionError when updating the relation for a requirement #1856,
     https://github.com/strictdoc-project/strictdoc/issues/1856
     """

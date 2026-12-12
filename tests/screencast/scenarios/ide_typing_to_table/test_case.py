@@ -1,6 +1,5 @@
 """
-Screencast scenario: an IDE-style typing scene followed by the StrictDoc UI
-table view.
+Screencast scenario: IDE-style typing followed by the StrictDoc table view.
 
 If this test fails, the "ide-to-table" screencast video is stale and must
 be re-recorded (see tests/screencast/README.md).

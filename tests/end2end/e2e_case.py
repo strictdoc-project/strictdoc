@@ -18,8 +18,10 @@ def selenium_connection_error_retry_handler(
     times: int,
 ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """
-    Catching the Selenium exceptions to fix a sporadic ERR_CONNECTION_REFUSED
-    Selenium error.
+    Retry a test on a sporadic ERR_CONNECTION_REFUSED Selenium error.
+
+    The decorator catches the Selenium exceptions to fix a sporadic
+    ERR_CONNECTION_REFUSED Selenium error.
 
     The issue #1217:
     "Time to do something with ERR_CONNECTION_REFUSED Selenium errors on CI"

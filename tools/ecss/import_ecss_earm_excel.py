@@ -1,6 +1,7 @@
 r"""
-Convert ECSS Applicability Requirement Matrix (EARM) Excel to SDoc files,
-one SDoc file per one ECSS document.
+Convert ECSS Applicability Requirement Matrix (EARM) Excel to SDoc files.
+
+The script writes one SDoc file per one ECSS document.
 
 How to use this script:
 

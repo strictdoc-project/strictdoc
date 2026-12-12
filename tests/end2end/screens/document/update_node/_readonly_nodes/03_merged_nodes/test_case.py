@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 
 class Test(E2ECase):
     """
+    Verify the actions of a node that is partly generated from source code.
+
     E2E Test: Verifies that when a node is hybrid (exists in .sdoc but fields
     are populated from source code), destructive actions (Delete, Clone) are
     disabled, but constructive actions (Edit, Add Child) remain enabled.

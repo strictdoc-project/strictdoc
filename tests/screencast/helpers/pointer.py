@@ -47,6 +47,8 @@ _INIT_SCRIPT = """
 
 class Pointer:
     """
+    Make Playwright-driven interactions visible in recorded screencasts.
+
     Makes Playwright-driven interactions visible in recorded screencasts:
     a fake cursor travels to the target before every click, and the target
     is briefly highlighted so the viewer's eye doesn't miss it.

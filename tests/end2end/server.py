@@ -1,5 +1,6 @@
 """
 The implementation is loosely based on:
+
 A non-blocking read on a subprocess.PIPE in Python,
 https://stackoverflow.com/a/4896288/598057
 TODO: Consider switching from subprocess to asyncio for starting a server...
@@ -57,8 +58,10 @@ class ServerStderrReadThread(Thread):
 
 class TestStderrLogThread(Thread):
     """
-    Writes the server's stderr lines to the log file until it gets the
-    STOP_MARKER. SDocTestServer.close() puts the marker into the queue after
+    Write the server's stderr lines to the log file.
+
+    The writing stops when the thread gets the STOP_MARKER.
+    SDocTestServer.close() puts the marker into the queue after
     the last stderr line, so the thread writes all lines and then exits at
     once.
     """

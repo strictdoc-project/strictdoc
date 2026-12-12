@@ -37,4 +37,9 @@ class Test(E2ECase):
                 screen_project_index.do_open_modal_import_reqif()
             )
 
+            self.assert_text(
+                "Import ReqIF",
+                selector="//*[@data-testid='form-submit-action']",
+            )
+
             form_import.do_form_cancel()

@@ -8,22 +8,7 @@ extend-exclude = ["submodules"]
 [lint]
 select = [
   "A",
-  # "ANN",
-  # Annotate the types of function arguments.
-  "ANN001",
-  # Annotate the type of *args parameters.
-  "ANN002",
-  # Annotate the type of **kwargs parameters.
-  "ANN003",
-  # Annotate the return type of public functions.
-  "ANN201",
-  # Annotate the return type of private functions.
-  "ANN202",
-  # Annotate the return type of special methods, for example __init__.
-  "ANN204",
-  # Annotate the return type of static methods. The other ANN rules stay
-  # disabled.
-  "ANN205",
+  "ANN",
   "ARG",
   # "ASYNC",
   # Do not open files with blocking calls such as open() in async functions.
@@ -271,6 +256,11 @@ select = [
 ]
 
 ignore = [
+    # Do not use typing.Any in annotations. 228 violations, most of them in
+    # strictdoc/. Each fix replaces Any with a specific type that needs a
+    # manual check.
+    "ANN401",
+
     # TBD: Unnecessary `list` comprehension (rewrite using `list()`)
     "C416",
     # TBD: Unnecessary `map` usage (rewrite using a `list` comprehension)

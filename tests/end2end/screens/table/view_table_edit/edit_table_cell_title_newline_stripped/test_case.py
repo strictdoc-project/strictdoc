@@ -45,7 +45,7 @@ class Test(E2ECase):
 
             #
             # Case 1: Enter key is blocked in TITLE (singleline field).
-            # Pressing Enter must not insert a newline — value is saved on one line.
+            # Pressing Enter must not insert a newline: value is saved on one line.
             #
             # Root cause: editable_field_controller.js checked `data-editable`
             # instead of `data-field-type`, so `isSingle` was always false and
@@ -69,7 +69,7 @@ class Test(E2ECase):
 
             #
             # Case 2: Paste text containing newlines into TITLE.
-            # Newlines must be replaced with spaces — value is saved on one line without error.
+            # Newlines must be replaced with spaces: value is saved on one line without error.
             #
             # The paste handler in editable_field_controller.js calls filterSingleLine
             # only when isSingle is true. Without the fix (isSingle always false),

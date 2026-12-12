@@ -29,7 +29,7 @@ class Test(E2ECase):
 
             viewtype_selector = ViewType_Selector(self)
 
-            # Open menu — Table is never marked empty (same as Document); the
+            # Open menu: Table is never marked empty (same as Document); the
             # other views should be marked as empty.
             viewtype_selector.do_click_viewtype_handler()
             viewtype_selector.assert_viewtype_menu_opened()
@@ -50,7 +50,7 @@ class Test(E2ECase):
             form_edit_section.do_fill_in("TITLE", "New section")
             form_edit_section.do_form_submit()
 
-            # Open menu — all views are no longer empty.
+            # Open menu: all views are no longer empty.
             viewtype_selector.do_click_viewtype_handler()
             viewtype_selector.assert_viewtype_menu_opened()
             viewtype_selector.assert_menu_item_is_not_empty("table")

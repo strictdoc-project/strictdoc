@@ -89,7 +89,7 @@ def main() -> None:
 
     success_count, failure_count = 0, 0
     for i in range(1, 100):
-        print(f"--- Printing cycle #{i} — So far: 🟢{success_count} / 🔴{failure_count} ---")  # noqa: T201
+        print(f"--- Printing cycle #{i} - So far: 🟢{success_count} / 🔴{failure_count} ---")  # noqa: T201
         success = mutate_and_print(path_to_input_file)
         if success:
             success_count += 1

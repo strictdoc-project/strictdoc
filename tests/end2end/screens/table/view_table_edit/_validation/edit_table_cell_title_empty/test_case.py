@@ -39,7 +39,7 @@ class Test(E2ECase):
             screen_table.assert_edit_mode_on()
 
             #
-            # Clear TITLE and save by click-outside — server rejects (422),
+            # Clear TITLE and save by click-outside: server rejects (422),
             # form stays open in the cell, validation error is marked on the cell.
             #
             screen_table.assert_cell_has_no_validation_error(node_mid, "TITLE")
@@ -52,7 +52,7 @@ class Test(E2ECase):
             screen_table.assert_cell_is_inline_editing(node_mid, "TITLE")
 
             #
-            # Click the cell (re-focus), then Escape — cancels editing, restores
+            # Click the cell (re-focus), then Escape: cancels editing, restores
             # original value, clears validation error indicator.
             #
             screen_table.do_open_inline_cell(node_mid, "TITLE")
@@ -63,7 +63,7 @@ class Test(E2ECase):
 
             #
             # Case 2: After a 422 on TITLE, click a different cell (STATEMENT).
-            # [FEATURE: passive-open] TITLE stays open with the error — it is NOT
+            # [FEATURE: passive-open] TITLE stays open with the error: it is NOT
             # automatically restored when focus moves to another cell.
             # STATEMENT has no value in the fixture, but its cell is always rendered
             # with data-field-type="contenteditable" and is therefore clickable.
@@ -83,7 +83,7 @@ class Test(E2ECase):
             screen_table.assert_cell_has_validation_error(node_mid, "TITLE")
 
             # Re-activate TITLE by clicking it (STATEMENT closes via skip-save),
-            # then Escape — discards the invalid edit and restores original value.
+            # then Escape: discards the invalid edit and restores original value.
             screen_table.do_open_inline_cell(node_mid, "TITLE")
             screen_table.do_cancel_inline_cell_by_escape()
 

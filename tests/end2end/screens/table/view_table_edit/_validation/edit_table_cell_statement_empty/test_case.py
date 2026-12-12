@@ -39,7 +39,7 @@ class Test(E2ECase):
             screen_table.assert_edit_mode_on()
 
             #
-            # Open STATEMENT inline, clear the field, save by click-outside —
+            # Open STATEMENT inline, clear the field, save by click-outside:
             # server rejects (422), form stays open in the cell, validation error
             # is marked on the cell.
             #
@@ -56,7 +56,7 @@ class Test(E2ECase):
             screen_table.assert_cell_is_inline_editing(node_mid, "STATEMENT")
 
             #
-            # Click the cell (re-focus), then Escape — cancels editing, restores
+            # Click the cell (re-focus), then Escape: cancels editing, restores
             # original value, clears validation error indicator.
             #
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")

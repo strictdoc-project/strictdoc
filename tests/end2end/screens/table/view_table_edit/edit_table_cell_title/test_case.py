@@ -39,7 +39,7 @@ class Test(E2ECase):
             screen_table.assert_edit_mode_on()
 
             #
-            # Case 1: Open TITLE inline, type new value, cancel by Escape — value NOT saved.
+            # Case 1: Open TITLE inline, type new value, cancel by Escape. Value NOT saved.
             #
             screen_table.do_open_inline_cell(node_mid, "TITLE")
             form.do_fill_in("TITLE", "Cancelled title")
@@ -49,7 +49,7 @@ class Test(E2ECase):
             screen_table.assert_cell_dom_text(node_mid, "TITLE", "Old title")
 
             #
-            # Case 2: Open TITLE inline, save by click-outside — cell updates.
+            # Case 2: Open TITLE inline, save by click-outside. Cell updates.
             #
             screen_table.do_open_inline_cell(node_mid, "TITLE")
             form.do_fill_in("TITLE", "New title")

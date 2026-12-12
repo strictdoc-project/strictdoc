@@ -72,7 +72,7 @@ class Test(E2ECase):
             )
 
             #
-            # Case 1: Open STATEMENT inline, type new value, save by Cmd/Ctrl+Enter — cell updates.
+            # Case 1: Open STATEMENT inline, type new value, save by Cmd/Ctrl+Enter. Cell updates.
             #
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")
             form.do_fill_in("STATEMENT", "New statement.")
@@ -89,7 +89,7 @@ class Test(E2ECase):
             )
 
             #
-            # Case 2: Open COMMENT inline, type new value, save by Cmd/Ctrl+Enter — cell updates.
+            # Case 2: Open COMMENT inline, type new value, save by Cmd/Ctrl+Enter. Cell updates.
             #
             screen_table.do_open_inline_cell(node_mid, "COMMENT")
             comment_mid = MID(screen_table.get_comment_row_mid(order=1))

@@ -55,7 +55,7 @@ class Test(E2ECase):
 
             #
             # [FEATURE: passive-open]
-            # Case 2: click outside — STATEMENT stays passive-open, no re-save.
+            # Case 2: click outside. STATEMENT stays passive-open, no re-save.
             #
             screen_table.do_save_inline_cell_by_outside_click()
             screen_table.wait_for_cell_validation_error(node_mid, "STATEMENT")
@@ -65,7 +65,7 @@ class Test(E2ECase):
 
             #
             # [FEATURE: passive-open]
-            # Case 3: click TITLE while STATEMENT is passive-open — TITLE opens,
+            # Case 3: click TITLE while STATEMENT is passive-open. TITLE opens,
             # STATEMENT stays passive-open alongside it.
             #
             screen_table.do_open_inline_cell(node_mid, "TITLE")
@@ -81,7 +81,7 @@ class Test(E2ECase):
 
             #
             # [FEATURE: passive-open]
-            # Case 4: re-activate STATEMENT by clicking it — form NOT re-fetched,
+            # Case 4: re-activate STATEMENT by clicking it. Form NOT re-fetched,
             # just reactivated. Then Escape cancels: restores original value.
             #
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")

@@ -25,7 +25,7 @@ class Test(E2ECase):
             # Clear localStorage before navigating to TABLE screen.
             # Tests run with --reuse-session (shared browser), so localStorage
             # persists across test cases. Clearing here ensures the table JS
-            # starts with no saved state — this test explicitly controls what
+            # starts with no saved state: this test explicitly controls what
             # goes into storage as part of verifying the persistence mechanism.
             self.clear_local_storage()
 
@@ -33,13 +33,13 @@ class Test(E2ECase):
             screen_table = viewtype_selector.do_go_to_table()
             screen_table.assert_on_screen_table()
 
-            # Hide "Level" via the toolbar — URL gets ?hidden=Level
+            # Hide "Level" via the toolbar: URL gets ?hidden=Level
             screen_table.do_open_toolbar_panel()
             screen_table.do_toggle_column("Level")
             self.assert_url_contains("hidden=Level")
             screen_table.assert_column_header_hidden("Level")
 
-            # Navigate to the same page without query params —
+            # Navigate to the same page without query params:
             # state must be restored from localStorage.
             self.reload_page_without_query()
             screen_table.assert_on_screen_table()

@@ -33,7 +33,7 @@ class Test(E2ECase):
             assert node_mid is not None
 
             #
-            # Case 1: Edit mode is OFF — clicking the STATEMENT cell does NOT open inline form.
+            # Case 1: Edit mode is OFF. Clicking the STATEMENT cell does NOT open inline form.
             #
             screen_table.assert_edit_mode_off()
             screen_table.do_click_cell(node_mid, "STATEMENT")
@@ -42,7 +42,7 @@ class Test(E2ECase):
             )
 
             #
-            # Case 2: Enable edit mode — clicking STATEMENT opens the inline form.
+            # Case 2: Enable edit mode. Clicking STATEMENT opens the inline form.
             #
             screen_table.do_toggle_edit_mode()
             screen_table.assert_edit_mode_on()
@@ -50,7 +50,7 @@ class Test(E2ECase):
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")
 
             #
-            # Case 3: Press Escape — inline form closes, value NOT changed.
+            # Case 3: Press Escape. Inline form closes, value NOT changed.
             #
             screen_table.do_cancel_inline_cell_by_escape()
             screen_table.wait_for_cell_not_editing(node_mid, "STATEMENT")

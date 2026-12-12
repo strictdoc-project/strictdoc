@@ -39,7 +39,7 @@ class Test(E2ECase):
             requirement = screen_document.get_node()
 
             #
-            # Case 1: Adding a new empty relation field — form saves successfully,
+            # Case 1: Adding a new empty relation field. Form saves successfully,
             # the empty relation is silently skipped (not saved).
             # The existing PARENT: REQ-002 relation is preserved.
             #

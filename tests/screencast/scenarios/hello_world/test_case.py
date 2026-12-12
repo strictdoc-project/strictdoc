@@ -41,8 +41,8 @@ def run_strictdoc_new(project_dir: Path) -> str:
 
     # Passed as a relative path, run from its own parent directory, so
     # the command's own printed output ("Location: ...", "cd ...") reads
-    # short and relative — the same as a real user typing `strictdoc new
-    # hello-world` — instead of leaking pytest's absolute tmp_path.
+    # short and relative (the same as a real user typing `strictdoc new
+    # hello-world`) instead of leaking pytest's absolute tmp_path.
     # subprocess's cwd must already exist (unlike `strictdoc new` itself,
     # which happily creates its target); callers like manual_scenarios.py
     # may not have created it yet.
@@ -95,7 +95,7 @@ class Test:
         project_dir = tmp_path / "hello-world"
         cli_output = run_strictdoc_new(project_dir)
 
-        # The output appears in full, scrolled to the top — read the
+        # The output appears in full, scrolled to the top: read the
         # banner first...
         demo_text.evaluate(
             "(el, text) => { el.textContent += text; }", cli_output
@@ -135,7 +135,7 @@ class Test:
             # Scene 3: follow the traceability link up to the parent
             # requirement (a real cross-document navigation to
             # High-Level Requirements), then back down via its child
-            # relation — showing the link between the two documents is
+            # relation, showing that the link between the two documents is
             # real and works both ways.
             llr_1 = Requirement.with_node(pointer)
             llr_1.do_click_parent_relation()
@@ -152,7 +152,7 @@ class Test:
             form_edit_requirement = llr_1.do_open_form_edit_requirement()
 
             # Scroll the content area to the bottom before typing starts,
-            # so the (last) Rationale field is settled in view — purely
+            # so the (last) Rationale field is settled in view. This is purely
             # cosmetic, .main already has scroll-behavior: smooth. The
             # form's height keeps growing for a bit right after it opens
             # (its fields animate/settle in), so scrollHeight must be

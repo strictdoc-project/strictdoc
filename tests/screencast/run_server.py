@@ -186,7 +186,7 @@ def parse_args() -> argparse.Namespace:
             "Serve the scenario's real, persistent files (the shared "
             "fixture itself, or a generated project reused across "
             "restarts) instead of a disposable, freshly rebuilt copy. "
-            "Changes made through the UI are real and stick around — "
+            "Changes made through the UI are real and stick around; "
             "opt in only when that's the point."
         ),
     )

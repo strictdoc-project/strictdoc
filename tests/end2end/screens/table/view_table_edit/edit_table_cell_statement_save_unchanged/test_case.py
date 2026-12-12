@@ -39,7 +39,7 @@ class Test(E2ECase):
 
             #
             # Open a multiline cell (STATEMENT), make no changes, save by clicking outside.
-            # The file must be unchanged — no CR characters (\r) must be introduced.
+            # The file must be unchanged: no CR characters (\r) must be introduced.
             #
             # Root cause: table_view_edit.js used `new FormData(form)` as the fetch
             # body, which triggers multipart/form-data encoding. Per spec, multipart
@@ -48,7 +48,7 @@ class Test(E2ECase):
             # file and appeared as ^M in git diffs.
             #
             # Fix: table_view_edit.js now uses `new URLSearchParams(new FormData(form))`
-            # (application/x-www-form-urlencoded), which sends \n as %0A — no CRLF.
+            # (application/x-www-form-urlencoded), which sends \n as %0A: no CRLF.
             # The sanitizer also now normalises \r\n → \n as a server-side safeguard.
             #
             # Without the fix, compare_sandbox_and_expected_output() fails because

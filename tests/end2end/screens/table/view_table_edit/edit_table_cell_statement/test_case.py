@@ -39,7 +39,7 @@ class Test(E2ECase):
             screen_table.assert_edit_mode_on()
 
             #
-            # Case 1: Open STATEMENT inline, type new value, cancel by Escape — value NOT saved.
+            # Case 1: Open STATEMENT inline, type new value, cancel by Escape. Value NOT saved.
             #
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")
             form.do_fill_in("STATEMENT", "Cancelled statement.")
@@ -51,7 +51,7 @@ class Test(E2ECase):
             )
 
             #
-            # Case 2: Open STATEMENT inline, type new value, save — cell updates.
+            # Case 2: Open STATEMENT inline, type new value, save. Cell updates.
             #
             screen_table.do_open_inline_cell(node_mid, "STATEMENT")
             form.do_fill_in("STATEMENT", "New statement.")
@@ -63,7 +63,7 @@ class Test(E2ECase):
             )
 
             #
-            # Case 3: Open RATIONALE inline, type new value, save — cell updates.
+            # Case 3: Open RATIONALE inline, type new value, save. Cell updates.
             #
             screen_table.do_open_inline_cell(node_mid, "RATIONALE")
             form.do_fill_in("RATIONALE", "New rationale.")

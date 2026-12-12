@@ -132,30 +132,7 @@ select = [
   # Remove an else or elif branch after a continue statement. The other RET
   # rules stay disabled.
   "RET507",
-  # "RUF",
-  # Use ASCII characters instead of ambiguous Unicode characters in
-  # docstrings.
-  "RUF002",
-  # Use ASCII characters instead of ambiguous Unicode characters in comments.
-  "RUF003",
-  # Use unpacking instead of concatenation to build a list or a tuple.
-  "RUF005",
-  # Use conversion flags such as !s and !r in f-strings.
-  "RUF010",
-  # Annotate mutable class attributes with typing.ClassVar.
-  "RUF012",
-  # Put parentheses around an and expression that an or expression contains.
-  "RUF021",
-  # Keep __all__ sorted.
-  "RUF022",
-  # Put None at the end of a type union.
-  "RUF036",
-  # Escape regular expression metacharacters or use a raw string in the match
-  # argument of pytest.raises.
-  "RUF043",
-  # Prefix an unpacked variable that is never used with an underscore. The
-  # other RUF rules stay disabled.
-  "RUF059",
+  "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as
   # hashlib.md5(). The other S rules stay disabled.
@@ -344,6 +321,15 @@ ignore = [
     # "b". Each call needs a manual choice between Path.stem and
     # Path.with_suffix("").
     "PTH122",
+
+    # RUF001: ambiguous Unicode characters in strings. 19 violations, all of
+    # them deliberate: no-break spaces and Cyrillic letters in test data, and
+    # en dashes in user-facing text.
+    "RUF001",
+    # RUF100: unused noqa comments. 81 violations: 37 noqa comments for
+    # enabled rules that no longer report the line, and 44 noqa comments for
+    # rules that ruff.toml does not enable, for example BLE001.
+    "RUF100",
 
     "UP035", # [*] Import from `collections.abc` instead: `Iterator`
 ]

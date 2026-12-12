@@ -13,7 +13,7 @@ from strictdoc.helpers.string import _protect_inline, _restore_inline
 # Markdown list item markers (task lists first, because they are more specific)
 #   group 1: leading whitespace
 #   group 2: marker including trailing space(s)
-#   group 3: content.
+#   group 3: content
 _MD_LIST_ITEM_RE = re.compile(
     r"^(\s*)"
     r"([-*+] \[[ xX]\] |[-*+] |\d+[.)]\s+)"

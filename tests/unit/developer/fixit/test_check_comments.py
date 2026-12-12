@@ -3,6 +3,7 @@ from fixit.testing import add_lint_rule_tests_to_module
 from developer.fixit.check_comments import (
     StrictDoc_CheckCommentsRule,
     ends_with_closing_parenthesis_without_dot,
+    is_indented_line,
     is_separator_line,
     starts_with_code_word,
 )
@@ -37,3 +38,9 @@ def test_ends_with_closing_parenthesis_without_dot() -> None:
     assert not ends_with_closing_parenthesis_without_dot("# See render()")
     assert not ends_with_closing_parenthesis_without_dot("# (See this.)")
     assert not ends_with_closing_parenthesis_without_dot("# A sentence.")
+
+
+def test_is_indented_line() -> None:
+    assert is_indented_line("#       ![](_assets/picture.svg)")
+    assert is_indented_line("#   group 3: content")
+    assert not is_indented_line("# A comment.")

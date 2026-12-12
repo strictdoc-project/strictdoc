@@ -160,7 +160,7 @@ and optionally delete them to keep the repository clean.
         # e.g., .. image:: ./_assets/0011223344556677889900aabbccddeeff/picture.svg
         #       <img src="./_assets/0011223344556677889900aabbccddeeff/picture.svg" />
         #       ![](./_assets/0011223344556677889900aabbccddeeff/picture.svg)
-        #       ![](_assets/0011223344556677889900aabbccddeeff/picture.svg).
+        #       ![](_assets/0011223344556677889900aabbccddeeff/picture.svg)
         asset_regex = re.compile(
             r"(image::\s+|src=\"|\]\()"
             r"(?:\./)?(_assets/[^\s'\"\)\]>]+)"

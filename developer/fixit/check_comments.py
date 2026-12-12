@@ -59,6 +59,16 @@ def is_separator_line(text: str) -> bool:
     return SEPARATOR_REGEX.search(text.rstrip()) is not None
 
 
+# A comment line with 2 or more spaces after the # is indented: it shows a
+# code example or continues a list item, for example
+# "#       ![](_assets/picture.svg)". It does not end with a dot.
+INDENTED_LINE_REGEX = re.compile(r"^#\s{2,}\S")
+
+
+def is_indented_line(text: str) -> bool:
+    return INDENTED_LINE_REGEX.match(text) is not None
+
+
 def ends_with_closing_parenthesis_without_dot(text: str) -> bool:
     """
     Check if a comment ends with a parenthesis that needs a dot after it.
@@ -103,6 +113,12 @@ class StrictDoc_CheckCommentsRule(LintRule):
         Valid("# Export ----------------------------------"),
         Valid("# ------------------------------------------"),
         Valid("# )"),
+        Valid(
+            """
+            # An image reference, for example:
+            #       ![](_assets/picture.svg)
+            """
+        ),
         Valid("# A comment with a marker: @relation(REQ-1, scope=file)"),
     ]
     INVALID: ClassVar[List[Union[str, Invalid]]] = [
@@ -184,6 +200,7 @@ class StrictDoc_CheckCommentsRule(LintRule):
             last_index is not None
             and should_check_string(comment.value)
             and not is_separator_line(comment.value)
+            and not is_indented_line(comment.value)
             and (
                 comment.value[last_index]
                 not in (

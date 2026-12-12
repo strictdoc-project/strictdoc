@@ -21,7 +21,7 @@ def mutate_and_print(path_to_input_file: str) -> bool:
 
     text = Path(path_to_input_file).open(encoding="utf-8").read()
 
-    # Parse HTML into DOM
+    # Parse HTML into DOM.
     tree = html.fromstring(text)
 
     # Pick a random element
@@ -39,7 +39,7 @@ def mutate_and_print(path_to_input_file: str) -> bool:
 
             node.text = extra_text
 
-    # Serialize back to HTML
+    # Serialize back to HTML.
     mutated_html = etree.tostring(tree, pretty_print=False, method="html", encoding="unicode")
 
     # Save next to input file

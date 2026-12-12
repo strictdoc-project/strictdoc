@@ -27,7 +27,7 @@ def get_last_10_non_merge_commits() -> List[str]:
             "log",
             # Skip merge commits.
             "--no-merges",
-            # Last 10 commits
+            # Last 10 commits.
             "-n",
             "10",
             # Full commit message + ASCII record separator.
@@ -77,17 +77,17 @@ def validate_commits(commit_messages: List[str]) -> None:
     for commit_message_ in commit_messages:
         assert len(commit_message_) > 0
 
-        # Only check the first line
+        # Only check the first line.
         first_line = commit_message_.splitlines()[0]
         if "WIP" in first_line and not is_github_ci():
             commit_titles.append(f"WIP: {first_line}")
             continue
 
         # Regex breakdown:
-        # ^(feat|fix|refactor|...)  -> type must be one of the allowed types
-        # (\([^\)]+\))?         -> optional scope inside parentheses
-        # :\s                   -> colon followed by a space
-        # .+                    -> description must have at least one character
+        #   ^(feat|fix|refactor|...)  -> type must be one of the allowed types
+        #   (\([^\)]+\))?             -> optional scope inside parentheses
+        #   :\s                       -> colon followed by a space
+        #   .+                        -> description has at least one character
         pattern = r"^(" + "|".join(ALLOWED_TYPES) + r")(\([^\)]+\))?!?: .+"
 
         if re.match(pattern, first_line) is None:

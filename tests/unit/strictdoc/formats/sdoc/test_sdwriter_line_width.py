@@ -37,8 +37,8 @@ STATEMENT: >>>
 
 
 def test_sdwriter_wraps_long_paragraph() -> None:
-    # 100-char line that should be wrapped at 80
-    long_line = "word " * 20  # 100 chars
+    # 100-char line that should be wrapped at 80.
+    long_line = "word " * 20  # 100 chars.
     input_sdoc = f"""\
 [DOCUMENT]
 TITLE: Test
@@ -107,6 +107,6 @@ STATEMENT: >>>
     writer = SDWriter(config)
     output = writer.write(document)
 
-    # List items should NOT be wrapped (structured content)
+    # List items should NOT be wrapped (structured content).
     assert "- Item one that is quite long" in output
     assert "- Item two that is also quite long" in output

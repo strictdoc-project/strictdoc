@@ -1,0 +1,26 @@
+from fixit.testing import add_lint_rule_tests_to_module
+
+from developer.fixit.check_comments import (
+    StrictDoc_CheckCommentsRule,
+    is_separator_line,
+    starts_with_code_word,
+)
+
+# Generate one unittest test case for each VALID and INVALID example of the
+# rule.
+add_lint_rule_tests_to_module(globals(), [StrictDoc_CheckCommentsRule()])
+
+
+def test_starts_with_code_word() -> None:
+    assert starts_with_code_word("# os.path.normpath() changes", 2)
+    assert starts_with_code_word("# project_root is a folder", 2)
+    assert starts_with_code_word("# task.md disables Move", 2)
+    assert starts_with_code_word("# textContent of the element", 2)
+    assert not starts_with_code_word("# the folder of the project", 2)
+
+
+def test_is_separator_line() -> None:
+    assert is_separator_line("# ---------------------------")
+    assert is_separator_line("# Export ---------------------")
+    assert is_separator_line("# =====")
+    assert not is_separator_line("# A comment - with a hyphen")

@@ -1,6 +1,7 @@
-from typing import List, Optional, Tuple
+import re
+from typing import ClassVar, List, Optional, Tuple, Union
 
-from fixit import LintRule
+from fixit import Invalid, LintRule, Valid
 from libcst import Comment, Module
 from libcst.metadata import ParentNodeProvider, PositionProvider
 
@@ -25,8 +26,27 @@ def find_first_significant_char_index(text: str) -> Optional[int]:
     return None
 
 
+# A word that contains one of these characters or a lowercase letter followed
+# by an uppercase letter is a code name, for example os.path, project_root,
+# task.md or textContent. The case of a code name must not change.
+CODE_WORD_REGEX = re.compile(r"[_./()\[\]`=:<>]|[a-z][A-Z]")
+
+# A comment that ends with 3 or more of these characters is a separator line,
+# for example "# Export ------". It does not end with a dot.
+SEPARATOR_REGEX = re.compile(r"[-=*~#_]{3,}$")
+
+
 def should_check_string(string: str) -> bool:
     return not any(rs in string for rs in RESERVED_STRINGS)
+
+
+def starts_with_code_word(text: str, first_index: int) -> bool:
+    first_word = text[first_index:].split(maxsplit=1)[0]
+    return CODE_WORD_REGEX.search(first_word) is not None
+
+
+def is_separator_line(text: str) -> bool:
+    return SEPARATOR_REGEX.search(text.rstrip()) is not None
 
 
 def find_last_significant_char_index(text: str) -> Optional[int]:
@@ -41,6 +61,30 @@ class StrictDoc_CheckCommentsRule(LintRule):
         ParentNodeProvider,
         PositionProvider,
     )
+
+    VALID: ClassVar[List[Union[str, Valid]]] = [
+        Valid("# A comment that ends with a dot."),
+        Valid("# Does it end with a question mark?"),
+        Valid("# It works!"),
+        Valid("# os.path.normpath() changes the last component."),
+        Valid("# project_root is the folder of the project."),
+        Valid("# textContent of the element."),
+        Valid("# Export ----------------------------------"),
+        Valid("# ------------------------------------------"),
+        Valid("# A comment with a marker: @relation(REQ-1, scope=file)"),
+    ]
+    INVALID: ClassVar[List[Union[str, Invalid]]] = [
+        Invalid(
+            "# a comment that starts with a lowercase letter.",
+            expected_replacement=(
+                "# A comment that starts with a lowercase letter."
+            ),
+        ),
+        Invalid(
+            "# A comment without a dot",
+            expected_replacement="# A comment without a dot.",
+        ),
+    ]
 
     def __init__(self) -> None:
         super().__init__()
@@ -63,6 +107,7 @@ class StrictDoc_CheckCommentsRule(LintRule):
                 if (
                     first_index is not None
                     and comment_.value[first_index].islower()
+                    and not starts_with_code_word(comment_.value, first_index)
                 ):
                     patched_node_value = (
                         comment_.value[:first_index]
@@ -101,11 +146,13 @@ class StrictDoc_CheckCommentsRule(LintRule):
         if (
             last_index is not None
             and should_check_string(comment.value)
+            and not is_separator_line(comment.value)
             and comment.value[last_index]
             not in (
                 ".",
                 ":",
                 "?",
+                "!",
                 ")",
                 "]",
                 "}",

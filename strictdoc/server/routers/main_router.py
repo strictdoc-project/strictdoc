@@ -5580,7 +5580,7 @@ def create_main_router(
             )
 
         # If found, send a 302 redirect response to guide the user to the
-        # correct URL (page + #anchor)
+        # correct URL (page + #anchor).
         if linkable_node is not None:
             link_renderer = LinkRenderer(
                 root_path="", static_path=project_config.dir_for_sdoc_assets

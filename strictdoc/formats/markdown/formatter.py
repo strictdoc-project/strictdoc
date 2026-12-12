@@ -23,10 +23,10 @@ _MD_LIST_ITEM_RE = re.compile(
 # Lines that signal content that must not be reflowed.
 _MD_PRESERVE_LINE_RE = re.compile(
     r"^("
-    r"\s"  # Indented block (code, continuation, blockquote)
+    r"\s"  # Indented block (code, continuation, blockquote).
     r"|#{1,6} "  # ATX heading.
     r"|`{3}"  # Fenced code block.
-    r"|~{3}"  # Fenced code block (tilde)
+    r"|~{3}"  # Fenced code block (tilde).
     r"|>"  # Blockquote.
     r"|\|"  # Table cell.
     r"|\+[-=]"  # Table border.
@@ -84,8 +84,8 @@ def _wrap_list_block(lines: List[str], line_width: int) -> str:
 
 
 def _wrap_list_item(line: str, m: "re.Match[str]", line_width: int) -> str:
-    leading = m.group(1)  # Leading whitespace (nesting indent)
-    marker = m.group(2)  # Marker including trailing space(s)
+    leading = m.group(1)  # Leading whitespace (nesting indent).
+    marker = m.group(2)  # Marker including trailing space(s).
     subsequent = leading + " " * len(marker)
 
     protected = _protect_inline(line)

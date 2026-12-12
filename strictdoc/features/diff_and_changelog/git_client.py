@@ -234,7 +234,7 @@ class GitClient:
 
         # Build a snapshot commit from a temporary index file:
         # - does not mutate real index/stash/refs
-        # - includes tracked and untracked files (`git add -A`)
+        # - includes tracked and untracked files (`git add -A`).
         temp_index_fd, temp_index_path = tempfile.mkstemp(
             prefix="strictdoc_head_plus_index_"
         )

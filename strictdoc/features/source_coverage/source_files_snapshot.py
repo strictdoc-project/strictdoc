@@ -20,7 +20,7 @@ from typing import List, Optional, Sequence, Tuple
 from strictdoc.core.file_system.source_tree import SourceFile
 from strictdoc.core.project_config import ProjectConfig
 
-# (path, modification time in nanoseconds, size in bytes)
+# (path, modification time in nanoseconds, size in bytes).
 SourceFileState = Tuple[str, int, int]
 
 SNAPSHOT_FILE_NAME = "source_coverage_source_files.json"

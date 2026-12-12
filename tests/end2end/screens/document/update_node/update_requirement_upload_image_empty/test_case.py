@@ -1,5 +1,5 @@
 """
-test the error reporting for image uploads
+Test the error reporting for image uploads.
 """
 
 from typing import TYPE_CHECKING

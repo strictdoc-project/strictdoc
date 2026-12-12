@@ -1437,14 +1437,18 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         )
 
     def assert_document_config_edit_is_locked(self) -> None:
-        """Verify the document-level edit button is disabled."""
+        """
+        Verify the document-level edit button is disabled.
+        """
         element_class = self.test_case.get_attribute(
             '[data-testid="document-edit-config-action-disabled"]', "class"
         )
         assert "action_button--disabled" in element_class
 
     def assert_document_config_edit_is_unlocked(self) -> None:
-        """Verify the document-level edit button is fully interactive."""
+        """
+        Verify the document-level edit button is fully interactive.
+        """
         self.test_case.assert_element_present(
             '[data-testid="document-edit-config-action"]'
         )

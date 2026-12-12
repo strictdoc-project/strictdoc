@@ -7,7 +7,9 @@ from tests.end2end.helpers.screens.document.form_edit_requirement import (
 
 
 class AddNode_Menu:  # pylint: disable=invalid-name
-    """Drop-down list of links to add nodes."""
+    """
+    Drop-down list of links to add nodes.
+    """
 
     def __init__(self, test_case: BaseCase, node_xpath: str) -> None:
         assert isinstance(test_case, BaseCase)

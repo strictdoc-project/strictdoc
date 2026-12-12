@@ -125,7 +125,9 @@ def test_favicon_template_tags_output_with_the_given_variant() -> None:
 
 
 def test_render_favicon_svg_wires_resolved_variant_into_the_template() -> None:
-    """Guards the Python -> Jinja handoff, not just each half separately."""
+    """
+    Guards the Python -> Jinja handoff, not just each half separately.
+    """
     project_config = _project_config(
         is_development_mode=True, is_test_env=False
     )

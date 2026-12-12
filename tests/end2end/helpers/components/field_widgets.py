@@ -235,7 +235,9 @@ class FieldWidgets:  # pylint: disable=invalid-name
     # Button.
 
     def assert_button(self, mode: str) -> None:
-        """`mode` is "insert" or "edit"."""
+        """
+        `mode` is "insert" or "edit".
+        """
         self.test_case.assert_element(
             f"{self.button_xpath}[@data-mode='{mode}']", by=By.XPATH
         )
@@ -276,7 +278,9 @@ class FieldWidgets:  # pylint: disable=invalid-name
         self.test_case.assert_element_not_present(self.PLACEHOLDER, by=By.XPATH)
 
     def assert_insert_items(self, widget_ids: List[str]) -> None:
-        """Assert the visible items of the insert menu, in order."""
+        """
+        Assert the visible items of the insert menu, in order.
+        """
         actual = self.test_case.execute_script(
             """
             return [...document.querySelectorAll(arguments[0])]

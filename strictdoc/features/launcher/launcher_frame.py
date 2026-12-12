@@ -484,7 +484,9 @@ class StrictDocLauncher(tk.Tk):
                 pass
 
     def _open_help_link(self, selection: str | None = None) -> None:
-        """Open the selected help/documentation link in the default browser."""
+        """
+        Open the selected help/documentation link in the default browser.
+        """
         sel = (
             selection or getattr(self, "helper_docs_var", tk.StringVar()).get()
         )
@@ -673,7 +675,9 @@ class StrictDocLauncher(tk.Tk):
         self._save_auto_open_browser_state()
 
     def choose_workspace(self) -> None:
-        """Open a directory selection dialog to choose the StrictDoc workspace."""
+        """
+        Open a directory selection dialog to choose the StrictDoc workspace.
+        """
         directory = filedialog.askdirectory(title="Select StrictDoc workspace")
         if not directory:
             return
@@ -689,7 +693,9 @@ class StrictDocLauncher(tk.Tk):
         self.set_status(f"Workspace set: {directory}")
 
     def _on_workspace_enter(self) -> None:
-        """Handle Enter key in the workspace field."""
+        """
+        Handle Enter key in the workspace field.
+        """
         if not self._ensure_workspace():
             return
 
@@ -702,7 +708,9 @@ class StrictDocLauncher(tk.Tk):
         self.set_status(f"Workspace set: {directory}")
 
     def _ensure_workspace(self) -> bool:
-        """Validate and synchronize the workspace path from the entry field."""
+        """
+        Validate and synchronize the workspace path from the entry field.
+        """
         workspace_from_entry = getattr(self, "workspace_var", None)
         if workspace_from_entry is not None:
             value = workspace_from_entry.get().strip()
@@ -755,7 +763,7 @@ class StrictDocLauncher(tk.Tk):
         Order:
         1. strictdoc_config.py (Python config) via create_config().project_title
         2. strictdoc.toml ([project].title)
-        3. Workspace folder name as fallback suggestion
+        3. Workspace folder name as fallback suggestion.
         """
         self.project_title_var.set("")
         if not self.workspace_dir:
@@ -858,7 +866,9 @@ class StrictDocLauncher(tk.Tk):
         threading.Thread(target=worker, daemon=True).start()
 
     def _open_export_dialog(self) -> None:
-        """Open a dialog to select export format and target directory."""
+        """
+        Open a dialog to select export format and target directory.
+        """
 
         if not self._ensure_workspace():
             return
@@ -1402,7 +1412,9 @@ class StrictDocLauncher(tk.Tk):
         return bool(self.server_process and self.server_process.poll() is None)
 
     def _set_server_running_ui(self) -> None:
-        """Disable config/workspace changes while the server is running."""
+        """
+        Disable config/workspace changes while the server is running.
+        """
 
         self.server_btn.configure(text="Stop server", style="red.TButton")
         self.open_browser_btn.configure(state="disabled", style="green.TButton")
@@ -1419,7 +1431,9 @@ class StrictDocLauncher(tk.Tk):
         self.repair_id_btn.configure(state="disabled")
 
     def _set_server_stopped_ui(self) -> None:
-        """Re-enable config/workspace controls when server is stopped."""
+        """
+        Re-enable config/workspace controls when server is stopped.
+        """
 
         self.server_btn.configure(text="Start server", style="green.TButton")
         self.open_browser_btn.configure(state="disabled", style="red.TButton")
@@ -1434,7 +1448,9 @@ class StrictDocLauncher(tk.Tk):
         self.repair_id_btn.configure(state="normal")
 
     def _toggle_server(self) -> None:
-        """Toggle between starting and stopping the server based on state."""
+        """
+        Toggle between starting and stopping the server based on state.
+        """
 
         if self._is_server_running():
             # Server is running -> stop it.
@@ -1833,7 +1849,9 @@ class StrictDocLauncher(tk.Tk):
 
     # Process monitoring -------------------------------------------------
     def _schedule_server_poll(self) -> None:
-        """Schedule periodic checks to detect if the server exited on its own."""
+        """
+        Schedule periodic checks to detect if the server exited on its own.
+        """
 
         # Keep polling as long as we have a process object.
         if self.server_process is None:
@@ -1857,7 +1875,9 @@ class StrictDocLauncher(tk.Tk):
         self.set_status("Server stopped.")
 
     def open_browser(self) -> None:
-        """Open the default web browser pointing to the running server."""
+        """
+        Open the default web browser pointing to the running server.
+        """
 
         # Only meaningful if the server is actually running.
         if not self._server_ready:

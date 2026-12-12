@@ -7,5 +7,7 @@ if TYPE_CHECKING:
 
 
 def pause(page: Page, seconds: float = 1.0) -> None:
-    """Pause for a beat, for viewers to register what just happened."""
+    """
+    Pause for a beat, for viewers to register what just happened.
+    """
     page.wait_for_timeout(int(seconds * 1000))

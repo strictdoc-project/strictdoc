@@ -36,7 +36,9 @@ def _run_git_action(
     action_name: str,
     git_args: list[str],
 ) -> None:
-    """Run a Git command in the current workspace in the background."""
+    """
+    Run a Git command in the current workspace in the background.
+    """
 
     if not _ensure_git_workspace(self):
         return

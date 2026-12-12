@@ -20,7 +20,9 @@ if TYPE_CHECKING:
 
 
 class Node:  # pylint: disable=invalid-name
-    """Base class for DocumentRoot, Section, Requirement"""
+    """
+    Base class for DocumentRoot, Section, Requirement.
+    """
 
     def __init__(self, test_case: BaseCase, node_xpath: str) -> None:
         assert isinstance(test_case, BaseCase)
@@ -226,7 +228,9 @@ class Node:  # pylint: disable=invalid-name
     # Forms.
 
     def _do_node_edit(self) -> None:
-        """Just click on the edit button"""
+        """
+        Just click on the edit button.
+        """
         self.test_case.hover_and_click(
             hover_selector=f"{self.node_xpath}",
             click_selector=(

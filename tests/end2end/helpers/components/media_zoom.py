@@ -56,7 +56,9 @@ class MediaZoom:  # pylint: disable=invalid-name
         return float(match.group(5)), float(match.group(6))
 
     def do_close_with_escape(self) -> None:
-        """Close with the Escape key. Includes assert_not_open."""
+        """
+        Close with the Escape key. Includes assert_not_open.
+        """
         self.test_case.get_element("html").send_keys(Keys.ESCAPE)
         self.assert_not_open()
 

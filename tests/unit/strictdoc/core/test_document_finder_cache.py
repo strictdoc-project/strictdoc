@@ -45,7 +45,9 @@ ELEMENTS:
 
 
 class RecordingParallelizer(NullParallelizer):
-    """Records how many files each call sends to the parallelizer."""
+    """
+    Records how many files each call sends to the parallelizer.
+    """
 
     def __init__(self) -> None:
         self.task_counts: List[int] = []

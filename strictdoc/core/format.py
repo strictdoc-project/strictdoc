@@ -45,7 +45,9 @@ class Format(ABC):
     @staticmethod
     @abstractmethod
     def handles() -> List[str]:
-        """Return the CLI/config handle(s) this Format reacts to, e.g. ['html']."""
+        """
+        Return the CLI/config handle(s) this Format reacts to, e.g. ['html'].
+        """
         raise NotImplementedError
 
     @staticmethod
@@ -168,7 +170,9 @@ class Format(ABC):
 
     @staticmethod
     def supports_convert_output() -> bool:
-        """Whether `convert --output-format` may target this Format."""
+        """
+        Whether `convert --output-format` may target this Format.
+        """
         return False
 
     def write_converted_document(

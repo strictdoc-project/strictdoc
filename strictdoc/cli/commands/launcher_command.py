@@ -1,4 +1,6 @@
-"""Launcher command for the Tk-based StrictDoc UI."""
+"""
+Launcher command for the Tk-based StrictDoc UI.
+"""
 
 import argparse
 import importlib.util

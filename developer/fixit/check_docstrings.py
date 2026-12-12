@@ -242,6 +242,9 @@ class StrictDoc_CheckDocStringsRule(LintRule):
             if not value.startswith('"""'):
                 return True
 
+            # A file with Windows line endings has docstrings with CRLF. The
+            # patched docstring keeps the line endings of the original.
+            newline = "\r\n" if "\r\n" in value else "\n"
             node_strings = value.splitlines(keepends=False)
             if len(node_strings) == 0:
                 return True
@@ -309,7 +312,7 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                         + node_strings[-2][last_index + 1 :]
                     )
 
-            patched_value = prefix + "\n".join(node_strings)
+            patched_value = prefix + newline.join(node_strings)
 
             if patched_value != node.value:
                 self.report(

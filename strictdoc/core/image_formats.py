@@ -1,4 +1,6 @@
 """
+Define the image formats that StrictDoc supports.
+
 Image formats supported by StrictDoc's drag-and-drop/paste image upload and
 by the wildcard-based RST/Sphinx image directive
 (strictdoc/formats/rst/directives/wildcard_enhanced_image.py). This is the

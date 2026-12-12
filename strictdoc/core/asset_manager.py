@@ -17,6 +17,8 @@ class AssetDir:
 
 class AssetManager:
     """
+    Register all asset directories of the project tree.
+
     The centralized registry for all asset directories discovered within
     the project tree.
 

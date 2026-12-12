@@ -612,9 +612,11 @@ class ProjectConfig:
         project_features: List[Union[str, Feature]],
     ) -> List[Union[str, Feature]]:
         """
-        Validate project_features and expand the ALL_FEATURES sentinel into
-        the ProjectFeature list without DEPRECATED_FEATURES, preserving any
-        explicitly listed deprecated features and custom Feature instances.
+        Validate project_features and expand the ALL_FEATURES sentinel.
+
+        ALL_FEATURES expands into the ProjectFeature list without
+        DEPRECATED_FEATURES, preserving any explicitly listed deprecated
+        features and custom Feature instances.
         Called both from __init__ (a project_features constructor argument)
         and from validate_and_finalize() (a project_features attribute
         assigned after construction, as done by an extending create_config()
@@ -781,6 +783,8 @@ class ProjectConfig:
 
     def get_features(self) -> List[Feature]:
         """
+        Resolve self.project_features into Feature instances.
+
         Resolve self.project_features (a mix of built-in string handles and
         directly-registered Feature instances) into concrete Feature
         instances. A string handle that isn't backed by a built-in Feature
@@ -804,6 +808,8 @@ class ProjectConfig:
 
     def get_editable_document_extensions(self) -> List[str]:
         """
+        Return the file extensions that a new or edited document may use.
+
         File extensions a new/edited document may use, i.e. the union of
         supported_extensions() from every format in self.formats that
         supports_edit(). Computed live from self.formats so that adding or

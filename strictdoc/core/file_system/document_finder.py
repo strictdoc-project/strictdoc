@@ -60,6 +60,8 @@ def _build_extension_dispatch_table(
 
 def get_document_extensions(project_config: ProjectConfig) -> List[str]:
     """
+    Return the extensions that the registered Formats read natively.
+
     All extensions natively read (as documents or grammars) by the
     project's registered Formats. Used both for DocumentFinder's own file
     discovery and, in strictdoc/server/document_watcher.py, so a filesystem
@@ -105,6 +107,8 @@ class DocumentFinder:
         project_config: ProjectConfig,
     ) -> Tuple[File, str, Union[SDocDocument, DocumentGrammar], float]:
         """
+        Return the read document/grammar with the duration of the read.
+
         Return the read document/grammar together with the read's duration
         instead of printing directly: the caller (running in the main
         process) reports progress for all documents through a single
@@ -162,9 +166,11 @@ class DocumentFinder:
         Tuple[File, str, Union[SDocDocument, DocumentGrammar], float]
     ]:
         """
-        Return the document or grammar from the cache of its format, in the
-        same form as _process_worker_parse_document(). Return None if the
-        format has no up-to-date cache entry for the file, or no cache.
+        Return the document or grammar from the cache of its format.
+
+        The result has the same form as _process_worker_parse_document().
+        Return None if the format has no up-to-date cache entry for the file,
+        or no cache.
         """
         _, doc_file, file_tree_mount_folder = document_triple
         doc_full_path = doc_file.full_path

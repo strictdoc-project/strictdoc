@@ -319,9 +319,6 @@ ignore = [
     # FIXME: First line of docstring should be in imperative mood: "Some text."
     "D401",
 
-    # FIXME: Enable at some point: First word of the docstring should not be "This"
-    "D404",
-
     # No blank lines allowed between a section header and its content
     "D412",
 
@@ -356,9 +353,6 @@ ignore = [
 
     # Too many positional arguments
     "PLR0917",
-
-    # FIXME: Enable: Use `sys.exit()` instead of `exit`
-    "PLR1722",
 
     # Magic value used in comparison
     "PLR2004",

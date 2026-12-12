@@ -393,7 +393,7 @@ def main() -> None:
         f"failed links: {len(failed_responses)}"
     )
     if len(failed_responses) > 0:
-        exit(1)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

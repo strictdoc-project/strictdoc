@@ -16,7 +16,7 @@ if not Path(input_file).is_file():
         f"error: html_markup_validator: input file does not exist: {input_file}"
     )
     print(err)  # noqa: T201
-    exit(1)
+    sys.exit(1)
 
 with Path(input_file).open(encoding="utf8") as file:
     html_content = file.read()
@@ -110,8 +110,8 @@ if len(errors) > 0 or len(warnings) > 0:
     )
 
     if len(errors) > 0:
-        exit(1)
+        sys.exit(1)
     else:
-        exit(0)
+        sys.exit(0)
 else:
     print(f"{MESSAGE_PREFIX}: {input_file}: 0 errors, 0 warnings.")  # noqa: T201

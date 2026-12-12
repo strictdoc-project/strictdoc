@@ -40,36 +40,36 @@ if not invert:
             f"error: path does not exist: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
+        sys.exit(1)
     if args.file and not Path(args.input_path).is_file():
         print(  # noqa: T201
             f"error: path is not a file: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
+        sys.exit(1)
     if args.dir and not Path(args.input_path).is_dir():
         print(  # noqa: T201
             f"error: path is not a directory: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
+        sys.exit(1)
 else:
     if Path(args.input_path).exists():
         print(  # noqa: T201
             f"error: expected path to not exist, but it does: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
+        sys.exit(1)
     if args.file and Path(args.input_path).is_file():
         print(  # noqa: T201
             f"error: expected path to not exist, but is a file: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
+        sys.exit(1)
     if args.dir and Path(args.input_path).is_dir():
         print(  # noqa: T201
             f"error: expected path to not exist, but is a directory: {args.input_path}",
             file=sys.stderr,
         )
-        exit(1)
-exit(0)
+        sys.exit(1)
+sys.exit(0)

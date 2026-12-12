@@ -109,7 +109,7 @@ class MathDirective(Directive):  # type: ignore[misc]
     }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Constuct a MathDirective."""
+        """Construct a MathDirective."""
         self.is_running_in_server = False
         super().__init__(*args, **kwargs)
 
@@ -174,6 +174,6 @@ class MathDirectiveForServer(MathDirective):
     """Docutils directive emulating Sphinx-style math syntax. (server edition)"""
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Constuct a MathDirective, and set flag for running in server-mode."""
+        """Construct a MathDirective, and set flag for running in server-mode."""
         super().__init__(*args, **kwargs)
         self.is_running_in_server = True

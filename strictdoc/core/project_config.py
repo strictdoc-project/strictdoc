@@ -129,7 +129,7 @@ class ProjectFeature(str, Enum):
     ALL_FEATURES = "ALL_FEATURES"
 
     @staticmethod
-    def all() -> List[str]:  # noqa: A003
+    def all() -> List[str]:
         return list(map(lambda c: c.value, ProjectFeature))
 
 
@@ -1570,9 +1570,7 @@ class ProjectConfigLoader:
                 f"Could not parse the config file {path_to_config}: "
                 f"{exception}."
             )
-            raise StrictDocException(  # noqa: T201
-                msg
-            ) from None
+            raise StrictDocException(msg) from None
         except Exception as exception:  # pragma: no cover
             raise AssertionError from exception
 

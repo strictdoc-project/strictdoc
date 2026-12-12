@@ -10,7 +10,7 @@ class DocumentType(str, Enum):
     PDF = "PDF"
 
     @staticmethod
-    def all() -> Tuple["DocumentType", ...]:  # noqa: A003
+    def all() -> Tuple["DocumentType", ...]:
         return (
             DocumentType.DOCUMENT,
             DocumentType.TABLE,

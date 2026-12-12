@@ -64,7 +64,7 @@ def selenium_connection_error_retry_handler(
 
 class E2ECase(BaseCase):
     @selenium_connection_error_retry_handler(3)
-    def open(self, url: str) -> None:  # noqa: A003
+    def open(self, url: str) -> None:
         super().open(url)
 
     @selenium_connection_error_retry_handler(3)

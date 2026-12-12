@@ -5023,7 +5023,7 @@ def create_main_router(
         )
 
     @router.get("/export_html2pdf/{document_mid}", response_class=Response)
-    def get_export_html2pdf(document_mid: str) -> Response:  # noqa: ARG001
+    def get_export_html2pdf(document_mid: str) -> Response:
         if not project_config.is_activated_html2pdf():
             return Response(
                 content="The HTML2PDF feature is not activated in the project config.",

@@ -155,7 +155,7 @@ class Status(str, Enum):
     READ_TIMEOUT = "READ_TIMEOUT"
 
     @staticmethod
-    def all() -> List[str]:  # noqa: A003
+    def all() -> List[str]:
         return list(map(lambda c: c.value, Status))
 
 
@@ -292,7 +292,7 @@ def check_link(
     if get_response.is_ssl_error():
         print(  # noqa: T201
             f"\nGET {link} [{get_response.get_error_message()}]", end="\n"
-        )  # noqa: T201
+        )
         print(  # noqa: T201
             f"\nGET {link} - Trying again without SSL verification...", end="\n"
         )

@@ -47,7 +47,7 @@ class SDocNodeFieldOrigin(str, Enum):
     SOURCE = "SOURCE"
 
     @staticmethod
-    def all() -> List[str]:  # noqa: A003
+    def all() -> List[str]:
         return list(map(lambda c: c.value, SDocNodeFieldOrigin))
 
 
@@ -321,7 +321,7 @@ class SDocNode(SDocNodeIF):
 
     def get_display_title(
         self,
-        include_toc_number: bool = True,  # noqa: ARG002
+        include_toc_number: bool = True,
     ) -> str:
         if self.reserved_title is not None:
             if (

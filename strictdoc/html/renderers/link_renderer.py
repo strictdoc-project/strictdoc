@@ -234,7 +234,7 @@ class LinkRenderer:
 
     @staticmethod
     def render_requirement_in_source_file_range_link_using_id(
-        req_uid: Optional[str],  # noqa: ARG004
+        req_uid: Optional[str],
         source_link: str,
         context_source_file: SourceFile,
         source_range: RangeMarker,

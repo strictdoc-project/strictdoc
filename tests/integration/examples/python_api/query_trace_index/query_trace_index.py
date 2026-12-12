@@ -61,7 +61,7 @@ def main() -> None:
             )
         )
     except DocumentTreeError as exc:
-        print(exc.to_print_message())  # noqa: T201
+        print(exc.to_print_message())
         sys.exit(1)
 
     safety_goals_document = traceability_index.get_document_by_title(

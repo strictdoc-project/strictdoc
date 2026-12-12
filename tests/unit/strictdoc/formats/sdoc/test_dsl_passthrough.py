@@ -1313,7 +1313,7 @@ TITLE: Test Doc
 STATUS: >>>
 Multiline status is not allowed.
 <<<
-""".lstrip()  # noqa: W291
+""".lstrip()
 
     reader = SDReader()
 

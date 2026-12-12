@@ -109,9 +109,11 @@ class SDocRuntimeEnvironment:
     @staticmethod
     def get_path_to_user_cache_dir() -> str:
         """
-        Return the per-user StrictDoc cache folder for downloads that do not
-        belong to one project, such as the ChromeDriver used by HTML2PDF.
-        This function does not create the folder.
+        Return the per-user StrictDoc cache folder.
+
+        The folder is for downloads that do not belong to one project, such
+        as the ChromeDriver used by HTML2PDF. This function does not create
+        the folder.
 
         - Windows: %LOCALAPPDATA%/strictdoc/cache
         - macOS: ~/Library/Caches/strictdoc

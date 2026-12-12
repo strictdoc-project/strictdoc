@@ -1,5 +1,7 @@
 """
-The Format abstraction: top-level abstraction for all formats that
+Define the Format abstraction.
+
+The Format abstraction is the top-level abstraction for all formats that
 StrictDoc can export to and/or import from.
 
 @relation(SDOC-SRS-119, scope=file)
@@ -27,6 +29,8 @@ if TYPE_CHECKING:
 @dataclass
 class ExportContext:
     """
+    Hold the shared state of one export() call.
+
     Shared, per-export() call state that Format.export_complete_tree()
     implementations pull from. html_templates/bundle_* fields are only
     populated when an HTML-based format (html, html2pdf) was requested, since
@@ -78,6 +82,8 @@ class Format(ABC):
     @staticmethod
     def read_extensions() -> List[str]:
         """
+        Return the extensions that this Format reads natively.
+
         Extensions this Format auto-discovers/reads as native DocumentFinder
         tree-building input. Distinct from supported_extensions(), since not
         every extension a Format is generally associated with is also one it
@@ -98,9 +104,11 @@ class Format(ABC):
         project_config: "ProjectConfig",  # noqa: ARG002
     ) -> Optional["SDocDocument"]:
         """
-        Return the document from the cache of this format, or None if the
-        cache has no up-to-date entry for the file. A format without a cache
-        returns None, and the document is read with read_from_file().
+        Return the document from the cache of this format.
+
+        Return None if the cache has no up-to-date entry for the file. A
+        format without a cache returns None, and the document is read with
+        read_from_file().
         """
         return None
 
@@ -125,9 +133,11 @@ class Format(ABC):
         project_config: "ProjectConfig",  # noqa: ARG002
     ) -> Optional["DocumentGrammar"]:
         """
-        Return the grammar from the cache of this format, or None if the
-        cache has no up-to-date entry for the file. A format without a cache
-        returns None, and the grammar is read with read_grammar().
+        Return the grammar from the cache of this format.
+
+        Return None if the cache has no up-to-date entry for the file. A
+        format without a cache returns None, and the grammar is read with
+        read_grammar().
         """
         return None
 
@@ -150,10 +160,11 @@ class Format(ABC):
     @classmethod
     def handle_for_extension(cls, extension: str) -> Optional[str]:
         """
-        Map a file extension to one of this Format's handles(), for
-        `convert --input-format` auto-discovery. Pairs handles()/
-        supported_extensions() positionally when both lists are the same
-        length (e.g. ReqIFFormat's ["reqif-sdoc", "reqifz-sdoc"] <->
+        Map a file extension to one of this Format's handles().
+
+        The mapping is for `convert --input-format` auto-discovery. Pairs
+        handles()/supported_extensions() positionally when both lists are the
+        same length (e.g. ReqIFFormat's ["reqif-sdoc", "reqifz-sdoc"] <->
         [".reqif", ".reqifz"]); otherwise falls back to the first handle.
         Returns None if this Format has no CLI handle at all (e.g.
         JUnitXMLFormat) or doesn't support the given extension.
@@ -198,6 +209,8 @@ class Format(ABC):
     @classmethod
     def add_import_arguments(cls, parser: argparse.ArgumentParser) -> None:  # noqa: ARG003
         """
+        Add the CLI flags of this Format to `convert`.
+
         Override to contribute this Format's own CLI flags to `convert`
         (e.g. ExcelFormat adds --excel-parser, ReqIFFormat adds
         --reqif-profile/--reqif-enable-mid/--reqif-import-markup). A custom
@@ -211,6 +224,8 @@ class Format(ABC):
     @classmethod
     def build_import_options(cls, args: argparse.Namespace) -> object:
         """
+        Build the import options of this Format from the parsed arguments.
+
         Pluck this Format's own fields off the parsed argparse.Namespace
         (populated by this same Format's add_import_arguments()) into a
         type-safe, format-specific options object, e.g. a @dataclass. The

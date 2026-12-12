@@ -83,8 +83,9 @@ class FileListingCache:
         key: CacheKey,
     ) -> "FileListingCache":
         """
-        Create the cache of one search. Without a cache folder, the cache
-        stores nothing.
+        Create the cache of one search.
+
+        Without a cache folder, the cache stores nothing.
         """
         if path_to_cache_dir is None:
             return FileListingCache(None, key)
@@ -100,8 +101,9 @@ class FileListingCache:
 
     def get(self, folder_path: str) -> Optional[CachedFolder]:
         """
-        Return the stored scan of a folder, or None if the folder must be
-        scanned.
+        Return the stored scan of a folder.
+
+        Return None if the folder must be scanned.
         """
         cached_folder = self.folders.get(folder_path)
         if cached_folder is None:
@@ -123,6 +125,7 @@ class FileListingCache:
     def save(self) -> None:
         """
         Write the folders of this run if they differ from the stored ones.
+
         The folders that this run did not walk are dropped.
         """
         if self.path_to_cache is None:
@@ -166,9 +169,10 @@ class FileListingCache:
         folder_path: str, cached_folder: CachedFolder
     ) -> Optional[CachedFolder]:
         """
-        Check the stored files of an unchanged folder. Return the folder with
-        a new binary check for each changed file, or None if a file is not a
-        regular file anymore.
+        Check the stored files of an unchanged folder.
+
+        Return the folder with a new binary check for each changed file, or
+        None if a file is not a regular file anymore.
         """
         updated_files: Optional[List[CachedFile]] = None
         for index_, file_ in enumerate(cached_folder.files):

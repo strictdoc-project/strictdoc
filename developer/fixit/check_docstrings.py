@@ -1,3 +1,4 @@
+import re
 from typing import ClassVar, List, Optional, Union
 
 from fixit import Invalid, LintRule, Valid
@@ -18,6 +19,16 @@ LAST_LINE_ENDINGS = (".", ")", "]", "!", "?", ">", "`")
 # in an example: - "int a" -> "int". A dot after the last significant
 # character would end up inside the string literal.
 QUOTE_CHARACTERS = ('"', "'")
+
+
+# A list item: "- item", "* item" or "1. item". The items of a list often do
+# not end with a dot, so a dot after the last item makes the list
+# inconsistent.
+LIST_ITEM_REGEX = re.compile(r"^\s*([-*]|\d+\.)\s")
+
+
+def is_list_item(line: str) -> bool:
+    return LIST_ITEM_REGEX.match(line) is not None
 
 
 def is_code_line(line: str, column: int) -> bool:
@@ -117,6 +128,17 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                 Return the pattern of a raw docstring.
 
                 The pattern is \\d+.
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Return the cache folder.
+
+                - Windows: %LOCALAPPDATA%/strictdoc/cache
+                - Linux: ~/.cache/strictdoc
                 \"\"\"
             """
         ),
@@ -257,6 +279,7 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                 len(node_strings) > 3
                 and should_check_string(node_strings[-2])
                 and not is_code_line(node_strings[-2], column)
+                and not is_list_item(node_strings[-2])
             ):
                 last_index = find_last_significant_char_index(node_strings[-2])
                 if (

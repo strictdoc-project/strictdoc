@@ -108,10 +108,11 @@ class TraceabilityIndex:
 
     def is_up_to_date(self) -> bool:
         """
-        Return True when no document in the tree needs regeneration, per the
-        persisted file dependency cache. Whole-project screens (e.g. a
-        Feature aggregating every document) can skip their own
-        regeneration when this is True, the same way per-document HTML
+        Return True when no document in the tree needs regeneration.
+
+        The check uses the persisted file dependency cache. Whole-project
+        screens (e.g. a Feature aggregating every document) can skip their
+        own regeneration when this is True, the same way per-document HTML
         export already does.
         """
         for document_ in self.document_tree.document_list:
@@ -919,6 +920,8 @@ class TraceabilityIndex:
 
     def update_node_mid(self, node: SDocNode, new_mid: str) -> None:
         """
+        Update a node's MID and the relations that reference it.
+
         Update a node's MID identifier and update all parent and child node
         relations to reference this new MID.
 

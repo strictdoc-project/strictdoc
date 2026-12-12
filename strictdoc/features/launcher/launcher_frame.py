@@ -763,7 +763,7 @@ class StrictDocLauncher(tk.Tk):
         Order:
         1. strictdoc_config.py (Python config) via create_config().project_title
         2. strictdoc.toml ([project].title)
-        3. Workspace folder name as fallback suggestion.
+        3. Workspace folder name as fallback suggestion
         """
         self.project_title_var.set("")
         if not self.workspace_dir:

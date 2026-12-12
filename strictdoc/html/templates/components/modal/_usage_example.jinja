@@ -43,13 +43,13 @@ Import ReqIF document
 
 
 {% block modal_form__footer_cancel %}
-  {# It is possible to call with a 'name' and 'href' variable #}
+  {# It is possible to call with a 'cancel_name' and 'cancel_href' variable #}
   {{ super() }}
 {% endblock modal_form__footer_cancel %}
 {% block modal_form__footer_extra %}{% endblock modal_form__footer_extra %}
 {% block modal_form__footer_submit %}
-  {# It is possible to call with a 'name' variable #}
-  {%- with name="Import ReqIF" -%}
+  {# It is possible to call with a 'submit_name' variable #}
+  {%- with submit_name="Import ReqIF" -%}
     {% include "components/button/submit.jinja" %}
   {%- endwith -%}
 {% endblock modal_form__footer_submit %}

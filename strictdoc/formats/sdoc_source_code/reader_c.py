@@ -2,7 +2,7 @@
 @relation(SDOC-SRS-142, SDOC-SRS-146, scope=file)
 """
 
-from typing import Final, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Final, List, Optional, Sequence, Tuple
 
 import tree_sitter_c
 import tree_sitter_cpp
@@ -23,7 +23,6 @@ from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.formats.sdoc_source_code.models.source_location import ByteRange
-from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 from strictdoc.formats.sdoc_source_code.parse_context import ParseContext
 from strictdoc.formats.sdoc_source_code.processors.general_language_marker_processors import (
     language_item_marker_processor,
@@ -39,6 +38,9 @@ from strictdoc.formats.sdoc_source_code.tree_sitter_helpers import (
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.file_stats import SourceFileStats
 from strictdoc.helpers.file_system import file_open_read_bytes
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.source_node import SourceNode
 
 KNOWN_FUNCTION_DEFINITION_MACROS: Final[frozenset[str]] = frozenset(
     (
@@ -125,40 +127,39 @@ class SourceFileTraceabilityReader_C:
                     len(node_.children) > 0
                     and node_.children[0].type == "comment"
                     and (comment_node := node_.children[0])
-                ):
-                    if comment_node.text is not None:
-                        comment_text = comment_node.text.decode("utf-8")
-                        source_node = MarkerParser.parse(
-                            input_string=comment_text,
-                            line_start=node_.start_point[0] + 1,
-                            # It is important that +1 is not present here because
-                            # currently StrictDoc does not display the last empty line (\n is 10).
-                            line_end=node_.end_point[0]
-                            if input_buffer[-1] == 10
-                            else node_.end_point[0] + 1,
-                            comment_line_start=node_.start_point[0] + 1,
-                            comment_byte_range=ByteRange.create_from_ts_node(
-                                comment_node
-                            ),
-                            filename=parse_context.filename,
-                            custom_tags=self.custom_tags,
-                        )
-                        for marker_ in source_node.markers:
-                            if not isinstance(marker_, LanguageItemMarker):
-                                continue
-                            # At the top level, only accept the scope=file markers.
-                            # Everything else will be handled by functions and classes.
-                            if marker_.scope != RangeMarkerType.FILE:
-                                continue
-                            if isinstance(marker_, LanguageItemMarker) and (
-                                language_item_marker_ := marker_
-                            ):
-                                language_item_marker_processor(
-                                    language_item_marker_, parse_context
-                                )
-                                traceability_info.markers.append(
-                                    language_item_marker_
-                                )
+                ) and comment_node.text is not None:
+                    comment_text = comment_node.text.decode("utf-8")
+                    source_node = MarkerParser.parse(
+                        input_string=comment_text,
+                        line_start=node_.start_point[0] + 1,
+                        # It is important that +1 is not present here because
+                        # currently StrictDoc does not display the last empty line (\n is 10).
+                        line_end=node_.end_point[0]
+                        if input_buffer[-1] == 10
+                        else node_.end_point[0] + 1,
+                        comment_line_start=node_.start_point[0] + 1,
+                        comment_byte_range=ByteRange.create_from_ts_node(
+                            comment_node
+                        ),
+                        filename=parse_context.filename,
+                        custom_tags=self.custom_tags,
+                    )
+                    for marker_ in source_node.markers:
+                        if not isinstance(marker_, LanguageItemMarker):
+                            continue
+                        # At the top level, only accept the scope=file markers.
+                        # Everything else will be handled by functions and classes.
+                        if marker_.scope != RangeMarkerType.FILE:
+                            continue
+                        if isinstance(marker_, LanguageItemMarker) and (
+                            language_item_marker_ := marker_
+                        ):
+                            language_item_marker_processor(
+                                language_item_marker_, parse_context
+                            )
+                            traceability_info.markers.append(
+                                language_item_marker_
+                            )
 
             elif node_.type in ("declaration", "field_declaration"):
                 # Pointer return types ("SomeType *foo();") and C++
@@ -484,8 +485,7 @@ class SourceFileTraceabilityReader_C:
     def read_from_file(self, file_path: str) -> SourceFileTraceabilityInfo:
         with file_open_read_bytes(file_path) as file:
             sdoc_content = file.read()
-            sdoc = self.read(sdoc_content, file_path=file_path)
-            return sdoc
+            return self.read(sdoc_content, file_path=file_path)
 
     @staticmethod
     def _find_function_declarator_node(

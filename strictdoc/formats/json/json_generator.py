@@ -2,13 +2,12 @@ import json
 import os.path
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Tuple, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Tuple, Union
 
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 from strictdoc.formats.sdoc.models.document_from_file import DocumentFromFile
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.models.grammar_element import (
@@ -24,6 +23,9 @@ from strictdoc.formats.sdoc.models.reference import (
     Reference,
 )
 from strictdoc.helpers.cast import assert_cast
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 
 
 class TAG(Enum):
@@ -56,9 +58,11 @@ class JSONGenerator:
             traceability_index.document_tree, DocumentTree
         )
         for document_ in document_tree.document_list:
-            if not project_config.export_included_documents:
-                if document_.document_is_included():
-                    continue
+            if (
+                not project_config.export_included_documents
+                and document_.document_is_included()
+            ):
+                continue
 
             document_json_dict = self._write_document(document_)
 
@@ -192,12 +196,11 @@ class JSONGenerator:
         level_stack: Tuple[int, ...],
     ) -> Dict[str, Any]:
         if isinstance(node, SDocNode):
-            subnode_dict = cls._write_requirement(
+            return cls._write_requirement(
                 node=node,
                 document=document,
                 level_stack=level_stack,
             )
-            return subnode_dict
 
         if isinstance(node, SDocDocument):
             node_dict: Dict[str, Any] = cls._write_included_document(
@@ -220,10 +223,7 @@ class JSONGenerator:
             resolved_document = assert_cast(
                 node.resolved_document, SDocDocument
             )
-            subnode_dict = cls._write_node(
-                resolved_document, document, level_stack
-            )
-            return subnode_dict
+            return cls._write_node(resolved_document, document, level_stack)
 
         msg = f"Node type is not supported: {node}"
         raise NotImplementedError(msg)
@@ -290,13 +290,12 @@ class JSONGenerator:
     def _write_grammar_field_type(
         cls, grammar_field: GrammarElementField
     ) -> Dict[str, str]:
-        grammar_field_dict = {
+        return {
             "TITLE": grammar_field.title,
             "REQUIRED": "True" if grammar_field.required else "False",
             # FIXME: Support more grammar types.
             "TYPE": RequirementFieldType.STRING,
         }
-        return grammar_field_dict
 
     @staticmethod
     def _write_requirement_relations(node: SDocNode) -> List[Dict[str, str]]:

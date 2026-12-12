@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig, ProjectFeature
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=[
             ProjectFeature.REQUIREMENT_TO_SOURCE_TRACEABILITY,
         ],
@@ -10,4 +10,3 @@ def create_config() -> ProjectConfig:
             "src1/**",
         ],
     )
-    return config

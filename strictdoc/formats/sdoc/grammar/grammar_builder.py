@@ -20,7 +20,7 @@ class SDocGrammarBuilder:
 
     @staticmethod
     def create_grammar() -> str:
-        grammar = SDocGrammarBuilder._prep_grammar(
+        return SDocGrammarBuilder._prep_grammar(
             DOCUMENT_GRAMMAR
             + GRAMMAR_GRAMMAR
             + SECTION_GRAMMAR
@@ -28,7 +28,6 @@ class SDocGrammarBuilder:
             + TEXT_TYPES_GRAMMAR
             + STRICTDOC_BASIC_TYPE_SYSTEM
         )
-        return grammar
 
     @staticmethod
     def create_free_text_grammar() -> str:
@@ -38,17 +37,16 @@ class SDocGrammarBuilder:
 
     @staticmethod
     def create_grammar_grammar() -> str:
-        grammar = SDocGrammarBuilder._prep_grammar(
+        return SDocGrammarBuilder._prep_grammar(
             GRAMMAR_WRAPPER
             + GRAMMAR_GRAMMAR
             + STRICTDOC_BASIC_TYPE_SYSTEM
             + TEXT_TYPES_GRAMMAR
         )
-        return grammar
 
     @staticmethod
     def create_raw_grammar() -> str:
-        grammar = (
+        return (
             DOCUMENT_GRAMMAR
             + GRAMMAR_GRAMMAR
             + SECTION_GRAMMAR
@@ -56,4 +54,3 @@ class SDocGrammarBuilder:
             + TEXT_TYPES_GRAMMAR
             + STRICTDOC_BASIC_TYPE_SYSTEM
         )
-        return grammar

@@ -13,16 +13,19 @@ see nextest/README.md.
 
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from strictdoc.core.file_system.file_tree import File
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.formats.sdoc_source_code.test_reports.junit_xml_reader import (
     JUnitXMLReader,
 )
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.paths import SDocRelativePath
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 
 def test_01_passed_testcase() -> None:

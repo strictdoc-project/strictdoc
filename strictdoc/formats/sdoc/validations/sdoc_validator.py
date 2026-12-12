@@ -1,13 +1,11 @@
 import re
-from typing import Iterator, Optional, Set
+from typing import TYPE_CHECKING, Iterator, Optional, Set
 
 from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
 )
-from strictdoc.formats.sdoc.models.document_view import DocumentView
 from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementField,
@@ -18,6 +16,10 @@ from strictdoc.formats.sdoc.models.grammar_element import (
 from strictdoc.formats.sdoc.models.model import RequirementFieldName
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.helpers.cast import assert_optional_cast
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+    from strictdoc.formats.sdoc.models.document_view import DocumentView
 
 MULTIPLE_CHOICE_FIELD_KW = r"[a-zA-Z0-9\/\-|_ ]+"
 MULTIPLE_CHOICE_FIELD_REGEX = re.compile(
@@ -79,12 +81,15 @@ class SDocValidator:
         document: Optional[SDocDocument] = assert_optional_cast(
             grammar_element.parent.parent, SDocDocument
         )
-        if document is not None and document.config.enable_mid:
-            if "MID" not in grammar_element.fields_map:
-                raise StrictDocSemanticError.grammar_element_has_no_mid_field(
-                    grammar_element,
-                    path_to_grammar,
-                )
+        if (
+            document is not None
+            and document.config.enable_mid
+            and "MID" not in grammar_element.fields_map
+        ):
+            raise StrictDocSemanticError.grammar_element_has_no_mid_field(
+                grammar_element,
+                path_to_grammar,
+            )
 
         if (
             grammar_element.tag == "TEXT"

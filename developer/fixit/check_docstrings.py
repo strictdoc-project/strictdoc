@@ -69,28 +69,28 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                 node_strings[1] += "."
 
             first_index = find_first_significant_char_index(node_strings[0])
-            if first_index is not None:
-                if node.value[first_index].islower():
-                    node_strings[0] = (
-                        node_strings[0][:first_index]
-                        + node_strings[0][first_index].upper()
-                        + node_strings[0][first_index + 1 :]
-                    )
+            if first_index is not None and node.value[first_index].islower():
+                node_strings[0] = (
+                    node_strings[0][:first_index]
+                    + node_strings[0][first_index].upper()
+                    + node_strings[0][first_index + 1 :]
+                )
 
             if len(node_strings) > 3 and should_check_string(node_strings[-2]):
                 last_index = find_last_significant_char_index(node_strings[-2])
-                if last_index is not None:
-                    if node_strings[-2].rstrip()[last_index] not in (
-                        ".",
-                        ")",
-                        "]",
-                    ):
-                        node_strings[-2] = (
-                            node_strings[-2][:last_index]
-                            + node_strings[-2][last_index]
-                            + "."
-                            + node_strings[-2][last_index + 1 :]
-                        )
+                if last_index is not None and node_strings[-2].rstrip()[
+                    last_index
+                ] not in (
+                    ".",
+                    ")",
+                    "]",
+                ):
+                    node_strings[-2] = (
+                        node_strings[-2][:last_index]
+                        + node_strings[-2][last_index]
+                        + "."
+                        + node_strings[-2][last_index + 1 :]
+                    )
 
             patched_value = "\n".join(node_strings)
 

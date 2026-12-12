@@ -1,13 +1,16 @@
 import os
+from typing import TYPE_CHECKING
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
-from tests.end2end.helpers.screens.traceability_matrix.screen_requirements_coverage import (
-    Screen_RequirementsCoverage,
-)
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.traceability_matrix.screen_requirements_coverage import (
+        Screen_RequirementsCoverage,
+    )
 
 path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 

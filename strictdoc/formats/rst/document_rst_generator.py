@@ -42,6 +42,4 @@ class DocumentRSTGenerator:
         single_or_many = (
             len(traceability_index.document_tree.document_list) == 1
         )
-        output = writer.write(document, single_or_many)
-
-        return output
+        return writer.write(document, single_or_many)

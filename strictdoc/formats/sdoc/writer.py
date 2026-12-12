@@ -1,6 +1,6 @@
 import os.path
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_meta import DocumentMeta
@@ -11,9 +11,7 @@ from strictdoc.formats.rst.formatter import wrap_rst_text
 from strictdoc.formats.rst.rst_grid_table_aligner import format_grid_tables
 from strictdoc.formats.sdoc.constants import SDocMarkup
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 from strictdoc.formats.sdoc.models.document_from_file import DocumentFromFile
-from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.models.document_view import (
     DefaultViewElement,
     ViewElement,
@@ -43,6 +41,10 @@ from strictdoc.formats.sdoc.models.reference import (
 from strictdoc.formats.sdoc.node_filter import NodeFilter
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.string import ensure_newline
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document_config import DocumentConfig
+    from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 
 
 class SDWriter:

@@ -151,6 +151,5 @@ def pytest_runtest_makereport(
 
     result = outcome.get_result()
 
-    if result.when == "call":
-        if result.failed:
-            test_counter.total_failed += 1
+    if result.when == "call" and result.failed:
+        test_counter.total_failed += 1

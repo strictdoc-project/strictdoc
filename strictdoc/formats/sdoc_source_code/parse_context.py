@@ -2,14 +2,18 @@
 @relation(SDOC-SRS-33, scope=file)
 """
 
-from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
-from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
-    LanguageItemMarker,
-)
-from strictdoc.formats.sdoc_source_code.models.line_marker import LineMarker
-from strictdoc.formats.sdoc_source_code.models.range_marker import RangeMarker
 from strictdoc.helpers.file_stats import SourceFileStats
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
+        LanguageItemMarker,
+    )
+    from strictdoc.formats.sdoc_source_code.models.line_marker import LineMarker
+    from strictdoc.formats.sdoc_source_code.models.range_marker import (
+        RangeMarker,
+    )
 
 
 class ParseContext:

@@ -2,9 +2,8 @@
 @relation(SDOC-SRS-109, scope=file)
 """
 
-from typing import Generator, List, Optional, Union
+from typing import TYPE_CHECKING, Generator, List, Optional, Union
 
-from strictdoc.formats.sdoc.document_reference import DocumentReference
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.model import (
     SDocDocumentFromFileIF,
@@ -14,6 +13,9 @@ from strictdoc.formats.sdoc.models.model import (
 )
 from strictdoc.formats.sdoc.models.node import SDocCompositeNode
 from strictdoc.helpers.auto_described import auto_described
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.document_reference import DocumentReference
 
 
 @auto_described

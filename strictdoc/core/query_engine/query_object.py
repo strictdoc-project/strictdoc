@@ -2,14 +2,13 @@
 @relation(SDOC-SRS-155, scope=file)
 """
 
-from typing import Any, List, Optional
+from typing import TYPE_CHECKING, Any, List, Optional
 
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
 )
-from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 from strictdoc.formats.sdoc.models.model import (
     SDocExtendedElementIF,
 )
@@ -18,6 +17,9 @@ from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.helpers.cast import assert_cast
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
 
 
 class Expression:

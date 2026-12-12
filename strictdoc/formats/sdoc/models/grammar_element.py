@@ -82,9 +82,7 @@ class GrammarElementFieldSingleChoice(GrammarElementField):
         self.human_title: Optional[str] = human_title
         self.gef_type = RequirementFieldType.SINGLE_CHOICE
 
-        processed_options = []
-        for option_ in options:
-            processed_options.append(option_.strip('"'))
+        processed_options = [option_.strip('"') for option_ in options]
         self.options: List[str] = processed_options
 
         self.required: bool = required == "True"

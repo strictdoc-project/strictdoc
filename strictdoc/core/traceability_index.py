@@ -4,9 +4,18 @@
 
 import datetime
 from copy import copy, deepcopy
-from typing import Any, Dict, Generator, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Generator,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 
-from strictdoc.core.asset_manager import AssetManager
 from strictdoc.core.constants import GraphLinkType
 from strictdoc.core.document_iterator import SDocDocumentIterator
 from strictdoc.core.document_meta import DocumentMeta
@@ -36,7 +45,6 @@ from strictdoc.formats.sdoc.models.reference import (
     ChildReqReference,
     ParentReqReference,
 )
-from strictdoc.formats.sdoc.node_filter import NodeFilter
 from strictdoc.formats.sdoc.validations.sdoc_validator import SDocValidator
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     RelationMarkerType,
@@ -45,9 +53,13 @@ from strictdoc.formats.sdoc_source_code.models.source_file_info import (
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time
 from strictdoc.helpers.mid import MID
-from strictdoc.helpers.ordered_set import OrderedSet
 from strictdoc.helpers.paths import SDocRelativePath
 from strictdoc.helpers.sorting import alphanumeric_sort
+
+if TYPE_CHECKING:
+    from strictdoc.core.asset_manager import AssetManager
+    from strictdoc.formats.sdoc.node_filter import NodeFilter
+    from strictdoc.helpers.ordered_set import OrderedSet
 
 
 class TraceabilityIndex:

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Union
+from typing import TYPE_CHECKING, List, Union
 
 from markupsafe import Markup
 
@@ -14,13 +14,15 @@ from strictdoc.features.project_statistics.view_object import (
     ProjectStatisticsViewObject,
 )
 from strictdoc.formats.sdoc.models.node import SDocNode
-from strictdoc.formats.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.helpers.git_client import GitClient
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+        SourceFileTraceabilityInfo,
+    )
 
 
 class ProgressStatisticsGenerator:

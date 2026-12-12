@@ -2,11 +2,15 @@
 @relation(SDOC-SRS-28, scope=file)
 """
 
+from typing import TYPE_CHECKING
+
 from strictdoc.core.document_tree import DocumentTree
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.helpers.mid import MID
 from tests.unit.helpers.document_builder import DocumentBuilder
+
+if TYPE_CHECKING:
+    from strictdoc.core.traceability_index import TraceabilityIndex
 
 
 def test_valid_01_one_document_with_1req() -> None:

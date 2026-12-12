@@ -19,13 +19,12 @@ class DocumentTreeError(Exception):
 
     def to_print_message(self) -> str:
         cycled_uids = ", ".join(self.cycled_uids)
-        message = (
+        return (
             "error: document tree: "
             "a cycle detected: requirements in the document tree must not "
             "reference each other.\n"
             f"Problematic UID: {self.problem_uid}.\nCycle: {cycled_uids}.\n"
         )
-        return message
 
     def to_validation_message(self) -> str:
         return (

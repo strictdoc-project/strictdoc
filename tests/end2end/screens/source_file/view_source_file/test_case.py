@@ -3,18 +3,21 @@
 """
 
 import os
+from typing import TYPE_CHECKING
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
-from tests.end2end.helpers.screens.source_coverage.screen_source_coverage import (
-    Screen_SourceCoverage,
-)
-from tests.end2end.helpers.screens.source_file_coverage.screen_source_file_coverage import (
-    Screen_SourceFileCoverage,
-)
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.source_coverage.screen_source_coverage import (
+        Screen_SourceCoverage,
+    )
+    from tests.end2end.helpers.screens.source_file_coverage.screen_source_file_coverage import (
+        Screen_SourceFileCoverage,
+    )
 
 path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 

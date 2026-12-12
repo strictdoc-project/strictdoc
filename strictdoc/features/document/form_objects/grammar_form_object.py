@@ -125,14 +125,13 @@ class GrammarFormObject(ErrorObject):
             )
             form_object_fields.append(form_object_field)
 
-        form_object = GrammarFormObject(
+        return GrammarFormObject(
             document_mid=document_mid,
             fields=form_object_fields,
             project_config=project_config,
             jinja_environment=jinja_environment,
             imported_grammar_file=None,
         )
-        return form_object
 
     @staticmethod
     def create_from_document(

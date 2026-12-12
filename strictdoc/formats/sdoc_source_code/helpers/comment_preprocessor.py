@@ -21,10 +21,9 @@ def preprocess_source_code_comment(comment: str) -> str:
         # Return a string of spaces with the same length as the matched text.
         return " " * len(match.group(0))
 
-    replacement = re.sub(
+    return re.sub(
         rf"(^/\*\*)|^{WS}*\*/?|(^///)|(^//)|(^#+)",
         replace_with_spaces,
         comment,
         flags=re.MULTILINE,
     )
-    return replacement

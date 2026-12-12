@@ -135,10 +135,8 @@ class PickleCache:
         ).hexdigest()
         file_name = Path(full_path_to_file).name + "_" + unique_identifier_md5
 
-        path_to_cached_file = os.path.join(
+        return os.path.join(
             path_to_tmp_dir,
             content_kind,
             file_name,
         )
-
-        return path_to_cached_file

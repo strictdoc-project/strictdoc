@@ -21,5 +21,4 @@ class ExcelImport:
     def import_from_file(
         import_config: ExcelImportOptions,
     ) -> SDocDocument:
-        document = ExcelToSDocConverter.convert(import_config.input_path)
-        return document
+        return ExcelToSDocConverter.convert(import_config.input_path)

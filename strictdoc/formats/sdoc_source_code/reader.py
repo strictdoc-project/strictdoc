@@ -50,13 +50,12 @@ def source_file_traceability_info_processor(
     source_file_traceability_info: SourceFileTraceabilityInfo,
     parse_context: ParseContext,
 ) -> None:
-    if len(parse_context.marker_stack) > 0:
-        if any(
-            not marker_.ng_is_nodoc for marker_ in parse_context.marker_stack
-        ):
-            raise create_unmatch_range_error(
-                parse_context.marker_stack, filename=parse_context.filename
-            )
+    if len(parse_context.marker_stack) > 0 and any(
+        not marker_.ng_is_nodoc for marker_ in parse_context.marker_stack
+    ):
+        raise create_unmatch_range_error(
+            parse_context.marker_stack, filename=parse_context.filename
+        )
     source_file_traceability_info.markers = parse_context.markers
     source_file_traceability_info.file_stats = parse_context.file_stats
 
@@ -273,5 +272,4 @@ class SourceFileTraceabilityReader:
     def read_from_file(self, file_path: str) -> SourceFileTraceabilityInfo:
         with file_open_read_utf8(file_path) as file:
             sdoc_content = file.read()
-            sdoc = self.read(sdoc_content, file_path=file_path)
-            return sdoc
+            return self.read(sdoc_content, file_path=file_path)

@@ -221,7 +221,7 @@ class GrammarElementFormObject(ErrorObject):
             element_mid
         )
 
-        form_object = GrammarElementFormObject(
+        return GrammarElementFormObject(
             document_mid=document.reserved_mid,
             element_mid=element_mid,
             element_name=element.tag,
@@ -240,7 +240,6 @@ class GrammarElementFormObject(ErrorObject):
             jinja_environment=jinja_environment,
             document_enable_mid=document.config.enable_mid is True,
         )
-        return form_object
 
     @staticmethod
     def create_from_document(
@@ -422,7 +421,7 @@ class GrammarElementFormObject(ErrorObject):
 
         existing_element = existing_grammar.get_element_by_mid(self.element_mid)
 
-        requirement_element = GrammarElement(
+        return GrammarElement(
             parent=None,
             tag=existing_element.tag,
             property_is_composite=(
@@ -437,7 +436,6 @@ class GrammarElementFormObject(ErrorObject):
             fields=grammar_fields,
             relations=relation_fields,
         )
-        return requirement_element
 
     def render(self) -> Markup:
         template: Template = self.jinja_environment.get_template(

@@ -89,9 +89,11 @@ select = [
   # special methods. The other N rules stay disabled.
   "N807",
   # Iterate over values() or a dict itself instead of items() when the loop
-  # uses only the values or only the keys. The other PERF rules stay
-  # disabled.
+  # uses only the values or only the keys.
   "PERF102",
+  # Use a list comprehension or list.extend() instead of a for loop that
+  # appends to a list. The other PERF rules stay disabled.
+  "PERF401",
   "PGH",
   # "PIE",
   # Remove unnecessary pass and ... statements.
@@ -170,6 +172,9 @@ select = [
   "PYI036",
   "Q",  # Quotes
   # "RET",
+  # Return a value directly instead of assigning the value to a variable
+  # right before the return statement.
+  "RET504",
   # Remove an else or elif branch after a return statement.
   "RET505",
   # Remove an else or elif branch after a raise statement.
@@ -208,6 +213,8 @@ select = [
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.
   "SIM101",
+  # Merge nested if statements into one if statement with an and condition.
+  "SIM102",
   # Return a condition directly instead of in an if block that returns
   # True or False.
   "SIM103",
@@ -241,6 +248,9 @@ select = [
   "SLOT000",
  "T20",
   # "TCH",
+  # Import first-party names that only type annotations use under
+  # TYPE_CHECKING.
+  "TC001",
   # Move third-party imports that only type annotations use into an
   # if TYPE_CHECKING block.
   "TC002",

@@ -93,13 +93,11 @@ class ExportQuestionnaires:
 
     def get_parent_criticality(self, node: SDocNode) -> str:
         parent = self.get_parent(node)
-        parent_criticality = parent.get_field_by_name("CRITICALITY").get_text_value().strip()
-        return parent_criticality
+        return parent.get_field_by_name("CRITICALITY").get_text_value().strip()
 
     def get_parent_statement(self, node: SDocNode) -> str:
         parent = self.get_parent(node)
-        parent_statement = parent.get_field_by_name("STATEMENT").get_text_value().strip()
-        return parent_statement
+        return parent.get_field_by_name("STATEMENT").get_text_value().strip()
 
     def get_parent(self, node: SDocNode) -> SDocNode:
         parent: SDocNode

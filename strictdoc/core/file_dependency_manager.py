@@ -57,10 +57,7 @@ class FileDependencyManager:
         raise AssertionError(msg)  # pragma: no cover
 
     def must_generate(self, path_to_input_file: str) -> bool:
-        must_regenerate = (
-            path_to_input_file in self.dependencies_must_renegerate
-        )
-        return must_regenerate
+        return path_to_input_file in self.dependencies_must_renegerate
 
     def add_dependency(
         self,

@@ -590,5 +590,4 @@ class SPDXToSDocConverter:
         #
         # Create Grammar.
         #
-        grammar = DocumentGrammar(parent=None, elements=elements)
-        return grammar
+        return DocumentGrammar(parent=None, elements=elements)

@@ -4,12 +4,11 @@ import shutil
 import time
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set, Tuple
 
 import orjson
 from html2pdf4doc import PATH_TO_HTML2PDF4DOC_JS
 
-from strictdoc.core.asset_manager import AssetDir
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.document_type import DocumentType
 from strictdoc.core.file_system.source_tree import SourceFile, SourceTree
@@ -46,6 +45,9 @@ from strictdoc.helpers.timing import (
 )
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.core.asset_manager import AssetDir
 
 # The page generators and MarkupRenderer are imported in the methods that
 # write the pages. Together with docutils, pygments, and PIL, they take about

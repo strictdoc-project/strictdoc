@@ -9,8 +9,7 @@ from user_plugin import UserPlugin
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_title="StrictDoc Documentation",
         user_plugin=UserPlugin()
     )
-    return config

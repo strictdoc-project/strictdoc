@@ -1,5 +1,5 @@
 import sys
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from strictdoc.core.feature import FeatureContext
 from strictdoc.core.format import ExportContext
@@ -7,10 +7,12 @@ from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.parallelizer import Parallelizer
 from strictdoc.helpers.timing import timing_decorator
 from strictdoc.html.html_templates import HTMLTemplates
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 
 class ExportAction:

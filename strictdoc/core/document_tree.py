@@ -41,8 +41,7 @@ class DocumentTree:
         )
 
     def get_document_by_path(self, doc_full_path: str) -> SDocDocument:
-        document = self.map_docs_by_paths[doc_full_path]
-        return document
+        return self.map_docs_by_paths[doc_full_path]
 
     def get_grammar_by_filename(
         self, filename: str

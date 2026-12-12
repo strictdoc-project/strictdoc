@@ -187,14 +187,13 @@ class FileTraceabilityIndex:
 
         requirements = self.map_paths_to_reqs[source_file_rel_path]
         assert len(requirements) > 0
-        range_requirements = []
 
-        for requirement in requirements:
-            if (
-                requirement.reserved_uid
-                in source_file_traceability_info.ng_map_reqs_to_markers
-            ):
-                range_requirements.append(requirement)
+        range_requirements = [
+            requirement
+            for requirement in requirements
+            if requirement.reserved_uid
+            in source_file_traceability_info.ng_map_reqs_to_markers
+        ]
 
         self.source_file_reqs_cache[source_file_rel_path] = range_requirements
         return range_requirements
@@ -533,13 +532,12 @@ class FileTraceabilityIndex:
                     # merged) from a source_node parsed off the same test
                     # function.
                     #
-                    testcase_nodes: List[SDocNode] = []
-                    for source_node_ in function.parent.source_nodes:
-                        if (
-                            source_node_.function is function
-                            and source_node_.sdoc_node is not None
-                        ):
-                            testcase_nodes.append(source_node_.sdoc_node)
+                    testcase_nodes: List[SDocNode] = [
+                        source_node_.sdoc_node
+                        for source_node_ in function.parent.source_nodes
+                        if source_node_.function is function
+                        and source_node_.sdoc_node is not None
+                    ]
 
                     for testcase_node_ in testcase_nodes:
                         traceability_index.graph_database.create_link(
@@ -1317,13 +1315,16 @@ class FileTraceabilityIndex:
                     f"Conflicting MID: {sdoc_mid_field} != {sdoc_node_fields['MID']}"
                 )
                 raise StrictDocException(msg)
-        if sdoc_node.reserved_uid is not None and "UID" in sdoc_node_fields:
-            if sdoc_node.reserved_uid != sdoc_node_fields["UID"]:
-                msg = (
-                    f"Can't merge node by MID {sdoc_node.reserved_mid}: "
-                    f"Conflicting UID: {sdoc_node.reserved_uid} != {sdoc_node_fields['UID']}"
-                )
-                raise StrictDocException(msg)
+        if (
+            sdoc_node.reserved_uid is not None
+            and "UID" in sdoc_node_fields
+            and sdoc_node.reserved_uid != sdoc_node_fields["UID"]
+        ):
+            msg = (
+                f"Can't merge node by MID {sdoc_node.reserved_mid}: "
+                f"Conflicting UID: {sdoc_node.reserved_uid} != {sdoc_node_fields['UID']}"
+            )
+            raise StrictDocException(msg)
 
         FileTraceabilityIndex.set_sdoc_node_fields(
             sdoc_node, sdoc_node_fields, source_node

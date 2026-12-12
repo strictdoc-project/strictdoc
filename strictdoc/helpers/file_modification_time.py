@@ -5,8 +5,7 @@ from pathlib import Path
 
 def get_file_modification_time(path: str) -> datetime.datetime:
     timestamp: float = Path(path).stat().st_mtime
-    time = datetime.datetime.fromtimestamp(timestamp)
-    return time
+    return datetime.datetime.fromtimestamp(timestamp)
 
 
 def set_file_modification_time(path: str, mod_time: datetime.datetime) -> None:

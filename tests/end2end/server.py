@@ -87,12 +87,11 @@ class SDocTestServer:
             shutil.rmtree(input_path)
         Path(input_path).mkdir()
 
-        test_server = SDocTestServer(
+        return SDocTestServer(
             input_path=input_path,
             output_path=None,
             expectations=None,
         )
-        return test_server
 
     def __init__(
         self,

@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from playwright.sync_api import expect
 
-from tests.screencast.helpers.pointer import Pointer
+if TYPE_CHECKING:
+    from tests.screencast.helpers.pointer import Pointer
 
 
 class Form:

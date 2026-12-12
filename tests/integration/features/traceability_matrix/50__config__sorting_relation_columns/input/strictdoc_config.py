@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=[
             "TRACEABILITY_MATRIX_SCREEN",
         ],
@@ -16,4 +16,3 @@ def create_config() -> ProjectConfig:
             ("File", None),
         ],
     )
-    return config

@@ -3,14 +3,17 @@
 """
 
 import os
+from typing import TYPE_CHECKING
 
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.helpers.components.viewtype_selector import ViewType_Selector
-from tests.end2end.helpers.screens.pdf.screen_pdf import Screen_PDFDocument
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
 from tests.end2end.server import SDocTestServer
+
+if TYPE_CHECKING:
+    from tests.end2end.helpers.screens.pdf.screen_pdf import Screen_PDFDocument
 
 path_to_this_test_file_folder = os.path.dirname(os.path.abspath(__file__))
 

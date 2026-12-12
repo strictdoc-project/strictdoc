@@ -60,22 +60,24 @@ class StrictDoc_CheckCommentsRule(LintRule):
                 or comment_line_ != (current_line + 1)
             ) and should_check_string(comment_.value):
                 first_index = find_first_significant_char_index(comment_.value)
-                if first_index is not None:
-                    if comment_.value[first_index].islower():
-                        patched_node_value = (
-                            comment_.value[:first_index]
-                            + comment_.value[first_index].upper()
-                            + comment_.value[first_index + 1 :]
-                        )
-                        patched_comment = Comment(patched_node_value)
-                        self.report(
-                            comment_,
-                            (
-                                "The comments first sentence must start with "
-                                "a capital letter."
-                            ),
-                            replacement=patched_comment,
-                        )
+                if (
+                    first_index is not None
+                    and comment_.value[first_index].islower()
+                ):
+                    patched_node_value = (
+                        comment_.value[:first_index]
+                        + comment_.value[first_index].upper()
+                        + comment_.value[first_index + 1 :]
+                    )
+                    patched_comment = Comment(patched_node_value)
+                    self.report(
+                        comment_,
+                        (
+                            "The comments first sentence must start with "
+                            "a capital letter."
+                        ),
+                        replacement=patched_comment,
+                    )
                 if comment_index_ > 0:
                     last_comment = self.comments_so_far[comment_index_ - 1][2]
                     self._patch_last_comment_sentence_if_needed(last_comment)
@@ -96,8 +98,11 @@ class StrictDoc_CheckCommentsRule(LintRule):
 
     def _patch_last_comment_sentence_if_needed(self, comment: Comment) -> None:
         last_index = find_last_significant_char_index(comment.value)
-        if last_index is not None and should_check_string(comment.value):
-            if comment.value[last_index] not in (
+        if (
+            last_index is not None
+            and should_check_string(comment.value)
+            and comment.value[last_index]
+            not in (
                 ".",
                 ":",
                 "?",
@@ -105,15 +110,16 @@ class StrictDoc_CheckCommentsRule(LintRule):
                 "]",
                 "}",
                 '"',
-            ):
-                patched_node_value = (
-                    comment.value[:last_index]
-                    + comment.value[last_index]
-                    + "."
-                    + comment.value[last_index + 1 :]
-                )
-                self.report(
-                    comment,
-                    ("The comment's last sentence must end with a dot."),
-                    replacement=Comment(patched_node_value),
-                )
+            )
+        ):
+            patched_node_value = (
+                comment.value[:last_index]
+                + comment.value[last_index]
+                + "."
+                + comment.value[last_index + 1 :]
+            )
+            self.report(
+                comment,
+                ("The comment's last sentence must end with a dot."),
+                replacement=Comment(patched_node_value),
+            )

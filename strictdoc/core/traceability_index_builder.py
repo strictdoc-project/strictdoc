@@ -7,7 +7,17 @@ import os
 import posixpath
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 
 from textx import TextXSyntaxError
 
@@ -19,7 +29,6 @@ from strictdoc.core.file_system.document_finder import DocumentFinder
 from strictdoc.core.file_system.source_files_finder import (
     SourceFilesFinder,
 )
-from strictdoc.core.file_system.source_tree import SourceFile, SourceTree
 from strictdoc.core.file_traceability_index import FileTraceabilityIndex
 from strictdoc.core.graph.abstract_bucket import ALL_EDGES
 from strictdoc.core.graph.many_to_many_set import ManyToManySet
@@ -80,6 +89,9 @@ from strictdoc.helpers.timing import (
     measure_performance_loop,
     timing_decorator,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.core.file_system.source_tree import SourceFile, SourceTree
 
 
 class TraceabilityIndexBuilder:
@@ -922,14 +934,13 @@ class TraceabilityIndexBuilder:
                                 len(node.parent.section_contents) - 1
                             ]
                             == node
+                        ) and (
+                            isinstance(node.parent, SDocNode)
+                            and node.parent.node_type == "SECTION"
                         ):
-                            if (
-                                isinstance(node.parent, SDocNode)
-                                and node.parent.node_type == "SECTION"
-                            ):
-                                cls._blacklist_if_needed(
-                                    blacklisted_nodes, node.parent
-                                )
+                            cls._blacklist_if_needed(
+                                blacklisted_nodes, node.parent
+                            )
 
                     elif isinstance(
                         node, SDocNode

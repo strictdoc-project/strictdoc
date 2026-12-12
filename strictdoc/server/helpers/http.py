@@ -24,8 +24,7 @@ def get_etag(file_path: str) -> str:
 
     # Calculate the etag based on file size and last modification time.
     etag_base = str(stat_result.st_mtime) + "-" + str(stat_result.st_size)
-    etag = hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()
-    return etag
+    return hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()
 
 
 def request_is_for_non_modified_file(

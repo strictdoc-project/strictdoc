@@ -178,7 +178,7 @@ class SDocObjectFactory:
             if isinstance(rationale_multiline_, str):
                 rationale_multiline = rationale_multiline_
 
-        requirement = SDocObjectFactory.create_requirement(
+        return SDocObjectFactory.create_requirement(
             parent=parent,
             node_type="REQUIREMENT",
             uid=uid,
@@ -191,5 +191,3 @@ class SDocObjectFactory:
             tags=None,
             comments=None,
         )
-
-        return requirement

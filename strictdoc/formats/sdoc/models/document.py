@@ -15,7 +15,6 @@ from typing import (
 )
 
 from strictdoc.core.document_meta import DocumentMeta
-from strictdoc.formats.sdoc.document_reference import DocumentReference
 from strictdoc.formats.sdoc.models.document_config import DocumentConfig
 from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
@@ -49,6 +48,7 @@ if TYPE_CHECKING:
     from strictdoc.formats.markdown.metadata_layout import (
         MarkdownMetadataLayout,
     )
+    from strictdoc.formats.sdoc.document_reference import DocumentReference
 
 
 SearchIndexData = Tuple[Dict[str, Tuple[str, ...]], Dict[str, Dict[str, str]]]
@@ -219,10 +219,12 @@ class SDocDocument(SDocDocumentIF):
             if isinstance(node, SDocDocumentFromFileIF):
                 yield from node.iterate_nodes(element_type)
 
-            if isinstance(node, SDocNodeIF):
-                if node.node_type != "TEXT":
-                    if element_type is None or node.node_type == element_type:
-                        yield node
+            if (
+                isinstance(node, SDocNodeIF)
+                and node.node_type != "TEXT"
+                and (element_type is None or node.node_type == element_type)
+            ):
+                yield node
 
             task_list.extend(node.section_contents)
 

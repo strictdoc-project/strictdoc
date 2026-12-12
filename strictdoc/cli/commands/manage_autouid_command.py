@@ -1,16 +1,12 @@
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, Optional
+from typing import TYPE_CHECKING, Dict, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand
 from strictdoc.cli.commands._shared import add_config_argument
 from strictdoc.cli.commands.manage_autouid_config import (
     ManageAutoUIDCLICommandConfig,
-)
-from strictdoc.core.analyzers.document_stats import (
-    DocumentStats,
-    DocumentTreeStats,
 )
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.project_config import ProjectConfig, ProjectConfigLoader
@@ -20,8 +16,6 @@ from strictdoc.formats.markdown.markdown_format import MarkdownFormat
 from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
-from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
-from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.formats.sdoc_source_code.marker_writer import MarkerWriter
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
@@ -34,6 +28,14 @@ from strictdoc.helpers.sha256 import get_random_sha256, get_sha256, is_sha256
 from strictdoc.helpers.string import (
     create_safe_acronym,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.core.analyzers.document_stats import (
+        DocumentStats,
+        DocumentTreeStats,
+    )
+    from strictdoc.formats.sdoc.models.grammar_element import GrammarElement
+    from strictdoc.formats.sdoc.models.node import SDocNode
 
 
 def generate_code_hash(

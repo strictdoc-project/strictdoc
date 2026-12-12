@@ -2,9 +2,10 @@
 @relation(SDOC-SRS-55, scope=file)
 """
 
+from typing import TYPE_CHECKING
+
 from strictdoc.core.document_tree import DocumentTree
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.features.document.commands.update_requirement import (
     CreateOrUpdateNodeCommand,
@@ -22,6 +23,9 @@ from strictdoc.formats.sdoc.models.grammar_element import (
 )
 from strictdoc.helpers.mid import MID
 from tests.unit.helpers.document_builder import DocumentBuilder
+
+if TYPE_CHECKING:
+    from strictdoc.core.traceability_index import TraceabilityIndex
 
 MARKDOWN_TABLE = (
     "|   | Action | Verify |\n"

@@ -1,12 +1,11 @@
 import os
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from strictdoc.core.file_system.file_tree import File
 from strictdoc.core.format import ExportContext, Format
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.formats.sdoc.errors.document_tree_error import DocumentTreeError
 from strictdoc.formats.sdoc.grammar_reader import SDocGrammarReader
@@ -15,6 +14,9 @@ from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 from strictdoc.helpers.parallelizer import NullParallelizer
+
+if TYPE_CHECKING:
+    from strictdoc.core.traceability_index import TraceabilityIndex
 
 
 class SDocFormat(Format):

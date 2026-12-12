@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_title="TOC Click Navigation Chunked Test",
         # The fixture document has 14 content nodes. A threshold of 5 forces
         # chunking (chunk size = min(threshold, 100) = 5), and puts
@@ -14,4 +14,3 @@ def create_config() -> ProjectConfig:
         # tests/end2end/navigation/toc/toc_highlighting_lazy_chunks.
         lazy_document_loading_threshold=5,
     )
-    return config

@@ -2,16 +2,20 @@
 @relation(SDOC-SRS-146, scope=file)
 """
 
-from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
-from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
-    LanguageItemMarker,
-)
+from typing import TYPE_CHECKING
+
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
 from strictdoc.formats.sdoc_source_code.reader_c import (
     SourceFileTraceabilityReader_C,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.language import LanguageItem
+    from strictdoc.formats.sdoc_source_code.models.language_item_marker import (
+        LanguageItemMarker,
+    )
 
 
 def test_01_class_function_declaration() -> None:

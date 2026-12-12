@@ -3,7 +3,7 @@
 """
 
 from collections import OrderedDict
-from typing import Dict, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
 
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
@@ -12,12 +12,14 @@ from strictdoc.features.document.form_objects.grammar_element_form_object import
     GrammarElementFormObject,
 )
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.grammar_element import (
-    GrammarElement,
-    GrammarElementField,
-)
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.helpers.cast import assert_cast
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.grammar_element import (
+        GrammarElement,
+        GrammarElementField,
+    )
 
 
 class UpdateGrammarElementCommand:
@@ -121,12 +123,14 @@ class UpdateGrammarElementCommand:
                     (relation.relation_type, relation.relation_role)
                 )
             if len(requirement.relations) > 0:
-                new_relations = []
-                for requirement_relation_ in requirement.relations:
+                new_relations = [
+                    requirement_relation_
+                    for requirement_relation_ in requirement.relations
                     if (
                         requirement_relation_.ref_type,
                         requirement_relation_.role,
-                    ) in registered_relation_types:
-                        new_relations.append(requirement_relation_)
+                    )
+                    in registered_relation_types
+                ]
                 requirement.relations = new_relations
             requirement.ordered_fields_lookup = new_ordered_fields_lookup

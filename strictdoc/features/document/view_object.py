@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 from typing import (
+    TYPE_CHECKING,
     Any,
     Dict,
     Generator,
@@ -38,7 +39,6 @@ from strictdoc.features.document.document_chunks import (
 from strictdoc.formats.sdoc.free_text_reader import SDFreeTextReader
 from strictdoc.formats.sdoc.models.anchor import Anchor
 from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.models.document_view import ViewElement
 from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElement,
     GrammarElementFieldMultipleChoice,
@@ -69,6 +69,9 @@ from strictdoc.html.renderers.html_fragment_writer import (
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.html.renderers.markup_renderer import MarkupRenderer
 from strictdoc.html.turbo import render_turbo_stream
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document_view import ViewElement
 
 MOVE_NODE_TREE_PREVIEW_LENGTH = 80
 

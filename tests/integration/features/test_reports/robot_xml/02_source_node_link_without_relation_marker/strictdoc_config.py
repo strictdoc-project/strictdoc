@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig, SourceNodesEntry
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_features=["REQUIREMENT_TO_SOURCE_TRACEABILITY"],
         source_nodes=[
             SourceNodesEntry(
@@ -13,4 +13,3 @@ def create_config() -> ProjectConfig:
         ],
         include_source_paths=["tests/**.robot"],
     )
-    return config

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List, Optional, Union
+from typing import TYPE_CHECKING, List, Optional, Union
 
 from markupsafe import Markup
 
@@ -10,12 +10,14 @@ from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import (
     TraceabilityIndex,
 )
-from strictdoc.formats.sdoc_source_code.models.source_file_info import (
-    SourceFileTraceabilityInfo,
-)
 from strictdoc.helpers.cast import assert_cast
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc_source_code.models.source_file_info import (
+        SourceFileTraceabilityInfo,
+    )
 
 
 class SourceCoverageViewObject:
@@ -92,12 +94,10 @@ class SourceCoverageViewObject:
             # FileFinder already computed for the whole tree.
             if subfolder_.has_sdoc_content:
                 self._add_folder_rows(source_tree, subfolder_, rows)
-        for file_ in folder.files:
-            rows.append(
-                self._create_file_row(
-                    source_tree, file_, indent=str(folder.level)
-                )
-            )
+        rows.extend(
+            self._create_file_row(source_tree, file_, indent=str(folder.level))
+            for file_ in folder.files
+        )
 
     def _create_file_row(
         self, source_tree: SourceTree, file: File, indent: str

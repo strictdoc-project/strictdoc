@@ -579,10 +579,10 @@ class MarkdownGrammarWriter:
                     )
                 )
 
-            for field in element.fields:
-                element_lines.append(
-                    MarkdownGrammarWriter._serialize_field(field)
-                )
+            element_lines.extend(
+                MarkdownGrammarWriter._serialize_field(field)
+                for field in element.fields
+            )
 
             if len(element.relations) > 0:
                 relation_blocks = [

@@ -260,10 +260,10 @@ class FileFinder:
             if len(current_tree.files) > 0:
                 current_tree.has_sdoc_content = True
 
-            for subfolder_ in reversed(scanned_folder.subfolders):
-                folders_to_walk.append(
-                    os.path.join(current_dir_full_path_, subfolder_)
-                )
+            folders_to_walk.extend(
+                os.path.join(current_dir_full_path_, subfolder_)
+                for subfolder_ in reversed(scanned_folder.subfolders)
+            )
 
             if current_dir_full_path_ == root_path:
                 continue
@@ -293,10 +293,7 @@ class FileFinder:
 
         listing_cache.save()
 
-        file_tree_structure = FileTree(
-            root_folder_or_file=folder_map[root_path]
-        )
-        return file_tree_structure
+        return FileTree(root_folder_or_file=folder_map[root_path])
 
     @staticmethod
     def _scan_folder(
@@ -447,14 +444,14 @@ class PathFinder:
                 current_root_relative_path
             ).relative_path_posix
 
-            if len(current_root_relative_path) > 0:
-                if path_filter_excludes.match(
+            if len(current_root_relative_path) > 0 and (
+                path_filter_excludes.match(current_root_relative_path_posix)
+                or not path_filter_includes.match(
                     current_root_relative_path_posix
-                ) or not path_filter_includes.match(
-                    current_root_relative_path_posix
-                ):
-                    dirs[:] = []
-                    continue
+                )
+            ):
+                dirs[:] = []
+                continue
 
             dirs[:] = [
                 d

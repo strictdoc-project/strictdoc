@@ -2,7 +2,7 @@ from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:
-    config = ProjectConfig(
+    return ProjectConfig(
         project_title="Stable URL Links Test (chunked)",
         # The fixture document has 35 requirements, and a threshold of 10
         # forces chunking with chunk size 10 (4 chunks: 0-9, 10-19, 20-29,
@@ -16,4 +16,3 @@ def create_config() -> ProjectConfig:
         # alone.
         lazy_document_loading_threshold=10,
     )
-    return config

@@ -110,12 +110,13 @@ class ProjectTreeDiffStats:
         if other_requirement is None:
             return False
         for reference_ in other_requirement.relations:
-            if isinstance(reference_, (ParentReqReference, ChildReqReference)):
-                if (
-                    reference_.ref_uid == relation_uid
-                    and reference_.role == relation_role
-                ):
-                    return True
+            if isinstance(
+                reference_, (ParentReqReference, ChildReqReference)
+            ) and (
+                reference_.ref_uid == relation_uid
+                and reference_.role == relation_role
+            ):
+                return True
         return False
 
     def find_requirement(self, requirement: SDocNode) -> Optional[SDocNode]:
@@ -202,10 +203,7 @@ class ChangeStats:
         all_node_changes_bucket = self._node_counter.get(node_type)
         if all_node_changes_bucket is None:
             return None
-        this_node_type_changes_bucket = all_node_changes_bucket.get(
-            ChangeType.REQUIREMENT
-        )
-        return this_node_type_changes_bucket
+        return all_node_changes_bucket.get(ChangeType.REQUIREMENT)
 
     def get_changes_requirements_stats_string(self, node_type: str) -> str:
         """
@@ -692,7 +690,7 @@ class ChangeStats:
         assert isinstance(requirement, SDocNode)
         assert isinstance(other_requirement, SDocNode)
 
-        changes = []
+        changes: List[RequirementFieldChange] = []
 
         changed_fields: Dict[SDocNodeField, None] = dict.fromkeys(
             requirement.ordered_fields_lookup.get("COMMENT", []), None
@@ -702,26 +700,26 @@ class ChangeStats:
         )
 
         if len(changed_fields) == 0 or len(changed_other_fields) == 0:
-            for changed_field_ in changed_fields:
-                changes.append(
-                    RequirementFieldChange(
-                        field_name="COMMENT",
-                        lhs_field=changed_field_,
-                        rhs_field=None,
-                        left_diff=None,
-                        right_diff=None,
-                    )
+            changes.extend(
+                RequirementFieldChange(
+                    field_name="COMMENT",
+                    lhs_field=changed_field_,
+                    rhs_field=None,
+                    left_diff=None,
+                    right_diff=None,
                 )
-            for changed_other_field_ in changed_other_fields:
-                changes.append(
-                    RequirementFieldChange(
-                        field_name="COMMENT",
-                        lhs_field=None,
-                        rhs_field=changed_other_field_,
-                        left_diff=None,
-                        right_diff=None,
-                    )
+                for changed_field_ in changed_fields
+            )
+            changes.extend(
+                RequirementFieldChange(
+                    field_name="COMMENT",
+                    lhs_field=None,
+                    rhs_field=changed_other_field_,
+                    left_diff=None,
+                    right_diff=None,
                 )
+                for changed_other_field_ in changed_other_fields
+            )
             return changes
 
         similarities: List[Tuple[float, SDocNodeField, SDocNodeField]] = []
@@ -779,26 +777,26 @@ class ChangeStats:
             del changed_other_fields[changed_other_field_]
 
         # Iterate over remaining fields.
-        for changed_field_ in changed_fields:
-            changes.append(
-                RequirementFieldChange(
-                    field_name="COMMENT",
-                    lhs_field=changed_field_,
-                    rhs_field=None,
-                    left_diff=None,
-                    right_diff=None,
-                )
+        changes.extend(
+            RequirementFieldChange(
+                field_name="COMMENT",
+                lhs_field=changed_field_,
+                rhs_field=None,
+                left_diff=None,
+                right_diff=None,
             )
-        for changed_other_field_ in changed_other_fields:
-            changes.append(
-                RequirementFieldChange(
-                    field_name="COMMENT",
-                    lhs_field=None,
-                    rhs_field=changed_other_field_,
-                    left_diff=None,
-                    right_diff=None,
-                )
+            for changed_field_ in changed_fields
+        )
+        changes.extend(
+            RequirementFieldChange(
+                field_name="COMMENT",
+                lhs_field=None,
+                rhs_field=changed_other_field_,
+                left_diff=None,
+                right_diff=None,
             )
+            for changed_other_field_ in changed_other_fields
+        )
 
         return changes
 

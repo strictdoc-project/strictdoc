@@ -126,8 +126,7 @@ def _check_git_revisions(git_revisions: str) -> str:
 
 
 def _parse_fields(fields: str) -> List[str]:
-    fields_array = fields.split(",")
-    return fields_array
+    return fields.split(",")
 
 
 class ExportCLICommand(BaseCLICommand):

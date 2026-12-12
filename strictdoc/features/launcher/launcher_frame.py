@@ -899,9 +899,11 @@ class StrictDocLauncher(tk.Tk):
         )
 
         # Make sure a valid format is selected.
-        if self.export_format_var.get() not in self._export_formats:
-            if self._export_formats:
-                self.export_format_var.set(self._export_formats[0])
+        if (
+            self.export_format_var.get() not in self._export_formats
+            and self._export_formats
+        ):
+            self.export_format_var.set(self._export_formats[0])
 
         format_combo = ttk.Combobox(
             content,

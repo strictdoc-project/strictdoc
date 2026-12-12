@@ -121,8 +121,7 @@ def tokenize(text: str) -> List[str]:
     text = text.lower()
 
     pattern = r"[a-z0-9]+(?:[-_./][a-z0-9]+)*"
-    tokens = re.findall(pattern, text)
-    return tokens
+    return re.findall(pattern, text)
 
 
 def strip_bom(s: str) -> str:

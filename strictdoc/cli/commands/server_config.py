@@ -58,7 +58,6 @@ class ServerCLICommandConfig:
             )
             raise CLIValidationError(msg)
 
-        if (host_ := self.host) is not None:
-            if not is_valid_host(host_):
-                msg = f"Provided 'host' argument is not a valid host: {host_}"
-                raise CLIValidationError(msg)
+        if (host_ := self.host) is not None and not is_valid_host(host_):
+            msg = f"Provided 'host' argument is not a valid host: {host_}"
+            raise CLIValidationError(msg)

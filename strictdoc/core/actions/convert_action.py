@@ -1,13 +1,15 @@
 import argparse
 import os
-from typing import List, cast
+from typing import TYPE_CHECKING, List, cast
 
 from strictdoc.cli.base_command import CLIValidationError
 from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
 from strictdoc.core.format import Format
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.timing import timing_decorator
+
+if TYPE_CHECKING:
+    from strictdoc.formats.sdoc.models.document import SDocDocument
 
 
 def _find_format_by_handle(

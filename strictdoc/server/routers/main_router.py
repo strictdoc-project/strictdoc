@@ -10,7 +10,17 @@ import uuid
 from collections import defaultdict
 from mimetypes import guess_type
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Set, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterator,
+    List,
+    Optional,
+    Set,
+    Tuple,
+    Union,
+)
 from urllib.parse import quote
 
 from fastapi import (
@@ -37,7 +47,6 @@ from starlette.responses import (
 )
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 from strictdoc.core.analyzers.document_uid_analyzer import DocumentUIDAnalyzer
 from strictdoc.core.document_meta import DocumentMeta
 from strictdoc.core.document_tree import DocumentTree
@@ -177,6 +186,9 @@ from strictdoc.server.helpers.http import request_is_for_non_modified_file
 from strictdoc.server.server_error_view_object import (
     ServerErrorViewObject,
 )
+
+if TYPE_CHECKING:
+    from strictdoc.core.analyzers.document_stats import DocumentTreeStats
 
 HTTP_STATUS_BAD_REQUEST = 400
 HTTP_STATUS_NOT_FOUND = 404
@@ -2462,12 +2474,12 @@ def create_main_router(
 
         rendered_comments: List[str] = []
         if "COMMENT" in node.ordered_fields_lookup:
-            for comment_field_ in node.ordered_fields_lookup["COMMENT"]:
-                rendered_comments.append(
-                    markup_renderer.render_node_field(
-                        DocumentType.DOCUMENT, comment_field_
-                    )
+            rendered_comments.extend(
+                markup_renderer.render_node_field(
+                    DocumentType.DOCUMENT, comment_field_
                 )
+                for comment_field_ in node.ordered_fields_lookup["COMMENT"]
+            )
 
         output = env().render_template_as_markup(
             "features/table/actions/update_node_comments/stream_update.jinja.html",
@@ -2880,9 +2892,12 @@ def create_main_router(
 
         # @relation(SDOC-LLR-213, scope=range_start)
         mids_enabled = True
-        if hasattr(document, "config") and document.config is not None:
-            if document.config.enable_mid is not True:
-                mids_enabled = False
+        if (
+            hasattr(document, "config")
+            and document.config is not None
+            and document.config.enable_mid is not True
+        ):
+            mids_enabled = False
 
         asset_subfolder_name = resolve_uploaded_asset_subfolder(
             mids_enabled=mids_enabled,
@@ -3913,16 +3928,19 @@ def create_main_router(
         editable_document_extensions = (
             project_config.get_editable_document_extensions()
         )
-        if document_path is not None and len(document_path) > 0:
-            if not document_path.endswith(tuple(editable_document_extensions)):
-                error_object.add_error(
-                    "document_path",
-                    (
-                        "Document path must end with one of the supported "
-                        "document extensions: "
-                        f"{', '.join(editable_document_extensions)}."
-                    ),
-                )
+        if (
+            document_path is not None
+            and len(document_path) > 0
+            and not document_path.endswith(tuple(editable_document_extensions))
+        ):
+            error_object.add_error(
+                "document_path",
+                (
+                    "Document path must end with one of the supported "
+                    "document extensions: "
+                    f"{', '.join(editable_document_extensions)}."
+                ),
+            )
 
         if error_object.any_errors():
             output = env().render_template_as_markup(
@@ -5980,8 +5998,7 @@ def create_main_router(
             if request_is_for_non_modified_file(request, static_file):
                 return Response(status_code=304)
 
-            response = FileResponse(static_file, media_type=content_type)
-            return response
+            return FileResponse(static_file, media_type=content_type)
 
     def _compute_document_mid_lock_key(document_mid: str) -> str:
         return f"document:{document_mid}"

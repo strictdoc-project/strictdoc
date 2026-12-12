@@ -34,9 +34,8 @@ class ManageAssetsCLICommandConfig:
         path_to_input_dir: str = self.input_path
         if Path(path_to_input_dir).is_file():
             path_to_input_dir = os.path.dirname(path_to_input_dir)
-        path_to_config = (
+        return (
             self._config_path
             if self._config_path is not None
             else path_to_input_dir
         )
-        return path_to_config

@@ -408,7 +408,7 @@ class P01_SDocToReqIFObjectConverter:
             comment=None,
         )
 
-        reqif_bundle = ReqIFBundle(
+        return ReqIFBundle(
             namespace_info=namespace_info,
             req_if_header=req_reqif_header,
             core_content=core_content_or_none,
@@ -421,7 +421,6 @@ class P01_SDocToReqIFObjectConverter:
             ),
             exceptions=[],
         )
-        return reqif_bundle
 
     @classmethod
     def _convert_requirement_to_spec_object(
@@ -516,9 +515,10 @@ class P01_SDocToReqIFObjectConverter:
                                 data_type_value.identifier
                             )
 
-                field_values_refs = []
-                for field_value_ in field_values:
-                    field_values_refs.append(data_type_lookup[field_value_])
+                field_values_refs = [
+                    data_type_lookup[field_value_]
+                    for field_value_ in field_values
+                ]
 
                 attribute = SpecObjectAttribute(
                     xml_node=None,
@@ -565,11 +565,13 @@ class P01_SDocToReqIFObjectConverter:
                 ) from None
             attributes.append(attribute)
 
-        if requirement.reserved_uid is not None:
-            if len(requirement.relations) > 0:
-                context.map_node_uids_to_their_relations[
-                    requirement.reserved_uid
-                ] = requirement.relations
+        if (
+            requirement.reserved_uid is not None
+            and len(requirement.relations) > 0
+        ):
+            context.map_node_uids_to_their_relations[
+                requirement.reserved_uid
+            ] = requirement.relations
 
         spec_object = ReqIFSpecObject(
             identifier=requirement_identifier,

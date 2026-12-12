@@ -238,11 +238,10 @@ class ExcelGenerator:
         row = 1
 
         for content_node in document_contents:
-            if isinstance(content_node, SDocNode):
-                if content_node.reserved_uid:
-                    # Only export the requirements with uid, allowing tracking.
-                    row += 1
-                    refs[content_node.reserved_uid] = row
+            if isinstance(content_node, SDocNode) and content_node.reserved_uid:
+                # Only export the requirements with uid, allowing tracking.
+                row += 1
+                refs[content_node.reserved_uid] = row
 
         return refs
 
@@ -273,9 +272,8 @@ class ExcelGenerator:
 
     @staticmethod
     def _init_headers(fields: List[str]) -> List[Dict[str, str]]:
-        headers: List[Dict[str, str]] = []
-
-        for field in fields:
-            headers.append({"header": field.upper()})
+        headers: List[Dict[str, str]] = [
+            {"header": field.upper()} for field in fields
+        ]
 
         return headers

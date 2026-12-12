@@ -1011,7 +1011,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         actions.perform()
 
         self.assert_document_chunk_loaded(chunk_id_to_load)
-        samples = self.test_case.execute_async_script(
+        return self.test_case.execute_async_script(
             """
             const done = arguments[0];
             requestAnimationFrame(() => {
@@ -1023,7 +1023,6 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             });
             """
         )
-        return samples
 
     def do_record_anchor_while_scrolling_upward(
         self,
@@ -1302,7 +1301,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         )
         self.assert_document_chunk_loaded(prerequisite_chunk_id)
 
-        state = self.test_case.execute_async_script(
+        return self.test_case.execute_async_script(
             """
             const done = arguments[0];
             requestAnimationFrame(() => {
@@ -1316,7 +1315,6 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             });
             """
         )
-        return state
 
     def do_set_future_node_heights(
         self, heights_by_anchor: dict[str, int]

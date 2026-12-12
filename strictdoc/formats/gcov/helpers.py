@@ -15,7 +15,9 @@ def create_gcovr_html_details_link(
     document_level: int,
 ) -> str:
     """
-    Create a link from a GCOV report page to the gcovr HTML details page of
+    Create a link to the gcovr HTML details page of a source file.
+
+    The link goes from a GCOV report page to the gcovr HTML details page of
     one source file.
 
     gcovr names each details page after the main HTML report, which is the

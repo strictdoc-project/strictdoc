@@ -78,7 +78,9 @@ class MarkdownHeadingNode:
 
 @dataclass
 class ParsedField:
-    """Markdown specific intermediate precursor for a SDocNodeField"""
+    """
+    Markdown specific intermediate precursor for a SDocNodeField.
+    """
 
     name: str
     value: str
@@ -87,7 +89,9 @@ class ParsedField:
 
 @dataclass
 class ParsedMarkdownNode:
-    """Markdown specific intermediate precursor for a SDocNode."""
+    """
+    Markdown specific intermediate precursor for a SDocNode.
+    """
 
     fields: List[ParsedField]
     valid_for_requirement: bool
@@ -172,7 +176,9 @@ class SDMarkdownReader:
         file_path: Optional[str],
         project_config: Optional[ProjectConfig] = None,
     ) -> SDocDocument:
-        """Convert a StrictDoc-conventional markdown file into SDocDocument."""
+        """
+        Convert a StrictDoc-conventional markdown file into SDocDocument.
+        """
         input_string = strip_bom(input_string)
 
         markdown_tokens: Sequence[Token] = (
@@ -265,8 +271,9 @@ class SDMarkdownReader:
         file_path: str, project_config: ProjectConfig
     ) -> Optional[SDocDocument]:
         """
-        Return the document from the cache, or None if the cache has no
-        up-to-date entry for the file.
+        Return the document from the cache.
+
+        Return None if the cache has no up-to-date entry for the file.
         """
         cached_content: Optional[SDocDocument] = assert_optional_cast(
             PickleCache.read_from_cache(file_path, project_config, "markdown"),
@@ -277,7 +284,9 @@ class SDMarkdownReader:
     def read_from_file(
         self, file_path: str, project_config: ProjectConfig
     ) -> SDocDocument:
-        """Read and parse a .md file, with pickle-cache support for fast reloads."""
+        """
+        Read and parse a .md file, with pickle-cache support for fast reloads.
+        """
         cached_document = SDMarkdownReader.read_from_cache(
             file_path, project_config
         )
@@ -653,8 +662,10 @@ class SDMarkdownReader:
         has_custom_grammar: bool = False,
     ) -> SDocNode:
         """
-        Turn one parsed heading (or flat record) into a REQUIREMENT or
-        SECTION node, append it to parent_node, and return it.
+        Turn one parsed heading (or flat record) into a node.
+
+        The node is a REQUIREMENT or a SECTION node. The method appends it to
+        parent_node and returns it.
         """
         if parsed_node.valid_for_requirement:
             if parsed_node.has_duplicates:
@@ -886,7 +897,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _fallback_document_title(file_path: Optional[str]) -> str:
-        """Return the file stem as a title when the H1 heading text is empty."""
+        """
+        Return the file stem as a title when the H1 heading text is empty.
+        """
         if file_path is not None and len(file_path) > 0:
             file_name = Path(file_path).name
             file_name_stem, _ = os.path.splitext(file_name)
@@ -1009,7 +1022,9 @@ class SDMarkdownReader:
         markdown_tokens: Sequence[Token],
         file_path: Optional[str],
     ) -> None:
-        """Raise if two or more consecutive empty lines appear outside code blocks and blockquotes."""
+        """
+        Raise if two or more consecutive empty lines appear outside code blocks and blockquotes.
+        """
         exempt_line_indexes = SDMarkdownReader._get_empty_line_exempt_indexes(
             markdown_tokens
         )
@@ -1043,7 +1058,9 @@ class SDMarkdownReader:
     def _get_empty_line_exempt_indexes(
         markdown_tokens: Sequence[Token],
     ) -> Set[int]:
-        """Return indexes of lines where repeated empty lines are allowed."""
+        """
+        Return indexes of lines where repeated empty lines are allowed.
+        """
         exempt_line_indexes: Set[int] = set()
         for token in markdown_tokens:
             if token.type not in (
@@ -1289,7 +1306,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _detect_meta_style(line_text: str) -> Optional[str]:
-        """Return "backslash" if the line is a plain `**Key**: value` field, else None."""
+        """
+        Return "backslash" if the line is a plain `**Key**: value` field, else None.
+        """
         if SDMarkdownReader.plain_field_pattern.match(line_text) is not None:
             return "backslash"
         return None
@@ -1366,7 +1385,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _compute_fence_interior_lines(body_lines: List[str]) -> Set[int]:
-        """Return indices of lines inside fenced code blocks (opaque content)."""
+        """
+        Return indices of lines inside fenced code blocks (opaque content).
+        """
         fence_interior: Set[int] = set()
         _fence_open_re = re.compile(r"^(`{3,}|~{3,})")
         line_count = len(body_lines)
@@ -1441,7 +1462,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _split_flat_records(body: str, boundaries: List[int]) -> List[str]:
-        """Split a heading body into per-record bodies at the given boundary indices."""
+        """
+        Split a heading body into per-record bodies at the given boundary indices.
+        """
         body_lines = body.splitlines(keepends=True)
         chunks: List[str] = []
         for boundary_index, start in enumerate(boundaries):
@@ -1664,7 +1687,9 @@ class SDMarkdownReader:
         node_type: str = "REQUIREMENT",
         line_start: Optional[int] = None,
     ) -> SDocNode:
-        """Build a SDocNode from parsed fields, attaching relations and document references."""
+        """
+        Build a SDocNode from parsed fields, attaching relations and document references.
+        """
         parsed_meta_fields: List[ParsedField] = []
         parsed_content_fields: List[ParsedField] = []
         relations_field: Optional[ParsedField] = None
@@ -1731,8 +1756,10 @@ class SDMarkdownReader:
     @staticmethod
     def _try_parse_text_meta(body: str) -> Tuple[Optional[str], str]:
         r"""
-        Detect and extract a **Type**: TEXT \\ **MID**: <value> prefix block
-        from a section body string, or from the root document (H1) body.
+        Detect and extract a **Type**: TEXT \\ **MID**: <value> prefix block.
+
+        The block can be in a section body string or in the root document
+        (H1) body.
 
         Returns (mid_value, remaining_body) when the prefix is found, or
         (None, body) when it is not present.  The remaining_body is the content
@@ -1767,9 +1794,11 @@ class SDMarkdownReader:
     @staticmethod
     def _strip_leading_statement_label(body: str) -> str:
         r"""
-        Strip a **Statement**: label at the front of a TEXT node's body
-        (root-level or nested in a SECTION). SDOC-MD-27/28 authors sometimes
-        type it as a visual mimic of the field label; the writer never
+        Strip a **Statement**: label at the front of a TEXT node's body.
+
+        The TEXT node can be at the root level or nested in a SECTION.
+        SDOC-MD-27/28 authors sometimes type it as a visual mimic of the
+        field label; the writer never
         re-emits it (SDMarkdownWriter._serialize_text_node always writes the
         statement verbatim), so the reader must accept both a label-less
         body and one prefixed with this label. Handles both the inline form
@@ -1811,7 +1840,9 @@ class SDMarkdownReader:
         mid: Optional[str] = None,
         line_start: Optional[int] = None,
     ) -> SDocNode:
-        """Build a TEXT SDocNode wrapping raw Markdown prose."""
+        """
+        Build a TEXT SDocNode wrapping raw Markdown prose.
+        """
         fields = []
         if mid is not None:
             fields.append(
@@ -1962,7 +1993,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _wire_node_field_parents(node: SDocNode) -> None:
-        """Wire SDocNodeField.parent and InlineLink/Anchor.parent for a node."""
+        """
+        Wire SDocNodeField.parent and InlineLink/Anchor.parent for a node.
+        """
         for fields_list in node.ordered_fields_lookup.values():
             for field in fields_list:
                 field.parent = node
@@ -2020,7 +2053,11 @@ class SDMarkdownReader:
         file_path: Optional[str],
         project_config: Optional[ProjectConfig] = None,
     ) -> List[Reference]:
-        """Convert the list of parsed relation dicts to Reference objects. Raises if items is empty."""
+        """
+        Convert the list of parsed relation dicts to Reference objects.
+
+        Raise an error if items is empty.
+        """
         if len(items) == 0:
             raise StrictDocSemanticError(
                 title=(
@@ -2041,7 +2078,9 @@ class SDMarkdownReader:
 
     @staticmethod
     def _parse_dict_item_lines(item_lines: List[str]) -> Dict[str, str]:
-        """Parse bold-key/backtick-value pairs from one bullet item's lines into a dict."""
+        """
+        Parse bold-key/backtick-value pairs from one bullet item's lines into a dict.
+        """
         kv: Dict[str, str] = {}
         for line in item_lines:
             # Strip line ending, trailing backslash continuation marker, and
@@ -2065,7 +2104,9 @@ class SDMarkdownReader:
         file_path: Optional[str],
         project_config: Optional[ProjectConfig] = None,
     ) -> Reference:
-        """Dispatch a single relation dict to ParentReqReference, ChildReqReference, or FileReference."""
+        """
+        Dispatch a single relation dict to ParentReqReference, ChildReqReference, or FileReference.
+        """
         relation_type = kv.get("Type")
         if relation_type is None:
             raise StrictDocSemanticError(

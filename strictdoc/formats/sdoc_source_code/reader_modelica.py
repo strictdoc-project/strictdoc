@@ -234,7 +234,9 @@ class SourceFileTraceabilityReader_Modelica:
         exception: ModelicaScanError,
     ) -> SourceFileTraceabilityInfo:
         """
-        Read the file, line and range markers of a file that the scanner
+        Read the markers of a file that the scanner cannot follow.
+
+        These are the file, line and range markers of a file that the scanner
         cannot follow, for example a file with a syntax error.
 
         @relation(SDOC-LLR-223, scope=function)

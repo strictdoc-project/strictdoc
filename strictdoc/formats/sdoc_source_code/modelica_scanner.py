@@ -356,8 +356,10 @@ class _ModelicaScanner:
 
     def _skip_section(self) -> None:
         """
-        Skip an equation or algorithm section up to the next section keyword
-        or the end of the class.
+        Skip an equation or algorithm section.
+
+        The scanner skips up to the next section keyword or the end of the
+        class.
         """
         depth = 0
         while self.index < len(self.tokens):

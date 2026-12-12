@@ -440,8 +440,9 @@ class SDocDocument(SDocDocumentIF):
 
             node_dict = {}
 
-            node_dict["MID"] = node.reserved_mid.get_string_value()
-            map_nodes_by_mid[node.reserved_mid.get_string_value()] = node_dict
+            mid = node.reserved_mid.get_string_value()
+            node_dict["MID"] = mid
+            map_nodes_by_mid[mid] = node_dict
 
             for (
                 field_name_,
@@ -455,19 +456,11 @@ class SDocDocument(SDocDocumentIF):
                 tokens = set(tokenize(requirement_field_value))
                 for token in tokens:
                     if len(token) > 1:
-                        document_index[token].add(
-                            node.reserved_mid.get_string_value()
-                        )
-
+                        # The prefixes and suffixes include the whole token,
+                        # so every set holds the plain string MID only.
                         for i in range(len(token)):
-                            token_incremental = token[: i + 1]
-                            document_index[token_incremental].add(
-                                node.reserved_mid
-                            )
-                            token_deincremental = token[i:]
-                            document_index[token_deincremental].add(
-                                node.reserved_mid
-                            )
+                            document_index[token[: i + 1]].add(mid)
+                            document_index[token[i:]].add(mid)
 
         self.search_index = SDocDocumentSearchIndex(
             {token_: tuple(mids_) for token_, mids_ in document_index.items()},

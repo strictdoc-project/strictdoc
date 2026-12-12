@@ -25,7 +25,7 @@ class NestorViewObject:
         project_config: ProjectConfig,
         templates: HTMLTemplates,
         path_to_json: str,
-    ):
+    ) -> None:
         self.traceability_index: TraceabilityIndex = traceability_index
         self.project_config: ProjectConfig = project_config
         self.templates: HTMLTemplates = templates

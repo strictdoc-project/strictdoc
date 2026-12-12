@@ -1,6 +1,7 @@
 import importlib
 import os
 import sys
+from pathlib import Path
 
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
@@ -52,10 +53,11 @@ def render_project_statistics_screen(
             module = importlib.import_module(module_path)
             statistics_generator = getattr(module, class_name)
         except ModuleNotFoundError as module_not_found_error_:
-            raise StrictDocException(
+            msg = (
                 "Could not import a user-provided statistics generator: "
                 f"{module_not_found_error_}."
-            ) from module_not_found_error_
+            )
+            raise StrictDocException(msg) from module_not_found_error_
 
     document_content = statistics_generator.export(
         project_config,
@@ -67,5 +69,5 @@ def render_project_statistics_screen(
         project_config.export_output_html_root,
         "project_statistics.html",
     )
-    with open(output_path, "w", encoding="utf8") as file:
+    with Path(output_path).open("w", encoding="utf8") as file:
         file.write(document_content)

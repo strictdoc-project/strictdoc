@@ -55,7 +55,8 @@ class GCovJSONReader:
         project_config: ProjectConfig,
     ) -> SDocDocument:
         if len(content) == 0:
-            raise RuntimeError("Document is empty")
+            msg = "Document is empty"
+            raise RuntimeError(msg)
         try:
             json_content = json.loads(content)
         except Exception as exception:  # pylint: disable=broad-except

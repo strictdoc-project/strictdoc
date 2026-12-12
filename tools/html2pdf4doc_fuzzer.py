@@ -4,9 +4,9 @@
 
 import argparse
 import datetime
-import os.path
 import random
 import shutil
+from pathlib import Path
 from subprocess import CalledProcessError, CompletedProcess, TimeoutExpired, run
 from typing import List
 
@@ -17,9 +17,9 @@ from strictdoc.helpers.timing import measure_performance
 
 
 def mutate_and_print(path_to_input_file) -> bool:
-    assert os.path.isfile(path_to_input_file), path_to_input_file
+    assert Path(path_to_input_file).is_file(), path_to_input_file
 
-    text = open(path_to_input_file, encoding="utf-8").read()
+    text = Path(path_to_input_file).open(encoding="utf-8").read()
 
     # Parse HTML into DOM
     tree = html.fromstring(text)
@@ -45,7 +45,7 @@ def mutate_and_print(path_to_input_file) -> bool:
     # Save next to input file
     out_file = path_to_input_file + ".mut.html"
     out_file_pdf = path_to_input_file + ".mut.html.pdf"
-    with open(out_file, "w", encoding="utf-8") as f:
+    with Path(out_file).open("w", encoding="utf-8") as f:
         f.write(mutated_html)
 
     print("Wrote mutated file:", out_file)  # noqa: T201
@@ -70,7 +70,7 @@ def mutate_and_print(path_to_input_file) -> bool:
                 check=True,
             )
         except CalledProcessError:
-            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            timestamp = datetime.datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
             error_file = f"{out_file}.{timestamp}.html"
             shutil.copy(out_file, error_file)
             print(f"Saved failed mutated HTML as: {error_file}")  # noqa: T201

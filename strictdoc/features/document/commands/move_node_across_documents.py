@@ -19,7 +19,7 @@ class MoveNodeAcrossDocumentsCommand:
         target_node: Union[SDocDocument, SDocNode],
         whereto: str,
         traceability_index: TraceabilityIndex,
-    ):
+    ) -> None:
         self.moved_node: SDocNode = moved_node
         self.target_node: Union[SDocDocument, SDocNode] = target_node
         self.whereto: str = whereto
@@ -34,39 +34,37 @@ class MoveNodeAcrossDocumentsCommand:
 
     def validate(self) -> None:
         if not NodeCreationOrder.is_valid(self.whereto):
-            raise SingleValidationError(
-                f"Unsupported whereto value: {self.whereto}."
-            )
+            msg = f"Unsupported whereto value: {self.whereto}."
+            raise SingleValidationError(msg)
         if not self.traceability_index.can_move_node_across_documents(
             self.moved_node
         ):
-            raise SingleValidationError("Moving is disabled for this node.")
+            msg = "Moving is disabled for this node."
+            raise SingleValidationError(msg)
         if self.traceability_index.is_node_in_own_subtree(
             self.moved_node, self.target_node
         ):
-            raise SingleValidationError(
-                "Cannot move a node into itself or its own descendant."
-            )
+            msg = "Cannot move a node into itself or its own descendant."
+            raise SingleValidationError(msg)
         if self.whereto == NodeCreationOrder.CHILD:
             if (
                 isinstance(self.target_node, SDocNode)
                 and not self.target_node.is_composite
             ):
-                raise SingleValidationError(
-                    "A non-composite node cannot contain child nodes."
-                )
+                msg = "A non-composite node cannot contain child nodes."
+                raise SingleValidationError(msg)
         elif isinstance(self.target_node, SDocDocument):
-            raise SingleValidationError(
-                "A document only supports moving a node inside it."
-            )
+            msg = "A document only supports moving a node inside it."
+            raise SingleValidationError(msg)
         destination_document = self._get_destination_document()
         if not self.traceability_index.is_move_grammar_compatible(
             self.moved_node, destination_document
         ):
-            raise SingleValidationError(
+            msg = (
                 "The destination document's grammar cannot represent "
                 "the moved subtree without changes."
             )
+            raise SingleValidationError(msg)
 
     def perform(self) -> None:
         self.validate()

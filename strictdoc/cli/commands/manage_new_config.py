@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.cli.base_command import CLIValidationError
@@ -17,7 +18,7 @@ class ManageNewCLICommandConfig:
         parent_uid_or_mid: Optional[str],
         node_type: Optional[str],
         config: Optional[str],
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command
@@ -30,7 +31,7 @@ class ManageNewCLICommandConfig:
 
     def get_path_to_config(self) -> str:
         path_to_input_dir: str = self.project_root_path
-        if os.path.isfile(path_to_input_dir):
+        if Path(path_to_input_dir).is_file():
             path_to_input_dir = os.path.dirname(path_to_input_dir)
         return (
             self._config_path
@@ -39,28 +40,34 @@ class ManageNewCLICommandConfig:
         )
 
     def validate(self) -> None:
-        if not os.path.exists(self.project_root_path):
-            raise CLIValidationError(
+        if (
+            len(self.project_root_path) == 0
+            or not Path(self.project_root_path).exists()
+        ):
+            msg = (
                 "Provided project root path does not exist: "
                 f"{self.project_root_path}"
             )
-        if self._config_path is not None and not os.path.exists(
-            self._config_path
+            raise CLIValidationError(msg)
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
         ):
-            raise CLIValidationError(
+            msg = (
                 "Provided path to a configuration file does not exist: "
                 f"{self._config_path}"
             )
-        if self.document_path is not None and not os.path.exists(
-            self.document_path
+            raise CLIValidationError(msg)
+        if self.document_path is not None and (
+            len(self.document_path) == 0
+            or not Path(self.document_path).exists()
         ):
-            raise CLIValidationError(
+            msg = (
                 f"Provided --document-path does not exist: {self.document_path}"
             )
+            raise CLIValidationError(msg)
         if (
             self.parent_uid_or_mid is not None
             and len(self.parent_uid_or_mid.strip()) == 0
         ):
-            raise CLIValidationError(
-                "The --parent-uid-or-mid value must not be empty."
-            )
+            msg = "The --parent-uid-or-mid value must not be empty."
+            raise CLIValidationError(msg)

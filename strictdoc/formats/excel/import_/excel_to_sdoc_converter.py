@@ -2,8 +2,8 @@
 @relation(SDOC-SRS-152, scope=file)
 """
 
-import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List, Optional, Tuple, Union
 
 from strictdoc.formats.excel.import_.excel_sheet_proxy import ExcelSheetProxy
@@ -62,7 +62,7 @@ class ExcelToSDocConverter:
         """
         sheet = ExcelSheetProxy(excel_file)
 
-        excel_file_name = os.path.basename(excel_file)
+        excel_file_name = Path(excel_file).name
         if title is None:
             title = excel_file_name + " sheet " + sheet.name
 

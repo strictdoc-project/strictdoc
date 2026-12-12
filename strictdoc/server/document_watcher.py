@@ -57,7 +57,7 @@ def _as_str(path: Union[str, bytes]) -> str:
 
 def _hash_file(path: str) -> Optional[str]:
     try:
-        with open(path, "rb") as file:
+        with Path(path).open("rb") as file:
             return hashlib.sha256(file.read()).hexdigest()
     except OSError:
         return None

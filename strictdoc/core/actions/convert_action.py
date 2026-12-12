@@ -16,7 +16,8 @@ def _find_format_by_handle(
     for format_ in project_config.formats:
         if handle in format_.handles():
             return format_
-    raise CLIValidationError(f"Unknown format: '{handle}'.")
+    msg = f"Unknown format: '{handle}'."
+    raise CLIValidationError(msg)
 
 
 def _discover_input_format_handle(
@@ -29,10 +30,11 @@ def _discover_input_format_handle(
         handle = format_.handle_for_extension(extension)
         if handle is not None:
             return handle
-    raise CLIValidationError(
+    msg = (
         f"Cannot auto-discover the input format from the extension "
         f"'{extension}' of '{input_path}'. Pass --input-format explicitly."
     )
+    raise CLIValidationError(msg)
 
 
 class ConvertAction:
@@ -54,19 +56,21 @@ class ConvertAction:
             project_config, input_format_handle
         )
         if not input_format.supports_import():
-            raise CLIValidationError(
+            msg = (
                 f"Format '{input_format_handle}' does not support being a "
                 f"convert input format."
             )
+            raise CLIValidationError(msg)
 
         output_format = _find_format_by_handle(
             project_config, convert_config.output_format
         )
         if not output_format.supports_convert_output():
-            raise CLIValidationError(
+            msg = (
                 f"Format '{convert_config.output_format}' does not support "
                 f"being a convert output format."
             )
+            raise CLIValidationError(msg)
 
         import_options = input_format.build_import_options(args)
         result = input_format.import_file(import_options, project_config)

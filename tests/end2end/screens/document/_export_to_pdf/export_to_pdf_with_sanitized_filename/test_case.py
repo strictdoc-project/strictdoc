@@ -4,6 +4,7 @@
 
 import os
 import shutil
+from pathlib import Path
 
 from tests.end2end.conftest import (
     DOWNLOADED_FILES_PATH,
@@ -49,9 +50,9 @@ class Test(E2ECase):
 
             # TODO
             shutil.rmtree(DOWNLOADED_FILES_PATH, ignore_errors=True)
-            assert not os.path.exists(path_to_expected_downloaded_file)
+            assert not Path(path_to_expected_downloaded_file).exists()
 
             screen_document.do_export_pdf()
 
             self.sleep(test_environment.download_file_timeout_seconds)
-            assert os.path.exists(path_to_expected_downloaded_file)
+            assert Path(path_to_expected_downloaded_file).exists()

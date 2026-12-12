@@ -33,7 +33,7 @@ class PDFPrintDriverException(Exception):
         "--chromedriver PATH."
     )
 
-    def __init__(self, exception: Exception):
+    def __init__(self, exception: Exception) -> None:
         self.exception: Exception = exception
         super().__init__(self.get_server_user_message())
 

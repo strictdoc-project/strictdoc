@@ -37,7 +37,7 @@ class GrammarElementFormField:
         field_mid: str,
         field_name: str,
         document_mid: str,
-    ):
+    ) -> None:
         self.is_new: bool = is_new
         self.field_mid: str = field_mid
         self.field_name: str = field_name
@@ -77,7 +77,7 @@ class GrammarFormObject(ErrorObject):
         project_config: ProjectConfig,
         jinja_environment: JinjaEnvironment,
         imported_grammar_file: Optional[str],
-    ):
+    ) -> None:
         assert isinstance(document_mid, str), document_mid
         super().__init__()
         self.document_mid = document_mid
@@ -108,9 +108,8 @@ class GrammarFormObject(ErrorObject):
         ]
 
         if not isinstance(document_grammar_fields, dict):
-            raise TypeError(
-                f"Expected a dict, but got {type(document_grammar_fields)}"
-            )
+            msg = f"Expected a dict, but got {type(document_grammar_fields)}"
+            raise TypeError(msg)
 
         for field_mid, field_dict in document_grammar_fields.items():
             assert isinstance(field_dict, dict), type(field_dict)

@@ -5,6 +5,7 @@
 import os
 import shutil
 import sys
+from pathlib import Path
 
 from tests.end2end.conftest import (
     DOWNLOADED_FILES_PATH,
@@ -46,6 +47,6 @@ class Test(E2ECase):
 
             self.sleep(test_environment.download_file_timeout_seconds)
 
-            assert os.path.exists(path_to_expected_downloaded_file)
+            assert Path(path_to_expected_downloaded_file).exists()
 
         assert test_setup.compare_sandbox_and_expected_output()

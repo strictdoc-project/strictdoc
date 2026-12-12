@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 from typing import Optional, Union
 
 from strictdoc.cli.base_command import BaseCLICommand
@@ -308,8 +309,8 @@ added to that document's root level.
         doc_filename: str = document.meta.document_filename
         if doc_filename.endswith(".sdoc"):
             document_content = SDWriter(project_config).write(document)
-            with open(
-                document.meta.input_doc_full_path, "w", encoding="utf8"
+            with Path(document.meta.input_doc_full_path).open(
+                "w", encoding="utf8"
             ) as output_file:
                 output_file.write(document_content)
         elif doc_filename.endswith(".md"):

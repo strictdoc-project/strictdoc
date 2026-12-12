@@ -23,7 +23,8 @@ def assert_query_rejected(query: str) -> None:
         QueryReader.read(query)
     except Exception:
         return
-    raise AssertionError(f"Query was expected to be rejected: {query}")
+    msg = f"Query was expected to be rejected: {query}"
+    raise AssertionError(msg)
 
 
 def test_30_equal_expression_two_node_field_expressions() -> None:

@@ -56,6 +56,5 @@ class GCovJSONFormat(Format):
         return False
 
     def export_complete_tree(self, context: ExportContext, handle: str) -> None:
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support export."
-        )
+        msg = f"{self.__class__.__name__} does not support export."
+        raise NotImplementedError(msg)

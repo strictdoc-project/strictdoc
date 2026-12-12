@@ -147,11 +147,12 @@ def free_strictdoc_port(port: int) -> bool:
         details = "\n".join(
             f"  PID {pid}: {describe_pid(pid)}" for pid in foreign_pids
         )
-        raise OSError(
+        msg = (
             f"⚠️  Port {port} is occupied by another process, not a "
             f"strictdoc server:\n{details}\n"
             "Stop it yourself if you want to reuse this port."
         )
+        raise OSError(msg)
 
     details = "\n".join(f"  PID {pid}: {describe_pid(pid)}" for pid in pids)
     print(  # noqa: T201

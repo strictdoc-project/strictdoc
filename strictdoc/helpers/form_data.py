@@ -23,13 +23,15 @@ ParsedFormDataNode: TypeAlias = Union[
 
 def as_dict(node: ParsedFormDataNode) -> Dict[str, ParsedFormDataNode]:
     if not isinstance(node, dict):
-        raise KeyError("Expected dict node")
+        msg = "Expected dict node"
+        raise KeyError(msg)
     return node
 
 
 def as_list(node: ParsedFormDataNode) -> List[ParsedFormDataNode]:
     if not isinstance(node, list):
-        raise KeyError("Expected list node")
+        msg = "Expected list node"
+        raise KeyError(msg)
     return node
 
 
@@ -70,15 +72,17 @@ def _set_value_by_key_path(
                         cursor = cursor_list[part]
                     except IndexError:
                         if part != len(cursor):
-                            raise IndentationError(
+                            msg = (
                                 "The ordering [0], [1], ... "
                                 "is broken in this form data: "
                                 f"{obj} {parts} {value}."
-                            ) from None
+                            )
+                            raise IndentationError(msg) from None
                         cursor_list.append({})
                         cursor = cursor_list[part]
                 else:
-                    raise NotImplementedError("No [][] supported.")
+                    msg = "No [][] supported."
+                    raise NotImplementedError(msg)
         except IndexError:
             if isinstance(part, str):
                 assert len(part) > 0, part

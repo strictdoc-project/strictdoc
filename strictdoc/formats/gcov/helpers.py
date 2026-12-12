@@ -1,5 +1,6 @@
 import os
 import re
+from pathlib import Path
 from typing import List, Optional
 
 from strictdoc.helpers.md5 import get_md5
@@ -44,7 +45,7 @@ def create_gcovr_html_details_link(
         return f"{report_folder_url}/{details_file_name}"
 
     details_file_name = _create_gcovr_html_details_file_name(
-        os.path.basename(gcovr_html_report), source_file_path
+        Path(gcovr_html_report).name, source_file_path
     )
     details_file_path = os.path.join(
         os.path.dirname(gcovr_html_report), details_file_name

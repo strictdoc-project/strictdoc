@@ -153,9 +153,5 @@ class MarkdownFormat(Format):
                 path_to_output_file_dir,
                 document.meta.document_filename_base + ".md",
             )
-            with open(
-                path_to_output_file,
-                "w",
-                encoding="utf8",
-            ) as file:
+            with Path(path_to_output_file).open("w", encoding="utf8") as file:
                 file.write(output)

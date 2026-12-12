@@ -2,6 +2,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 from typing import Dict, List
 
 import bs4
@@ -23,12 +24,12 @@ from strictdoc.formats.sdoc.writer import SDWriter
 class ConfluenceHTMLTableImport:
     @staticmethod
     def import_from_file(path_to_html) -> SDocDocument:
-        if not os.path.isfile(path_to_html):
+        if not Path(path_to_html).is_file():
             sys.stdout.flush()
             err = f"Could not open doc file '{path_to_html}': No such file or directory."
             raise FileNotFoundError(err)
 
-        with open(path_to_html) as file:
+        with Path(path_to_html).open() as file:
             html_content = file.read()
 
         soup = BeautifulSoup(html_content, "html5lib")
@@ -183,7 +184,7 @@ def main() -> None:
     print(args.input_file)  # noqa: T201
 
     path_to_input_html = args.input_file
-    if not os.path.isfile(path_to_input_html):
+    if not Path(path_to_input_html).is_file():
         print(f"not a file: {path_to_input_html}")  # noqa: T201
         exit(1)
 
@@ -192,7 +193,7 @@ def main() -> None:
 
     project_config = ProjectConfig.default_config()
     sdoc_content = SDWriter(project_config).write(sdoc)
-    with open("output.sdoc", "w") as output_file:
+    with Path("output.sdoc").open("w") as output_file:
         output_file.write(sdoc_content)
 
 

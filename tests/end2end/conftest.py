@@ -5,6 +5,7 @@
 # ruff: noqa: ARG001
 import os
 import sys
+from pathlib import Path
 from typing import Any, Generator
 
 import pytest
@@ -14,7 +15,7 @@ from strictdoc.helpers.shard import get_shard
 from tests.end2end.sdoc_test_environment import SDocTestEnvironment
 
 STRICTDOC_PATH = os.path.abspath(os.path.join(__file__, "../../.."))
-assert os.path.exists(STRICTDOC_PATH), f"does not exist: {STRICTDOC_PATH}"
+assert Path(STRICTDOC_PATH).exists(), f"does not exist: {STRICTDOC_PATH}"
 sys.path.append(STRICTDOC_PATH)
 
 DOWNLOADED_FILES_PATH = os.path.join(STRICTDOC_PATH, "downloaded_files")
@@ -109,7 +110,7 @@ def pytest_configure(config) -> None:
 
 
 class GlobalTestCounter:
-    def __init__(self):
+    def __init__(self) -> None:
         self.total: int = 0
         self.total_run: int = 0
         self.total_failed: int = 0

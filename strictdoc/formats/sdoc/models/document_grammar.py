@@ -259,9 +259,8 @@ class DocumentGrammar(SDocGrammarIF):
         for element_ in self.elements:
             if element_.mid == element_mid:
                 return element_
-        raise AssertionError(
-            f"Could not find a grammar element with MID: {element_mid}"
-        )
+        msg = f"Could not find a grammar element with MID: {element_mid}"
+        raise AssertionError(msg)
 
     def dump_fields(self, node_type: str) -> str:
         return ", ".join(
@@ -423,6 +422,6 @@ class DocumentGrammar(SDocGrammarIF):
 
 
 class DocumentGrammarWrapper:
-    def __init__(self, grammar: DocumentGrammar):
+    def __init__(self, grammar: DocumentGrammar) -> None:
         assert isinstance(grammar, DocumentGrammar), grammar
         self.grammar: DocumentGrammar = grammar

@@ -25,7 +25,7 @@ class DiffScreenViewObject:
         right_revision: Optional[str],
         error_message: Optional[str],
         tab: str,
-    ):
+    ) -> None:
         self.project_config: ProjectConfig = project_config
         self.results: bool = results
         self.left_revision: Optional[str] = left_revision

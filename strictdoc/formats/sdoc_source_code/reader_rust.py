@@ -437,7 +437,7 @@ class ParserRun:
         parse_context: ParseContext,
         traceability_info: SourceFileTraceabilityInfo,
         custom_tags: Optional[set[str]],
-    ):
+    ) -> None:
         rust_language = Language(ts_rust.language())
         self.parser = Parser(rust_language)  # type: ignore[call-arg, unused-ignore]
         self.TS_QUERY = Query(rust_language, TS_QUERY)

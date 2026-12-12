@@ -11,8 +11,8 @@ from typing import List
 
 
 class End2EndTestSetup:
-    def __init__(self, path_to_test_file):
-        assert os.path.isfile(path_to_test_file), path_to_test_file
+    def __init__(self, path_to_test_file) -> None:
+        assert Path(path_to_test_file).is_file(), path_to_test_file
 
         path_to_test_dir = os.path.dirname(os.path.abspath(path_to_test_file))
         assert Path(path_to_test_dir).is_dir(), path_to_test_dir
@@ -42,17 +42,15 @@ class End2EndTestSetup:
 
     def path_to_sandbox_file(self, file_name) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
-        assert os.path.isfile(path_to_sandbox_file), path_to_sandbox_file
+        assert Path(path_to_sandbox_file).is_file(), path_to_sandbox_file
         return path_to_sandbox_file
 
     def write_to_sandbox_file(self, file_name, content) -> str:
         path_to_sandbox_file = os.path.join(self.path_to_sandbox, file_name)
         path_to_parent_dir = os.path.dirname(path_to_sandbox_file)
         Path(path_to_parent_dir).mkdir(parents=True, exist_ok=True)
-        with open(
-            path_to_sandbox_file,
-            "w",
-            encoding="utf-8",
+        with Path(path_to_sandbox_file).open(
+            "w", encoding="utf-8"
         ) as output_file:
             output_file.write(content)
         return path_to_sandbox_file
@@ -61,7 +59,7 @@ class End2EndTestSetup:
         path_to_expected_output_dir_file = os.path.join(
             self.path_to_expected_output_dir, file_name
         )
-        assert os.path.isfile(path_to_expected_output_dir_file), (
+        assert Path(path_to_expected_output_dir_file).is_file(), (
             path_to_expected_output_dir_file
         )
         return path_to_expected_output_dir_file
@@ -86,7 +84,7 @@ class End2EndTestSetup:
             if expected_file not in sandbox_files
         ]
         if len(diff_sandbox) > 0 or diff_expected:
-            raise AssertionError(
+            msg = (
                 f"Sandbox and expected output folders are not identical:\n"
                 f"{self.path_to_sandbox}\n"
                 f"{self.path_to_expected_output_dir}\n"
@@ -94,6 +92,7 @@ class End2EndTestSetup:
                 f"Sandbox files that are not expected: {diff_sandbox}\n"
                 f"Expected files that are not in sandbox: {diff_expected}\n"
             )
+            raise AssertionError(msg)
         for relative_path_to_sandbox_file in sandbox_files:
             path_to_sandbox_file = os.path.join(
                 self.path_to_sandbox, relative_path_to_sandbox_file
@@ -105,13 +104,14 @@ class End2EndTestSetup:
                 diff = End2EndTestSetup.get_diff(
                     path_to_sandbox_file, path_to_expected_file
                 )
-                raise AssertionError(
+                msg = (
                     f"Sandbox and expected output folders are not identical:\n"
                     f"{self.path_to_sandbox}\n"
                     f"{self.path_to_expected_output_dir}\n"
                     "Diff:\n"
                     f"{diff}"
                 )
+                raise AssertionError(msg)
         return True
 
     @staticmethod
@@ -132,9 +132,9 @@ class End2EndTestSetup:
 
     @staticmethod
     def get_diff(path_to_file1, path_to_file2) -> str:
-        with open(path_to_file1, encoding="utf8") as file1:
+        with Path(path_to_file1).open(encoding="utf8") as file1:
             lines1 = [line.rstrip() for line in file1]
-        with open(path_to_file2, encoding="utf8") as file2:
+        with Path(path_to_file2).open(encoding="utf8") as file2:
             lines2 = [line.rstrip() for line in file2]
         diff_result = "\n".join(
             difflib.unified_diff(

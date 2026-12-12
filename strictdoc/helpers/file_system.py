@@ -104,13 +104,13 @@ def get_portable_temp_dir() -> Path:
 def file_open_read_utf8(file_path: str) -> Iterator[TextIOWrapper]:
     # utf-8-sig is important here because it strips the UTF BOM markers
     # from the beginning of source files created by some Windows tools.
-    with open(file_path, encoding="utf-8-sig") as file_:
+    with Path(file_path).open(encoding="utf-8-sig") as file_:
         yield file_
 
 
 @contextmanager
 def file_open_read_bytes(file_path: str) -> Iterator[BufferedReader]:
-    with open(file_path, "rb") as raw_file:
+    with Path(file_path).open("rb") as raw_file:
         start = raw_file.read(len(UTF8_BOM_BYTES))
         if start != UTF8_BOM_BYTES:
             # No BOM -> rewind to beginning.
@@ -119,5 +119,5 @@ def file_open_read_bytes(file_path: str) -> Iterator[BufferedReader]:
 
 
 def is_binary_file(path: str, sample_size: int = 8192) -> bool:
-    with open(path, "rb") as f:
+    with Path(path).open("rb") as f:
         return b"\x00" in f.read(sample_size)

@@ -63,10 +63,10 @@ class RstToHtmlFragmentWriter:
         context_document: Optional[SDocDocument],
         flat_assets: bool = False,
         reference_path_override: Optional[str] = None,
-    ):
+    ) -> None:
         self.source_path: str
         path_to_output_dir_md5: str = hashlib.md5(
-            project_config.output_dir.encode("utf-8")
+            project_config.output_dir.encode("utf-8"), usedforsecurity=False
         ).hexdigest()
 
         path_to_tmp_dir = project_config.get_path_to_cache_dir()
@@ -127,7 +127,9 @@ class RstToHtmlFragmentWriter:
         path_to_rst_fragment_bucket_dir = os.path.join(
             self.path_to_rst_cache_dir, str(len(rst_fragment))
         )
-        fragment_md5 = hashlib.md5(rst_fragment.encode("utf-8")).hexdigest()
+        fragment_md5 = hashlib.md5(
+            rst_fragment.encode("utf-8"), usedforsecurity=False
+        ).hexdigest()
         # flat_assets mode produces different HTML (rebased image paths) for the
         # same RST fragment, so it needs its own cache entry.
         cache_key = fragment_md5 + ("_flat" if self.flat_assets else "")
@@ -135,7 +137,7 @@ class RstToHtmlFragmentWriter:
             path_to_rst_fragment_bucket_dir, cache_key
         )
         if use_cache and Path(path_to_rst_fragment_bucket_dir).is_dir():
-            if os.path.isfile(path_to_cached_fragment):
+            if Path(path_to_cached_fragment).is_file():
                 with file_open_read_bytes(
                     path_to_cached_fragment
                 ) as cached_fragment_file_:
@@ -159,8 +161,8 @@ class RstToHtmlFragmentWriter:
             tmp_path_to_cached_fragment = (
                 f"{path_to_cached_fragment}.{uuid.uuid4().hex}.tmp"
             )
-            with open(
-                tmp_path_to_cached_fragment, "wb"
+            with Path(tmp_path_to_cached_fragment).open(
+                "wb"
             ) as cached_fragment_file_:
                 cached_fragment_file_.write(rendered_html_bytes)
             # On Windows in particular, we might get interference from Windows Defender

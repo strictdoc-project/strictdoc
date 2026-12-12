@@ -59,7 +59,7 @@ class SdocRelationVisitor(ModelVisitor):  # type: ignore[misc]
         traceability_info: SourceFileTraceabilityInfo,
         parse_context: ParseContext,
         custom_tags: Optional[set[str]] = None,
-    ):
+    ) -> None:
         super().__init__()
         self.traceability_info = traceability_info
         self.parse_context = parse_context

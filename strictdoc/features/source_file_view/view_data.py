@@ -762,9 +762,8 @@ class SourceFileDataIndex:
         for relation_ in relations:
             if relation_.node is related_node and relation_.role == role:
                 return relation_.display_role
-        raise AssertionError(
-            f"No relation to {related_node.reserved_mid} with role {role}."
-        )
+        msg = f"No relation to {related_node.reserved_mid} with role {role}."
+        raise AssertionError(msg)
 
     @staticmethod
     def get_display_role_for_parent_relation(

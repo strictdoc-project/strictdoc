@@ -27,6 +27,7 @@ from typing import Dict, List, Optional, Tuple
 
 import psutil
 from psutil import NoSuchProcess
+from typing_extensions import Self
 
 from strictdoc import environment
 from strictdoc.helpers.file_system import get_portable_temp_dir
@@ -34,13 +35,13 @@ from tests.end2end.conftest import test_environment
 
 
 class ReadTimeout(Exception):
-    def __init__(self, seconds_passed):
+    def __init__(self, seconds_passed) -> None:
         assert isinstance(seconds_passed, float)
         self.seconds_passed = round(seconds_passed, 2)
 
 
 class ServerStderrReadThread(Thread):
-    def __init__(self, server: "SDocTestServer", process_stderr):
+    def __init__(self, server: "SDocTestServer", process_stderr) -> None:
         super().__init__(daemon=True)
         self.server: SDocTestServer = server
         self.process_stderr = process_stderr
@@ -61,7 +62,7 @@ class TestStderrLogThread(Thread):
 
     STOP_MARKER = None
 
-    def __init__(self, server: "SDocTestServer"):
+    def __init__(self, server: "SDocTestServer") -> None:
         super().__init__()
         self.server: SDocTestServer = server
         self.stderr_queue = server.stderr_queue
@@ -99,12 +100,12 @@ class SDocTestServer:
         port: Optional[int] = None,
         expectations: Optional[List] = None,
         cwd: Optional[str] = None,
-    ):
+    ) -> None:
         is_parallel_execution = test_environment.is_parallel_execution
 
         assert Path(input_path).is_dir()
         if config_path is not None:
-            assert os.path.exists(config_path), config_path
+            assert Path(config_path).exists(), config_path
         if cwd is not None:
             assert Path(cwd).is_dir(), cwd
 
@@ -121,10 +122,11 @@ class SDocTestServer:
         if SDocTestServer.check_existing_connection(
             "127.0.0.1", self.server_port
         ):
-            raise OSError(
+            msg = (
                 "SDocTestServer: Cannot start a server because there is another"
                 f"server already running at the port: {self.server_port}."
             )
+            raise OSError(msg)
         path_to_tmp_dir = get_portable_temp_dir()
         self.path_to_out_log = os.path.join(
             path_to_tmp_dir, f"strictdoc_server.{self.server_port}.out.log"
@@ -155,7 +157,7 @@ class SDocTestServer:
         )
         self.test_stderr_log_thread: Optional[TestStderrLogThread] = None
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         try:
             self.run()
             return self
@@ -170,7 +172,7 @@ class SDocTestServer:
 
     def __exit__(
         self, type__, reason_exception: Optional[BaseException], traceback
-    ):
+    ) -> None:
         self.close(exit_due_exception=reason_exception)
         if reason_exception is not None:
             raise reason_exception from None
@@ -181,8 +183,8 @@ class SDocTestServer:
                 tempfile.TemporaryDirectory()
             )
 
-        self.log_file_out = open(self.path_to_out_log, "wb")
-        self.log_file_err = open(self.path_to_err_log, "wb")
+        self.log_file_out = Path(self.path_to_out_log).open("wb")
+        self.log_file_err = Path(self.path_to_err_log).open("wb")
         self.exit_stack.enter_context(self.log_file_out)
         self.exit_stack.enter_context(self.log_file_err)
 
@@ -322,21 +324,22 @@ class SDocTestServer:
 
                 time.sleep(0.1)
 
-            start_time = datetime.datetime.now()
+            start_time = datetime.datetime.now(datetime.timezone.utc)
             while True:
                 if not SDocTestServer.check_existing_connection(
                     "127.0.0.1", self.server_port
                 ):
                     break
 
-                check_time = datetime.datetime.now()
+                check_time = datetime.datetime.now(datetime.timezone.utc)
                 diff_time = (check_time - start_time).total_seconds()
                 if diff_time > float(test_environment.server_term_timeout):
-                    raise OSError(
+                    msg = (
                         "SDocTestServer: Sent SIGTERM to a server but could not"
                         "wait until the server port is released: "
                         f"{self.server_port}."
                     )
+                    raise OSError(msg)
                 sleep(0.1)
 
     def _close_logs(self, exit_due_exception: Optional[BaseException]) -> None:
@@ -362,14 +365,18 @@ class SDocTestServer:
                 f"\n--- Captured Uvicorn stdout "
                 f"(last {last_lines_number} lines) ---\n"
             )
-            with open(self.path_to_out_log, encoding="utf8") as out_temp_file:
+            with Path(self.path_to_out_log).open(
+                encoding="utf8"
+            ) as out_temp_file:
                 out_temp_file_lines = out_temp_file.readlines()[
                     -last_lines_number:
                 ]
                 print("".join(out_temp_file_lines))  # noqa: T201
             print("\n--- Captured Uvicorn stderr ---\n")  # noqa: T201
 
-            with open(self.path_to_err_log, encoding="utf8") as err_temp_file:
+            with Path(self.path_to_err_log).open(
+                encoding="utf8"
+            ) as err_temp_file:
                 print(err_temp_file.read())  # noqa: T201
 
     def _get_strictdoc_command(self) -> Tuple[List[str], Dict[str, str]]:
@@ -451,11 +458,11 @@ class SDocTestServer:
     def capture_expected_server_stderr_response(self, expectations) -> None:
         received_input = []
 
-        start_time = datetime.datetime.now()
+        start_time = datetime.datetime.now(datetime.timezone.utc)
 
         try:
             while len(expectations) > 0:
-                check_time = datetime.datetime.now()
+                check_time = datetime.datetime.now(datetime.timezone.utc)
                 diff_time = (check_time - start_time).total_seconds()
                 if diff_time > float(test_environment.wait_timeout_seconds):
                     raise ReadTimeout(diff_time)

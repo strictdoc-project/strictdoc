@@ -30,10 +30,11 @@ def validate_marker_uids(
     if len(possible_duplicates) > 0:
         location = get_location(marker)
 
-        raise ValueError(
+        msg = (
             "@relation marker contains duplicate node UIDs: "
             f"{possible_duplicates}. Location: {parse_context.filename}:{location['line']}."
         )
+        raise ValueError(msg)
 
 
 def _handle_skip_marker(

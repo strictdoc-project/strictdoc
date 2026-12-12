@@ -1,6 +1,6 @@
 import argparse
-import os
 import sys
+from pathlib import Path
 
 from openpyxl import load_workbook
 
@@ -12,12 +12,12 @@ arg_parser.add_argument("rhs_file", type=str, help="")
 
 args = arg_parser.parse_args()
 
-if not os.path.exists(args.lhs_file):
+if not Path(args.lhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.lhs_file}", file=sys.stderr
     )
     exit(1)
-if not os.path.exists(args.rhs_file):
+if not Path(args.rhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.rhs_file}", file=sys.stderr
     )

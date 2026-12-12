@@ -28,7 +28,7 @@ class ConvertCLICommandConfig:
         output_format: str,
         config: Optional[str] = None,
         **_format_specific_options: object,
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command

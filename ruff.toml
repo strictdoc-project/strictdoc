@@ -17,10 +17,16 @@ select = [
   "ANN201",
   # Annotate the return type of private functions.
   "ANN202",
+  # Annotate the return type of special methods, for example __init__.
+  "ANN204",
   # Annotate the return type of static methods. The other ANN rules stay
   # disabled.
   "ANN205",
   "ARG",
+  # "ASYNC",
+  # Do not open files with blocking calls such as open() in async functions.
+  # The other ASYNC rules stay disabled.
+  "ASYNC230",
   "B",
   # "BLE",
   "C",
@@ -33,6 +39,8 @@ select = [
   "D",
 
   # "DTZ",
+  # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
+  "DTZ005",
   # "E",
   # Compare with True or False using is instead of ==.
   "E712",
@@ -41,6 +49,13 @@ select = [
   # Use a def statement instead of a lambda expression that is assigned to a
   # name. The other E rules stay disabled.
   "E731",
+  # "EM",
+  # Assign a string literal exception message to a variable before the raise
+  # statement.
+  "EM101",
+  # Assign an f-string exception message to a variable before the raise
+  # statement. The other EM rules stay disabled.
+  "EM102",
   "EXE",
   "ERA",
   "F",
@@ -119,10 +134,18 @@ select = [
   "PTH108",
   # Use Path.cwd() instead of os.getcwd().
   "PTH109",
+  # Use Path.exists() instead of os.path.exists().
+  "PTH110",
   # Use Path.is_dir() instead of os.path.isdir().
   "PTH112",
+  # Use Path.is_file() instead of os.path.isfile().
+  "PTH113",
   # Use Path.stat() instead of os.stat().
   "PTH116",
+  # Use Path.name instead of os.path.basename().
+  "PTH119",
+  # Use Path.open() instead of the built-in open().
+  "PTH123",
   # Use Path.stat().st_mtime instead of os.path.getmtime().
   "PTH204",
   # Use Path.parts instead of str.split(os.sep).
@@ -177,6 +200,9 @@ select = [
   # other RUF rules stay disabled.
   "RUF059",
   # "S",
+  # Pass usedforsecurity=False to insecure hash functions such as
+  # hashlib.md5(). The other S rules stay disabled.
+  "S324",
   # "SIM",
   # Merge isinstance calls on one object into a call with a tuple of types.
   "SIM101",

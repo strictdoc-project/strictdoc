@@ -27,7 +27,7 @@ class UpdateGrammarElementCommand:
         form_object: GrammarElementFormObject,
         document: SDocDocument,
         traceability_index: TraceabilityIndex,
-    ):
+    ) -> None:
         self.form_object: GrammarElementFormObject = form_object
         self.document: SDocDocument = document
         self.traceability_index: TraceabilityIndex = traceability_index

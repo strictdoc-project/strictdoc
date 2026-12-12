@@ -182,10 +182,11 @@ class Form:  # pylint: disable=invalid-name
             if element.text == field_value:
                 break
         else:
-            raise AssertionError(
+            msg = (
                 f"The text field could not be filled with the value: "
                 f"'{field_value}'."
             )
+            raise AssertionError(msg)
 
     def do_use_first_autocomplete_result(
         self, test_id: str, field_value: str

@@ -25,6 +25,7 @@ from fastapi import (
     Query as FastAPIQuery,
 )
 from starlette.background import BackgroundTask
+from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData
 from starlette.requests import Request
 from starlette.responses import (
@@ -309,7 +310,7 @@ def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
         else:
             name = base if number == 1 else f"{base}-{number}"
         if not any(
-            os.path.exists(os.path.join(folder, f"{name}.drawio{extension_}"))
+            Path(os.path.join(folder, f"{name}.drawio{extension_}")).exists()
             for extension_ in DRAWIO_DIAGRAM_EXTENSIONS
         ):
             return name
@@ -2861,7 +2862,7 @@ def create_main_router(
         assert document.meta is not None
         assert project_config.input_paths is not None
         assert export_action.traceability_index.asset_manager is not None
-        requirement_mid = os.path.normpath(os.path.basename(requirement_mid))
+        requirement_mid = os.path.normpath(Path(requirement_mid).name)
         if not re.match(r"^[a-fA-F0-9]{32}$", requirement_mid):
             raise HTTPException(
                 status_code=400, detail="Invalid requirement MID format"
@@ -2954,8 +2955,9 @@ def create_main_router(
                 raise HTTPException(
                     status_code=400, detail="Image has no content"
                 )
-            with open(full_file_save_path, "wb") as buffer:
-                buffer.write(file_contents)
+            await run_in_threadpool(
+                Path(full_file_save_path).write_bytes, file_contents
+            )
 
             # Group uploaded filenames by stem before resolving wildcard pairs.
             stem, extension = os.path.splitext(rst_safe_filename)
@@ -2969,7 +2971,7 @@ def create_main_router(
         for sibling_path in Path(assets_node_specific_subfolder).iterdir():
             sibling = sibling_path.name
             full_path = os.path.join(assets_node_specific_subfolder, sibling)
-            if not os.path.isfile(full_path):
+            if not Path(full_path).is_file():
                 continue
             stem, extension = os.path.splitext(sibling)
             if extension.lower() in SUPPORTED_IMAGE_FORMATS:
@@ -3231,14 +3233,14 @@ def create_main_router(
         _, document = find_drawio_node_and_document(node_mid, document_mid)
         if get_drawio_diagram_stem(path) is None:
             image_path = resolve_drawio_image_path(document, path)
-            if not os.path.isfile(image_path):
+            if not Path(image_path).is_file():
                 raise HTTPException(
                     status_code=404, detail="The image is not found."
                 )
             content_type = SUPPORTED_IMAGE_FORMATS[
                 Path(image_path).suffix.lower()
             ]
-            with open(image_path, "rb") as image_file:
+            with Path(image_path).open("rb") as image_file:
                 data = base64.b64encode(image_file.read()).decode("ascii")
             return JSONResponse(
                 content={"data": f"data:{content_type};base64,{data}"}
@@ -3247,8 +3249,8 @@ def create_main_router(
             resolve_drawio_diagram_paths(document, path),
             ("image/svg+xml", "image/png"),
         ):
-            if os.path.isfile(path_):
-                with open(path_, "rb") as diagram_file:
+            if Path(path_).is_file():
+                with Path(path_).open("rb") as diagram_file:
                     data = base64.b64encode(diagram_file.read()).decode("ascii")
                 return JSONResponse(
                     content={"data": f"data:{content_type_};base64,{data}"}
@@ -3326,7 +3328,7 @@ def create_main_router(
             if new_svg_path is None or new_png_path is None:
                 raise HTTPException(status_code=400, detail="not allowed")
             svg_path, png_path = new_svg_path, new_png_path
-            if os.path.exists(svg_path) or os.path.exists(png_path):
+            if Path(svg_path).exists() or Path(png_path).exists():
                 raise HTTPException(
                     status_code=409,
                     detail=f"A diagram with the name {name} already exists.",
@@ -3344,10 +3346,12 @@ def create_main_router(
                 status_code=400, detail="Either a name or a path is required."
             )
 
-        with open(svg_path, "wb") as svg_file:
-            svg_file.write(contents["image/svg+xml"])
-        with open(png_path, "wb") as png_file:
-            png_file.write(contents["image/png"])
+        await run_in_threadpool(
+            Path(svg_path).write_bytes, contents["image/svg+xml"]
+        )
+        await run_in_threadpool(
+            Path(png_path).write_bytes, contents["image/png"]
+        )
 
         # Copy the new files to the output folder, so the server shows them.
         html_generator.export_project_assets(
@@ -3731,9 +3735,9 @@ def create_main_router(
             # Prefer Python config when both exist.
             candidate_py = os.path.join(project_root, "strictdoc_config.py")
             candidate_toml = os.path.join(project_root, "strictdoc.toml")
-            if os.path.isfile(candidate_py):
+            if Path(candidate_py).is_file():
                 config_py_path = candidate_py
-            elif os.path.isfile(candidate_toml):
+            elif Path(candidate_toml).is_file():
                 config_toml_path = candidate_toml
         else:
             # project_root may point directly to a config file or to an
@@ -3746,9 +3750,9 @@ def create_main_router(
                 config_dir = os.path.dirname(project_root)
                 candidate_py = os.path.join(config_dir, "strictdoc_config.py")
                 candidate_toml = os.path.join(config_dir, "strictdoc.toml")
-                if os.path.isfile(candidate_py):
+                if Path(candidate_py).is_file():
                     config_py_path = candidate_py
-                elif os.path.isfile(candidate_toml):
+                elif Path(candidate_toml).is_file():
                     config_toml_path = candidate_toml
 
         # strictdoc.toml is not supported anymore.
@@ -3778,7 +3782,7 @@ def create_main_router(
         # Update strictdoc_config.py by editing its title using regex.
         # The implementation is pretty hacky but should work for now.
         if config_py_path is not None:
-            with open(config_py_path, encoding="utf8") as config_file:
+            with Path(config_py_path).open(encoding="utf8") as config_file:
                 config_text = config_file.read()
 
             pattern = re.compile(
@@ -3795,7 +3799,9 @@ def create_main_router(
             new_text, count = pattern.subn(_replace_title, config_text, count=1)
 
             if count > 0:
-                with open(config_py_path, "w", encoding="utf8") as config_file:
+                with Path(config_py_path).open(
+                    "w", encoding="utf8"
+                ) as config_file:
                     config_file.write(new_text)
             else:
                 error_object = ErrorObject()
@@ -3941,12 +3947,10 @@ def create_main_router(
 
         assert isinstance(project_config.input_paths, list)
         full_input_path = os.path.abspath(project_config.input_paths[0])
-        file_tree_mount_folder = os.path.basename(
-            os.path.dirname(full_input_path)
-        )
+        file_tree_mount_folder = Path(os.path.dirname(full_input_path)).name
         doc_full_path = os.path.join(full_input_path, document_path)
         doc_full_path_dir = os.path.dirname(doc_full_path)
-        document_file_name = os.path.basename(doc_full_path)
+        document_file_name = Path(doc_full_path).name
         input_doc_dir_rel_path = os.path.dirname(document_path)
         input_doc_assets_dir_rel_path = (
             f"{file_tree_mount_folder}/{input_doc_dir_rel_path}/_assets"
@@ -4067,7 +4071,7 @@ def create_main_router(
         # Remove the underlying SDOC file.
         path_to_document = document.meta.input_doc_full_path
         try:
-            if os.path.exists(path_to_document):
+            if Path(path_to_document).exists():
                 Path(path_to_document).unlink()
         except OSError:
             # If the file cannot be removed, keep the project index intact and
@@ -4086,7 +4090,7 @@ def create_main_router(
         ]
         for html_path in html_paths:
             try:
-                if os.path.exists(html_path):
+                if Path(html_path).exists():
                     Path(html_path).unlink()
             except OSError:
                 # Ignore individual file deletion errors; remaining files can
@@ -4958,9 +4962,7 @@ def create_main_router(
             doc_full_path_dir = os.path.dirname(doc_full_path)
             Path(doc_full_path_dir).mkdir(parents=True, exist_ok=True)
 
-            file_tree_mount_folder = os.path.basename(
-                os.path.dirname(full_input_path)
-            )
+            file_tree_mount_folder = Path(os.path.dirname(full_input_path)).name
 
             input_doc_assets_dir_rel_path = f"{file_tree_mount_folder}/_assets"
 
@@ -5071,7 +5073,7 @@ def create_main_router(
 
         def cleanup_html2pdf_artifacts() -> None:
             for path in (path_to_output_html, path_to_output_pdf):
-                if os.path.isfile(path):
+                if Path(path).is_file():
                     Path(path).unlink()
 
         Path(path_to_output_html).parent.mkdir(parents=True, exist_ok=True)
@@ -5085,10 +5087,12 @@ def create_main_router(
         # FIXME: Add this print driver to a service bus object to make it
         #        unit-testable.
         pdf_print_driver = PDFPrintDriver()
-        with open(path_to_output_html, mode="w", encoding="utf8") as temp_file_:
+        with Path(path_to_output_html).open(
+            mode="w", encoding="utf8"
+        ) as temp_file_:
             temp_file_.write(document_content)
 
-        assert os.path.isfile(path_to_output_html), path_to_output_html
+        assert Path(path_to_output_html).is_file(), path_to_output_html
         try:
             pdf_print_driver.get_pdf_from_html(
                 project_config,
@@ -5101,7 +5105,7 @@ def create_main_router(
                 content=e_.get_server_user_message(),
                 status_code=HTTP_STATUS_INTERNAL_SERVER_ERROR,
             )
-        assert os.path.isfile(path_to_output_pdf), path_to_output_pdf
+        assert Path(path_to_output_pdf).is_file(), path_to_output_pdf
 
         # We sanitize the basename, Windows is the most restrictive:
         # - many forbidden chars.
@@ -5679,7 +5683,7 @@ def create_main_router(
         )
 
         def must_generate() -> bool:
-            if not os.path.isfile(static_file):
+            if not Path(static_file).is_file():
                 return True
             output_file_mtime = get_file_modification_time(static_file)
             return (
@@ -5751,7 +5755,7 @@ def create_main_router(
             return _error_response(HTTP_STATUS_NOT_FOUND)
 
         def must_generate() -> bool:
-            if not os.path.isfile(full_path_to_document):
+            if not Path(full_path_to_document).is_file():
                 return True
             output_file_mtime = get_file_modification_time(
                 full_path_to_document
@@ -5945,7 +5949,7 @@ def create_main_router(
                 return response_or_none
             # Nothing was generated, e.g. for a -TABLE/-TRACE/-DEEP-TRACE
             # view of a screen that the project config does not enable.
-            if not os.path.isfile(full_path_to_document):
+            if not Path(full_path_to_document).is_file():
                 return _error_response(HTTP_STATUS_NOT_FOUND)
             return FileResponse(
                 full_path_to_document,
@@ -5970,7 +5974,7 @@ def create_main_router(
             # FIXME: Revisit when asset writes are fully atomic and immutable
             # from the reader's perspective, so this lock can potentially be
             # narrowed or removed.
-            if not os.path.isfile(static_file):
+            if not Path(static_file).is_file():
                 return _error_response(HTTP_STATUS_NOT_FOUND, path_type="asset")
 
             if request_is_for_non_modified_file(request, static_file):

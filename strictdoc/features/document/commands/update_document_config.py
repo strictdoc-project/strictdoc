@@ -188,6 +188,5 @@ class UpdateDocumentConfigCommand:
                         )
 
         if len(errors):
-            raise MultipleValidationError(
-                "Document form has not passed validation.", errors=errors
-            )
+            msg = "Document form has not passed validation."
+            raise MultipleValidationError(msg, errors=errors)

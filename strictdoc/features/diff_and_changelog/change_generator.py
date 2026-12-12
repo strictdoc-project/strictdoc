@@ -107,7 +107,9 @@ class ChangeGenerator:
         path_to_output_file = os.path.join(
             project_config.export_output_html_root, "diff.html"
         )
-        with open(path_to_output_file, "w", encoding="utf8") as output_file:
+        with Path(path_to_output_file).open(
+            "w", encoding="utf8"
+        ) as output_file:
             output_file.write(output)
 
         # Diff summary generator...
@@ -134,7 +136,9 @@ class ChangeGenerator:
         path_to_output_file = os.path.join(
             project_config.export_output_html_root, "changelog.html"
         )
-        with open(path_to_output_file, "w", encoding="utf8") as output_file:
+        with Path(path_to_output_file).open(
+            "w", encoding="utf8"
+        ) as output_file:
             output_file.write(output)
 
     @staticmethod
@@ -207,7 +211,8 @@ class ChangeGenerator:
             or right_revision is None
             or len(right_revision) == 0
         ):
-            raise StrictDocException("Valid Git revisions must be provided.")
+            msg = "Valid Git revisions must be provided."
+            raise StrictDocException(msg)
 
         git_client = GitClient(".")
         try:
@@ -216,10 +221,11 @@ class ChangeGenerator:
                     left_revision
                 )
             else:
-                raise StrictDocException(
+                msg = (
                     "Left revision argument 'HEAD+' is not supported. "
                     "'HEAD+' can only be used as a right revision argument."
                 )
+                raise StrictDocException(msg)
 
             if right_revision == "HEAD+":
                 right_revision_resolved = "HEAD+"

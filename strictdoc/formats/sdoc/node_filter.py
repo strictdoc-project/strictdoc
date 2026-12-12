@@ -4,7 +4,7 @@ from strictdoc.formats.sdoc.models.model import (
 
 
 class NodeFilter:
-    def __init__(self, blacklisted_nodes: set[SDocElementIF]):
+    def __init__(self, blacklisted_nodes: set[SDocElementIF]) -> None:
         self.blacklisted_nodes: set[SDocElementIF] = blacklisted_nodes
 
     def is_whitelisted(self, node: SDocElementIF) -> bool:

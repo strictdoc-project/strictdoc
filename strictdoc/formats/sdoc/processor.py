@@ -1,5 +1,6 @@
 import os.path
 import re
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Union, cast
 
 from textx import TextXSyntaxError, get_model
@@ -30,7 +31,7 @@ from strictdoc.helpers.textx import (
 class ParseContext:
     def __init__(
         self, path_to_sdoc_file: Optional[str], migrate_sections: bool = False
-    ):
+    ) -> None:
         self.path_to_sdoc_file: Optional[str] = path_to_sdoc_file
         self.path_to_sdoc_dir: Optional[str] = None
         if path_to_sdoc_file is not None:
@@ -92,11 +93,12 @@ class SDocParsingProcessor:
 
         if (import_from_file_ := document_grammar.import_from_file) is not None:
             if re.search(r"\.\.|[/\\]", import_from_file_):
-                raise StrictDocException(
+                msg = (
                     "[GRAMMAR]: "
                     "IMPORT_FROM_FILE must not contain any '..', '/', '\\' characters: "
                     f"{import_from_file_}."
                 )
+                raise StrictDocException(msg)
 
         preserve_source_location_data(document_grammar)
         # FIXME: It would be great to move forward and remove this.
@@ -126,10 +128,11 @@ class SDocParsingProcessor:
         document_view.ng_col_start = col_start
 
     def process_section(self, _: Any) -> None:
-        raise StrictDocException("""
+        msg = """
 [SECTION] elements are no longer supported by StrictDoc. See the migration guide for more details:\n"
 "https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.html#SECTION-UG-NODE-MIGRATION."
-""")
+"""
+        raise StrictDocException(msg)
 
     def process_document_from_file(
         self, document_from_file: DocumentFromFile
@@ -146,15 +149,17 @@ class SDocParsingProcessor:
             )
         )
         if not resolved_path_to_fragment_file.endswith(".sdoc"):
-            raise StrictDocException(
+            msg = (
                 '[DOCUMENT_FROM_FILE]: A document file name must have ".sdoc" extension: '
                 f"{document_from_file.file}."
             )
-        if not os.path.isfile(resolved_path_to_fragment_file):
-            raise StrictDocException(
+            raise StrictDocException(msg)
+        if not Path(resolved_path_to_fragment_file).is_file():
+            msg = (
                 "[DOCUMENT_FROM_FILE]: Path to a document file does not exist: "
                 f"{document_from_file.file}."
             )
+            raise StrictDocException(msg)
 
         document_from_file.ng_document_reference = (
             self.parse_context.document_reference
@@ -201,12 +206,13 @@ class SDocParsingProcessor:
 
         if not self.parse_context.document_config.auto_levels:
             if not requirement.ng_resolved_custom_level:
-                raise StrictDocException(
+                msg = (
                     f"[{requirement.node_type}].LEVEL field is not provided. "
                     "This contradicts to the option "
                     "[DOCUMENT].OPTIONS.AUTO_LEVELS set to Off. "
                     f"Node: {requirement}"
                 )
+                raise StrictDocException(msg)
 
     def process_node_field(self, node_field: SDocNodeField) -> None:
         node_field_parts = node_field.parts
@@ -218,8 +224,9 @@ class SDocParsingProcessor:
             line_start, col_start = the_model._tx_parser.pos_to_linecol(
                 cast("SupportsTxPosition", node_field)._tx_position
             )
+            msg = "Node statement cannot be empty."
             raise TextXSyntaxError(
-                "Node statement cannot be empty.",
+                msg,
                 line=line_start,
                 col=col_start,
                 filename=self.parse_context.path_to_sdoc_file,

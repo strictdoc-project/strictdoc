@@ -26,7 +26,7 @@ class LanguageItem:
         child_functions: List[Any],
         markers: List[LanguageItemMarker],
         attributes: Set[FunctionAttribute],
-    ):
+    ) -> None:
         """
         Create a LanguageItem object.
 

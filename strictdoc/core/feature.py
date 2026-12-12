@@ -47,9 +47,8 @@ class Feature(ABC):
 
     def export(self, context: FeatureContext) -> None:
         """Only called if supports_export() is True."""
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support export."
-        )
+        msg = f"{self.__class__.__name__} does not support export."
+        raise NotImplementedError(msg)
 
     @staticmethod
     @abstractmethod
@@ -66,9 +65,8 @@ class Feature(ABC):
         cached, lock-protected route, and this filename is only the
         dispatch key into that shared machinery.
         """
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support a server screen."
-        )
+        msg = f"{self.__class__.__name__} does not support a server screen."
+        raise NotImplementedError(msg)
 
     def render_screen(self, context: FeatureContext) -> None:
         """
@@ -76,9 +74,8 @@ class Feature(ABC):
         HTML file to context.project_config.export_output_html_root, the
         same contract every generate_document() branch already follows.
         """
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support a server screen."
-        )
+        msg = f"{self.__class__.__name__} does not support a server screen."
+        raise NotImplementedError(msg)
 
     def screen_icon(self) -> str:
         """
@@ -101,6 +98,5 @@ class Feature(ABC):
         Feature defined outside strictdoc's own package) is a likely
         future addition, not implemented yet.
         """
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not provide a nav icon."
-        )
+        msg = f"{self.__class__.__name__} does not provide a nav icon."
+        raise NotImplementedError(msg)

@@ -78,7 +78,7 @@ class WildcardEnhancedImage(Image):  # type: ignore[misc]
                         rel_path_to_image_with_extension,
                     )
                 )
-                if os.path.exists(full_path_to_image_with_extension):
+                if Path(full_path_to_image_with_extension).exists():
                     # We have found a matching file, let's use it.
                     self.arguments[0] = rel_path_to_image_with_extension
                     break

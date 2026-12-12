@@ -198,7 +198,7 @@ def clean(context) -> None:
 def server(context, input_path=".", config=None, port=None) -> None:
     assert Path(input_path).is_dir(), input_path
     if config is not None:
-        assert os.path.isfile(config), config
+        assert Path(config).is_file(), config
     config_argument = f"--config {config}" if config is not None else ""
     port_argument = f"--port {port}" if port is not None else ""
 
@@ -561,9 +561,7 @@ def get_path_to_test_chromedriver(
     if path_to_chromedriver_dir is not None:
         # NOTE: isfile() check does not work on GitHub Actions / Linux,
         #       the exists() check works.
-        assert os.path.exists(path_to_chromedriver_dir), (
-            path_to_chromedriver_dir
-        )
+        assert Path(path_to_chromedriver_dir).exists(), path_to_chromedriver_dir
         return os.path.join(
             path_to_chromedriver_dir,
             "chromedriver.exe" if os.name == "nt" else "chromedriver",
@@ -581,7 +579,7 @@ def get_path_to_test_chromedriver(
     match = re.search(r"ChromeDriver available at path: (.+)", result.stdout)
     assert match is not None, result.stdout
     path_to_chromedriver = match.group(1).strip()
-    assert os.path.isfile(path_to_chromedriver), path_to_chromedriver
+    assert Path(path_to_chromedriver).is_file(), path_to_chromedriver
     return path_to_chromedriver
 
 
@@ -1420,9 +1418,8 @@ def drawio(context) -> None:
     elif sys.platform.startswith("linux"):
         path_to_drawio = "drawio"
     else:
-        raise NotImplementedError(
-            "drawio task is supported only on macOS and Linux."
-        )
+        msg = "drawio task is supported only on macOS and Linux."
+        raise NotImplementedError(msg)
 
     artifacts = [
         (
@@ -1443,8 +1440,8 @@ def drawio(context) -> None:
         print(f"Copying: {path_to_drawio_} -> {path_to_png_}")  # noqa: T201
 
         # Basic safety for now to avoid writing wrong files.
-        assert os.path.isfile(path_to_drawio_), path_to_drawio_
-        assert os.path.isfile(path_to_png_), path_to_png_
+        assert Path(path_to_drawio_).is_file(), path_to_drawio_
+        assert Path(path_to_png_).is_file(), path_to_png_
 
         run_invoke(
             context,

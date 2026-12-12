@@ -15,7 +15,7 @@ class OrderedSet(t.MutableSet[T]):
 
     __slots__ = ("_d",)
 
-    def __init__(self, iterable: t.Optional[t.Iterable[T]] = None):
+    def __init__(self, iterable: t.Optional[t.Iterable[T]] = None) -> None:
         self._d = dict.fromkeys(iterable) if iterable else {}
 
     def add(self, value: T) -> None:
@@ -31,7 +31,8 @@ class OrderedSet(t.MutableSet[T]):
         try:
             return next(itertools.islice(self._d, index, index + 1))
         except StopIteration:
-            raise IndexError(f"index {index} out of range") from None
+            msg = f"index {index} out of range"
+            raise IndexError(msg) from None
 
     def __contains__(self, x: object) -> bool:
         return self._d.__contains__(x)

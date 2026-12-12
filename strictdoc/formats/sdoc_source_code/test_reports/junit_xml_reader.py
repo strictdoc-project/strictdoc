@@ -5,6 +5,7 @@
 import os
 import re
 from enum import IntEnum
+from pathlib import Path
 from typing import Any, ClassVar, Dict, List, Optional, Set, Type
 
 import bs4
@@ -82,9 +83,8 @@ class JUnitXMLReader:
         project_config: ProjectConfig,
     ) -> SDocDocument:
         if len(content) == 0:
-            raise RuntimeError(
-                "Document is empty, line 1, column 1 (<string>, line 1)"
-            )
+            msg = "Document is empty, line 1, column 1 (<string>, line 1)"
+            raise RuntimeError(msg)
         try:
             soup = BeautifulSoup(content, "xml")
 
@@ -237,10 +237,11 @@ class JUnitXMLReader:
                 )
 
                 if xml_error_or_none is not None:
-                    raise RuntimeError(
+                    msg = (
                         "JUnit XML contains a test that failed due to an error: "
                         f"{xml_testcase_name}"
                     )
+                    raise RuntimeError(msg)
 
                 if xml_failure_or_none is not None:
                     test_case_node_status = "FAILED"
@@ -265,12 +266,13 @@ class JUnitXMLReader:
                     )
 
                     if rel_path_to_test_suite is None:
-                        raise RuntimeError(
+                        msg = (
                             "The relative path to the test suite must be "
                             "registered in the strictdoc_config.py config under "
                             "the 'test_report_root_dict' option: "
                             f"{doc_file.rel_path.relative_path_posix}"
                         )
+                        raise RuntimeError(msg)
 
                     # Relative path to test is a combination of the classname and name,
                     # but we must remove the test suite name prefix.
@@ -288,7 +290,7 @@ class JUnitXMLReader:
                     full_path_to_test = os.path.join(
                         project_config.source_root_path, rel_path_to_test
                     )
-                    assert os.path.isfile(full_path_to_test), full_path_to_test
+                    assert Path(full_path_to_test).is_file(), full_path_to_test
 
                     test_case_node_uid = rel_path_to_test
                     test_case_node_title = rel_path_to_test
@@ -354,7 +356,9 @@ class JUnitXMLReader:
                         xml_testcase_class + xml_testcase_name
                     )
                 else:
-                    raise NotImplementedError("Unsupported JUnit XML format")
+                    raise NotImplementedError(
+                        "Unsupported JUnit XML format"  # noqa: EM101
+                    )
 
                 testcase_node = SDocNode(
                     parent=test_suite_section,
@@ -505,24 +509,27 @@ class JUnitXMLReader:
                         xml_property_, "name"
                     )
                     if property_name in property_names_for_testcase:
-                        raise RuntimeError(
+                        msg = (
                             "JUnit testcase contains duplicate property name: "
                             f"{property_name!r}."
                         )
+                        raise RuntimeError(msg)
                     property_names_for_testcase.add(property_name)
                     field_name: str = cls._create_sdoc_field_name(property_name)
                     if not is_uppercase_underscore_string(field_name):
-                        raise RuntimeError(
+                        msg = (
                             "JUnit property name cannot be mapped to a "
                             "StrictDoc field name: "
                             f"{property_name!r}."
                         )
+                        raise RuntimeError(msg)
                     if field_name in cls._TEST_RESULT_RESERVED_FIELD_NAMES:
-                        raise RuntimeError(
+                        msg = (
                             "JUnit property name maps to a reserved "
                             "TEST_RESULT field: "
                             f"{property_name!r} -> {field_name!r}."
                         )
+                        raise RuntimeError(msg)
                     existing_property_name: Optional[str] = (
                         property_names_by_field_name.get(field_name)
                     )
@@ -530,12 +537,13 @@ class JUnitXMLReader:
                         existing_property_name is not None
                         and existing_property_name != property_name
                     ):
-                        raise RuntimeError(
+                        msg = (
                             "JUnit property names map to the same StrictDoc "
                             "field: "
                             f"{existing_property_name!r}, {property_name!r} "
                             f"-> {field_name!r}."
                         )
+                        raise RuntimeError(msg)
                     property_names_by_field_name[field_name] = property_name
                     property_field_names[property_name] = field_name
 
@@ -566,15 +574,17 @@ class JUnitXMLReader:
     ) -> str:
         attribute_value: Any = xml_property.get(attribute_name)
         if attribute_value is None:
-            raise RuntimeError(
+            msg = (
                 "JUnit property is missing required "
                 f"{attribute_name!r} attribute."
             )
+            raise RuntimeError(msg)
         if not isinstance(attribute_value, str):
-            raise RuntimeError(
+            msg = (
                 "JUnit property attribute must be a string: "
                 f"{attribute_name!r}."
             )
+            raise RuntimeError(msg)
         return attribute_value
 
     @classmethod

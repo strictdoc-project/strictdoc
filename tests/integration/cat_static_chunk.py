@@ -7,6 +7,7 @@ import base64
 import gzip
 import json
 import sys
+from pathlib import Path
 
 if len(sys.argv) != 2:
     print("error: expect one argument: input file.")  # noqa: T201
@@ -14,7 +15,7 @@ if len(sys.argv) != 2:
 
 sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)
 
-with open(sys.argv[1], encoding="utf-8") as input_file:
+with Path(sys.argv[1]).open(encoding="utf-8") as input_file:
     content = input_file.read()
 
 payload = json.loads(content.split("] = ", 1)[1].rstrip().rstrip(";"))

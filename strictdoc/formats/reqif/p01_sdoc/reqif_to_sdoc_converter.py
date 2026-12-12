@@ -55,7 +55,9 @@ if TYPE_CHECKING:
 
 
 class P01_ReqIFToSDocBuildContext:
-    def __init__(self, *, enable_mid: bool, import_markup: Optional[str]):
+    def __init__(
+        self, *, enable_mid: bool, import_markup: Optional[str]
+    ) -> None:
         self.enable_mid: bool = enable_mid
         self.import_markup: Optional[str] = import_markup
         self.map_spec_object_type_identifier_to_grammar_node_tags: Dict[

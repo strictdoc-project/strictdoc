@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Optional
 
 from strictdoc.cli.base_command import CLIValidationError
@@ -21,7 +22,7 @@ class ServerCLICommandConfig:
         host: Optional[str],
         port: Optional[int],
         watch: bool = False,
-    ):
+    ) -> None:
         self.debug: bool = debug
         self.development: bool = development
         self.command: str = command
@@ -44,21 +45,20 @@ class ServerCLICommandConfig:
         )
 
     def validate(self) -> None:
-        if not os.path.exists(self._input_path):
-            raise CLIValidationError(
-                f"Provided input path does not exist: {self._input_path}"
-            )
+        if len(self._input_path) == 0 or not Path(self._input_path).exists():
+            msg = f"Provided input path does not exist: {self._input_path}"
+            raise CLIValidationError(msg)
 
-        if self._config_path is not None and not os.path.exists(
-            self._config_path
+        if self._config_path is not None and (
+            len(self._config_path) == 0 or not Path(self._config_path).exists()
         ):
-            raise CLIValidationError(
+            msg = (
                 "Provided path to a configuration file does not exist: "
                 f"{self._config_path}"
             )
+            raise CLIValidationError(msg)
 
         if (host_ := self.host) is not None:
             if not is_valid_host(host_):
-                raise CLIValidationError(
-                    f"Provided 'host' argument is not a valid host: {host_}"
-                )
+                msg = f"Provided 'host' argument is not a valid host: {host_}"
+                raise CLIValidationError(msg)

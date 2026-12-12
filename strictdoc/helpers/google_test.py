@@ -23,13 +23,13 @@ def convert_function_name_to_gtest_macro(input_str: str) -> List[str]:
         input_str = input_str_parts[1]
 
     if "." not in input_str:
-        raise ValueError(f"Input string must contain a dot: '{input_str}'.")
+        msg = f"Input string must contain a dot: '{input_str}'."
+        raise ValueError(msg)
 
     parts = input_str.split(".")
     if len(parts) != 2:
-        raise ValueError(
-            f"Input string must contain exactly one dot: '{input_str}'."
-        )
+        msg = f"Input string must contain exactly one dot: '{input_str}'."
+        raise ValueError(msg)
 
     if is_pattern_function:
         return [

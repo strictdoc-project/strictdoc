@@ -107,7 +107,7 @@ _TOKEN_REGEX = re.compile(
 
 
 class ModelicaScanError(Exception):
-    def __init__(self, message: str, line: int):
+    def __init__(self, message: str, line: int) -> None:
         super().__init__(f"line {line}: {message}")
         self.message: str = message
         self.line: int = line
@@ -120,7 +120,9 @@ class ModelicaItemKind(Enum):
 
 @auto_described
 class ModelicaComment:
-    def __init__(self, *, line_begin: int, byte_begin: int, byte_end: int):
+    def __init__(
+        self, *, line_begin: int, byte_begin: int, byte_end: int
+    ) -> None:
         self.line_begin: int = line_begin
         self.byte_begin: int = byte_begin
         self.byte_end: int = byte_end
@@ -137,7 +139,7 @@ class ModelicaItem:
         line_end: int,
         byte_begin: int,
         byte_end: int,
-    ):
+    ) -> None:
         self.kind: ModelicaItemKind = kind
         # The qualified name, for example "Rig.Check.req1Check".
         self.name: str = name
@@ -159,7 +161,7 @@ class ModelicaScanResult:
         within: str,
         items: List[ModelicaItem],
         comments: List[ModelicaComment],
-    ):
+    ) -> None:
         # The package name of the "within" clause, or "" if there is none.
         self.within: str = within
         # All classes and components in the order of the source.
@@ -179,7 +181,9 @@ def scan_modelica(source: bytes) -> ModelicaScanResult:
 
 
 class _Token:
-    def __init__(self, kind: str, text: bytes, byte_begin: int, byte_end: int):
+    def __init__(
+        self, kind: str, text: bytes, byte_begin: int, byte_end: int
+    ) -> None:
         self.kind: str = kind
         self.text: bytes = text
         self.byte_begin: int = byte_begin
@@ -208,8 +212,9 @@ def _tokenize(
         if (kind == "other" and text in (b'"', b"'")) or (
             kind == "operator" and source.startswith(b"/*", position)
         ):
+            msg = "unterminated string, quoted name or comment"
             raise ModelicaScanError(
-                "unterminated string, quoted name or comment",
+                msg,
                 _line_of(line_offsets, position),
             )
         if kind in ("line_comment", "block_comment"):
@@ -227,7 +232,7 @@ def _tokenize(
 
 
 class _ModelicaScanner:
-    def __init__(self, tokens: List[_Token], line_offsets: List[int]):
+    def __init__(self, tokens: List[_Token], line_offsets: List[int]) -> None:
         self.tokens: List[_Token] = tokens
         self.index: int = 0
         self.line_offsets: List[int] = line_offsets
@@ -250,10 +255,11 @@ class _ModelicaScanner:
             if self._text_at() == b"final" and not self._at_class_start():
                 self.index += 1
             if not self._at_class_start():
-                raise self._error(
+                msg = (
                     "a class definition expected, found "
                     f"{self._describe_token()}"
                 )
+                raise self._error(msg)
             self._class_definition(within)
             self._skip_statement()
         return ModelicaScanResult(
@@ -319,18 +325,16 @@ class _ModelicaScanner:
         self.index += 1  # "end"
         end_name = self._expect_name()
         if end_name != name:
-            raise self._error(
-                f"'end {end_name};' does not match the class name {name}"
-            )
+            msg = f"'end {end_name};' does not match the class name {name}"
+            raise self._error(msg)
         item.line_end = self._line()
         item.byte_end = self.tokens[self.index].byte_end
 
     def _composition(self, class_name: str, short_name: str) -> None:
         while True:
             if self.index >= len(self.tokens):
-                raise self._error(
-                    f"'end {short_name};' expected before the end of the file"
-                )
+                msg = f"'end {short_name};' expected before the end of the file"
+                raise self._error(msg)
             text = self._text_at()
             if self._at_class_end():
                 return
@@ -373,9 +377,8 @@ class _ModelicaScanner:
                 if self._at_class_end():
                     return
             self.index += 1
-        raise self._error(
-            "the end of the file inside an equation or algorithm section"
-        )
+        msg = "the end of the file inside an equation or algorithm section"
+        raise self._error(msg)
 
     def _element(self, class_name: str) -> None:
         if self._at_class_start():
@@ -466,7 +469,8 @@ class _ModelicaScanner:
             self.index += 1
             if depth == 0:
                 return
-        raise self._error("unbalanced brackets at the end of the file")
+        msg = "unbalanced brackets at the end of the file"
+        raise self._error(msg)
 
     def _scan_to(self, stop_tokens: Tuple[bytes, ...]) -> int:
         """
@@ -485,7 +489,8 @@ class _ModelicaScanner:
         expected = " or ".join(
             f"'{stop_token_.decode('utf-8')}'" for stop_token_ in stop_tokens
         )
-        raise self._error(f"{expected} expected before the end of the file")
+        msg = f"{expected} expected before the end of the file"
+        raise self._error(msg)
 
     def _skip_statement(self) -> None:
         self._scan_to((b";",))
@@ -493,9 +498,8 @@ class _ModelicaScanner:
 
     def _expect_name(self) -> str:
         if self._kind_at() not in ("identifier", "quoted_identifier"):
-            raise self._error(
-                f"a name expected, found {self._describe_token()}"
-            )
+            msg = f"a name expected, found {self._describe_token()}"
+            raise self._error(msg)
         self.index += 1
         return self.tokens[self.index - 1].text.decode("utf-8")
 

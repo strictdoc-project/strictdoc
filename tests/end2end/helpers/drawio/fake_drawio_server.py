@@ -1,6 +1,7 @@
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from threading import Thread
 from types import TracebackType
 from typing import Any, Optional, Type
@@ -25,7 +26,7 @@ def write_drawio_strictdoc_config(
     loads the config.
     """
     path_to_config = os.path.join(path_to_project, "strictdoc_config.py")
-    with open(path_to_config, "w", encoding="utf8") as config_file:
+    with Path(path_to_config).open("w", encoding="utf8") as config_file:
         config_file.write(
             "from strictdoc.core.project_config import (\n"
             "    ProjectConfig,\n"

@@ -75,13 +75,14 @@ class DocumentFinder:
     ) -> Tuple[DocumentTree, AssetManager]:
         assert project_config.input_paths is not None
         for paths_to_files_or_doc in project_config.input_paths:
-            if not os.path.exists(paths_to_files_or_doc):
+            if not Path(paths_to_files_or_doc).exists():
                 sys.stdout.flush()
-                raise StrictDocException(
+                msg = (
                     "error: "
                     "Provided path is neither a single file or a folder: "
                     f"'{paths_to_files_or_doc}'"
                 )
+                raise StrictDocException(msg)
 
         with measure_performance("Completed finding SDoc and assets"):
             file_tree, asset_manager = DocumentFinder._build_file_tree(
@@ -232,7 +233,7 @@ class DocumentFinder:
             ) -> None:
                 doc_file_ = result[0]
                 elapsed_time = result[3]
-                title = os.path.basename(doc_file_.full_path)
+                title = Path(doc_file_.full_path).name
                 with report_progress(title, elapsed_time=elapsed_time):
                     pass
 
@@ -369,7 +370,7 @@ class DocumentFinder:
         asset_manager = AssetManager()
 
         for path_to_doc_root_raw in project_config.input_paths:
-            if os.path.isfile(path_to_doc_root_raw):
+            if Path(path_to_doc_root_raw).is_file():
                 path_to_doc_root = path_to_doc_root_raw
                 if not os.path.isabs(path_to_doc_root):
                     path_to_doc_root = os.path.abspath(path_to_doc_root)

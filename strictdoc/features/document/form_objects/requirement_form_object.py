@@ -334,7 +334,8 @@ class RequirementFormObject(ErrorObject):
                 relation_type = relation_typerole_parts[0]
                 relation_role = None
             else:
-                raise AssertionError("Must not reach here")  # pragma: no cover
+                msg = "Must not reach here"  # pragma: no cover
+                raise AssertionError(msg)  # pragma: no cover
 
             field_type = {
                 "Parent": RequirementReferenceFormField.FieldType.PARENT,
@@ -674,9 +675,8 @@ class RequirementFormObject(ErrorObject):
             try:
                 requirement_field: RequirementFormField = field[0]
             except IndexError as index_error_:
-                raise AssertionError(
-                    f"Expected field name to correspond to an existing field: {field_name_}."
-                ) from index_error_
+                msg = f"Expected field name to correspond to an existing field: {field_name_}."
+                raise AssertionError(msg) from index_error_
 
             if multiline:
                 if not requirement_field.is_multiline():

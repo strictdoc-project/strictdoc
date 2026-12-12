@@ -22,7 +22,7 @@ if Path(input_dir_or_file).is_dir():
     rm_dir(input_dir_or_file)
     sys.exit(0)
 
-if os.path.isfile(input_dir_or_file):
+if Path(input_dir_or_file).is_file():
     Path(input_dir_or_file).unlink()
     sys.exit(0)
 

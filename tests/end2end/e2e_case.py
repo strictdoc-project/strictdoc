@@ -121,9 +121,8 @@ class E2ECase(BaseCase):
                 "ERR_NO_BUFFER_SPACE" in entry_["message"]
                 for entry_ in severe_entries
             ):
-                raise AssertionError(
-                    f"{exception}\nChrome network error: ERR_NO_BUFFER_SPACE"
-                ) from exception
+                msg = f"{exception}\nChrome network error: ERR_NO_BUFFER_SPACE"
+                raise AssertionError(msg) from exception
             raise
 
     def do_paste_text_via_js(self, element, text: str) -> None:

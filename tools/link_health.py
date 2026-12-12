@@ -25,10 +25,10 @@ response').
 
 import argparse
 import multiprocessing
-import os
 import re
 import sys
 from enum import Enum
+from pathlib import Path
 from queue import Empty
 from typing import Any, Iterator, List, Union
 
@@ -39,7 +39,7 @@ __version__ = "0.0.9"
 
 
 class Parallelizer:
-    def __init__(self):
+    def __init__(self) -> None:
         self.input_queue = multiprocessing.Queue()
         self.output_queue = multiprocessing.Queue()
 
@@ -54,7 +54,7 @@ class Parallelizer:
         for process in self.processes:
             process.start()
 
-    def __del__(self):
+    def __del__(self) -> None:
         self.shutdown()
 
     def shutdown(self) -> None:
@@ -147,16 +147,16 @@ class Status(str, Enum):
 class ResponseData:
     def __init__(
         self, link: str, status: Status, payload: Union[int, str, None]
-    ):
+    ) -> None:
         self.link: str = link
         self.status: Status = status
         self.payload: Union[int, str, None] = payload
         self.expected = False
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.__dict__)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return self.__str__()
 
     @staticmethod
@@ -318,16 +318,16 @@ def main() -> None:
     args = parser.parse_args()
 
     input_path = args.input_path
-    assert os.path.exists(input_path)
+    assert Path(input_path).exists()
 
-    with open(input_path) as input_file:
+    with Path(input_path).open() as input_file:
         input_content = input_file.read()
 
     exceptions = {}
 
     config_file_name = ".link_health.yml"
-    if os.path.isfile(config_file_name):
-        with open(config_file_name) as stream:
+    if Path(config_file_name).is_file():
+        with Path(config_file_name).open() as stream:
             try:
                 config_dict = yaml.safe_load(stream)
             except yaml.YAMLError as exc:
@@ -340,10 +340,11 @@ def main() -> None:
                 assert "url" in exception_dict
                 exception_code = exception_dict.get("code")
                 if exception_code is not None and exception_code not in all_codes:
-                    raise ValueError(
+                    msg = (
                         f"Unknown expected error code: {exception_code}. "
                         f"Valid codes: {all_codes}"
                     )
+                    raise ValueError(msg)
                 exceptions[exception_dict["url"]] = exception_code
 
     links = find_links(input_content)

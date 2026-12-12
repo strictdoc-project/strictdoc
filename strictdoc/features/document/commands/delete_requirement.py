@@ -21,7 +21,7 @@ class DeleteRequirementCommand:
         self,
         requirement: SDocNode,
         traceability_index: TraceabilityIndex,
-    ):
+    ) -> None:
         self.requirement: SDocNode = requirement
         self.traceability_index: TraceabilityIndex = traceability_index
 
@@ -49,7 +49,8 @@ class DeleteRequirementCommand:
                 except SingleValidationError as exception_:
                     errors.append(exception_.args[0])
         if len(errors) > 0:
-            raise MultipleValidationErrorAsList("NOT_RELEVANT", errors)
+            msg = "NOT_RELEVANT"
+            raise MultipleValidationErrorAsList(msg, errors)
 
     def perform(self) -> None:
         self.validate()

@@ -83,9 +83,8 @@ def get_spdx_ref(node: Union[SDocDocument, SDocNode, str]) -> str:
     elif node.reserved_title is not None:
         identifier = re.sub(r"[ #-/\\]", "_", node.reserved_title)
     else:
-        raise RuntimeError(
-            f"Cannot create unique identifier for this node: {node}"
-        )
+        msg = f"Cannot create unique identifier for this node: {node}"
+        raise RuntimeError(msg)
 
     if isinstance(node, SDocDocument):
         return "SDocDocument-" + identifier
@@ -429,7 +428,7 @@ class SPDXGenerator:
         #
 
         output_path = os.path.join(output_spdx_root, "output.spdx")
-        with open(output_path, "w", encoding="utf8") as file:
+        with Path(output_path).open("w", encoding="utf8") as file:
             write_spdx_document(spdx_document, text_output=file)
             file.write("\n")
 
@@ -472,5 +471,7 @@ class SPDXGenerator:
             sdoc_output_path = os.path.join(
                 output_spdx_root, "output.spdx.sdoc"
             )
-            with open(sdoc_output_path, "w", encoding="utf8") as output_file_:
+            with Path(sdoc_output_path).open(
+                "w", encoding="utf8"
+            ) as output_file_:
                 output_file_.write(sdoc_output)

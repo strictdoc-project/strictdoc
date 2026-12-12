@@ -92,7 +92,7 @@ class FileListingCache:
         # document search and the source file search do not overwrite each
         # other's cache.
         file_name = hashlib.md5(
-            repr((root_path, extensions)).encode("utf-8")
+            repr((root_path, extensions)).encode("utf-8"), usedforsecurity=False
         ).hexdigest()
         return FileListingCache(
             os.path.join(path_to_cache_dir, "file_listing", file_name), key
@@ -152,7 +152,7 @@ class FileListingCache:
     def _load(self) -> None:
         assert self.path_to_cache is not None
         try:
-            with open(self.path_to_cache, "rb") as cache_file:
+            with Path(self.path_to_cache).open("rb") as cache_file:
                 content = pickle.load(cache_file)
         except (OSError, pickle.UnpicklingError, EOFError, AttributeError):
             return

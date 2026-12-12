@@ -24,7 +24,7 @@ class FileEntry:
         element: Optional[str] = None,
         id: Optional[str] = None,  # noqa: A002
         hash: Optional[str] = None,  # noqa: A002
-    ):
+    ) -> None:
         self.parent = parent
 
         # Default: FileEntryFormat.SOURCECODE  # noqa: ERA001
@@ -122,7 +122,7 @@ class FileEntryFormat:
 
 @auto_described
 class Reference:
-    def __init__(self, ref_type: str, parent: Any):
+    def __init__(self, ref_type: str, parent: Any) -> None:
         self.parent = parent
         self.ref_type: str = ref_type
         self.role: Optional[str] = None
@@ -136,7 +136,7 @@ class FileReference(Reference):
 
     def __init__(
         self, parent: Any, g_file_entry: FileEntry, role: Optional[str] = None
-    ):
+    ) -> None:
         super().__init__(ReferenceType.FILE, parent)
         self.g_file_entry: FileEntry = g_file_entry
         self.role: Optional[str] = (
@@ -153,7 +153,7 @@ class FileReference(Reference):
 
 @auto_described
 class ParentReqReference(Reference):
-    def __init__(self, parent: Any, ref_uid: str, role: Optional[str]):
+    def __init__(self, parent: Any, ref_uid: str, role: Optional[str]) -> None:
         super().__init__(ReferenceType.PARENT, parent)
         self.ref_uid: str = ref_uid
         # When ROLE: field is not provided for a parent reference, the
@@ -167,7 +167,7 @@ class ParentReqReference(Reference):
 
 @auto_described
 class ChildReqReference(Reference):
-    def __init__(self, parent: Any, ref_uid: str, role: str):
+    def __init__(self, parent: Any, ref_uid: str, role: str) -> None:
         super().__init__(ReferenceType.CHILD, parent)
         self.ref_uid = ref_uid
         # When ROLE: field is not provided for a child reference, the

@@ -19,7 +19,7 @@ class TAG(Enum):
 
 
 class RSTWriter:
-    def __init__(self, index: TraceabilityIndex):
+    def __init__(self, index: TraceabilityIndex) -> None:
         self.index = index
 
     def write(self, document: SDocDocument, single_document: bool) -> str:

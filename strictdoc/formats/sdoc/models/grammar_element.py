@@ -186,7 +186,7 @@ class GrammarElementRelationChild:
         relation_type: str,
         relation_role: Optional[str],
         reverse_relation_role: Optional[str] = None,
-    ):
+    ) -> None:
         assert relation_type == "Child"
         self.parent: Any = parent
         self.relation_type = relation_type
@@ -212,7 +212,7 @@ class GrammarElementRelationFile:
         relation_type: str,
         relation_role: Optional[str],
         reverse_relation_role: Optional[str] = None,
-    ):
+    ) -> None:
         assert relation_type == "File"
         self.parent: Any = parent
         self.relation_type = relation_type

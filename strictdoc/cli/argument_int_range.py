@@ -20,6 +20,5 @@ class IntRange:
         if value is not None and self.imin <= value <= self.imax:
             return value
 
-        raise argparse.ArgumentTypeError(
-            f"Must be an integer in the range [{self.imin}, {self.imax}]"
-        )
+        msg = f"Must be an integer in the range [{self.imin}, {self.imax}]"
+        raise argparse.ArgumentTypeError(msg)

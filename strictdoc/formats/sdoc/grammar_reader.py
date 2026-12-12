@@ -60,11 +60,12 @@ class SDocGrammarReader:
                 input_string, file_name=file_path
             )
         except Exception as exc_:  # pylint: disable=broad-except
-            raise StrictDocException(
+            msg = (
                 f"Could not parse file: "
                 f"{file_path}. "
                 f"Error: {exc_.__class__.__name__}: {exc_}"
-            ) from exc_
+            )
+            raise StrictDocException(msg) from exc_
 
         grammar: DocumentGrammar = grammar_wrapper.grammar
         grammar.parent = None

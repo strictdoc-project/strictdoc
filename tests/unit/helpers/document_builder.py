@@ -23,7 +23,7 @@ from strictdoc.helpers.paths import SDocRelativePath
 
 
 class DocumentBuilder:
-    def __init__(self, uid="DOC-1"):
+    def __init__(self, uid="DOC-1") -> None:
         self.project_config: ProjectConfig = ProjectConfig.default_config()
         self.document: SDocDocument = self._create_empty_document(
             self.project_config, uid

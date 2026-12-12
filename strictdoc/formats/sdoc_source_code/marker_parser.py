@@ -188,10 +188,11 @@ class MarkerParser:
 
             relation_uid = relation_uid_token_.children[0].value
             if relation_uid in used_uids:
-                raise ValueError(
+                msg = (
                     f"@relation marker contains duplicate node UIDs: ['{relation_uid}']. "
                     f"Location: {filename}:{relation_uid_token_.children[0].line}."
                 )
+                raise ValueError(msg)
             used_uids.add(relation_uid)
 
             requirement = Req(None, relation_uid)

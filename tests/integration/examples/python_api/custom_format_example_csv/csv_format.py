@@ -45,7 +45,7 @@ class CSVImportOptions:
 
 
 def _write_csv(document: SDocDocument, path_to_csv: str) -> None:
-    with open(path_to_csv, "w", newline="", encoding="utf8") as csv_file:
+    with Path(path_to_csv).open("w", newline="", encoding="utf8") as csv_file:
         writer = csv.DictWriter(
             csv_file, fieldnames=CSV_FIELDNAMES, lineterminator="\n"
         )
@@ -157,8 +157,8 @@ class CSVFormat(Format):
         import_options: CSVImportOptions,
         project_config: ProjectConfig,  # noqa: ARG002
     ) -> SDocDocument:
-        with open(
-            import_options.input_path, newline="", encoding="utf8"
+        with Path(import_options.input_path).open(
+            newline="", encoding="utf8"
         ) as csv_file:
             rows = list(csv.DictReader(csv_file))
 

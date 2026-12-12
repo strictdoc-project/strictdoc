@@ -86,13 +86,11 @@ class ManyToManySet(AbstractBucket):
     ) -> None:
         assert edge != ALL_EDGES
         if not isinstance(lhs_node, self._lhs_type):
-            raise TypeError(
-                f"LHS type mismatch: {type(lhs_node)} is not of {self._lhs_type}"
-            )
+            msg = f"LHS type mismatch: {type(lhs_node)} is not of {self._lhs_type}"
+            raise TypeError(msg)
         if not isinstance(rhs_node, self._rhs_type):
-            raise TypeError(
-                f"RHS type mismatch: {type(rhs_node)} is not of {self._rhs_type}"
-            )
+            msg = f"RHS type mismatch: {type(rhs_node)} is not of {self._rhs_type}"
+            raise TypeError(msg)
         assert lhs_node != rhs_node, (lhs_node, rhs_node)
 
         lhs_node_links = self._links.setdefault(lhs_node, {})

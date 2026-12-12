@@ -5,6 +5,7 @@ Markdown reader for importing CommonMark documents into SDoc objects.
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import (
     Any,
     ClassVar,
@@ -284,7 +285,7 @@ class SDMarkdownReader:
             return cached_document
 
         # Keep original line endings in fields; writer normalizes to LF.
-        with open(file_path, encoding="utf-8-sig", newline="") as file:
+        with Path(file_path).open(encoding="utf-8-sig", newline="") as file:
             markdown_content = file.read()
 
         document = self.read(
@@ -887,7 +888,7 @@ class SDMarkdownReader:
     def _fallback_document_title(file_path: Optional[str]) -> str:
         """Return the file stem as a title when the H1 heading text is empty."""
         if file_path is not None and len(file_path) > 0:
-            file_name = os.path.basename(file_path)
+            file_name = Path(file_path).name
             file_name_stem, _ = os.path.splitext(file_name)
             if len(file_name_stem) > 0:
                 return file_name_stem

@@ -62,7 +62,8 @@ class FakeProcessTree:
                 stderr="",
             )
 
-        raise AssertionError(f"unexpected command: {cmd}")
+        msg = f"unexpected command: {cmd}"
+        raise AssertionError(msg)
 
     def kill(self, pid: int, sig: int) -> None:
         self.killed.append((pid, sig))

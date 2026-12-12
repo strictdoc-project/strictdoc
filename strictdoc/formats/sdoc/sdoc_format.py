@@ -50,7 +50,9 @@ class SDocFormat(Format):
             output_dir, filename_stem + self.supported_extensions()[0]
         )
         document_content = SDWriter(project_config).write(document)
-        with open(path_to_output_document, "w", encoding="utf8") as output_file:
+        with Path(path_to_output_document).open(
+            "w", encoding="utf8"
+        ) as output_file:
             output_file.write(document_content)
 
     @staticmethod
@@ -140,14 +142,14 @@ class SDocFormat(Format):
                 path_to_output_file_dir, document.meta.document_filename_base
             )
             path_to_output_file += ".sdoc"
-            with open(path_to_output_file, "w", encoding="utf8") as file:
+            with Path(path_to_output_file).open("w", encoding="utf8") as file:
                 file.write(output)
 
             for fragment_path_, fragment_content_ in fragments_dict.items():
                 path_to_output_fragment = os.path.join(
                     path_to_output_file_dir, fragment_path_
                 )
-                with open(
-                    path_to_output_fragment, "w", encoding="utf8"
+                with Path(path_to_output_fragment).open(
+                    "w", encoding="utf8"
                 ) as file_:
                     file_.write(fragment_content_)

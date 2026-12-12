@@ -37,7 +37,7 @@ class DocumentChange:
         rhs_colored_title_diff: Optional[Markup],
         document_token: str,
         is_included_document: bool,
-    ):
+    ) -> None:
         assert lhs_document is not None or rhs_document is not None
         if matched_uid is not None:
             assert len(matched_uid) > 0
@@ -64,7 +64,8 @@ class DocumentChange:
             return self.lhs_colored_uid_diff
         if side == "right":
             return self.rhs_colored_uid_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
     def get_colored_title_diff(self, side: str) -> Optional[Markup]:
         assert self.title_modified
@@ -72,7 +73,8 @@ class DocumentChange:
             return self.lhs_colored_title_diff
         if side == "right":
             return self.rhs_colored_title_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
 
 @auto_described
@@ -85,7 +87,7 @@ class RequirementFieldChange:
         rhs_field: Optional[SDocNodeField],
         left_diff: Optional[Markup],
         right_diff: Optional[Markup],
-    ):
+    ) -> None:
         assert isinstance(field_name, str)
         assert len(field_name) > 0
         assert lhs_field is not None or rhs_field is not None
@@ -104,7 +106,8 @@ class RequirementFieldChange:
             return self.left_diff
         if side == "right":
             return self.right_diff
-        raise AssertionError(f"Must not reach here: {side}")
+        msg = f"Must not reach here: {side}"
+        raise AssertionError(msg)
 
 
 @auto_described
@@ -116,7 +119,7 @@ class RequirementChange:
         lhs_requirement: Optional[SDocNode],
         rhs_requirement: Optional[SDocNode],
         field_changes: List[RequirementFieldChange],
-    ):
+    ) -> None:
         assert requirement_token is None or len(requirement_token) > 0
         assert lhs_requirement is not None or rhs_requirement is not None
 
@@ -143,7 +146,8 @@ class RequirementChange:
         elif rhs_requirement is not None:
             change_type = ChangeType.REQUIREMENT_ADDED
         else:
-            raise AssertionError("Must not reach here.")  # pragma: no cover
+            msg = "Must not reach here."  # pragma: no cover
+            raise AssertionError(msg)  # pragma: no cover
         self.change_type = change_type
 
     def is_paired_change(self) -> bool:

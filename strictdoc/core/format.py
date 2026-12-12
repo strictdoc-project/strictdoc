@@ -87,9 +87,8 @@ class Format(ABC):
     def read_from_file(
         self, doc_file: "File", project_config: "ProjectConfig"
     ) -> "SDocDocument":
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support reading."
-        )
+        msg = f"{self.__class__.__name__} does not support reading."
+        raise NotImplementedError(msg)
 
     def read_from_cache(
         self,
@@ -115,9 +114,8 @@ class Format(ABC):
     def read_grammar(
         self, doc_file: "File", project_config: "ProjectConfig"
     ) -> "DocumentGrammar":
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support reading a grammar."
-        )
+        msg = f"{self.__class__.__name__} does not support reading a grammar."
+        raise NotImplementedError(msg)
 
     def read_grammar_from_cache(
         self,
@@ -141,10 +139,11 @@ class Format(ABC):
         document: "SDocDocument",
         specific_documents: Optional[Tuple["DocumentType", ...]] = None,
     ) -> None:
-        raise NotImplementedError(
+        msg = (
             f"{self.__class__.__name__} does not support exporting a "
             f"single document."
         )
+        raise NotImplementedError(msg)
 
     @classmethod
     def handle_for_extension(cls, extension: str) -> Optional[str]:
@@ -179,10 +178,11 @@ class Format(ABC):
         filename_stem: str,
         project_config: "ProjectConfig",
     ) -> None:
-        raise NotImplementedError(
+        msg = (
             f"{self.__class__.__name__} does not support being a convert "
             f"output format."
         )
+        raise NotImplementedError(msg)
 
     def import_output_filename_stem(
         self,
@@ -217,14 +217,13 @@ class Format(ABC):
         parameter, so the plucking + consuming stays type-checked within
         that Format's own module.
         """
-        raise NotImplementedError(f"{cls.__name__} does not support import.")
+        msg = f"{cls.__name__} does not support import."
+        raise NotImplementedError(msg)
 
     def import_file(self, *args: object, **kwargs: object) -> object:
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support import."
-        )
+        msg = f"{self.__class__.__name__} does not support import."
+        raise NotImplementedError(msg)
 
     def import_folder(self, *args: object, **kwargs: object) -> object:
-        raise NotImplementedError(
-            f"{self.__class__.__name__} does not support import."
-        )
+        msg = f"{self.__class__.__name__} does not support import."
+        raise NotImplementedError(msg)

@@ -85,7 +85,7 @@ def free_dev_port(port: int) -> None:
 
         kill_command = "kill " + " ".join(str(pid) for pid in pid_tree)
         force_kill_command = "kill -9 " + " ".join(str(pid) for pid in pid_tree)
-        raise OSError(
+        msg = (
             f"Port {port} is occupied by another process, not a previous "
             f"run of this demo server:\n{details}\n"
             "Stop it yourself if you want to reuse this port, e.g.:\n"
@@ -94,6 +94,7 @@ def free_dev_port(port: int) -> None:
             "process), force it:\n"
             f"  {force_kill_command}"
         )
+        raise OSError(msg)
 
     for pid in pids:
         print(  # noqa: T201

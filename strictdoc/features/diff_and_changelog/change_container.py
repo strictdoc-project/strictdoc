@@ -17,7 +17,7 @@ class ChangeContainer:
         rhs_stats: ProjectTreeDiffStats,
         traceability_index_lhs: TraceabilityIndex,
         traceability_index_rhs: TraceabilityIndex,
-    ):
+    ) -> None:
         self.change_stats: ChangeStats = change_stats
         self.documents_iterator_lhs = documents_iterator_lhs
         self.documents_iterator_rhs = documents_iterator_rhs

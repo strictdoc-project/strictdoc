@@ -1,6 +1,7 @@
 import json
 import os.path
 from enum import Enum
+from pathlib import Path
 from typing import Any, Dict, List, Tuple, Union
 
 from strictdoc.core.document_tree import DocumentTree
@@ -65,7 +66,7 @@ class JSONGenerator:
 
         path_output_json_file = os.path.join(output_json_root, "index.json")
         project_tree_json = json.dumps(project_tree_dict, indent=4)
-        with open(path_output_json_file, "w") as output_json_file:
+        with Path(path_output_json_file).open("w") as output_json_file:
             output_json_file.write(project_tree_json + "\n")
 
     @classmethod
@@ -224,7 +225,8 @@ class JSONGenerator:
             )
             return subnode_dict
 
-        raise NotImplementedError(f"Node type is not supported: {node}")
+        msg = f"Node type is not supported: {node}"
+        raise NotImplementedError(msg)
 
     @classmethod
     def _write_included_document(
@@ -334,7 +336,8 @@ class JSONGenerator:
                 if child_reference.role is not None:
                     relation_dict["ROLE"] = child_reference.role
             else:
-                raise AssertionError("Must not reach here.")  # pragma: no cover
+                msg = "Must not reach here."  # pragma: no cover
+                raise AssertionError(msg)  # pragma: no cover
 
             relations_list.append(relation_dict)
 

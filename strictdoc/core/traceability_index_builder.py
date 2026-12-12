@@ -265,12 +265,13 @@ class TraceabilityIndexBuilder:
                 link_type=GraphLinkType.UID_TO_NODE,
                 lhs_node=inline_link.link,
             ):
-                raise StrictDocException(
+                msg = (
                     "DocumentIndex: "
                     "the inline link references an object with an UID "
                     "that does not exist: "
                     f"{inline_link.link}."
                 )
+                raise StrictDocException(msg)
             traceability_index.create_inline_link(inline_link)
         traceability_index.pending_inline_links.clear()
 
@@ -435,7 +436,7 @@ class TraceabilityIndexBuilder:
                     document_tree.get_grammar_by_filename(grammar_path)
                 )
                 if document_grammar is None:
-                    raise StrictDocException(
+                    msg = (
                         "TraceabilityIndex: "
                         f'the document "{document.reserved_title}" '
                         "imports a grammar from a file that does not exist: "
@@ -446,6 +447,7 @@ class TraceabilityIndexBuilder:
                         f"the grammar file, StrictDoc needs to be able to "
                         f"resolve it relative to the input path."
                     )
+                    raise StrictDocException(msg)
 
                 document.grammar.update_with_elements(document_grammar.elements)
 
@@ -482,7 +484,7 @@ class TraceabilityIndexBuilder:
                     link_type=GraphLinkType.MID_TO_NODE,
                     lhs_node=document.reserved_mid,
                 )
-                raise StrictDocException(
+                msg = (
                     "TraceabilityIndex: "
                     "the document MID is not unique: "
                     f"{document.reserved_mid}. "
@@ -492,6 +494,7 @@ class TraceabilityIndexBuilder:
                     f"and\n"
                     f"{document.get_debug_info()}."
                 )
+                raise StrictDocException(msg)
 
             graph_database.create_link(
                 link_type=GraphLinkType.MID_TO_NODE,
@@ -541,7 +544,7 @@ class TraceabilityIndexBuilder:
                         link_type=GraphLinkType.MID_TO_NODE,
                         lhs_node=node.reserved_mid,
                     )
-                    raise StrictDocException(
+                    msg = (
                         "TraceabilityIndex: "
                         "the node MID is not unique: "
                         f"{node.reserved_mid}. "
@@ -551,6 +554,7 @@ class TraceabilityIndexBuilder:
                         f"and\n"
                         f"{node.get_debug_info()}."
                     )
+                    raise StrictDocException(msg)
                 graph_database.create_link(
                     link_type=GraphLinkType.MID_TO_NODE,
                     lhs_node=node.reserved_mid,
@@ -660,13 +664,14 @@ class TraceabilityIndexBuilder:
                             lhs_node=parent_reference.ref_uid,
                         )
                         if parent_requirement is None:
-                            raise StrictDocException(
+                            msg = (
                                 f"[DocumentIndex.create] "
                                 f"Requirement {requirement.reserved_uid} "
                                 f"references "
                                 f"parent requirement which doesn't exist: "
                                 f"{parent_reference.ref_uid}."
                             )
+                            raise StrictDocException(msg)
                         traceability_index.graph_database.create_link(
                             link_type=GraphLinkType.NODE_TO_PARENT_NODES,
                             lhs_node=requirement,
@@ -707,13 +712,14 @@ class TraceabilityIndexBuilder:
                             lhs_node=child_reference.ref_uid,
                         )
                         if child_requirement is None:
-                            raise StrictDocException(
+                            msg = (
                                 f"[DocumentIndex.create] "
                                 f"Requirement {requirement.reserved_uid} "
                                 f"references a "
                                 f"child requirement that doesn't exist: "
                                 f"{child_reference.ref_uid}."
                             )
+                            raise StrictDocException(msg)
                         traceability_index.graph_database.create_link(
                             link_type=GraphLinkType.NODE_TO_PARENT_NODES,
                             lhs_node=child_requirement,
@@ -839,7 +845,7 @@ class TraceabilityIndexBuilder:
                     document_from_file_.resolved_full_path_to_document_file
                     not in map_documents_by_input_rel_path
                 ):
-                    raise StrictDocException(
+                    msg = (
                         "A document includes contains a link to another document "
                         "which is not resolved in the current documentation tree: "
                         f"'{document_from_file_.file}'. This can happen if a single "
@@ -847,6 +853,7 @@ class TraceabilityIndexBuilder:
                         f"Try providing a path to a folder where all documents "
                         f"are stored."
                     )
+                    raise StrictDocException(msg)
                 resolved_document: SDocDocument = (
                     map_documents_by_input_rel_path[
                         document_from_file_.resolved_full_path_to_document_file
@@ -857,13 +864,14 @@ class TraceabilityIndexBuilder:
                     document_from_file_.resolved_full_path_to_document_file
                     in unique_document_from_file_occurences
                 ) and resolved_document.has_any_requirements():
-                    raise StrictDocException(
+                    msg = (
                         "[DOCUMENT_FROM_FILE]: "
                         "A multiple inclusion of a document is detected. "
                         "A document that contains requirements or other nodes "
                         "can be only included once: "
                         f"{document_from_file_.file}."
                     )
+                    raise StrictDocException(msg)
                 unique_document_from_file_occurences.add(
                     document_from_file_.resolved_full_path_to_document_file
                 )
@@ -888,9 +896,8 @@ class TraceabilityIndexBuilder:
                 requirements_query, traceability_index
             )
         except TextXSyntaxError as textx_syntax_error_:
-            raise StrictDocException(
-                "Cannot parse filter query."
-            ) from textx_syntax_error_
+            msg = "Cannot parse filter query."
+            raise StrictDocException(msg) from textx_syntax_error_
 
         blacklisted_nodes: set[SDocElementIF] = set()
 
@@ -942,9 +949,8 @@ class TraceabilityIndexBuilder:
                             )
 
         except (AttributeError, NameError, TypeError) as attribute_error_:
-            raise StrictDocException(
-                f"Cannot apply a filter query to a node: {attribute_error_}"
-            ) from attribute_error_
+            msg = f"Cannot apply a filter query to a node: {attribute_error_}"
+            raise StrictDocException(msg) from attribute_error_
 
         return NodeFilter(blacklisted_nodes)
 

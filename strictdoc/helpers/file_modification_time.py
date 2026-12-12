@@ -10,7 +10,7 @@ def get_file_modification_time(path: str) -> datetime.datetime:
 
 
 def set_file_modification_time(path: str, mod_time: datetime.datetime) -> None:
-    assert os.path.isfile(path), path
+    assert Path(path).is_file(), path
 
     # Convert datetime to a timestamp.
     timestamp = mod_time.timestamp()

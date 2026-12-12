@@ -1,5 +1,6 @@
 import argparse
 import sys
+from pathlib import Path
 from typing import Dict, Optional
 
 from strictdoc.cli.base_command import BaseCLICommand
@@ -184,8 +185,8 @@ the document's PREFIX (if provided or "REQ-" by default).
             document_filename = document.meta.document_filename
             if document_filename.endswith(".sdoc"):
                 document_content = SDWriter(project_config).write(document)
-                with open(
-                    document.meta.input_doc_full_path, "w", encoding="utf8"
+                with Path(document.meta.input_doc_full_path).open(
+                    "w", encoding="utf8"
                 ) as output_file:
                     output_file.write(document_content)
             elif document_filename.endswith(
@@ -225,7 +226,7 @@ the document's PREFIX (if provided or "REQ-" by default).
         ):
             return
 
-        with open(trace_info.source_file.full_path, "rb") as source_file_:
+        with Path(trace_info.source_file.full_path).open("rb") as source_file_:
             file_bytes = source_file_.read()
 
         field_remapped_mid = "MID"
@@ -346,5 +347,5 @@ the document's PREFIX (if provided or "REQ-" by default).
             trace_info, rewrites=file_rewrites, file_bytes=file_bytes
         )
 
-        with open(trace_info.source_file.full_path, "wb") as source_file_:
+        with Path(trace_info.source_file.full_path).open("wb") as source_file_:
             source_file_.write(output_string)

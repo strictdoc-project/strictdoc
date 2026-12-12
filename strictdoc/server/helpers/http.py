@@ -19,11 +19,12 @@ def get_etag(file_path: str) -> str:
     stat_result = Path(file_path).stat()
     mode = stat_result.st_mode
     if not stat.S_ISREG(mode):
-        raise RuntimeError(f"File at path {file_path} is not a file.")
+        msg = f"File at path {file_path} is not a file."
+        raise RuntimeError(msg)
 
     # Calculate the etag based on file size and last modification time.
     etag_base = str(stat_result.st_mtime) + "-" + str(stat_result.st_size)
-    etag = hashlib.md5(etag_base.encode()).hexdigest()
+    etag = hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()
     return etag
 
 

@@ -34,7 +34,7 @@ class RangeMarkerType(Enum):
 class LanguageItemMarker:
     def __init__(
         self, parent: Any, reqs_objs: List[Req], scope: str, role: Optional[str]
-    ):
+    ) -> None:
         assert isinstance(reqs_objs, list)
         assert isinstance(scope, str), scope
         self.parent = parent
@@ -108,7 +108,7 @@ class ForwardLanguageItemMarker(LanguageItemMarker):
         reqs_objs: List[Req],
         scope: str,
         role: Optional[str] = None,
-    ):
+    ) -> None:
         super().__init__(parent, reqs_objs, scope, role)
 
     def is_forward(self) -> bool:

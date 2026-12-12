@@ -117,7 +117,8 @@ class SDocDocumentSearchIndex:
         # earlier search index class instead. pickle_load() treats an
         # AttributeError as a cache miss, so the document is parsed again.
         if "pickled_data" not in state:
-            raise AttributeError("pickled_data")
+            msg = "pickled_data"
+            raise AttributeError(msg)
         self._data = None
         self._pickled_data = state["pickled_data"]
 
@@ -410,7 +411,8 @@ class SDocDocument(SDocDocumentIF):
         if isinstance(field, GrammarElementFieldTag):
             return self.collect_options_for_tag(element_type, field_name)
 
-        raise AssertionError(f"Must not reach here: {field}")
+        msg = f"Must not reach here: {field}"
+        raise AssertionError(msg)
 
     def build_search_index(self) -> None:
         """

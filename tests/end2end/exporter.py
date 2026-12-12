@@ -25,12 +25,12 @@ class SDocTestHTMLExporter:
         input_path: str,
         output_path: Optional[str] = None,
         config_path: Optional[str] = None,
-    ):
+    ) -> None:
         assert Path(input_path).is_dir()
         if config_path is not None:
-            assert os.path.exists(config_path)
+            assert Path(config_path).exists()
         if output_path is not None:
-            assert os.path.exists(output_path)
+            assert Path(output_path).exists()
             self.cleanup_output_path = False
         else:
             output_path = tempfile.mkdtemp()
@@ -81,12 +81,8 @@ class SDocTestHTMLExporter:
             )
         args.extend([self.path_to_tdoc_folder])
 
-        self.log_file_out = open(  # pylint: disable=consider-using-with
-            self.path_to_out_log, "wb"
-        )
-        self.log_file_err = open(  # pylint: disable=consider-using-with
-            self.path_to_err_log, "wb"
-        )
+        self.log_file_out = Path(self.path_to_out_log).open("wb")
+        self.log_file_err = Path(self.path_to_err_log).open("wb")
         self.exit_stack.enter_context(self.log_file_out)
         self.exit_stack.enter_context(self.log_file_err)
 

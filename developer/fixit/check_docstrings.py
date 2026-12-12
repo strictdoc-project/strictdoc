@@ -4,13 +4,35 @@ from fixit import Invalid, LintRule, Valid
 from libcst import Expr, SimpleString
 from libcst.metadata import ParentNodeProvider, PositionProvider
 
+from .check_comments import starts_with_code_word
+
 RESERVED_STRINGS = ["@relation", "FIXME", "http"]
 
 # A first line that ends with one of these characters is a complete sentence,
 # or it introduces the text that follows, for example a list after a colon.
-FIRST_LINE_ENDINGS = (".", ":", "!", "?")
+FIRST_LINE_ENDINGS = (".", ":", "!", "?", ">", "`")
 
-LAST_LINE_ENDINGS = (".", ")", "]", "!", "?")
+LAST_LINE_ENDINGS = (".", ")", "]", "!", "?", ">", "`")
+
+# A last line that ends with a quote ends with a string literal, for example
+# in an example: - "int a" -> "int". A dot after the last significant
+# character would end up inside the string literal.
+QUOTE_CHARACTERS = ('"', "'")
+
+
+def is_code_line(line: str, column: int) -> bool:
+    """
+    Check if a line of a docstring shows code instead of a sentence.
+
+    A line that ends with a quote ends with a string literal. A line that is
+    indented deeper than the text of the docstring shows a code example or
+    continues a list item.
+    """
+
+    if line.rstrip().endswith(QUOTE_CHARACTERS):
+        return True
+    indentation = len(line) - len(line.lstrip(" "))
+    return indentation > column
 
 
 def find_first_significant_char_index(text: str) -> Optional[int]:
@@ -61,6 +83,45 @@ class StrictDoc_CheckDocStringsRule(LintRule):
             """
             def f():
                 \"\"\"
+                Convert a parameter.
+
+                Examples:
+                - "int a" -> "int"
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Create the file name.
+
+                Example:
+                - "coverage.html", "src/functions.cpp"
+                  -> "coverage.functions.cpp.html"
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                `mode` is "insert" or "edit".
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Use it on a card. <sdoc-node-uid>
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
                 Does the function return a value?
 
                 It returns a value only when the input is valid!
@@ -69,6 +130,20 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         ),
     ]
     INVALID: ClassVar[List[Union[str, Invalid]]] = [
+        Invalid(
+            """
+            def f():
+                \"\"\"
+                test image upload on a new node.
+                \"\"\"
+            """,
+            expected_replacement="""
+            def f():
+                \"\"\"
+                Test image upload on a new node.
+                \"\"\"
+            """,
+        ),
         Invalid(
             """
             def f():
@@ -134,15 +209,26 @@ class StrictDoc_CheckDocStringsRule(LintRule):
             ].endswith(FIRST_LINE_ENDINGS):
                 node_strings[1] += "."
 
-            first_index = find_first_significant_char_index(node_strings[0])
-            if first_index is not None and node.value[first_index].islower():
-                node_strings[0] = (
-                    node_strings[0][:first_index]
-                    + node_strings[0][first_index].upper()
-                    + node_strings[0][first_index + 1 :]
+            # node_strings[0] is the line with the opening quotes, so the
+            # first line of text is node_strings[1].
+            first_index = find_first_significant_char_index(node_strings[1])
+            if (
+                first_index is not None
+                and should_check_string(node_strings[1])
+                and node_strings[1][first_index].islower()
+                and not starts_with_code_word(node_strings[1], first_index)
+            ):
+                node_strings[1] = (
+                    node_strings[1][:first_index]
+                    + node_strings[1][first_index].upper()
+                    + node_strings[1][first_index + 1 :]
                 )
 
-            if len(node_strings) > 3 and should_check_string(node_strings[-2]):
+            if (
+                len(node_strings) > 3
+                and should_check_string(node_strings[-2])
+                and not is_code_line(node_strings[-2], column)
+            ):
                 last_index = find_last_significant_char_index(node_strings[-2])
                 if (
                     last_index is not None

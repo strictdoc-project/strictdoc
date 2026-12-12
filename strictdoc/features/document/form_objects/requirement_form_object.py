@@ -70,6 +70,8 @@ class RequirementFormFieldType(str, Enum):
 
 def deduplicate_comma_separated_value(value: str) -> str:
     """
+    Remove the duplicates from a comma-separated field value.
+
     MultipleChoice/Tag field values are a comma-separated set. Existing
     documents can already contain duplicate entries (hand-edited, or
     created before the autocomplete duplicate-prevention fix). Remove the

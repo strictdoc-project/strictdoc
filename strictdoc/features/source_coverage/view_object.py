@@ -54,9 +54,10 @@ class SourceCoverageViewObject:
         self,
     ) -> List[Union["SourceCoverageFolderRow", "SourceCoverageFileRow"]]:
         """
-        Return the rows of the coverage table, in the order of the table: a
-        folder row, then the rows of its subfolders, then the rows of its
-        files.
+        Return the rows of the coverage table, in the order of the table.
+
+        The order is a folder row, then the rows of its subfolders, then the
+        rows of its files.
 
         The template loops over these rows. A row has all its values already,
         so the template needs no include and no helper call per row. The

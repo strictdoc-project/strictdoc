@@ -170,8 +170,7 @@ class PDFPrintDriver:
     @staticmethod
     def run_html2pdf4doc(cmd: List[str]) -> Tuple[int, str]:
         """
-        Run html2pdf4doc and return its exit code and the last lines of its
-        stderr.
+        Run html2pdf4doc and return its exit code and the last stderr lines.
 
         stdout goes straight to the console. stderr is passed through to the
         console as it arrives, and its last lines are kept so that a failure

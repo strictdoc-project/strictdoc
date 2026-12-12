@@ -342,11 +342,11 @@ class SourceFileTraceabilityReader_Python:
             text = n.text.decode("utf8")
 
             if last_node is not None:
-                # Tree-sitter line numbers are 0-based
+                # Tree-sitter line numbers are 0-based.
                 last_end_line = last_node.end_point[0]
                 curr_start_line = n.start_point[0]
 
-                # Stop merging if there is an empty line between comments
+                # Stop merging if there is an empty line between comments.
                 if curr_start_line > last_end_line + 1:
                     break
 

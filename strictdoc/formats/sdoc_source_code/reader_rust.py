@@ -475,13 +475,13 @@ class ParserRun:
                     )
                 else:
                     if "doc.item_identifier" in captures:
-                        # doc comment on named item
+                        # Doc comment on named item.
                         assert len(captures["doc.item_identifier"]) == 1
                         identifier = assert_cast(
                             captures["doc.item_identifier"][0].text, bytes
                         ).decode()
                     else:
-                        # doc comment on anonymous item
+                        # Doc comment on anonymous item.
                         identifier = assert_cast(item.text, bytes).decode()
                     self._process_doc_comment(
                         doc_comment,
@@ -576,7 +576,7 @@ class ParserRun:
                 ) is not None:
                     language_item_marker_.set_description(description)
 
-                # adds marker to context, and connects context requirements with marker
+                # Adds marker to context, and connects context requirements with marker.
                 language_item_marker_processor(
                     language_item_marker_, self.parse_context
                 )
@@ -599,7 +599,7 @@ class ParserRun:
             source_node.function = new_function_for_rust_item
         self.traceability_info.source_nodes.append(source_node)
         self.traceability_info.functions.append(new_function_for_rust_item)
-        # list is invariant, so list[LanguageItemMarker] is not a
+        # List is invariant, so list[LanguageItemMarker] is not a
         # list[RelationMarkerType] even though every element is one. The widen
         # is sound; cast it for the map, which holds the wider type.
         self.traceability_info.ng_map_names_to_markers[identifier_text] = cast(

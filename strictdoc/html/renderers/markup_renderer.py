@@ -166,7 +166,7 @@ class MarkupRenderer:
         doc = node_field.parent.get_document()
         if doc is None or doc.config is None:
             return self.fragment_writer
-        markup = doc.config.markup  # raw value; None means RST
+        markup = doc.config.markup  # Raw value; None means RST
         key = markup or SDocMarkup.RST
         if key not in self._writers_by_markup:
             if not markup or markup == SDocMarkup.RST:

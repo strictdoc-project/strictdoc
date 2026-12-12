@@ -154,6 +154,6 @@ class PDFPostprocessor:
             else os.path
         )
         relative_path = path_module.relpath(path_to_pdf, start=start_dir)
-        # assert is needed to satisfy the type checker.
+        # Assert is needed to satisfy the type checker.
         assert isinstance(relative_path, str), relative_path
         return relative_path.replace("\\", "/")

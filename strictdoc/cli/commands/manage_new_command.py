@@ -263,7 +263,7 @@ added to that document's root level.
         # - MID: auto-generated in SDocNode.__init__; set mid_permanent=True
         #        so the writer persists it when enable_mid is set.
         # - Required non-reserved fields: set to "TBD"
-        # - Non-required fields: omit
+        # - Non-required fields: omit.
         fields = []
 
         for gef in grammar_element.fields:

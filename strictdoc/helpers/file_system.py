@@ -9,7 +9,7 @@ from io import BufferedReader, TextIOWrapper
 from pathlib import Path
 from typing import Iterator, Optional
 
-UTF8_BOM_BYTES = codecs.BOM_UTF8  # b'\xef\xbb\xbf'
+UTF8_BOM_BYTES = codecs.BOM_UTF8  # b'\xef\xbb\xbf'.
 
 
 def sync_dir(src_dir: str, dst_dir: str, message: Optional[str]) -> None:

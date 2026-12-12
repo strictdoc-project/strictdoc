@@ -125,13 +125,13 @@ def tokenize(text: str) -> List[str]:
 
 
 def strip_bom(s: str) -> str:
-    # U+FEFF is the BOM character when in str form
+    # U+FEFF is the BOM character when in str form.
     return s.lstrip(UTF8_BOM)
 
 
 _PROTECTED_INLINE_RE = re.compile(
     r"\[(LINK|ANCHOR):[^\]]*\]"  # StrictDoc [LINK: UID] and [ANCHOR: UID]
-    r"|`[^`]+<[^>]+>`_{1,2}"  # RST hyperlink: `text <url>`_ or `text <url>`__
+    r"|`[^`]+<[^>]+>`_{1,2}"  # RST hyperlink: `text <url>`_ or `text <url>`__.
     r"|\[[^\]]+\]\([^)]+\)"  # Markdown inline link: [text](url)
 )
 

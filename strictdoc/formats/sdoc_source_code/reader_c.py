@@ -44,7 +44,7 @@ if TYPE_CHECKING:
 
 KNOWN_FUNCTION_DEFINITION_MACROS: Final[frozenset[str]] = frozenset(
     (
-        # Linux
+        # Linux.
         "COMPAT_SYSCALL_DEFINE0",
         "COMPAT_SYSCALL_DEFINE1",
         "COMPAT_SYSCALL_DEFINE2",
@@ -61,20 +61,20 @@ KNOWN_FUNCTION_DEFINITION_MACROS: Final[frozenset[str]] = frozenset(
         "SYSCALL_DEFINE4",
         "SYSCALL_DEFINE5",
         "SYSCALL_DEFINE6",
-        # Google Benchmark
+        # Google Benchmark.
         "BENCHMARK",
         "BENCHMARK_F",
         "BENCHMARK_DEFINE_F",
         "BENCHMARK_TEMPLATE",
         "BENCHMARK_TEMPLATE_F",
         "BENCHMARK_TEMPLATE_DEFINE_F",
-        # Google Test and Linux
+        # Google Test and Linux.
         "TEST",
         "TEST_F",
         "TEST_P",
         "TEST_F_SIGNAL",
         "TYPED_TEST",
-        # Zephyr
+        # Zephyr.
         "ZTEST_USER",
     )
 )
@@ -193,7 +193,7 @@ class SourceFileTraceabilityReader_C:
                 assert function_declarator_node.text is not None, node_.text
                 function_name = function_declarator_node.text.decode("utf8")
                 assert function_name is not None, node_.text
-                # Remove extra trailing spaces, newlines etc added by code-formatting or linters
+                # Remove extra trailing spaces, newlines etc added by code-formatting or linters.
                 function_name = " ".join(function_name.split())
 
                 parent_names = self.get_node_ns(node_)
@@ -317,7 +317,7 @@ class SourceFileTraceabilityReader_C:
                 function_display_name = identifier_node.text.decode("utf8")
 
                 assert function_name is not None, node_.text
-                # Remove extra trailing spaces, newlines etc added by code-formatting or linters
+                # Remove extra trailing spaces, newlines etc added by code-formatting or linters.
                 function_name = " ".join(function_name.split())
                 parent_names = self.get_node_ns(node_)
 
@@ -332,7 +332,7 @@ class SourceFileTraceabilityReader_C:
                     # signature.
                     # Example of this case:
                     # function_name: ZTEST_USER(semaphore, test_k_sem_correct_count_limit)  # noqa: ERA001
-                    # function_display_name (before assignment): ZTEST_USER
+                    # function_display_name (before assignment): ZTEST_USER.
                     function_display_name = function_name
                 elif len(parent_names) > 0:
                     function_name = (

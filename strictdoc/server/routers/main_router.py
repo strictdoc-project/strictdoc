@@ -1841,7 +1841,7 @@ def create_main_router(
             current_value = document.config.version or ""
         elif field_name == "CLASSIFICATION":
             current_value = document.config.classification or ""
-        else:  # PREFIX
+        else:  # PREFIX.
             current_value = document.config.requirement_prefix or ""
 
         output = env().render_template_as_markup(
@@ -1896,7 +1896,7 @@ def create_main_router(
             form_object.document_version = sanitized_value
         elif field_name == "CLASSIFICATION":
             form_object.document_classification = sanitized_value
-        else:  # PREFIX
+        else:  # PREFIX.
             form_object.document_requirement_prefix = sanitized_value
 
         try:
@@ -1922,7 +1922,7 @@ def create_main_router(
             display_value = document.config.version or ""
         elif field_name == "CLASSIFICATION":
             display_value = document.config.classification or ""
-        else:  # PREFIX
+        else:  # PREFIX.
             display_value = document.config.requirement_prefix or ""
 
         assert document.meta is not None
@@ -2947,7 +2947,7 @@ def create_main_router(
                 relative_path=SDocRelativePath(rel_assets_path),
             )
 
-        # Process each uploaded file
+        # Process each uploaded file.
         uploaded_files_by_stem: dict[str, list[tuple[str, str]]] = defaultdict(
             list
         )
@@ -3013,7 +3013,7 @@ def create_main_router(
 
         # @relation(SDOC-LLR-216, scope=range_end)
 
-        # We need to re-export the assets to copy the new files to the output folder
+        # We need to re-export the assets to copy the new files to the output folder.
         html_generator.export_project_assets(
             traceability_index=export_action.traceability_index,
             export_output_html_root=project_config.export_output_html_root,

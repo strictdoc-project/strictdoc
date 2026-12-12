@@ -108,9 +108,9 @@ class SDocArgsParser:
         )
         command_subparsers.required = True
 
-        # Dynamically add subcommands
+        # Dynamically add subcommands.
         for name, cmd in registry.items():
-            if isinstance(cmd, dict):  # command family
+            if isinstance(cmd, dict):  # Command family.
                 family_parser = command_subparsers.add_parser(name)
                 family_subparsers = family_parser.add_subparsers(
                     dest="subcommand"

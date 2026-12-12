@@ -602,7 +602,7 @@ class DocumentScreenViewObject:
         self, chunk_size: Optional[int] = None
     ) -> List[DocumentChunk]:
         """
-        Recomputed per request; chunk cursors are node MIDs — see
+        Recomputed per request; chunk cursors are node MIDs, see
         DocumentChunk.
 
         When chunk_size is not provided, the effective document chunk size
@@ -914,10 +914,10 @@ class DocumentScreenViewObject:
     ) -> TableCellEditMode:
         """
         Return the editing mode for a table cell:
-          AUTOCOMPLETE — SingleChoice / MultipleChoice / Tag field
-          SINGLELINE   — single-line STRING field (meta fields)
-          MULTILINE    — multi-line STRING field (STATEMENT, RATIONALE, COMMENT, custom content)
-          READONLY     — field not declared in grammar for this element type
+          AUTOCOMPLETE - SingleChoice / MultipleChoice / Tag field
+          SINGLELINE   - single-line STRING field (meta fields)
+          MULTILINE    - multi-line STRING field (STATEMENT, RATIONALE, COMMENT, custom content)
+          READONLY     - field not declared in grammar for this element type
         """
         grammar = self.document.grammar
         if grammar is None:
@@ -963,14 +963,14 @@ class DocumentScreenViewObject:
         Only yields columns that exist in at least one grammar element.
         Column order:
           1. Non-reserved meta fields (before TITLE/STATEMENT)
-          2. RELATIONS  — if any grammar element has relations
-          3. TITLE      — if any grammar element has TITLE
-          4. STATEMENT  — if any grammar element has STATEMENT
-          5. RATIONALE  — if any grammar element has RATIONALE
-          6. COMMENT    — if any grammar element has COMMENT
+          2. RELATIONS  - if any grammar element has relations
+          3. TITLE      - if any grammar element has TITLE
+          4. STATEMENT  - if any grammar element has STATEMENT
+          5. RATIONALE  - if any grammar element has RATIONALE
+          6. COMMENT    - if any grammar element has COMMENT
           7. Non-reserved content fields (after TITLE/STATEMENT)
 
-        TYPE and LEVEL are not yielded — they are always present and
+        TYPE and LEVEL are not yielded: they are always present and
         rendered as fixed first columns in the template.
         """
         assert self.document.grammar is not None

@@ -153,7 +153,7 @@ class SDMarkdownReader:
     # content-field detection hardcode these exact ALL_CAPS keys. Markdown's
     # more readable surface syntax (e.g. **Statement**:) is therefore mapped
     # onto the required internal key here; this alias applies only when no
-    # custom grammar is attached (has_custom_grammar=False) — custom grammars
+    # custom grammar is attached (has_custom_grammar=False): custom grammars
     # are matched exactly against whatever casing their author declared.
     default_grammar_field_aliases: ClassVar[Dict[str, str]] = {
         "Level": "LEVEL",
@@ -1477,7 +1477,7 @@ class SDMarkdownReader:
 
         # Pre-compute line indices that fall *inside* fenced code blocks
         # (between the opening and closing fence markers).  Those lines must
-        # not be matched against plain_field_pattern — they are opaque content.
+        # not be matched against plain_field_pattern: they are opaque content.
         fence_interior: Set[int] = (
             SDMarkdownReader._compute_fence_interior_lines(body_lines)
         )

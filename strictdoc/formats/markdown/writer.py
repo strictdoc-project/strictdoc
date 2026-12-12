@@ -270,7 +270,7 @@ class SDMarkdownWriter:
         )
         # A titleless node (SDOC-MD-29) has no heading to distinguish it from
         # surrounding content, so its own **Type**: marker is what lets a
-        # re-read find the record boundary (SDOC-MD-35) — emit it
+        # re-read find the record boundary (SDOC-MD-35): emit it
         # unconditionally, regardless of grammar.
         if node.node_type != "TEXT" and (
             node.reserved_title is None
@@ -501,7 +501,7 @@ class SDMarkdownWriter:
             )
         return "\n\n".join(output_blocks)
 
-    # Lines that start with a Markdown structural element — these cannot follow
+    # Lines that start with a Markdown structural element: these cannot follow
     # a field name on the same line, so they force the block format.
     _MD_BLOCK_START_RE = re.compile(
         r"^("

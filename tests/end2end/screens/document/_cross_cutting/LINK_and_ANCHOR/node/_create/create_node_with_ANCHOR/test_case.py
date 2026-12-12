@@ -62,7 +62,7 @@ class Test(E2ECase):
 
             requirement_2 = screen_document.get_node(2)
             requirement_2.assert_requirement_statement_contains(
-                "See 🔗 Anchor title"
+                "See 🔗\u00a0Anchor title"
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

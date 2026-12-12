@@ -50,7 +50,7 @@ assert (
         page3_text_normalized
         == """\
 REQUIREMENT
-1. Dummy high-level requirement #1
+1.\u00a0Dummy high-level requirement #1
 MID:
 c165cc52af20417e9199e30a4e17f138
 UID:
@@ -58,7 +58,7 @@ REQ-1
 STATEMENT:
 System ABC shall do 1.
 REQUIREMENT
-2. Dummy high-level requirement #2
+2.\u00a0Dummy high-level requirement #2
 MID:
 74dddc4c55ac44ae83dc0f73ef8ed2aa
 UID:
@@ -66,7 +66,7 @@ REQ-2
 STATEMENT:
 System ABC shall do 2.
 REQUIREMENT
-3. Dummy high-level requirement #3
+3.\u00a0Dummy high-level requirement #3
 MID:
 fcbce0c486ac4d3189a7aa1dd646399e
 UID:

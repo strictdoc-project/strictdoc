@@ -11,7 +11,7 @@ def test_01_text_width() -> None:
     assert text_width("中文") == 4
     assert text_width("😀") == 2
     assert text_width("é") == 1
-    assert text_width("𝔸") == 1
+    assert text_width("𝔸") == 1  # noqa: RUF001
 
 
 def test_02_double_width_ranges_match_is_double_width() -> None:

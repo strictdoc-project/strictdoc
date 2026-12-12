@@ -46,8 +46,10 @@ def read_previous_source_files_snapshot(
     project_config: ProjectConfig,
 ) -> Optional[List[SourceFileState]]:
     """
-    Return the snapshot of the previous export, or None if there is none or
-    if it cannot be read. None makes the export generate the page.
+    Return the snapshot of the previous export.
+
+    Return None if there is none or if it cannot be read. None makes the
+    export generate the page.
     """
     path_to_snapshot = _get_path_to_snapshot(project_config)
     if not Path(path_to_snapshot).is_file():

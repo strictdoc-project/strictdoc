@@ -187,8 +187,9 @@ class NodeContextData:
 @dataclass
 class NodeLinkData:
     """
-    The values of a node that a link to the node needs. Relations and
-    incoming links use this class. NodeData extends it.
+    Hold the values of a node that a link to the node needs.
+
+    Relations and incoming links use this class. NodeData extends it.
     """
 
     reserved_mid: str
@@ -234,7 +235,9 @@ class MetaFieldData:
 @dataclass
 class NodeData(NodeLinkData):
     """
-    The values that the node templates read from an SDocNode and from the
+    Hold the values of a node that the node templates read.
+
+    The templates read these values from an SDocNode and from the
     traceability index.
 
     Some values exist only if the node has a field. The templates read them
@@ -388,8 +391,10 @@ class SourceFileViewDataCollector:
         node_uids: List[str],
     ) -> Dict[str, NodeData]:
         """
-        Return the data of all nodes that a source file page shows: the nodes
-        of the aside and the nodes of all markers in the file.
+        Return the data of all nodes that a source file page shows.
+
+        These are the nodes of the aside and the nodes of all markers in the
+        file.
         """
         page_uids: List[str] = list(node_uids)
         for marker_ in trace_info.markers:
@@ -589,8 +594,10 @@ class SourceFileViewDataCollector:
 
     def _get_node_renderer(self, node: SDocNode) -> MarkupRenderer:
         """
-        Choose the renderer as the earlier
-        SourceFileViewObject.get_node_renderer() did.
+        Choose the markup renderer for a node.
+
+        The choice is the same as in the earlier
+        SourceFileViewObject.get_node_renderer().
         """
         parent_doc = node.get_parent_or_including_document()
         parent_doc_config = parent_doc.config
@@ -733,8 +740,9 @@ class SourceFileDataLinkRenderer(LinkRenderer):
 
 class SourceFileDataIndex:
     """
-    Answers the traceability index calls of the node templates from the
-    data classes.
+    Answer the traceability index calls of the node templates.
+
+    The answers come from the data classes.
     """
 
     @staticmethod
@@ -796,9 +804,11 @@ class SourceFileDataIndex:
 
 class FieldDataRenderer:
     """
-    Renders FieldData to HTML with the same steps as
-    MarkupRenderer.render_node_field(). One FieldDataRenderer serves one
-    page, like the two MarkupRenderers of the earlier SourceFileViewObject.
+    Render FieldData to HTML.
+
+    The steps are the same as in MarkupRenderer.render_node_field(). One
+    FieldDataRenderer serves one page, like the two MarkupRenderers of the
+    earlier SourceFileViewObject.
     """
 
     def __init__(

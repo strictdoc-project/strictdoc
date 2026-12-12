@@ -1,6 +1,7 @@
 """
-The local draw.io editor of the DRAWIO feature: drawio_editor="local" or
-drawio_path.
+Serve the local draw.io editor of the DRAWIO feature.
+
+The local editor is used with drawio_editor="local" or drawio_path.
 
 draw.io publishes its web app as draw.war with each release. The file is a
 ZIP archive of static files plus the parts for a Java server, which the
@@ -52,8 +53,9 @@ def prepare_drawio_editor_folder(
     project_config: ProjectConfig,
 ) -> Optional[str]:
     """
-    Return the folder of the local draw.io editor to serve, or None if the
-    project has no local editor or the download failed.
+    Return the folder of the local draw.io editor to serve.
+
+    Return None if the project has no local editor or the download failed.
 
     A folder in drawio_path is served as it is. A draw.war file, from
     drawio_path or downloaded, is unpacked once into the StrictDoc cache.
@@ -74,6 +76,7 @@ def prepare_drawio_editor_folder(
 def _download(project_config: ProjectConfig) -> Optional[str]:
     """
     Download draw.war of the pinned version into the StrictDoc cache, once.
+
     Return its path, or None if the download or the checksum failed. The
     server still starts in this case, without the diagram editor.
     """
@@ -126,10 +129,11 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
 
 def _unpack(war_path: str, project_config: ProjectConfig) -> str:
     """
-    Unpacks draw.war into the StrictDoc cache, without the parts for a Java
-    server, and returns the folder. The folder depends on the path, the
-    size, and the modification time of the file, so a server start reuses
-    it, and a new draw.war is unpacked again.
+    Unpack draw.war into the StrictDoc cache and return the folder.
+
+    The parts for a Java server are left out. The folder depends on the
+    path, the size, and the modification time of the file, so a server start
+    reuses it, and a new draw.war is unpacked again.
     """
     file_stat = Path(war_path).stat()
     cache_folder = os.path.join(

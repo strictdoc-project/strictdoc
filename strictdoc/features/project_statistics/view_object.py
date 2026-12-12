@@ -1,4 +1,6 @@
 """
+Provide the view object of the Project Statistics screen.
+
 View Object class that bridges between project metrics data and the Project
 Statistics screen Jinja templates.
 

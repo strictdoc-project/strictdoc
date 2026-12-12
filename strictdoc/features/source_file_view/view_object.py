@@ -321,7 +321,9 @@ def _mark_safe(
 
 class SourceFileViewObject:
     """
-    The view object of a source file page. It holds the data of the page and
+    Hold the data of a source file page and render the page.
+
+    The view object of a source file page holds the data of the page and
     renders the page from this data.
 
     create() collects the data in the main process: the markers of the
@@ -380,6 +382,8 @@ class SourceFileViewObject:
         data_collector: SourceFileViewDataCollector,
     ) -> "SourceFileViewObject":
         """
+        Create the view object of a source file page.
+
         Use cases: static export and server, in the main process or in the
         server process. The static export uses one data collector for all
         pages, the server one per page.
@@ -418,6 +422,8 @@ class SourceFileViewObject:
 
     def render_screen(self, jinja_environment: JinjaEnvironment) -> Markup:
         """
+        Render the source file page.
+
         Use cases: static export, in a worker process or in the main process,
         and server, in the server process.
         """

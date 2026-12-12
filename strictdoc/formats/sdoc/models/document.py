@@ -272,15 +272,15 @@ class SDocDocument(SDocDocumentIF):
     @property
     def node_type(self) -> str:
         """
-        This is used in UI only for included documents that are rendered as
-        SECTIONS.
+        The UI uses this property only for included documents that are
+        rendered as SECTIONS.
         """
         assert self.document_is_included()
         return "SECTION"
 
     def get_display_node_type(self) -> str:
         """
-        This is only used for validation messages.
+        Return the node type for validation messages only.
         """
         return "Document"
 

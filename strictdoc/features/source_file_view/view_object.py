@@ -584,8 +584,7 @@ class SourceFileViewObject:
 
     def get_html2pdf_classes(self, node: Any) -> str:  # noqa: ARG002
         """
-        This view object class is coupled with the HTML2PDF-related template
-        logic.
+        Return no classes for the HTML2PDF-related template logic.
 
         The Source File View is not printed with HTML2PDF, so we keep its classes
         to noop.

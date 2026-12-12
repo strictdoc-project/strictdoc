@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 class Test(E2ECase):
     """
-    This test exercises that StrictDoc removes the UID from the traceability
+    The test checks that StrictDoc removes the UID from the traceability
     index when an existing requirement's UID field is deleted.
     The issue has been reported here:
     https://github.com/strictdoc-project/strictdoc/issues/1587#issuecomment-1888486134.

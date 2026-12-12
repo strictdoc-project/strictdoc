@@ -1,5 +1,5 @@
 """
-This script is a Python API example for StrictDoc that demonstrates a typical
+The script is a Python API example for StrictDoc that demonstrates a typical
 user task of querying the contents of the SDoc trace index.
 
 The task is as follows:

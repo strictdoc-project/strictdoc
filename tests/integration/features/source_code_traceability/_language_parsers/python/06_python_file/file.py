@@ -1,5 +1,5 @@
 """
-This file does good things.
+The file does good things.
 
 @relation(REQ-1, scope=file)
 """

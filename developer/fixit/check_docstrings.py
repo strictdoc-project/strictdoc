@@ -1,10 +1,16 @@
-from typing import Optional
+from typing import ClassVar, List, Optional, Union
 
-from fixit import LintRule
+from fixit import Invalid, LintRule, Valid
 from libcst import Expr, SimpleString
 from libcst.metadata import ParentNodeProvider, PositionProvider
 
 RESERVED_STRINGS = ["@relation", "FIXME", "http"]
+
+# A first line that ends with one of these characters is a complete sentence,
+# or it introduces the text that follows, for example a list after a colon.
+FIRST_LINE_ENDINGS = (".", ":", "!", "?")
+
+LAST_LINE_ENDINGS = (".", ")", "]", "!", "?")
 
 
 def find_first_significant_char_index(text: str) -> Optional[int]:
@@ -30,6 +36,66 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         ParentNodeProvider,
         PositionProvider,
     )
+
+    VALID: ClassVar[List[Union[str, Valid]]] = [
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Return the value.
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Validate the message against these rules:
+
+                - The title is short.
+                - The body explains the change.
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
+                \"\"\"
+                Does the function return a value?
+
+                It returns a value only when the input is valid!
+                \"\"\"
+            """
+        ),
+    ]
+    INVALID: ClassVar[List[Union[str, Invalid]]] = [
+        Invalid(
+            """
+            def f():
+                \"\"\"Return the value.\"\"\"
+            """,
+            expected_replacement="""
+            def f():
+                \"\"\"
+                Return the value.
+                \"\"\"
+            """,
+        ),
+        Invalid(
+            """
+            def f():
+                \"\"\"
+                Return the value
+                \"\"\"
+            """,
+            expected_replacement="""
+            def f():
+                \"\"\"
+                Return the value.
+                \"\"\"
+            """,
+        ),
+    ]
 
     def visit_SimpleString(self, node: "SimpleString") -> Optional[bool]:
         parent = self.get_metadata(ParentNodeProvider, node)
@@ -65,7 +131,7 @@ class StrictDoc_CheckDocStringsRule(LintRule):
 
             if (should_check_string(node_strings[1])) and not node_strings[
                 1
-            ].endswith("."):
+            ].endswith(FIRST_LINE_ENDINGS):
                 node_strings[1] += "."
 
             first_index = find_first_significant_char_index(node_strings[0])
@@ -78,12 +144,10 @@ class StrictDoc_CheckDocStringsRule(LintRule):
 
             if len(node_strings) > 3 and should_check_string(node_strings[-2]):
                 last_index = find_last_significant_char_index(node_strings[-2])
-                if last_index is not None and node_strings[-2].rstrip()[
-                    last_index
-                ] not in (
-                    ".",
-                    ")",
-                    "]",
+                if (
+                    last_index is not None
+                    and node_strings[-2].rstrip()[last_index]
+                    not in LAST_LINE_ENDINGS
                 ):
                     node_strings[-2] = (
                         node_strings[-2][:last_index]

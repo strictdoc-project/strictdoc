@@ -42,6 +42,11 @@ def is_code_line(line: str, column: int) -> bool:
 
     if line.rstrip().endswith(QUOTE_CHARACTERS):
         return True
+    # A line that is one word with digits or symbols is data, for example
+    # a multipart boundary such as ------WebKitFormBoundary7MA4--.
+    word = line.strip()
+    if " " not in word and re.search(r"[^A-Za-z.,;:!?']", word) is not None:
+        return True
     indentation = len(line) - len(line.lstrip(" "))
     return indentation > column
 

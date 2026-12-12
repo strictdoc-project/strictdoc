@@ -14,7 +14,9 @@ add_lint_rule_tests_to_module(globals(), [StrictDoc_CheckDocStringsRule()])
 def test_is_code_line() -> None:
     assert is_code_line('    - "int a" -> "int"', 4)
     assert is_code_line('      -> "coverage.functions.cpp.html"', 4)
+    assert is_code_line("    ------WebKitFormBoundary7MA4--", 4)
     assert not is_code_line("    Return the value", 4)
+    assert not is_code_line("    Done", 4)
 
 
 def test_is_list_item() -> None:

@@ -45,7 +45,7 @@ class Format(ABC):
     @staticmethod
     @abstractmethod
     def handles() -> List[str]:
-        """The CLI/config handle(s) this Format reacts to, e.g. ['html']."""
+        """Return the CLI/config handle(s) this Format reacts to, e.g. ['html']."""
         raise NotImplementedError
 
     @staticmethod

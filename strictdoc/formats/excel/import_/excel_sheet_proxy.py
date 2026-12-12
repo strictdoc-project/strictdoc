@@ -75,7 +75,7 @@ class ExcelSheetProxy:
 
     def row_values(self, row: int) -> List[str]:
         """
-        Returns a full row as list.
+        Return a full row as list.
         """
         if self.lib == ExcelLibType.OPENPYXL:
             return [(cell.value or "") for cell in self.sheet[row + 1]]

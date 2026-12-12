@@ -37,8 +37,7 @@ def pytest_collection_modifyitems(
     items: List[pytest.Item],
 ) -> None:
     """
-    Called after collection has been performed, may filter or re-order
-    the items in-place.
+    Filter or re-order the items in-place after the collection.
     """
 
     # With --dist loadgroup, pytest-xdist runs all tests of one xdist group
@@ -143,7 +142,7 @@ def pytest_runtest_makereport(
     item: pytest.Item, call: pytest.CallInfo[None]
 ) -> Generator[None, Any, None]:  # pylint: disable=unused-argument
     """
-    The actual wrapper that gets called before and after every test.
+    Wrap every test: pytest calls this hook before and after the test.
     https://stackoverflow.com/a/61526101/598057
     """
 

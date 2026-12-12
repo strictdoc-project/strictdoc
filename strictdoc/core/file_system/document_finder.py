@@ -105,7 +105,7 @@ class DocumentFinder:
         project_config: ProjectConfig,
     ) -> Tuple[File, str, Union[SDocDocument, DocumentGrammar], float]:
         """
-        Returns the read document/grammar together with the read's duration
+        Return the read document/grammar together with the read's duration
         instead of printing directly: the caller (running in the main
         process) reports progress for all documents through a single
         measure_performance_loop(), which a worker process can't safely

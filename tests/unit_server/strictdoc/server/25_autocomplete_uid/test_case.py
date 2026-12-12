@@ -35,7 +35,7 @@ def client() -> TestClient:
 
 def found_options(client: TestClient, query: str) -> List[Tuple[str, str]]:
     """
-    Returns (UID, title) of each option.
+    Return (UID, title) of each option.
     """
 
     response = client.get("/autocomplete/uid", params={"q": query})

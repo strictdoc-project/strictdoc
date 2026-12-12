@@ -29,12 +29,12 @@ class Modal:  # pylint: disable=invalid-name
         )
 
     def do_close_modal(self) -> None:
-        """Uses Escape key. Includes assert_not_modal."""
+        """Close with the Escape key. Includes assert_not_modal."""
         self.test_case.get_element("html").send_keys(Keys.ESCAPE)
         self.assert_not_modal()
 
     def do_close_modal_with_button(self) -> None:
-        """Uses Close button. Includes assert_not_modal."""
+        """Close with the Close button. Includes assert_not_modal."""
         self.test_case.click(
             selector=('//sdoc-modal//*[@data-testid="form-cancel-action"]'),
             by=By.XPATH,

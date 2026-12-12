@@ -47,6 +47,8 @@ class SDocTestEnvironment:
 
     def switch_to_long_timeouts(self) -> None:
         """
+        Switch to the long timeouts.
+
         Running Selenium tests on GitHub Actions CI is considerably slower.
         Passing the flag via env because pytest makes it hard to introduce an
         extra command-line argument when it is not used as a test fixture.

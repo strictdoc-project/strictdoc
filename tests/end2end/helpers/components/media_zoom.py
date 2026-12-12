@@ -32,7 +32,7 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def get_stage_scale(self) -> float:
         """
-        Reads the scale factor off the stage's "matrix(a, b, c, d, tx, ty)"
+        Read the scale factor off the stage's "matrix(a, b, c, d, tx, ty)"
         transform. Only meaningful here because the stage is never
         rotated/skewed, so the leading coefficient "a" is the uniform
         scale.
@@ -44,7 +44,7 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def get_stage_translate(self) -> tuple:
         """
-        Reads (tx, ty) off the stage's "matrix(a, b, c, d, tx, ty)"
+        Read (tx, ty) off the stage's "matrix(a, b, c, d, tx, ty)"
         transform.
         """
         transform = self.get_stage_transform()
@@ -56,7 +56,7 @@ class MediaZoom:  # pylint: disable=invalid-name
         return float(match.group(5)), float(match.group(6))
 
     def do_close_with_escape(self) -> None:
-        """Uses Escape key. Includes assert_not_open."""
+        """Close with the Escape key. Includes assert_not_open."""
         self.test_case.get_element("html").send_keys(Keys.ESCAPE)
         self.assert_not_open()
 
@@ -75,7 +75,7 @@ class MediaZoom:  # pylint: disable=invalid-name
 
     def dispatch_click(self, element: WebElement) -> None:
         """
-        Fires a plain, script-dispatched "click" on the element, as
+        Fire a plain, script-dispatched "click" on the element, as
         opposed to WebElement.click()'s real, trusted click. A trusted
         click's own mousedown clears any existing selection as a browser
         default action before the click handler under test ever runs,

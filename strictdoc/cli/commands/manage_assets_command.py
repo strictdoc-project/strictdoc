@@ -153,7 +153,7 @@ and optionally delete them to keep the repository clean.
         traceability_index: TraceabilityIndex,
         project_config: ProjectConfig,
     ) -> Set[str]:
-        """Scans the raw document text to extract paths of referenced images."""
+        """Scan the raw document text to extract paths of referenced images."""
         referenced_assets: set[str] = set()
 
         # Regex to catch image directive
@@ -177,7 +177,7 @@ and optionally delete them to keep the repository clean.
         return referenced_assets
 
     def _find_physical_assets(self, asset_manager: AssetManager) -> Set[str]:
-        """Finds image files in asset directories registered for the project."""
+        """Find image files in asset directories registered for the project."""
         # Imported here so that the other commands do not load Docutils.
         from strictdoc.formats.rst.directives.wildcard_enhanced_image import (  # noqa: PLC0415
             WildcardEnhancedImage,

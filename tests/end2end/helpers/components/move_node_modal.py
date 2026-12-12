@@ -108,7 +108,7 @@ class MoveNodeModal(Modal):  # pylint: disable=invalid-name
 
     def assert_row_has_no_move_targets(self, node_title: str) -> None:
         """
-        Asserts the row cannot receive pointer placement input.
+        Assert the row cannot receive pointer placement input.
         """
         row_xpath = self._row_xpath(node_title)
         self._ensure_item_visible(row_xpath)
@@ -119,7 +119,7 @@ class MoveNodeModal(Modal):  # pylint: disable=invalid-name
 
     def assert_row_has_move_targets(self, node_title: str) -> None:
         """
-        Asserts the row accepts pointer placement input.
+        Assert the row accepts pointer placement input.
         """
         row_xpath = self._row_xpath(node_title)
         self._ensure_item_visible(row_xpath)

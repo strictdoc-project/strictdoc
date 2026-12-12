@@ -31,7 +31,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         assert actual == count, f"{actual} != {count}"
 
     def assert_overflow_cells(self, texts: List[str]) -> None:
-        """The texts of the extra cells that have their own highlight."""
+        """Assert the texts of the extra cells that have their own highlight."""
         actual = self.test_case.execute_script(
             """
             const highlight = CSS.highlights.get('sdoc-table-overflow-cells');
@@ -43,7 +43,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
     LINK_POPUP = "//*[@data-testid='field-widgets-link-popup']"
 
     def wait_for_link_popup(self) -> None:
-        """The popup shows when the first list of targets arrives."""
+        """Wait until the first list of targets arrives and the popup shows."""
         self.test_case.assert_element(self.LINK_POPUP, by=By.XPATH)
 
     def assert_link_popup_closed(self) -> None:
@@ -53,8 +53,9 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
         self, count: int, timeout: float = 5
     ) -> None:
         """
-        The table view loads an inline form asynchronously. Wait until
-        StrictDoc.onInsert() initializes the table editor for that form.
+        Wait until StrictDoc.onInsert() initializes the table editor.
+
+        The table view loads an inline form asynchronously.
         """
         WebDriverWait(self.test_case.driver, timeout).until(
             lambda _: (
@@ -69,7 +70,7 @@ class TableEditor(FieldWidgets):  # pylint: disable=invalid-name
 
     def do_open_insert(self) -> None:
         """
-        Opens the editor with a new 3 x 3 table, a header and 2 rows, through
+        Open the editor with a new 3 x 3 table, a header and 2 rows, through
         the insert menu.
         """
         self.do_open_insert_menu()

@@ -135,6 +135,8 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
 
     def do_draw_and_save(self, content: str) -> None:
         """
+        Draw the content and save the diagram.
+
         The test double exports `<svg content="...">` and `PNG ...`.
         """
         with self.test_case.frame_switch(self.FRAME):

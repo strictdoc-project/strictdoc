@@ -7,7 +7,7 @@ def path_to_posix_path(path: str) -> str:
 
 def is_path_in_directory(path: str, directory: str) -> bool:
     """
-    Returns True if the path is the directory or inside it, after the
+    Return True if the path is the directory or inside it, after the
     symbolic links and ".." are resolved.
     """
     real_directory = os.path.realpath(directory)

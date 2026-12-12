@@ -82,7 +82,7 @@ def _highlight_lines(text: str) -> list[str]:
 
 
 def render_original(page: Page, filename: str, text: str) -> None:
-    """Renders the file's pre-existing content instantly, highlighted."""
+    """Render the file's pre-existing content instantly, highlighted."""
     css = _PYGMENTS_CSS_PATH.read_text(encoding="utf-8")
     page.evaluate(_RENDER_ORIGINAL_JS, [filename, _highlight_lines(text), css])
 

@@ -56,8 +56,11 @@ def _init_worker_context(context: Any) -> None:
 
 def get_worker_context() -> Any:
     """
-    Called from within a worker process (or, under NullParallelizer, the
-    main process) by a processing_func passed to run_parallel_with_context().
+    Return the context of the worker process.
+
+    A processing_func passed to run_parallel_with_context() calls this
+    function from within a worker process (or, under NullParallelizer, the
+    main process).
     """
     return _worker_context_box[0]
 

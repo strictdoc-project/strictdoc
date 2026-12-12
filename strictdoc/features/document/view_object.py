@@ -806,7 +806,7 @@ class DocumentScreenViewObject:
 
     def can_edit_document(self, document: SDocDocument) -> bool:
         """
-        Determines if the document's root configuration (title, metadata) can be edited.
+        Determine if the document's root configuration (title, metadata) can be edited.
         """
         return self.traceability_index.can_edit_document(document)
 
@@ -913,7 +913,7 @@ class DocumentScreenViewObject:
         self, element_type: str, field_name: str
     ) -> TableCellEditMode:
         """
-        Returns the editing mode for a table cell:
+        Return the editing mode for a table cell:
           AUTOCOMPLETE — SingleChoice / MultipleChoice / Tag field
           SINGLELINE   — single-line STRING field (meta fields)
           MULTILINE    — multi-line STRING field (STATEMENT, RATIONALE, COMMENT, custom content)
@@ -944,7 +944,7 @@ class DocumentScreenViewObject:
     def is_table_cell_editable(
         self, element_type: str, field_name: str
     ) -> bool:
-        """Returns True if the field is declared in grammar and can be edited on TABLE screen."""
+        """Return True if the field is declared in grammar and can be edited on TABLE screen."""
         if field_name == "RELATIONS":
             grammar = self.document.grammar
             if grammar is None:
@@ -958,7 +958,7 @@ class DocumentScreenViewObject:
 
     def enumerate_table_columns(self) -> Generator[str, None, None]:
         """
-        Yields column identifiers for the TABLE screen in display order.
+        Yield column identifiers for the TABLE screen in display order.
 
         Only yields columns that exist in at least one grammar element.
         Column order:

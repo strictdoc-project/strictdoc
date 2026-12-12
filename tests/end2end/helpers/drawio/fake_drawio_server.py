@@ -17,9 +17,9 @@ def write_drawio_strictdoc_config(
     path_to_project: str, option_name: str, option_value: str
 ) -> str:
     """
-    Writes a strictdoc_config.py with the default features, the DRAWIO
+    Write a strictdoc_config.py with the default features, the DRAWIO
     feature, and the option that names the editor, drawio_url or
-    drawio_path. Returns the path of the file.
+    drawio_path. Return the path of the file.
 
     The value is written with repr(), which escapes the backslashes of a
     Windows path. Without it, Python reads them as escape sequences when it
@@ -70,7 +70,7 @@ class FakeDrawioServer:
 
     def write_strictdoc_config(self, path_to_project: str) -> str:
         """
-        Writes a strictdoc_config.py with the address of this editor (see
+        Write a strictdoc_config.py with the address of this editor (see
         write_drawio_strictdoc_config()).
         """
         return write_drawio_strictdoc_config(

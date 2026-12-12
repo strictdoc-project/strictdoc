@@ -1437,14 +1437,14 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         )
 
     def assert_document_config_edit_is_locked(self) -> None:
-        """Verifies the document-level edit button is disabled."""
+        """Verify the document-level edit button is disabled."""
         element_class = self.test_case.get_attribute(
             '[data-testid="document-edit-config-action-disabled"]', "class"
         )
         assert "action_button--disabled" in element_class
 
     def assert_document_config_edit_is_unlocked(self) -> None:
-        """Verifies the document-level edit button is fully interactive."""
+        """Verify the document-level edit button is fully interactive."""
         self.test_case.assert_element_present(
             '[data-testid="document-edit-config-action"]'
         )
@@ -1718,8 +1718,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         self, field_name: str, field_order: int = 1
     ) -> str:
         """
-        The value that the form sends for the field: the hidden input next
-        to it.
+        Return the value that the form sends for the field: the hidden input
+        next to it.
         """
         field_order_str = "last()" if field_order == -1 else str(field_order)
         xpath_field = (
@@ -1748,7 +1748,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         self, field_name: str, field_order: int = 1
     ) -> None:
         """
-        Selects the first upload placeholder of the field and deletes it
+        Select the first upload placeholder of the field and deletes it
         with Backspace, as the user would.
         """
         field_order_str = "last()" if field_order == -1 else str(field_order)

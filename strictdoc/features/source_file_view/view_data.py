@@ -362,7 +362,7 @@ class SourceFileViewDataCollector:
         )
 
     def get_source_file_node_uids(self, source_file: SourceFile) -> List[str]:
-        """The nodes of the "Nodes" tab of the aside."""
+        """Return the UIDs of the nodes of the "Nodes" tab of the aside."""
         nodes = self.traceability_index.get_source_file_reqs(
             source_file.in_doctree_source_file_rel_path_posix
         )
@@ -577,7 +577,8 @@ class SourceFileViewDataCollector:
 
     def _get_node_renderer(self, node: SDocNode) -> MarkupRenderer:
         """
-        The same choice as the earlier SourceFileViewObject.get_node_renderer().
+        Choose the renderer as the earlier
+        SourceFileViewObject.get_node_renderer() did.
         """
         parent_doc = node.get_parent_or_including_document()
         parent_doc_config = parent_doc.config

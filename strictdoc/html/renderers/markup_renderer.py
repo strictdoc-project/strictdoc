@@ -37,7 +37,7 @@ FragmentWriterType = Union[
 
 def flatten_html_block_for_markdown(html: str) -> str:
     """
-    Prepares the HTML of an anchor for a Markdown field.
+    Prepare the HTML of an anchor for a Markdown field.
 
     The anchor HTML goes into the Markdown text of the field before
     markdown-it parses that text. markdown-it reads the anchor HTML as a raw

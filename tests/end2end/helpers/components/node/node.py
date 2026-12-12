@@ -37,8 +37,10 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_is_editable(self) -> None:
         """
-        It makes sense for section & requirements nodes.
-        Should have the attribute and the menu button (may be invisible).
+        Assert the node has the attribute and the menu button.
+
+        It makes sense for section & requirements nodes. The menu button may
+        be invisible.
 
         The root node has its own method from DocumentRoot(Node):
         assert_root_node_is_editable().
@@ -58,8 +60,10 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_is_not_editable(self) -> None:
         """
+        Assert the node does not have the menu button.
+
         It makes sense for section & requirements nodes (due to 'testid').
-        Should not have the menu button (might be invisible).
+        The menu button might be invisible.
         """
         self.test_case.assert_element_not_present(
             f"{self.node_xpath}//*[@data-testid='node-edit-action']",
@@ -68,8 +72,10 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_is_deletable(self) -> None:
         """
-        It makes sense for section & requirements nodes.
-        Should have the menu delete button (may be invisible).
+        Assert the node has the menu delete button.
+
+        It makes sense for section & requirements nodes. The button may be
+        invisible.
         """
         self.test_case.assert_element_present(
             f"{self.node_xpath}//*[@data-testid='node-delete-action']",
@@ -78,8 +84,9 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_is_not_deletable(self) -> None:
         """
-        It makes sense for all nodes.
-        Should not have the menu delete button (may be invisible).
+        Assert the node does not have the menu delete button.
+
+        It makes sense for all nodes. The button may be invisible.
         """
         self.test_case.assert_element_not_present(
             f"{self.node_xpath}//*[@data-testid='node-delete-action']",
@@ -88,8 +95,9 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_has_menu(self) -> None:
         """
-        It makes sense for all nodes.
-        Should have the menu add button (may be invisible).
+        Assert the node has the menu add button.
+
+        It makes sense for all nodes. The button may be invisible.
         """
         self.test_case.assert_element_present(
             f"{self.node_xpath}//*[@data-testid='node-menu-handler']",
@@ -98,8 +106,9 @@ class Node:  # pylint: disable=invalid-name
 
     def assert_node_has_not_menu(self) -> None:
         """
-        It makes sense for all nodes.
-        Should not have the menu add button (may be invisible).
+        Assert the node does not have the menu add button.
+
+        It makes sense for all nodes. The button may be invisible.
         """
         self.test_case.assert_element_not_present(
             f"{self.node_xpath}//*[@data-testid='node-menu-handler']",

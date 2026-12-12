@@ -108,7 +108,7 @@ class TraceabilityIndex:
 
     def is_up_to_date(self) -> bool:
         """
-        True when no document in the tree needs regeneration, per the
+        Return True when no document in the tree needs regeneration, per the
         persisted file dependency cache. Whole-project screens (e.g. a
         Feature aggregating every document) can skip their own
         regeneration when this is True, the same way per-document HTML

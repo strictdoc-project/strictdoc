@@ -230,10 +230,10 @@ def rust_crate_root_and_name(directory: str) -> Optional[tuple[str, str]]:
 
 def rust_module_segments_within_crate(rel_parts: tuple[str, ...]) -> list[str]:
     """
-    Module path of a source file *within its crate*, from the file's path
-    relative to the crate root split into ``rel_parts``. Applies Rust's
-    file<->module convention (the reader sees one file, so it cannot follow
-    ``mod`` declarations)::
+    Return the module path of a source file *within its crate*, from the
+    file's path relative to the crate root split into ``rel_parts``. Apply
+    Rust's file<->module convention (the reader sees one file, so it cannot
+    follow ``mod`` declarations)::
 
         src/lib.rs | src/main.rs   -> []                 (the crate root)
         src/model.rs               -> ["model"]

@@ -33,6 +33,8 @@ class AnchorWidget(FieldWidgets):  # pylint: disable=invalid-name
 
     def assert_uid_message(self, text: str) -> None:
         """
+        Wait for the UID message of the server check.
+
         The server check of the UID comes with a delay.
         """
         self.test_case.assert_text(text, self.UID_MESSAGE, by=By.XPATH)

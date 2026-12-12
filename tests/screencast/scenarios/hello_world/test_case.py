@@ -62,7 +62,7 @@ def wait_for_stable_scroll_height(
     locator: Locator, *, poll_ms: int = 100, max_polls: int = 20
 ) -> None:
     """
-    Waits until `locator.scrollHeight` stops changing between polls.
+    Wait until `locator.scrollHeight` stops changing between polls.
     Content that just appeared (e.g. a form that was just opened) can
     keep growing for a bit as it settles, so reading scrollHeight too
     early undershoots a "scroll to the bottom".

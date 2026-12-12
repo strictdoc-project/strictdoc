@@ -5,7 +5,7 @@ def convert_nextest_test_to_rust_canonical_paths(
     classname: str, name: str
 ) -> List[str]:
     """
-    The Rust canonical path of a cargo-nextest test: ``classname::name``.
+    Return the Rust canonical path of a cargo-nextest test: ``classname::name``.
 
     ``classname`` is the crate's ``[package]`` name (optionally ``::<binary>``
     for an integration test); ``name`` is the in-binary test path. See the

@@ -18,6 +18,8 @@ TEMPLATE = "features/document/index.jinja"
 
 def _forget_templates_of_this_process(monkeypatch: pytest.MonkeyPatch) -> None:
     """
+    Remove the HTMLTemplates object of this process.
+
     A worker process that is not forked starts without an HTMLTemplates
     object.
     """

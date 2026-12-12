@@ -79,7 +79,7 @@ class Node:
         )
 
     def do_click_child_relation(self) -> None:
-        """Same as do_click_parent_relation, for a "child relations" link."""
+        """Click a "child relations" link, as do_click_parent_relation does."""
         self.pointer.click(
             self.node_locator.locator(
                 'sdoc-node-field[data-field-label="child relations"] '

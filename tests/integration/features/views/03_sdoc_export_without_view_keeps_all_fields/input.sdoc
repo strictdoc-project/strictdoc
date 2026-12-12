@@ -1,0 +1,42 @@
+[DOCUMENT]
+TITLE: Test Document
+VIEWS:
+- ID: STATEMENT_ONLY
+  NAME: Statement only
+  TAGS:
+  - OBJECT_TYPE: REQUIREMENT
+    VISIBLE_FIELDS:
+    - NAME: UID
+    - NAME: STATEMENT
+- ID: ALL_FIELDS
+  NAME: All fields
+  TAGS:
+  - OBJECT_TYPE: REQUIREMENT
+    VISIBLE_FIELDS:
+    - NAME: UID
+    - NAME: TITLE
+    - NAME: STATEMENT
+    - NAME: RATIONALE
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  - TITLE: RATIONALE
+    TYPE: String
+    REQUIRED: False
+
+[REQUIREMENT]
+UID: REQ-1
+TITLE: Test Requirement.
+STATEMENT: Requirement statement.
+RATIONALE: Requirement rationale.

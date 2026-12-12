@@ -1,0 +1,7 @@
+RUN: %strictdoc export %S --formats=sdoc --output-dir %T
+RUN: %cat %T/sdoc/input.sdoc | filecheck %s --check-prefix CHECK-SDOC
+
+CHECK-SDOC: UID: REQ-1
+CHECK-SDOC: TITLE: Test Requirement.
+CHECK-SDOC: STATEMENT: Requirement statement.
+CHECK-SDOC: RATIONALE: Requirement rationale.

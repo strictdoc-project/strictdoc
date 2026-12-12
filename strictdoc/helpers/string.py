@@ -19,9 +19,10 @@ def unescape(string: str) -> str:
 
 def sanitize_html_form_field(field: str, multiline: bool) -> str:
     r"""
-    Sanitize a value of HTML form field by stripping the leading and trailing
-    whitespace and removing all occurrences of CRLF and LF characters from the
-    string.
+    Sanitize a value of an HTML form field.
+
+    The function strips the leading and trailing whitespace and removes all
+    occurrences of CRLF and LF characters from the string.
 
     StrictDoc frontend code sends HTML forms with "enctype"
     "application/x-www-form-urlencoded". When constructed with Turbo or JS,

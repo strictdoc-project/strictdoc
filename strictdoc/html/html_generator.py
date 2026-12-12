@@ -83,6 +83,8 @@ def render_favicon_svg(
 
 def _export_single_document_worker(document_mid: MID) -> Tuple[str, float]:
     """
+    Export one document in a worker process.
+
     Module-level (picklable-by-reference) task function for the document
     export parallelizer. The (HTMLGenerator, TraceabilityIndex) pair is not
     passed as an argument here: it is sent to each worker process exactly
@@ -727,6 +729,8 @@ class HTMLGenerator:
         parallelizer: Parallelizer,
     ) -> None:
         """
+        Export the pages of all source files.
+
         Use case: static export of all source file pages through the
         parallelizer. See source_file_view/generator.py.
         """
@@ -852,6 +856,8 @@ class HTMLGenerator:
         path_to_source_file: str,
     ) -> None:
         """
+        Export the page of one source file.
+
         Use case: server. Render one source file page on demand. See
         source_file_view/generator.py.
         """

@@ -209,6 +209,8 @@ the document's PREFIX (if provided or "REQ-" by default).
         traceability_index: TraceabilityIndex,
     ) -> None:
         """
+        Rewrite a source file with the new calculated MID.
+
         NOTE: This updates:
               - The links in graph database.
               - The source code with the new calculated value.

@@ -7,6 +7,8 @@ from strictdoc.formats.sdoc.constants import SDocMarkup
 
 class _SilentArgumentParser(argparse.ArgumentParser):
     """
+    Parse arguments without printing usage or errors.
+
     For throwaway pre-parses (see e.g. export.py's/convert.py's
     _preparse_config_path()): these are inherently best-effort and fall back
     silently on failure, so they must never print their own usage/error to

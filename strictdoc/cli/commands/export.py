@@ -33,6 +33,8 @@ EXPORT_FORMATS = [
 
 def _preparse_config_path() -> Optional[str]:
     """
+    Find the project config path in sys.argv before the real parse.
+
     Best-effort pre-parse of sys.argv to discover the project config path
     before the real argparse parse happens.
 

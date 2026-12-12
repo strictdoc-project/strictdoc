@@ -420,6 +420,8 @@ class GrammarElement:
 
     def is_field_idx_multiline(self, field_idx: int) -> bool:
         """
+        Determine whether a field is single-line or multiline.
+
         Determine whether a given field shall be treated as single-line or
         multiline.
 

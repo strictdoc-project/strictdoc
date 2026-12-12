@@ -492,11 +492,12 @@ class SourceFileTraceabilityReader_C:
         node: Node, raise_on_error: bool = False
     ) -> Optional[Node]:
         """
-        Find a "function_declarator" among the node's children, descending
-        through "pointer_declarator" (pointer return types, e.g. "SomeType
-        *foo();") and "reference_declarator" (C++ reference return types,
-        e.g. "TrkVertex& foo();") wrappers, which may be nested (e.g.
-        "SomeType **foo();").
+        Find a "function_declarator" among the node's children.
+
+        The search descends through "pointer_declarator" (pointer return
+        types, e.g. "SomeType *foo();") and "reference_declarator" (C++
+        reference return types, e.g. "TrkVertex& foo();") wrappers, which may
+        be nested (e.g. "SomeType **foo();").
         """
         function_declarator_node = ts_find_child_node_by_type(
             node, "function_declarator", raise_on_error=raise_on_error

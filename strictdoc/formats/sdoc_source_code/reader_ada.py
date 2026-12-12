@@ -276,8 +276,10 @@ class SourceFileTraceabilityReader_Ada:
     @staticmethod
     def _get_parent_names(node: Node) -> List[str]:
         """
-        Collect the names of the enclosing packages and subprograms, outermost
-        first, to build the Ada expanded name, e.g. "Pkg.Inner.Proc".
+        Collect the names of the enclosing packages and subprograms.
+
+        The names are ordered outermost first, to build the Ada expanded name,
+        e.g. "Pkg.Inner.Proc".
         """
         parent_names = []
         cursor = node.parent

@@ -78,8 +78,10 @@ class _PipeTable:
 
 def format_pipe_tables(text: str) -> str:
     """
-    Align the misaligned Markdown pipe tables in the text as the Format table
-    button of the Web UI does (table_editor.js).
+    Align the misaligned Markdown pipe tables in the text.
+
+    The alignment is the same as the Format table button of the Web UI does
+    (table_editor.js).
 
     A table is aligned when the "|" of all its lines stand at the same
     positions. A table that the parser does not accept, and a table that is
@@ -132,8 +134,9 @@ def _table_end(
     lines: List[str], in_fence: List[bool], start: int
 ) -> Optional[int]:
     """
-    Return the end (exclusive) of the table candidate that starts at the
-    line `start`, or None if no table starts there.
+    Return the end (exclusive) of the table candidate at the line `start`.
+
+    Return None if no table starts there.
     """
 
     if start + 1 >= len(lines):
@@ -237,8 +240,9 @@ def _is_table_row(line: str) -> bool:
 
 def _split_pipe_row(line: str) -> List[str]:
     r"""
-    Split a row on unescaped "|" and unescape "\|" inside cells. The leading
-    and trailing pipes are optional in GFM.
+    Split a row on unescaped "|" and unescape "\|" inside cells.
+
+    The leading and trailing pipes are optional in GFM.
     """
 
     text = line.strip()
@@ -267,8 +271,9 @@ def _split_pipe_row(line: str) -> List[str]:
 
 def _pipe_positions(line: str) -> List[int]:
     """
-    Return the positions of the unescaped "|" in a line, measured in text
-    width.
+    Return the positions of the unescaped "|" in a line.
+
+    The positions are measured in text width.
     """
 
     positions: List[int] = []
@@ -307,8 +312,10 @@ def _delimiter_cell(align: str, width: int) -> str:
 
 def _cell_lines(cell: str) -> List[str]:
     """
-    Split cell text into lines without trailing spaces and without leading
-    or trailing blank lines.
+    Split cell text into lines.
+
+    The lines have no trailing spaces, and leading or trailing blank lines
+    are left out.
     """
 
     lines = [line_.rstrip() for line_ in cell.split("\n")]

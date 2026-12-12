@@ -104,8 +104,9 @@ class SDReader:
         file_path: str, project_config: ProjectConfig
     ) -> Optional[SDocDocument]:
         """
-        Return the document from the cache, or None if the cache has no
-        up-to-date entry for the file.
+        Return the document from the cache.
+
+        Return None if the cache has no up-to-date entry for the file.
         """
         cached_content: Optional[SDocDocument] = assert_optional_cast(
             PickleCache.read_from_cache(file_path, project_config, "sdoc"),

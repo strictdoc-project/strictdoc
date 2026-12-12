@@ -272,6 +272,8 @@ class SDocDocument(SDocDocumentIF):
     @property
     def node_type(self) -> str:
         """
+        Return the node type of an included document.
+
         The UI uses this property only for included documents that are
         rendered as SECTIONS.
         """

@@ -277,8 +277,10 @@ class DocumentGrammar(SDocGrammarIF):
 
     def has_custom_elements(self) -> bool:
         """
-        Return True when the grammar defines element types beyond the
-        built-in set {SECTION, TEXT, REQUIREMENT}.
+        Return True when the grammar defines custom element types.
+
+        Custom element types are the element types beyond the built-in set
+        {SECTION, TEXT, REQUIREMENT}.
 
         When the grammar has not yet been resolved (elements_by_type is
         empty but import_from_file is set), True is returned so that the

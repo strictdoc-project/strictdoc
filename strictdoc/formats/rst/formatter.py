@@ -1,5 +1,6 @@
 """
 Formatter for RST (reStructuredText) content in SDoc TEXT nodes.
+
 Wraps long prose paragraphs and list items to a configurable line width while
 preserving RST structure (directives, literal blocks, tables, etc.).
 """

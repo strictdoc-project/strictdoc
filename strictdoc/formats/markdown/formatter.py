@@ -1,5 +1,6 @@
 """
 Formatter for Markdown content in SDoc TEXT nodes and .md files.
+
 Wraps long prose paragraphs and list items to a configurable line width while
 preserving Markdown structure (headings, fenced code, tables, blockquotes, etc.).
 """

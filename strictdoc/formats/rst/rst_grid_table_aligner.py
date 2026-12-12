@@ -61,8 +61,10 @@ def align_grid_tables(text: str) -> str:
 
 def format_grid_tables(text: str) -> str:
     """
-    Align the misaligned RST grid tables in the text as the Format table
-    button of the Web UI does (table_editor.js).
+    Align the misaligned RST grid tables in the text.
+
+    The alignment is the same as the Format table button of the Web UI does
+    (table_editor.js).
 
     The parser is the same as in align_grid_tables(). The serializer follows
     the table editor: a column is as wide as its longest text line, and the
@@ -348,8 +350,10 @@ def _cell_text(parts: List[str]) -> str:
 
 def _cell_lines(cell: str) -> List[str]:
     """
-    Split cell text into lines without trailing spaces and without leading
-    or trailing blank lines.
+    Split cell text into lines.
+
+    The lines have no trailing spaces, and leading or trailing blank lines
+    are left out.
     """
 
     lines = [line_.rstrip() for line_ in cell.split("\n")]

@@ -65,7 +65,7 @@ def command_is_strictdoc_server(command: str) -> bool:
 
 def is_strictdoc_server_pid(pid: int) -> bool:
     """
-    True if `pid` is a strictdoc.cli.main server process, or a descendant
+    Return True if `pid` is a strictdoc.cli.main server process, or a descendant
     of one (e.g. a --reload supervisor's multiprocessing worker/tracker,
     which doesn't have "strictdoc.cli.main" in its own command line but is
     still part of that server's process tree).

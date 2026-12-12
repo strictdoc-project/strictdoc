@@ -298,7 +298,7 @@ DRAWIO_NAME_PATTERN = re.compile(r"^[\w-][\w.-]*$")
 
 def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
     """
-    Returns the reference path without the last extension, for example
+    Return the reference path without the last extension, for example
     "_assets/flow.drawio" for "_assets/flow.drawio.*", or None if the path
     is not a diagram reference.
 
@@ -311,7 +311,7 @@ def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
 
 def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
     """
-    Returns the first name that no diagram file in the folder uses:
+    Return the first name that no diagram file in the folder uses:
     "diagram-<number>" for a new diagram, or `base`, then "<base>-<number>",
     for a diagram drawn on the image named `base`.
     """
@@ -331,7 +331,7 @@ def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
 
 def resolve_path_in_directory(path: str, directory: str) -> Optional[str]:
     """
-    Returns the path with the symbolic links and ".." resolved if it is
+    Return the path with the symbolic links and ".." resolved if it is
     inside the directory, or None. A path from a request can contain ".." or
     a link that leads out of the directory.
 
@@ -3077,7 +3077,7 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> Tuple[str, str]:
         """
-        Returns the full paths of the SVG and PNG files of the diagram that
+        Return the full paths of the SVG and PNG files of the diagram that
         the reference path names. Both paths must be inside an assets folder
         of the project, so a reference cannot read or write other files.
         """
@@ -3096,7 +3096,7 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> str:
         """
-        Returns the full path of a file that a reference in the document
+        Return the full path of a file that a reference in the document
         names. The file must be inside an assets folder of the project.
         """
         assert document.meta is not None
@@ -3119,7 +3119,7 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> str:
         """
-        Returns the full path of an ordinary image to draw on. The image is
+        Return the full path of an ordinary image to draw on. The image is
         a file of a supported format in an assets folder.
         """
         if (
@@ -3135,7 +3135,7 @@ def create_main_router(
         node: Optional[SDocNode], document: SDocDocument, node_mid: str
     ) -> Tuple[str, str, str]:
         """
-        Returns the _assets folder of the document, the folder of the node's
+        Return the _assets folder of the document, the folder of the node's
         assets in it (the same folder that the image upload uses), and the
         path of the node folder for a reference in the document.
         """
@@ -3206,7 +3206,7 @@ def create_main_router(
         next_to: Optional[str] = None,
     ) -> JSONResponse:
         """
-        Returns a name for a new diagram that no diagram in its folder uses.
+        Return a name for a new diagram that no diagram in its folder uses.
         A new diagram goes into the folder of the node. With `next_to`, the
         diagram is drawn on this ordinary image and goes next to it, under
         the name of the image.
@@ -3237,7 +3237,7 @@ def create_main_router(
         node_mid: str, path: str, document_mid: Optional[str] = None
     ) -> JSONResponse:
         """
-        Returns the file of a diagram as a data URI that the draw.io editor
+        Return the file of a diagram as a data URI that the draw.io editor
         loads. When both files exist, the SVG file is the diagram. For an
         ordinary image, returns the image, which the widget puts into a new
         diagram.
@@ -3283,7 +3283,7 @@ def create_main_router(
         next_to: Optional[str] = Form(None),
     ) -> JSONResponse:
         """
-        Writes both files of a diagram.
+        Write both files of a diagram.
 
         - With `path`, the diagram exists: the files are written in place,
           and a missing file is added.
@@ -5284,7 +5284,7 @@ def create_main_router(
         q: Optional[str] = None, exclude_requirement_mid: Optional[str] = None
     ) -> Response:
         """
-        Returns matches of possible node UID values when creating a node relation.
+        Return matches of possible node UID values when creating a node relation.
 
         The UID of the node identified by the optional parameter "exclude_requirement_mid" is excluded,
         so that a node cannot be linked to itself.
@@ -5351,7 +5351,7 @@ def create_main_router(
         q: Optional[str] = None, document_mid: Optional[str] = None
     ) -> Response:
         """
-        Returns the possible targets of a [LINK: <UID>] tag: documents,
+        Return the possible targets of a [LINK: <UID>] tag: documents,
         sections, nodes, and anchors that have a UID.
 
         A target matches if its UID and title together contain every word of
@@ -5466,7 +5466,7 @@ def create_main_router(
         field_name: Optional[str] = None,
     ) -> Response:
         """
-        Returns matches of possible values of a SingleChoice, MultiChoice or Tag field.
+        Return matches of possible values of a SingleChoice, MultiChoice or Tag field.
 
         The field is identified by the document_mid, the element_type, and the field_name.
         """

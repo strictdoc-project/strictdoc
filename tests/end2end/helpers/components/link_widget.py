@@ -22,6 +22,8 @@ class LinkWidget(FieldWidgets):  # pylint: disable=invalid-name
 
     def wait_for_options(self, uids: List[str], timeout: float = 5) -> None:
         """
+        Wait until the popup shows the options.
+
         The popup loads the options with a delay after the last keystroke.
         """
 
@@ -41,6 +43,8 @@ class LinkWidget(FieldWidgets):  # pylint: disable=invalid-name
 
     def wait_for_popup_closed(self, timeout: float = 5) -> None:
         """
+        Wait until the popup closes.
+
         The popup closes after the response to the last query.
         """
         WebDriverWait(self.test_case.driver, timeout).until(

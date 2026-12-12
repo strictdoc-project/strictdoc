@@ -52,7 +52,7 @@ def prepare_drawio_editor_folder(
     project_config: ProjectConfig,
 ) -> Optional[str]:
     """
-    Returns the folder of the local draw.io editor to serve, or None if the
+    Return the folder of the local draw.io editor to serve, or None if the
     project has no local editor or the download failed.
 
     A folder in drawio_path is served as it is. A draw.war file, from
@@ -73,8 +73,8 @@ def prepare_drawio_editor_folder(
 
 def _download(project_config: ProjectConfig) -> Optional[str]:
     """
-    Downloads draw.war of the pinned version into the StrictDoc cache, once.
-    Returns its path, or None if the download or the checksum failed. The
+    Download draw.war of the pinned version into the StrictDoc cache, once.
+    Return its path, or None if the download or the checksum failed. The
     server still starts in this case, without the diagram editor.
     """
     download_folder = os.path.join(

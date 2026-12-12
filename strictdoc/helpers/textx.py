@@ -13,7 +13,7 @@ def drop_textx_meta(textx_object: Any) -> None:
 
 def preserve_source_location_data(parsed_object: Any) -> None:
     """
-    Saving the source location information in the parsed object.
+    Save the source location information in the parsed object.
     """
     the_model = get_model(parsed_object)
     line_start, col_start = the_model._tx_parser.pos_to_linecol(

@@ -235,7 +235,7 @@ class SDocDocument(SDocDocumentIF):
         self, element_type: str, field_name: str
     ) -> List[str]:
         """
-        Returns the list of existing options for a tag field in this document.
+        Return the list of existing options for a tag field in this document.
         """
         option_set: OrderedSet[str] = OrderedSet()
 
@@ -384,7 +384,7 @@ class SDocDocument(SDocDocumentIF):
         self, element_type: str, field_name: str
     ) -> GrammarElementField:
         """
-        Returns the GrammarElementField for a field of a [element_type] in this document.
+        Return the GrammarElementField for a field of a [element_type] in this document.
         """
         grammar: DocumentGrammar = assert_cast(self.grammar, DocumentGrammar)
         element: GrammarElement = grammar.elements_by_type[element_type]
@@ -395,7 +395,7 @@ class SDocDocument(SDocDocumentIF):
         self, element_type: str, field_name: str
     ) -> List[str]:
         """
-        Returns the list of valid options for a Single/MultiChoice field in this document.
+        Return the list of valid options for a Single/MultiChoice field in this document.
         """
         field: GrammarElementField = self.get_grammar_element_field_for(
             element_type, field_name

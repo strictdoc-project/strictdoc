@@ -261,7 +261,7 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
         )
 
     def assert_field_is_readonly(self, field_name: str) -> None:
-        """Verifies that a specific field has contenteditable set to false."""
+        """Verify that a specific field has contenteditable set to false."""
         selector = (
             f"sdoc-contenteditable[data-testid='form-field-{field_name}']"
         )
@@ -270,7 +270,7 @@ class Form_EditRequirement(Form):  # pylint: disable=invalid-name
         assert is_editable == "false"
 
     def assert_field_is_editable(self, field_name: str) -> None:
-        """Verifies that a specific field has contenteditable set to true."""
+        """Verify that a specific field has contenteditable set to true."""
         selector = (
             f"sdoc-contenteditable[data-testid='form-field-{field_name}']"
         )

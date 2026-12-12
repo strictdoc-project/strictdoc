@@ -1,6 +1,6 @@
 def hello_world() -> None:
     """
-    Some text.
+    Print some text.
 
     @relation(REQ-1, scope=function)
     """

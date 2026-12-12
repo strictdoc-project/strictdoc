@@ -4,8 +4,9 @@ from selenium.webdriver.remote.webelement import WebElement
 
 def autocomplete_list_xpath(field: WebElement) -> str:
     """
-    The options list of an autocompletable field: the element whose id the
-    aria-controls attribute of the field names (see autocomplete.js).
+    Return the XPath of the options list of an autocompletable field: the
+    element whose id the aria-controls attribute of the field names (see
+    autocomplete.js).
     """
 
     list_id = field.get_attribute("aria-controls")

@@ -207,6 +207,8 @@ class ChangeStats:
 
     def get_changes_requirements_stats_string(self, node_type: str) -> str:
         """
+        Return the change counts of the nodes of a type.
+
         Example: 2 removed, 1 modified, 2 added.
         """
         change_components = []

@@ -316,9 +316,6 @@ ignore = [
     # First line should end with a period
     "D400",
 
-    # FIXME: First line of docstring should be in imperative mood: "Some text."
-    "D401",
-
     # No blank lines allowed between a section header and its content
     "D412",
 

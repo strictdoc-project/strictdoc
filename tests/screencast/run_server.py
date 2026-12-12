@@ -142,9 +142,9 @@ def _ljust(text: str, width: int) -> str:
 
 def print_banner(*, scenario: str, mode_label: str, url: str) -> None:
     """
-    Same ASCII-box style as StrictDoc's own server startup banner
-    (strictdoc/server/app.py::print_welcome_message), so this reads as
-    part of the same product rather than a one-off print.
+    Print a banner in the same ASCII-box style as StrictDoc's own server
+    startup banner (strictdoc/server/app.py::print_welcome_message), so this
+    reads as part of the same product rather than a one-off print.
     """
     width = 72
     border = "=" * width

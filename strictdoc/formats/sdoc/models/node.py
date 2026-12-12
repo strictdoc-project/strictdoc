@@ -720,7 +720,7 @@ class SDocNode(SDocNodeIF):
 
     def is_managed_by_source_code(self) -> bool:
         """
-        Helper method to check if a node is partially managed by source code.
+        Check if a node is partially managed by source code.
         """
 
         # Is the node entirely generated from source code?

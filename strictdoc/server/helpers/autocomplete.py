@@ -11,7 +11,7 @@ def find_autocomplete_matches(
     limit: int,
 ) -> List[T]:
     """
-    Returns the candidates whose UID and title together contain every word
+    Return the candidates whose UID and title together contain every word
     of the query, at most `limit` candidates.
 
     `exact_match` is the candidate whose UID equals the query, or None. It

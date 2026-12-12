@@ -468,7 +468,7 @@ def screencast_optimize_video(
     context: invoke.Context, focus: Optional[str] = None
 ) -> None:
     """
-    Converts recorded tests/screencast/output/*.webm into muted,
+    Convert recorded tests/screencast/output/*.webm into muted,
     web-optimized .webm (VP9) and .mp4 (H.264) pairs under
     tests/screencast/output/web/, ready to hand off to the product website.
 
@@ -1137,7 +1137,7 @@ def release(
     password: Optional[str] = None,
 ) -> None:
     """
-    A release can be made to PyPI or test package index (TestPyPI):
+    Make a release to PyPI or test package index (TestPyPI):
     https://pypi.org/project/strictdoc/
     https://test.pypi.org/project/strictdoc/
     """

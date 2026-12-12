@@ -84,6 +84,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def do_add_space_above_field(self) -> None:
         """
+        Add an empty element at the start of the scroll container.
+
         A short document does not scroll. An empty element at the start of
         the scroll container of the field makes it scroll, so the field can
         be scrolled up to the bottom of the viewport.
@@ -123,6 +125,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def wait_for_caret_in_viewport(self, timeout: float = 5) -> None:
         """
+        Wait until the caret is in the viewport and the scrolling stops.
+
         The caret must be inside the visible area of the scroll container
         of the field, which ends above the page footer. The page scrolls
         smoothly, so the caret gets there with a delay. The wait also lasts
@@ -272,7 +276,7 @@ class FieldWidgets:  # pylint: disable=invalid-name
         self.test_case.assert_element_not_present(self.PLACEHOLDER, by=By.XPATH)
 
     def assert_insert_items(self, widget_ids: List[str]) -> None:
-        """The visible items of the insert menu, in order."""
+        """Assert the visible items of the insert menu, in order."""
         actual = self.test_case.execute_script(
             """
             return [...document.querySelectorAll(arguments[0])]
@@ -314,6 +318,8 @@ class FieldWidgets:  # pylint: disable=invalid-name
 
     def wait_for_insert_menu_still(self, timeout: float = 5) -> None:
         """
+        Wait until the insert menu stops moving.
+
         The menu follows the placeholder, so it moves while the page
         scrolls, for example when the browser scrolls to a caret that is
         out of view after typing. Selenium reads the position of an item

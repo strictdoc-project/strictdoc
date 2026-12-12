@@ -113,6 +113,16 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         Valid(
             """
             def f():
+                r\"\"\"
+                Return the pattern of a raw docstring.
+
+                The pattern is \\d+.
+                \"\"\"
+            """
+        ),
+        Valid(
+            """
+            def f():
                 \"\"\"
                 Use it on a card. <sdoc-node-uid>
                 \"\"\"
@@ -130,6 +140,18 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         ),
     ]
     INVALID: ClassVar[List[Union[str, Invalid]]] = [
+        Invalid(
+            """
+            def f():
+                r\"\"\"Return the pattern \\d+.\"\"\"
+            """,
+            expected_replacement="""
+            def f():
+                r\"\"\"
+                Return the pattern \\d+.
+                \"\"\"
+            """,
+        ),
         Invalid(
             """
             def f():
@@ -176,11 +198,18 @@ class StrictDoc_CheckDocStringsRule(LintRule):
         parent = self.get_metadata(ParentNodeProvider, node)
 
         if isinstance(parent, Expr):
-            node_strings = node.value.splitlines(keepends=False)
-            if len(node_strings) == 0:
+            # A docstring can have a string prefix, for example r for a raw
+            # docstring. The prefix is kept and added back to the result.
+            prefix_length = len(node.value) - len(node.value.lstrip("rRuUbBfF"))
+            prefix = node.value[:prefix_length]
+            value = node.value[prefix_length:]
+            # A string statement in single quotes is not a docstring.
+            if not value.startswith('"""'):
                 return True
 
-            assert node_strings[0].startswith('"""')
+            node_strings = value.splitlines(keepends=False)
+            if len(node_strings) == 0:
+                return True
 
             position = self.get_metadata(PositionProvider, node)
             column = position.start.column
@@ -242,7 +271,7 @@ class StrictDoc_CheckDocStringsRule(LintRule):
                         + node_strings[-2][last_index + 1 :]
                     )
 
-            patched_value = "\n".join(node_strings)
+            patched_value = prefix + "\n".join(node_strings)
 
             if patched_value != node.value:
                 self.report(

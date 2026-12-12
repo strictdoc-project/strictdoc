@@ -13,6 +13,13 @@ CHECK-SPDX: Untitled Project
 CHECK-SPDX: Dummy high-level requirement #1
 CHECK-SPDX: Dummy low-level requirement #1
 
+RUN: cat %T/spdx/output.spdx.sdoc | filecheck %s --check-prefix=CHECK-SDOC
+
+CHECK-SDOC: [SPDX_DOCUMENT]
+CHECK-SDOC: TITLE: Requirements for Untitled Project
+CHECK-SDOC: [SPDX_PACKAGE]
+CHECK-SDOC: TITLE: Requirements package
+
 RUN: cp %S/strictdoc_config.py %T/spdx/
 RUN: cp %S/input1.sdoc %T/spdx/
 RUN: cp %S/input2.sdoc %T/spdx/

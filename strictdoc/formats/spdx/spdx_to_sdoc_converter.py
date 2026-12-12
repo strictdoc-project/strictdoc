@@ -111,7 +111,7 @@ class SPDXToSDocConverter:
 
         for snippet_ in spdx_container.snippets:
             requirement = SPDXToSDocConverter._convert_snippet(
-                snippet_, document, file_section, spdx_container
+                snippet_, document, snippets_section, spdx_container
             )
 
             snippets_section.section_contents.append(requirement)
@@ -183,7 +183,7 @@ class SPDXToSDocConverter:
     ) -> SDocNode:
         requirement = SDocNode(
             parent=sdoc_parent,
-            node_type="SPDX_PACKAGE",
+            node_type="SPDX_DOCUMENT",
             fields=[],
             relations=[],
         )

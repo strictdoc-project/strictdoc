@@ -49,7 +49,7 @@ class RstToHtmlFragmentWriter:
     BASE_SETTINGS: ClassVar[Dict[str, object]] = {
         # This is important for code syntax highlighting. The setting of
         # "short" is coupled to the CSS file that we auto-generated using Pygments:
-        # strictdoc/html/_static/pygments.css
+        # strictdoc/html/_static/pygments.css.
         "syntax_highlight": "short",
         "syntax_highlight_opts": {
             "linenos": "inline",  # "table"
@@ -175,10 +175,10 @@ class RstToHtmlFragmentWriter:
                     break  # Success!
                 except PermissionError:
                     if attempt < MAX_RETRIES_FOR_CACHE_FILESYSTEM_LOCKING - 1:
-                        # Wait 100ms, then 200ms, etc., to let Windows Defender release the lock
+                        # Wait 100ms, then 200ms, etc., to let Windows Defender release the lock.
                         time.sleep(0.1 * (attempt + 1))
                     else:
-                        # Surface the original error
+                        # Surface the original error.
                         raise
 
         return Markup(rendered_html)

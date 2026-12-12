@@ -97,7 +97,7 @@ class StrictDocLauncher(tk.Tk):
             # Best-effort only; do not fail the launcher if positioning fails.
             pass
 
-        # State
+        # State.
         self.workspace_dir: str | None = None
         self._workspace_project_config = None
         self._recent_workspaces: list[str] = self._load_recent_workspaces()
@@ -105,7 +105,7 @@ class StrictDocLauncher(tk.Tk):
         self._log_thread: threading.Thread | None = None
         self._server_ready = False
 
-        # Export state
+        # Export state.
         self._export_in_progress = False
 
         # Server connection settings used both for starting the server
@@ -174,7 +174,7 @@ class StrictDocLauncher(tk.Tk):
     def _build_ui(self) -> None:
         padding: dict[str, Any] = {"padx": 5, "pady": 5}
 
-        # Configuration of the main grid
+        # Configuration of the main grid.
         self.columnconfigure(0, weight=0)  # Label Spalte (fest)
         self.columnconfigure(1, weight=1)  # Entry Spalte (flexibel)
         self.columnconfigure(2, weight=0)  # Button Spalte (fest)
@@ -182,7 +182,7 @@ class StrictDocLauncher(tk.Tk):
         main = ttk.Frame(self)
         main.grid(row=0, column=0, sticky="nsew", **padding)
 
-        # Title / header
+        # Title / header.
         header_frame = ttk.Frame(self)
         header_frame.grid(row=0, column=0, columnspan=3, sticky="we", **padding)
         header_frame.columnconfigure(0, weight=1)
@@ -194,7 +194,7 @@ class StrictDocLauncher(tk.Tk):
         )
         header.grid(row=0, column=0, sticky="w")
 
-        # Logo right
+        # Logo right.
         self._logo_image: tk.PhotoImage | None = None
         self.logo_label = ttk.Label(self)
         self.logo_label.grid(
@@ -202,7 +202,7 @@ class StrictDocLauncher(tk.Tk):
         )
         self._update_logo()
 
-        # Workspace selection
+        # Workspace selection.
         ttk.Label(self, text="Workspace:").grid(
             row=1, column=0, sticky="w", **padding
         )
@@ -229,7 +229,7 @@ class StrictDocLauncher(tk.Tk):
         )
         self.workspace_select_btn.grid(row=1, column=2, sticky="we", **padding)
 
-        # Maintenance controls
+        # Maintenance controls.
         maintenance_frame = ttk.LabelFrame(self, text="Maintenance")
         maintenance_frame.grid(
             row=2, column=0, columnspan=3, sticky="we", **padding
@@ -258,7 +258,7 @@ class StrictDocLauncher(tk.Tk):
         )
         self.open_folder_btn.grid(row=0, column=2, sticky="e", **padding)
 
-        # Repair ID button
+        # Repair ID button.
         self.repair_id_btn = ttk.Button(
             maintenance_frame,
             text="Repair IDs",
@@ -290,7 +290,7 @@ class StrictDocLauncher(tk.Tk):
         self.git_actions_dropdown["menu"] = git_menu
         self.git_actions_dropdown.grid(row=0, column=5, sticky="e", **padding)
 
-        # Server controls
+        # Server controls.
         work_frame = ttk.LabelFrame(self, text="Work")
         work_frame.grid(row=3, column=0, columnspan=3, sticky="nsew", **padding)
 
@@ -350,7 +350,7 @@ class StrictDocLauncher(tk.Tk):
         self.helper_docs_dropdown["menu"] = menu
         self.helper_docs_dropdown.grid(row=0, column=3, sticky="e", **padding)
 
-        # Log header row
+        # Log header row.
         log_header_frame = ttk.Frame(self)
         log_header_frame.grid(
             row=4, column=0, columnspan=3, sticky="we", **padding
@@ -375,7 +375,7 @@ class StrictDocLauncher(tk.Tk):
         self.clear_log_btn.grid(row=0, column=1, sticky="w", **padding)
         self.clear_log_btn.grid_remove()
 
-        # Collapsible log area
+        # Collapsible log area.
         self.log_frame = ttk.Frame(self)
         self.log_text = tk.Text(
             self.log_frame,
@@ -389,7 +389,7 @@ class StrictDocLauncher(tk.Tk):
         self.log_text.configure(yscrollcommand=scrollbar.set)
         self.log_text.grid(row=0, column=0, sticky="nsew")
         scrollbar.grid(row=0, column=1, sticky="ns")
-        # Configure tags for colored log output
+        # Configure tags for colored log output.
         try:
             self.log_text.tag_configure("error", foreground="#c00000")
             self.log_text.tag_configure("warning", foreground="#b06a00")
@@ -399,7 +399,7 @@ class StrictDocLauncher(tk.Tk):
             pass
         self.log_frame.columnconfigure(0, weight=1)
         self.log_frame.rowconfigure(0, weight=1)
-        # Layout weights
+        # Layout weights.
         work_frame.columnconfigure(0, weight=0)
         work_frame.columnconfigure(1, weight=0)
         work_frame.columnconfigure(2, weight=1)
@@ -408,7 +408,7 @@ class StrictDocLauncher(tk.Tk):
         # expanded so the header and controls remain visible.
         self.rowconfigure(5, weight=1)
 
-        # Status bar
+        # Status bar.
         ttk.Separator(self, orient="horizontal").grid(
             row=6, column=0, columnspan=3, sticky="we"
         )
@@ -427,7 +427,7 @@ class StrictDocLauncher(tk.Tk):
         version_label = ttk.Label(self, text=version_text, anchor="e")
         version_label.grid(row=7, column=2, sticky="e", **padding)
 
-        # Clean up on close
+        # Clean up on close.
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
     # Helpers ------------------------------------------------------------
@@ -977,7 +977,7 @@ class StrictDocLauncher(tk.Tk):
         dialog_y = parent_y + max(0, (parent_height - dialog_height) // 2)
         dialog.geometry(f"{dialog_width}x{dialog_height}+{dialog_x}+{dialog_y}")
 
-        # Export logic in the dialogue box
+        # Export logic in the dialogue box.
         def start_export() -> None:
             if self._export_in_progress:
                 return
@@ -1785,7 +1785,7 @@ class StrictDocLauncher(tk.Tk):
                 pass
 
     def _append_log(self, text: str) -> None:
-        # keep log text widget editable only internally
+        # Keep log text widget editable only internally.
         try:
             self.log_text.configure(state="normal")
 
@@ -1826,7 +1826,7 @@ class StrictDocLauncher(tk.Tk):
                 pass
 
     def _clear_log(self) -> None:
-        # Clear all text from the log widget
+        # Clear all text from the log widget.
         self.log_text.configure(state="normal")
         self.log_text.delete("1.0", "end")
         self.log_text.configure(state="disabled")

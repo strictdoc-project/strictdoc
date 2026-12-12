@@ -110,7 +110,7 @@ class DocumentMeta:
             f"{self.document_filename}-PDF.html"
         )
 
-    # Links
+    # Links.
     def get_html_doc_link(self) -> str:
         file_name_part = f"{self.document_filename}.html"
         if len(self.output_document_dir_rel_path.relative_path_posix) == 0:

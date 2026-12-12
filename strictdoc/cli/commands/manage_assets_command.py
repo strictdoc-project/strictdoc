@@ -93,9 +93,9 @@ and optionally delete them to keep the repository clean.
 
             for ref in referenced_assets:
                 if ref.endswith(".*"):
-                    # Remove the '.*' from a wildcard enhanced image directive
+                    # Remove the '.*' from a wildcard enhanced image directive.
                     ref_base = ref[:-2]
-                    # Check if the extension-less physical path ends with the reference base
+                    # Check if the extension-less physical path ends with the reference base.
                     if physical_base_posix.endswith(ref_base):
                         is_used = True
                         break
@@ -167,7 +167,7 @@ and optionally delete them to keep the repository clean.
         )
 
         for document in traceability_index.document_tree.document_list:
-            # Convert the entire document AST back into its raw string representation
+            # Convert the entire document AST back into its raw string representation.
             document_content = SDWriter(project_config).write(document)
 
             self._extract_assets_from_text(
@@ -185,20 +185,20 @@ and optionally delete them to keep the repository clean.
 
         physical_assets: Set[str] = set()
 
-        # Scan registered _assets directories
+        # Scan registered _assets directories.
         for asset_dir_ in asset_manager.iterate():
             for asset_file_ in Path(asset_dir_.full_path).rglob("*"):
                 if not asset_file_.is_file():
                     continue
 
-                # skip extensions that are not images
+                # Skip extensions that are not images.
                 if (
                     asset_file_.suffix.lstrip(".").lower()
                     not in WildcardEnhancedImage.WILDCARD_EXTENSIONS
                 ):
                     continue
 
-                # Store as posix path for easy regex comparison later
+                # Store as posix path for easy regex comparison later.
                 physical_assets.add(asset_file_.as_posix())
 
         return physical_assets

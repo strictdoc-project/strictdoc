@@ -505,14 +505,14 @@ class SDMarkdownWriter:
     # a field name on the same line, so they force the block format.
     _MD_BLOCK_START_RE = re.compile(
         r"^("
-        r"[-*+] "  # unordered list
-        r"|\d+[.)]\s"  # ordered list
-        r"|#{1,6} "  # ATX heading
-        r"|`{3}"  # fenced code block
-        r"|~{3}"  # fenced code block (tilde)
-        r"|>"  # blockquote
-        r"|\|"  # table cell
-        r"|\s"  # indented block
+        r"[-*+] "  # Unordered list.
+        r"|\d+[.)]\s"  # Ordered list.
+        r"|#{1,6} "  # ATX heading.
+        r"|`{3}"  # Fenced code block.
+        r"|~{3}"  # Fenced code block (tilde)
+        r"|>"  # Blockquote.
+        r"|\|"  # Table cell.
+        r"|\s"  # Indented block.
         r")"
     )
 

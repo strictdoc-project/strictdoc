@@ -10,7 +10,7 @@ from typing import List
 
 from strictdoc.helpers.string import _protect_inline, _restore_inline
 
-# RST unordered list items: -, *, +
+# RST unordered list items: -, *, +.
 _RST_UNORDERED_LIST_ITEM_RE = re.compile(r"^(\s*)([-*+] )(.+)$")
 
 # RST enumerated list items: 1., 1), A., a., I., i., #.
@@ -23,17 +23,17 @@ _RST_LIST_ITEM_RE = re.compile(
     r"^(\s*)([-*+] |\d+[.)]\s+|[A-Za-z][.)]\s+|#[.]\s+)(.+)$"
 )
 
-# Lines that signal content that must not be reflowed
+# Lines that signal content that must not be reflowed.
 _RST_PRESERVE_LINE_RE = re.compile(
     r"^("
-    r"\s"  # indented block (code, continuation, blockquote)
-    r"|\.\. "  # RST directive
-    r"|::"  # literal block marker
-    r"|\|"  # RST table cell or substitution
-    r"|\+[-=]"  # RST table border
-    r"|>"  # blockquote
-    r"|:[a-zA-Z]"  # field list (:field: value)
-    r"|`{3}"  # fenced code block (also used in some RST variants)
+    r"\s"  # Indented block (code, continuation, blockquote)
+    r"|\.\. "  # RST directive.
+    r"|::"  # Literal block marker.
+    r"|\|"  # RST table cell or substitution.
+    r"|\+[-=]"  # RST table border.
+    r"|>"  # Blockquote.
+    r"|:[a-zA-Z]"  # Field list (:field: value)
+    r"|`{3}"  # Fenced code block (also used in some RST variants)
     r")"
 )
 
@@ -85,8 +85,8 @@ def _wrap_list_block(lines: List[str], line_width: int) -> str:
 
 
 def _wrap_list_item(line: str, m: "re.Match[str]", line_width: int) -> str:
-    leading = m.group(1)  # leading whitespace (nesting indent)
-    marker = m.group(2)  # marker including trailing space(s)
+    leading = m.group(1)  # Leading whitespace (nesting indent)
+    marker = m.group(2)  # Marker including trailing space(s)
     subsequent = leading + " " * len(marker)
 
     protected = _protect_inline(line)

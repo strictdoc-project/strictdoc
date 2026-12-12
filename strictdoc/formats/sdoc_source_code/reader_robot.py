@@ -153,7 +153,7 @@ class SdocRelationVisitor(ModelVisitor):  # type: ignore[misc]
                 isinstance(marker_, LanguageItemMarker)
                 and marker_.scope is RangeMarkerType.FILE
             ):
-                # Outside Test Cases only accept scope=file function markers
+                # Outside Test Cases only accept scope=file function markers.
                 marker_.ng_range_line_begin = 1
                 marker_.ng_range_line_end = (
                     self.parse_context.file_stats.lines_total

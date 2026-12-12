@@ -775,7 +775,7 @@ class TraceabilityIndexBuilder:
                     continue
 
                 # @relation(SDOC-SRS-30, scope=range_start)
-                # Detect cycles
+                # Detect cycles.
                 def parent_cycle_traverse_(node_id: str) -> Any:
                     current_node = (
                         traceability_index.graph_database.get_link_value(

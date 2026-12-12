@@ -3,7 +3,7 @@
 """
 
 # The tests in this file has strings with whitespace that must not be linted.
-# ruff: noqa: W291,W293
+# ruff: noqa: W291
 from typing import TYPE_CHECKING, List
 
 import pytest

@@ -205,7 +205,7 @@ class Format(ABC):
         return
 
     @classmethod
-    def build_import_options(cls, args: argparse.Namespace) -> object:  # noqa: ARG003
+    def build_import_options(cls, args: argparse.Namespace) -> object:
         """
         Pluck this Format's own fields off the parsed argparse.Namespace
         (populated by this same Format's add_import_arguments()) into a

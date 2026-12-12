@@ -103,13 +103,13 @@ def create_begin_end_range_reqs_mismatch_error(
             "with the same requirement(s): "
             f"'{lhs_marker_reqs_str}' != '{rhs_marker_reqs_str}'."
         ),
-        # @relation(skip, scope=range_start)  # noqa: ERA001
+        # @relation(skip, scope=range_start)
         example="""
 # [REQ-001]
 Content...
 # [/REQ-001]
         """.lstrip(),
-        # @relation(skip, scope=range_end)  # noqa: ERA001
+        # @relation(skip, scope=range_end)
         line=line,
         col=col,
         filename=filename,
@@ -125,13 +125,13 @@ def create_end_without_begin_error(
             "STRICT RANGE shall be opened with "
             "START marker and ended with END marker."
         ),
-        # @relation(skip, scope=range_start)  # noqa: ERA001
+        # @relation(skip, scope=range_start)
         example="""
 # [REQ-001]
 Content...
 # [/REQ-001]
         """.lstrip(),
-        # @relation(skip, scope=range_end)  # noqa: ERA001
+        # @relation(skip, scope=range_end)
         line=line,
         col=col,
         filename=filename,

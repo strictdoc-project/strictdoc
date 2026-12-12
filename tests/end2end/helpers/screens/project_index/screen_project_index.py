@@ -215,7 +215,9 @@ class Screen_ProjectIndex(Screen):  # pylint: disable=invalid-name
         self, range_start: int, range_end: int, total: int
     ) -> None:
         self.test_case.assert_text("Results:")
-        self.test_case.assert_text(f"{range_start}–{range_end}")
+        # The search results show the range with an en dash, see
+        # static_html_search.js.
+        self.test_case.assert_text(f"{range_start}–{range_end}")  # noqa: RUF001
         self.test_case.assert_text(f"from {total}")
 
     def _wait_until_static_html_search_ready(self) -> None:

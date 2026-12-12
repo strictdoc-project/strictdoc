@@ -56,4 +56,4 @@ class Test(E2ECase):
                 "please select another MID: ec0c9dfe29554bfda007fe072120c2c4."
             )
 
-        assert test_setup.compare_sandbox_and_expected_output()  # noqa: ERA001
+        assert test_setup.compare_sandbox_and_expected_output()

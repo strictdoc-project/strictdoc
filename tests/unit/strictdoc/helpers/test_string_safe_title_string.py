@@ -16,9 +16,9 @@ def test_02() -> None:
 
 
 def test_03_utf8() -> None:
-    input_string = "CPU200 Тех Docüment"
+    input_string = "CPU200 Тех Docüment"  # noqa: RUF001
     result = create_safe_title_string(input_string)
-    assert result == "CPU200-Тех-Docüment"
+    assert result == "CPU200-Тех-Docüment"  # noqa: RUF001
 
 
 def test_04_dots() -> None:

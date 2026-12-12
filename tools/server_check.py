@@ -165,7 +165,7 @@ def free_strictdoc_port(port: int) -> bool:
     )
     if answer != "y":
         print(  # noqa: T201
-            f"ℹ️  Keeping the existing server on port {port}. Not starting a new one."
+            f"ℹ️  Keeping the existing server on port {port}. Not starting a new one."  # noqa: RUF001
         )
         return False
 

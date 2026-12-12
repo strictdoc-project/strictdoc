@@ -82,7 +82,7 @@ added to that document's root level.
         self.args = args
         self.config = ManageNewCLICommandConfig(**vars(args))
 
-    def run(self, parallelizer: Parallelizer) -> None:  # noqa: ARG002
+    def run(self, parallelizer: Parallelizer) -> None:
         manage_config: ManageNewCLICommandConfig = self.config
         manage_config.validate()
 

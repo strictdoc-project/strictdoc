@@ -322,15 +322,6 @@ ignore = [
     # Path.with_suffix("").
     "PTH122",
 
-    # RUF001: ambiguous Unicode characters in strings. 19 violations, all of
-    # them deliberate: no-break spaces and Cyrillic letters in test data, and
-    # en dashes in user-facing text.
-    "RUF001",
-    # RUF100: unused noqa comments. 81 violations: 37 noqa comments for
-    # enabled rules that no longer report the line, and 44 noqa comments for
-    # rules that ruff.toml does not enable, for example BLE001.
-    "RUF100",
-
     "UP035", # [*] Import from `collections.abc` instead: `Iterator`
 ]
 
@@ -339,6 +330,12 @@ unfixable = ["B"]
 
 # Skip non UTF-8 test files
 exclude = ["tests/**/invalid_file*"]
+
+# The code has noqa comments for these rules, although ruff.toml does not
+# enable them. The comments mark deliberate code, for example the catch-all
+# except blocks (BLE001). Without this list, RUF100 reports these noqa
+# comments as unused.
+external = ["BLE001", "E402", "E501", "N801", "PLR0917", "SLF001"]
 
 # B008 Do not perform function calls in argument defaults.
 # The call is performed only once at function definition time.

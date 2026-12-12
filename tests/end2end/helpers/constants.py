@@ -15,7 +15,7 @@ BROKEN_RST_MARKUP = """
 
   - AAA
   ---
-    """.strip()  # noqa: W291, W293
+    """.strip()
 
 RST_STRING_THAT_NEEDS_HTML_ESCAPING = """
 -

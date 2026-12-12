@@ -47,9 +47,9 @@ class Test(E2ECase):
 
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has parent "
-                "requirement relations. For now, manually delete the relations,"
-                " rename the UID, recreate the relations."
+                "Renaming a node UID when the node has parent relations. "
+                "For now, manually delete the relations, rename the UID, "
+                "recreate the relations."
             )
 
             form_edit_requirement.assert_uid_field_contains("Modified UID")
@@ -63,8 +63,7 @@ class Test(E2ECase):
             )
             form_edit_requirement.assert_error_not_present(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has parent "
-                "requirement relations."
+                "Renaming a node UID when the node has parent relations."
             )
 
             # Clearing the UID entirely (instead of typing a replacement) is
@@ -75,15 +74,14 @@ class Test(E2ECase):
             form_edit_requirement.do_clear_field("UID")
 
             form_edit_requirement.do_form_submit_and_catch_error(
-                "Requirement with parent or child relations must have an UID. "
-                "Either provide its UID, or "
-                "delete the requirement relations."
+                "Node with parent or child relations must have a UID. "
+                "Either provide its UID, or delete the relations."
             )
             form_edit_requirement.assert_error(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has parent "
-                "requirement relations. For now, manually delete the relations,"
-                " rename the UID, recreate the relations."
+                "Renaming a node UID when the node has parent relations. "
+                "For now, manually delete the relations, rename the UID, "
+                "recreate the relations."
             )
 
             form_edit_requirement.assert_uid_field_has_restore_button()
@@ -92,12 +90,11 @@ class Test(E2ECase):
 
             form_edit_requirement.assert_uid_field_contains("REQ-002")
             form_edit_requirement.assert_error_not_present(
-                "Requirement with parent or child relations must have an UID."
+                "Node with parent or child relations must have a UID."
             )
             form_edit_requirement.assert_error_not_present(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has parent "
-                "requirement relations."
+                "Renaming a node UID when the node has parent relations."
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

@@ -49,15 +49,15 @@ class Test(E2ECase):
 
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has parent "
-                "requirement relations. For now, manually delete the relations,"
-                " rename the UID, recreate the relations."
+                "Renaming a node UID when the node has parent relations. "
+                "For now, manually delete the relations, rename the UID, "
+                "recreate the relations."
             )
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Not supported yet: "
-                "Renaming a requirement UID when the requirement has child "
-                "requirement relations. For now, manually delete the relations,"
-                " rename the UID, recreate the relations."
+                "Renaming a node UID when the node has child relations. "
+                "For now, manually delete the relations, rename the UID, "
+                "recreate the relations."
             )
             form_edit_requirement.do_form_submit_and_catch_error(
                 "Node's STATEMENT must not be empty. "

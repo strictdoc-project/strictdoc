@@ -60,7 +60,7 @@ class Test(E2ECase):
             form_edit_requirement.do_open_tab("Relations")
             form_edit_requirement.do_clear_relation_uid(1)
             form_edit_requirement.do_form_submit_and_catch_error(
-                "Requirement relation UID must not be empty."
+                "Relation UID must not be empty."
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

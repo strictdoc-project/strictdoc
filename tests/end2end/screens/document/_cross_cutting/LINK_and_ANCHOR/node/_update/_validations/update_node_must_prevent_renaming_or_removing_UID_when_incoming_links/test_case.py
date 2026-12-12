@@ -41,8 +41,9 @@ class Test(E2ECase):
             )
             form_edit_document.do_fill_in_document_uid("DOC-2")
             form_edit_document.do_form_submit_and_catch_error(
-                "Renaming a node UID when the node has incoming links is not supported yet. Please delete all incoming links first."
+                "Renaming a document UID when the document has incoming links is not supported yet. Please delete all incoming links first."
             )
+            form_edit_document.do_form_cancel()
 
             text_node_1 = screen_document.get_node(1)
             form_edit_requirement: Form_EditRequirement = (

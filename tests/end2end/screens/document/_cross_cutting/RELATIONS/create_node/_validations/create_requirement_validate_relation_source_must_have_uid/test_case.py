@@ -59,8 +59,8 @@ class Test(E2ECase):
             )
 
             form_edit_requirement.do_form_submit_and_catch_error(
-                "Requirement with parent or child relations must have an UID. "
-                "Either provide its UID, or delete the requirement relations."
+                "Node with parent or child relations must have a UID. "
+                "Either provide its UID, or delete the relations."
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

@@ -59,8 +59,7 @@ class Test(E2ECase):
             )
 
             form_edit_requirement.do_form_submit_and_catch_error(
-                'Parent requirement with an UID "REQ-DOES-NOT-EXIST" '
-                "does not exist."
+                'Parent node with a UID "REQ-DOES-NOT-EXIST" does not exist.'
             )
 
         assert test_setup.compare_sandbox_and_expected_output()

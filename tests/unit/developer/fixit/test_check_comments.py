@@ -16,6 +16,8 @@ def test_starts_with_code_word() -> None:
     assert starts_with_code_word("# project_root is a folder", 2)
     assert starts_with_code_word("# task.md disables Move", 2)
     assert starts_with_code_word("# textContent of the element", 2)
+    assert starts_with_code_word("# utf-8-sig strips the BOM", 2)
+    assert starts_with_code_word("# cargo-nextest records", 2)
     assert not starts_with_code_word("# the folder of the project", 2)
 
 

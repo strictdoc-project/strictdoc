@@ -10,6 +10,8 @@ RESERVED_STRINGS = [
     "TODO",
     "fmt:",
     "http",
+    "lint-fixme",
+    "lint-ignore",
     "mypy:",
     "noqa",
     "pragma",
@@ -26,10 +28,11 @@ def find_first_significant_char_index(text: str) -> Optional[int]:
     return None
 
 
-# A word that contains one of these characters or a lowercase letter followed
-# by an uppercase letter is a code name, for example os.path, project_root,
-# task.md or textContent. The case of a code name must not change.
-CODE_WORD_REGEX = re.compile(r"[_./()\[\]`=:<>]|[a-z][A-Z]")
+# A word that contains one of these characters, a digit or a lowercase letter
+# followed by an uppercase letter is a code name, for example os.path,
+# project_root, task.md, utf-8-sig, cargo-nextest or textContent. The case of a
+# code name must not change.
+CODE_WORD_REGEX = re.compile(r"[-_./()\[\]`=:<>0-9]|[a-z][A-Z]")
 
 # A comment that ends with 3 or more of these characters is a separator line,
 # for example "# Export ------". It does not end with a dot.
@@ -69,6 +72,9 @@ class StrictDoc_CheckCommentsRule(LintRule):
         Valid("# os.path.normpath() changes the last component."),
         Valid("# project_root is the folder of the project."),
         Valid("# textContent of the element."),
+        Valid("# utf-8-sig strips the BOM."),
+        Valid("# cargo-nextest records no source location."),
+        Valid("# lint-ignore: StrictDoc_NoLongDashes"),
         Valid("# Export ----------------------------------"),
         Valid("# ------------------------------------------"),
         Valid("# A comment with a marker: @relation(REQ-1, scope=file)"),

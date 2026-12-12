@@ -108,42 +108,7 @@ select = [
   # Return from a fixture instead of yielding when the fixture has no
   # teardown code. The other PT rules stay disabled.
   "PT022",
-  # "PTH",
-  # Use Path.mkdir() instead of os.mkdir().
-  "PTH102",
-  # Use Path.mkdir(parents=True) instead of os.makedirs().
-  "PTH103",
-  # Use Path.replace() instead of os.replace().
-  "PTH105",
-  # Use Path.rmdir() instead of os.rmdir().
-  "PTH106",
-  # Use Path.unlink() instead of os.remove().
-  "PTH107",
-  # Use Path.unlink() instead of os.unlink().
-  "PTH108",
-  # Use Path.cwd() instead of os.getcwd().
-  "PTH109",
-  # Use Path.exists() instead of os.path.exists().
-  "PTH110",
-  # Use Path.is_dir() instead of os.path.isdir().
-  "PTH112",
-  # Use Path.is_file() instead of os.path.isfile().
-  "PTH113",
-  # Use Path.stat() instead of os.stat().
-  "PTH116",
-  # Use Path.name instead of os.path.basename().
-  "PTH119",
-  # Use Path.open() instead of the built-in open().
-  "PTH123",
-  # Use Path.stat().st_mtime instead of os.path.getmtime().
-  "PTH204",
-  # Use Path.parts instead of str.split(os.sep).
-  "PTH206",
-  # Use Path.glob() or Path.rglob() instead of the glob module.
-  "PTH207",
-  # Use Path.iterdir() instead of os.listdir(). The other PTH rules stay
-  # disabled.
-  "PTH208",
+  "PTH",
   # Remove duplicate members from a type union.
   "PYI016",
   # Annotate the second parameter of __eq__ and __ne__ with object instead
@@ -346,6 +311,39 @@ ignore = [
 
     # Use `elif` instead of `else` then `if`, to reduce indentation
     "PLR5501",
+
+    # PTH100: os.path.abspath() -> Path.resolve(). 154 violations.
+    # Path.resolve() follows symbolic links, and os.path.abspath() does not.
+    # A fix changes the paths that StrictDoc reads, writes and shows for a
+    # project that uses symbolic links.
+    "PTH100",
+    # PTH111: os.path.expanduser() -> Path.expanduser(). 2 violations, in the
+    # user cache folder and the launcher.
+    # Path.expanduser() raises RuntimeError when Python cannot find the home
+    # directory. os.path.expanduser() returns the path unchanged.
+    "PTH111",
+    # PTH117: os.path.isabs() -> Path.is_absolute(). 23 violations, most of
+    # them in the project configuration, the environment and the file tree.
+    # On Windows, before Python 3.13, os.path.isabs("/foo") returns True and
+    # Path("/foo").is_absolute() returns False. StrictDoc supports Windows
+    # and Python 3.10.
+    "PTH117",
+    # PTH118: os.path.join() -> Path / "name". 370 violations.
+    # os.path.join() returns a string, and Path returns a Path object. The
+    # callers pass the result on as a string, so a fix needs str()
+    # conversions or a migration of the callers to pathlib.
+    "PTH118",
+    # PTH120: os.path.dirname() -> Path.parent. 141 violations.
+    # os.path.dirname("a") returns an empty string, and Path("a").parent
+    # returns ".". os.path.dirname() returns a string, and Path.parent
+    # returns a Path object.
+    "PTH120",
+    # PTH122: os.path.splitext() -> Path.suffix and Path.stem. 9 violations,
+    # 3 of them on uploaded file names in the main router.
+    # os.path.splitext("a/b.sdoc")[0] returns "a/b", and Path.stem returns
+    # "b". Each call needs a manual choice between Path.stem and
+    # Path.with_suffix("").
+    "PTH122",
 
     "UP035", # [*] Import from `collections.abc` instead: `Iterator`
 ]

@@ -67,7 +67,7 @@ class Node:
         """
         Follows the node's "parent relations" link. When the parent lives
         in another document, this is a real navigation (no data-testid on
-        these links — StrictDoc renders them as plain
+        these links, StrictDoc renders them as plain
         `a.requirement__link-parent`), so callers should re-locate nodes
         via Requirement.with_node(...) etc. on the new page afterwards.
         """

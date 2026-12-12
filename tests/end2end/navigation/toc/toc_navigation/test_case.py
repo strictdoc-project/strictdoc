@@ -96,7 +96,7 @@ class Test(E2ECase):
             )
 
             # "Child section" is itself a collapsed folder: its own child
-            # ("Grandchild section") must stay hidden — the branch opens up
+            # ("Grandchild section") must stay hidden: the branch opens up
             # to the anchor, not deeper than it.
             collapsible_list.assert_is_collapsed("Child section")
             collapsible_list.assert_visible_not("Grandchild section")

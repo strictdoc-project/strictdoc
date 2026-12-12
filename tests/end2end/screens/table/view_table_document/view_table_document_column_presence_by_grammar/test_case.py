@@ -39,7 +39,7 @@ class Test(E2ECase):
             screen_table.assert_column_header_not_present("Comment")
             screen_table.assert_column_header_not_present("REFS")
 
-            # TESTNODE has only TITLE — its cells for columns defined in TEST
+            # TESTNODE has only TITLE: its cells for columns defined in TEST
             # but absent from TESTNODE must carry the dimmed modifier class.
             # data-field-name uses the internal field name (uppercase), not the display label.
             screen_table.assert_table_cell_is_dimmed("TESTNODE", "STATEMENT")

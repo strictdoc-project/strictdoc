@@ -943,10 +943,16 @@ def lint_fixit(
 @task
 def lint_long_dashes(
     context: invoke.Context,
-    path: str = "strictdoc/ developer/",
+    path: str = (
+        "strictdoc/ developer/ docs/ tools/ tasks.py strictdoc_config.py "
+        "tests/end2end/ tests/screencast/ tests/unit/ tests/unit_server/"
+    ),
 ) -> None:
     # Ruff reports the en dash but not the em dash, so this Fixit rule checks
     # both. The other Fixit rules of lint-fixit do not run here.
+    # tests/integration/ is not checked: its Python files are mostly inputs
+    # of the integration tests, and one of them is not valid UTF-8 on
+    # purpose, which Fixit cannot read.
     run_invoke_with_uv(
         context,
         UvEnvironment.CHECK,

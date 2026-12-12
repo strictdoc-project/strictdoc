@@ -24,7 +24,7 @@ def _abs(path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# is_watched_document — pure logic, no I/O
+# is_watched_document: pure logic, no I/O
 # ---------------------------------------------------------------------------
 
 
@@ -63,7 +63,7 @@ def test_is_watched_document_rejects_hidden_directories(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# _process_pending_paths — hash-change logic tested directly, no timers
+# _process_pending_paths: hash-change logic tested directly, no timers
 #
 # Watchdog events are simulated by seeding _content_hashes and adding paths
 # to _pending_paths, then calling _process_pending_paths() synchronously.
@@ -95,7 +95,7 @@ def test_process_pending_ignores_rewrite_with_identical_content(
 
     watcher = _make_watcher(tmp_path, lambda: called.append(True))
     watcher._seed_content_hashes()
-    # Rewrite with the same bytes — hash is unchanged.
+    # Rewrite with the same bytes: hash is unchanged.
     document_path.write_text("[DOCUMENT]\nTITLE: Doc\n", encoding="utf8")
     watcher._pending_paths.add(_abs(document_path))
     watcher._process_pending_paths()
@@ -112,7 +112,7 @@ def test_inhibit_next_change_suppresses_rebuild_for_ui_write(
 
     watcher = _make_watcher(tmp_path, lambda: called.append(True))
     watcher._seed_content_hashes()
-    # Server registers intent before writing — no race window possible.
+    # Server registers intent before writing: no race window possible.
     watcher.inhibit_next_change(str(document_path))
     document_path.write_text("[DOCUMENT]\nTITLE: Edited\n", encoding="utf8")
     # Watchdog fires and queues the path.
@@ -131,14 +131,14 @@ def test_inhibit_is_consumed_once_so_subsequent_external_change_rebuilds(
 
     watcher = _make_watcher(tmp_path, lambda: called.append(True))
     watcher._seed_content_hashes()
-    # UI write — suppressed.
+    # UI write: suppressed.
     watcher.inhibit_next_change(str(document_path))
     document_path.write_text("[DOCUMENT]\nTITLE: Edited\n", encoding="utf8")
     watcher._pending_paths.add(_abs(document_path))
     watcher._process_pending_paths()
     assert called == []
 
-    # Subsequent external change — inhibit already consumed, rebuild fires.
+    # Subsequent external change: inhibit already consumed, rebuild fires.
     document_path.write_text("[DOCUMENT]\nTITLE: External\n", encoding="utf8")
     watcher._pending_paths.add(_abs(document_path))
     watcher._process_pending_paths()
@@ -146,7 +146,7 @@ def test_inhibit_is_consumed_once_so_subsequent_external_change_rebuilds(
 
 
 # ---------------------------------------------------------------------------
-# Real-watchdog integration — one test to verify end-to-end wiring.
+# Real-watchdog integration: one test to verify end-to-end wiring.
 # Uses a positive assertion so it exits as soon as the callback fires
 # (~debounce_seconds); the timeout is only a safety net.
 # ---------------------------------------------------------------------------

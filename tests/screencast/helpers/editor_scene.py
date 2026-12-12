@@ -93,7 +93,7 @@ def reveal_change(
     """
     Reveals whatever changed between `original_text` (already rendered by
     `render_original`) and `final_text`, one new line at a time, inserted
-    at its real position (not just appended) — so an edit in the middle
+    at its real position (not just appended), so an edit in the middle
     of the file (e.g. a field added to an existing node) reveals in
     place, not as a trailing block.
 

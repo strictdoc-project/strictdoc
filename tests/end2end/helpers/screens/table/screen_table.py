@@ -767,7 +767,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
     def do_cell_autocomplete(
         self, node_mid: str, field_name: str, field_value: str
     ) -> None:
-        # Click the cell to trigger openAutocompleteCell — turbo-stream injects
+        # Click the cell to trigger openAutocompleteCell: turbo-stream injects
         # the sdoc-autocompletable form into the cell div.
         self.test_case.click(self._cell_sel(node_mid, field_name))
         field_xpath = f"(//*[@data-testid='form-field-{field_name}'])"
@@ -777,7 +777,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # Don't click element to focus it: a real click event also fires the
         # sdoc-autocompletable "click" listener, which starts its own
         # show-all-options fetch racing the debounced fetch for field_value
-        # typed below — whichever response lands last wins, silently
+        # typed below: whichever response lands last wins, silently
         # discarding an ArrowDown selection made against the other one.
         # send_keys() focuses the field without dispatching that click.
         element.send_keys(field_value)

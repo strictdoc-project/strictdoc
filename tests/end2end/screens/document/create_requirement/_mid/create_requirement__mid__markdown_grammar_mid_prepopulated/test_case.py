@@ -7,7 +7,7 @@ user opens the "create requirement" form.
 
 Before the fix the MID field was left empty. With MID declared as Required:
 True, submitting the empty form would fail server-side validation with
-"Node's MID must not be empty." — confirming the field was not pre-populated.
+"Node's MID must not be empty.", confirming the field was not pre-populated.
 
 After the fix the form receives a pre-generated UUID, the submission succeeds,
 and the saved requirement carries a MID.

@@ -35,7 +35,7 @@ class Test(E2ECase):
             screen_table.assert_on_screen_table()
 
             # Display mode: Title is visible, meta is simply absent (no
-            # placeholder banner — that one belongs to the Document screen
+            # placeholder banner: that one belongs to the Document screen
             # only), the table shows its own empty-state placeholder.
             self.assert_text("Document title", '[data-testid="document-title"]')
             self.assert_element_not_visible(

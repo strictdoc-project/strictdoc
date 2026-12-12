@@ -217,6 +217,7 @@ class Screen_ProjectIndex(Screen):  # pylint: disable=invalid-name
         self.test_case.assert_text("Results:")
         # The search results show the range with an en dash, see
         # static_html_search.js.
+        # lint-ignore: StrictDoc_NoLongDashes
         self.test_case.assert_text(f"{range_start}–{range_end}")  # noqa: RUF001
         self.test_case.assert_text(f"from {total}")
 

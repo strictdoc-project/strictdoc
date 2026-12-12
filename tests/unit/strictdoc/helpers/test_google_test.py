@@ -27,7 +27,7 @@ def test_convert_function_name_to_gtest_macro() -> None:
         convert_function_name_to_gtest_macro("Too.Many.Dots")
 
     with pytest.raises(AssertionError):
-        convert_function_name_to_gtest_macro(123)  # Non-string input
+        convert_function_name_to_gtest_macro(123)  # Non-string input.
 
     with pytest.raises(AssertionError):
-        convert_function_name_to_gtest_macro("")  # Empty string
+        convert_function_name_to_gtest_macro("")  # Empty string.

@@ -386,7 +386,7 @@ Statement with [LINK: SOME-ANCHOR] inline.
     assert len(inline_links) == 1
     link = inline_links[0]
     assert link.link == "SOME-ANCHOR"
-    # parent chain: InlineLink -> SDocNodeField -> SDocNode
+    # Parent chain: InlineLink -> SDocNodeField -> SDocNode.
     assert link.parent is stmt_field
     assert link.parent_node() is requirement
 

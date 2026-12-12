@@ -18,7 +18,7 @@ html2pdf-footer {
 .html2pdf-footer-right {
   text-align: right;
 }
-.html2pdf-header-page_placeholder {
+.html2pdf-footer-page_placeholder {
   width: 54px; /* max for pattern 888/888 */
   flex-shrink: 0;
   text-indent: -10000px;
@@ -35,6 +35,6 @@ html2pdf-footer {
   <div class="html2pdf-footer">
     <div class="html2pdf-footer-left">{{ view_object.date_today() }}</div>
     <div class="html2pdf-footer-right"></div>
-    <div class="html2pdf-header-page_placeholder">{#- must be left empty! -#}</div>
+    <div class="html2pdf-footer-page_placeholder">{#- must be left empty! -#}</div>
   </div>
 </template>

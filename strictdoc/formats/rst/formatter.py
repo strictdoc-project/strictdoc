@@ -18,7 +18,7 @@ _RST_ORDERED_LIST_ITEM_RE = re.compile(
     r"^(\s*)(\d+[.)]\s+|[A-Za-z][.)]\s+|#[.]\s+)(.+)$"
 )
 
-# Any RST list item (used to decide whether a chunk is a list block)
+# Any RST list item (used to decide whether a chunk is a list block).
 _RST_LIST_ITEM_RE = re.compile(
     r"^(\s*)([-*+] |\d+[.)]\s+|[A-Za-z][.)]\s+|#[.]\s+)(.+)$"
 )
@@ -26,14 +26,14 @@ _RST_LIST_ITEM_RE = re.compile(
 # Lines that signal content that must not be reflowed.
 _RST_PRESERVE_LINE_RE = re.compile(
     r"^("
-    r"\s"  # Indented block (code, continuation, blockquote)
+    r"\s"  # Indented block (code, continuation, blockquote).
     r"|\.\. "  # RST directive.
     r"|::"  # Literal block marker.
     r"|\|"  # RST table cell or substitution.
     r"|\+[-=]"  # RST table border.
     r"|>"  # Blockquote.
-    r"|:[a-zA-Z]"  # Field list (:field: value)
-    r"|`{3}"  # Fenced code block (also used in some RST variants)
+    r"|:[a-zA-Z]"  # Field list (:field: value).
+    r"|`{3}"  # Fenced code block (also used in some RST variants).
     r")"
 )
 
@@ -85,8 +85,8 @@ def _wrap_list_block(lines: List[str], line_width: int) -> str:
 
 
 def _wrap_list_item(line: str, m: "re.Match[str]", line_width: int) -> str:
-    leading = m.group(1)  # Leading whitespace (nesting indent)
-    marker = m.group(2)  # Marker including trailing space(s)
+    leading = m.group(1)  # Leading whitespace (nesting indent).
+    marker = m.group(2)  # Marker including trailing space(s).
     subsequent = leading + " " * len(marker)
 
     protected = _protect_inline(line)

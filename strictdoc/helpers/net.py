@@ -2,7 +2,7 @@ import ipaddress
 import re
 from urllib.parse import urlparse
 
-# Regex for a valid hostname (RFC 1034/1035)
+# Regex for a valid hostname (RFC 1034/1035).
 HOSTNAME_REGEX = re.compile(
     r"^(?!-)[A-Za-z0-9-]{1,63}(?<!-)(\.[A-Za-z0-9-]{1,63})*$"
 )

@@ -509,7 +509,7 @@ class SDMarkdownWriter:
         r"|\d+[.)]\s"  # Ordered list.
         r"|#{1,6} "  # ATX heading.
         r"|`{3}"  # Fenced code block.
-        r"|~{3}"  # Fenced code block (tilde)
+        r"|~{3}"  # Fenced code block (tilde).
         r"|>"  # Blockquote.
         r"|\|"  # Table cell.
         r"|\s"  # Indented block.

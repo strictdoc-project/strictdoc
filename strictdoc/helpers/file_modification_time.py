@@ -13,5 +13,5 @@ def set_file_modification_time(path: str, mod_time: datetime.datetime) -> None:
 
     # Convert datetime to a timestamp.
     timestamp = mod_time.timestamp()
-    # Set the modification time (and optionally access time)
+    # Set the modification time (and optionally access time).
     os.utime(path, times=(timestamp, timestamp))

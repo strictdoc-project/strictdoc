@@ -177,7 +177,7 @@ class StrictDocLauncher(tk.Tk):
         # Configuration of the main grid.
         self.columnconfigure(0, weight=0)  # Label Spalte (fest)
         self.columnconfigure(1, weight=1)  # Entry Spalte (flexibel)
-        self.columnconfigure(2, weight=0)  # Button Spalte (fest)
+        self.columnconfigure(2, weight=0)  # Button Spalte (fest).
 
         main = ttk.Frame(self)
         main.grid(row=0, column=0, sticky="nsew", **padding)

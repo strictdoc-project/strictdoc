@@ -1303,7 +1303,7 @@ class FileTraceabilityIndex:
         # Merge strategy: overwrite any field if there's a field with same name from custom tags.
         sdoc_node_fields = source_node.get_sdoc_fields(source_node_config_entry)
 
-        # Sanity check: Nor UID neither MID must conflict (early auto-MID is allowed to be overwritten)
+        # Sanity check: Nor UID neither MID must conflict (early auto-MID is allowed to be overwritten).
         if (
             "MID" in sdoc_node.ordered_fields_lookup
             and "MID" in sdoc_node_fields

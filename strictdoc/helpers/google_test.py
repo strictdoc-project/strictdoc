@@ -16,7 +16,7 @@ def convert_function_name_to_gtest_macro(input_str: str) -> List[str]:
 
     # Google Test parts show up like this in the XML:
     # XML: MyTestPattern/MyTestHelperPattern.TestName3/3  # noqa: ERA001
-    # C++: TEST_P(MyTestHelperPattern, TestName3)
+    # C++: TEST_P(MyTestHelperPattern, TestName3).
     is_pattern_function = "/" in input_str
     if is_pattern_function:
         input_str_parts = input_str.split("/")

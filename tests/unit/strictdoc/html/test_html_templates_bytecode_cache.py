@@ -1,4 +1,6 @@
 """
+Test the Jinja bytecode cache of HTMLTemplates.
+
 HTMLTemplates keep the compiled Jinja templates in the Jinja bytecode cache,
 so that a later run loads a template instead of compiling it again.
 """

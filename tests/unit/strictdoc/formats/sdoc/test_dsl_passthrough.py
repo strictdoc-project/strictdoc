@@ -326,6 +326,8 @@ def test_024_link_with_quoted_title_keeps_quotes(
     default_project_config: ProjectConfig,
 ) -> None:
     """
+    Check that the writer keeps the quotes of a link title.
+
     The writer keeps the quotes of a title that does not need them, so the
     link text keeps its length, for example, in a grid table.
     """

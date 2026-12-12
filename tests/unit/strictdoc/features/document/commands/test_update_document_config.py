@@ -57,6 +57,8 @@ def _perform_metadata_update(
 
 def test_metadata_link_resolves_to_owning_document_after_save() -> None:
     """
+    Check that a LINK in a METADATA field resolves to its document.
+
     Regression test: saving a document METADATA field containing
     [LINK: UID] through the web-form transform must wire the
     DocumentCustomMetadataKeyValuePair.parent chain correctly, so that

@@ -75,6 +75,8 @@ def test_14__project_features__all_features_expands_when_assigned_after_construc
     tmp_path: Path,
 ) -> None:
     """
+    Check that ALL_FEATURES expands when project_features is assigned.
+
     An extending create_config() commonly assigns project_features to an
     already-constructed ProjectConfig (`config.project_features = [...]`),
     bypassing the ALL_FEATURES expansion that __init__ would otherwise do.

@@ -1,4 +1,6 @@
 """
+Test when the SDoc readers build their textX metamodels.
+
 SDReader and SDocGrammarReader build their textX metamodels on the first
 parse. A read from the cache does not build a metamodel.
 """
@@ -41,8 +43,9 @@ def count_built_meta_models(
     monkeypatch: pytest.MonkeyPatch, module: Any, reader_class: ReaderClass
 ) -> List[TextXMetaModel]:
     """
-    Start the test with no shared metamodel and record each metamodel that
-    the reader builds.
+    Record each metamodel that the reader builds.
+
+    The test starts with no shared metamodel.
     """
     built_meta_models: List[TextXMetaModel] = []
     metamodel_from_str = module.metamodel_from_str

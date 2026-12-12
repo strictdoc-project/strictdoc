@@ -1,7 +1,8 @@
 """
-Unit tests for tools/server_check.py: detecting who occupies a port, and
-safely stopping only strictdoc's own server process tree while leaving
-unrelated processes alone.
+Unit tests for tools/server_check.py.
+
+The tests cover detecting who occupies a port, and safely stopping only
+strictdoc's own server process tree while leaving unrelated processes alone.
 
 These fake `lsof`/`ps`/`pgrep`/`kill` instead of touching real OS
 processes, so they run the exact same branching logic that `invoke server`
@@ -20,8 +21,10 @@ from tools import server_check
 
 class FakeProcessTree:
     """
-    Fakes the `lsof`/`ps`/`pgrep` commands server_check.py shells out to,
-    for a small hand-built set of PIDs, parents, and children.
+    Fake the `lsof`/`ps`/`pgrep` commands that server_check.py runs.
+
+    The fake answers for a small hand-built set of PIDs, parents, and
+    children.
     """
 
     def __init__(self) -> None:

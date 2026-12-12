@@ -147,8 +147,9 @@ def test_53_both_include_and_exclude_paths() -> None:
 
 def test_54_exclude_paths() -> None:
     """
-    Verify that spaces in filenames have no effect on the exclusion/inclusion
-    of files.
+    Verify that spaces in filenames do not change the excluded files.
+
+    Spaces in filenames have no effect on the exclusion/inclusion of files.
 
     This test ensures a proper fix for the issue reported in:
     https://github.com/strictdoc-project/strictdoc/issues/2594
@@ -190,8 +191,10 @@ def test_54_exclude_paths() -> None:
 
 def test_55_include_paths_with_parentheses_in_filenames() -> None:
     """
-    Verify that parentheses in file and folder names have no effect on the
-    inclusion of files.
+    Verify that parentheses in names do not change the included files.
+
+    Parentheses in file and folder names have no effect on the inclusion of
+    files.
 
     This test ensures a proper fix for the issue reported in:
     https://github.com/strictdoc-project/strictdoc/issues/3235
@@ -236,8 +239,9 @@ def test_60_find_directories_with_include_paths_and_windows_separators() -> (
     None
 ):
     """
-    Verify that the find_directories method correctly handles include paths with
-    Windows-style path separators.
+    Verify that find_directories handles Windows-style include paths.
+
+    The include paths use Windows-style path separators.
 
     This test ensures a proper fix for the issue reported in:
     https://github.com/strictdoc-project/strictdoc/issues/2776
@@ -272,6 +276,8 @@ def test_60_find_directories_with_include_paths_and_windows_separators() -> (
 
 def test_56_include_paths_skip_folders_without_included_files() -> None:
     """
+    Check that the walk skips folders without included files.
+
     The walk does not enter the folders that cannot contain an included file,
     so these folders are not in the file tree.
     """
@@ -318,6 +324,8 @@ def test_56_include_paths_skip_folders_without_included_files() -> None:
 
 def test_57_include_paths_not_anchored_keep_all_folders() -> None:
     """
+    Check that a mask without a leading "/" keeps all folders.
+
     A mask that does not start with "/" can match in any folder, so the walk
     enters all folders.
     """
@@ -345,6 +353,8 @@ def test_57_include_paths_not_anchored_keep_all_folders() -> None:
 
 def test_58_subfolders_and_files_are_sorted() -> None:
     """
+    Check that subfolders and files are sorted.
+
     Subfolders are in alphanumeric order, so "folder2" comes before
     "folder10". Files are in the order of their names.
     """

@@ -469,8 +469,9 @@ STATEMENT: This
 
 def test_34_node_text_starting_below() -> None:
     """
-    Ensure that first text can start somewhere in the next lines after a field,
-    and that the result keeps starting newlines as separate NEWLINE-symbol.
+    Ensure that the first text can start in the lines after a field.
+
+    The result keeps the starting newlines as separate NEWLINE symbols.
     """
     input_string = """\
 FIELD1:
@@ -621,8 +622,9 @@ SPDX-Text: This
 
 def count_built_parsers(monkeypatch: pytest.MonkeyPatch) -> List[Lark]:
     """
-    Start each test with an empty parser cache and record each parser that
-    MarkerLexer builds.
+    Record each parser that MarkerLexer builds.
+
+    Each test starts with an empty parser cache.
     """
     built_parsers: List[Lark] = []
 

@@ -331,6 +331,8 @@ def test_case_40_root_slash() -> None:
 
 def test_case_41_root_slash() -> None:
     """
+    Check a mask that starts with a slash.
+
     TODO: This is the opposite of what Git's gitignore does but not fighting
           with it yet because it is less intuitive.
     """
@@ -428,6 +430,8 @@ def test_case_91_may_match_inside_skips_no_folder_for_other_masks() -> None:
 
 def test_case_92_may_match_inside_agrees_with_match() -> None:
     """
+    Check that may_match_inside() agrees with match().
+
     If match() accepts a path, may_match_inside() accepts every folder of the
     path.
     """

@@ -509,8 +509,9 @@ def count_built_meta_models(
     monkeypatch: pytest.MonkeyPatch,
 ) -> List[TextXMetaModel]:
     """
-    Start the test with no shared metamodel and record each metamodel that
-    SourceFileTraceabilityReader builds.
+    Record each metamodel that SourceFileTraceabilityReader builds.
+
+    The test starts with no shared metamodel.
     """
     built_meta_models: List[TextXMetaModel] = []
     metamodel_from_str = reader_module.metamodel_from_str
@@ -529,8 +530,10 @@ def count_built_meta_models(
 
 def create_source_input(uid: str) -> str:
     """
-    Create a file with a range marker over lines 1-3 and a line marker on
-    line 4. The range of a line marker is the marker line and the next line.
+    Create a file with a range marker and a line marker.
+
+    The range marker covers lines 1-3, and the line marker is on line 4. The
+    range of a line marker is the marker line and the next line.
     """
     return f"""
 # @relation({uid}-RANGE, scope=range_start)

@@ -3,7 +3,7 @@ import sys
 
 if len(sys.argv) <= 2:
     print("error: expect_exit: expect arguments to be provided")  # noqa: T201
-    exit(1)
+    sys.exit(1)
 
 expected_exit_code_arg = sys.argv[1]
 try:
@@ -16,7 +16,7 @@ except ValueError:
         "expect numeric exit code within range [0, 127]: "
         f"{expected_exit_code_arg}"
     )
-    exit(1)
+    sys.exit(1)
 
 args = sys.argv.copy()
 
@@ -64,6 +64,6 @@ for word in output_lines:
     print(word)  # noqa: T201
 
 if unexpected_exit_code or unexpected_content:
-    exit(1)
+    sys.exit(1)
 
-exit(0)
+sys.exit(0)

@@ -40,6 +40,7 @@ import argparse
 import os
 import re
 import shutil
+import sys
 from enum import Enum
 from pathlib import Path
 from typing import Dict, List
@@ -315,7 +316,7 @@ def main() -> None:
     path_to_input_html = args.input_file
     if not Path(path_to_input_html).is_file():
         print(f"not a file: {path_to_input_html}")  # noqa: T201
-        exit(1)
+        sys.exit(1)
 
     ECSS_EARM_Excel_Importer.import_from_file(
         path_to_input_html, args.output_dir

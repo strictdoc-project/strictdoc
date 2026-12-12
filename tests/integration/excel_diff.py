@@ -16,12 +16,12 @@ if not Path(args.lhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.lhs_file}", file=sys.stderr
     )
-    exit(1)
+    sys.exit(1)
 if not Path(args.rhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.rhs_file}", file=sys.stderr
     )
-    exit(1)
+    sys.exit(1)
 
 lhs_wb = load_workbook(args.lhs_file)
 rhs_wb = load_workbook(args.rhs_file)
@@ -31,10 +31,10 @@ rhs_sheet = rhs_wb.active
 
 if lhs_sheet.max_row != rhs_sheet.max_row:
     print("Excel files have different number of rows")  # noqa: T201
-    exit(1)
+    sys.exit(1)
 if lhs_sheet.max_column != rhs_sheet.max_column:
     print("Excel files have different number of columns")  # noqa: T201
-    exit(1)
+    sys.exit(1)
 
 errors = []
 for row_num in range(1, lhs_sheet.max_row):
@@ -50,4 +50,4 @@ if errors:
     print("Excel Diff: files are not equal:")  # noqa: T201
     for error in errors:
         print(error)  # noqa: T201
-    exit(1)
+    sys.exit(1)

@@ -357,9 +357,6 @@ ignore = [
     # Too many positional arguments
     "PLR0917",
 
-    # FIXME: Enable: Use `sys.exit()` instead of `exit`
-    "PLR1722",
-
     # Magic value used in comparison
     "PLR2004",
 

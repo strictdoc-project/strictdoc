@@ -186,7 +186,7 @@ def main() -> None:
     path_to_input_html = args.input_file
     if not Path(path_to_input_html).is_file():
         print(f"not a file: {path_to_input_html}")  # noqa: T201
-        exit(1)
+        sys.exit(1)
 
     sdoc = ConfluenceHTMLTableImport.import_from_file(path_to_input_html)
     print(sdoc)  # noqa: T201

@@ -15,15 +15,15 @@ if not Path(args.lhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.lhs_file}", file=sys.stderr
     )
-    exit(1)
+    sys.exit(1)
 if not Path(args.rhs_file).exists():
     print(  # noqa: T201
         f"error: path does not exist: {args.rhs_file}", file=sys.stderr
     )
-    exit(1)
+    sys.exit(1)
 
 if not filecmp.cmp(args.lhs_file, args.rhs_file):
     print(  # noqa: T201
         f"error: files {args.lhs_file} and {args.rhs_file} are not identical"
     )
-    exit(1)
+    sys.exit(1)

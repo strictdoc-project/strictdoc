@@ -47,7 +47,7 @@ def write_drawio_strictdoc_config(
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, format, *args: Any) -> None:  # noqa: A002, ARG002
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002, ARG002
         pass
 
 

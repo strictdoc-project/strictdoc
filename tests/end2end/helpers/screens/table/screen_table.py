@@ -1,6 +1,9 @@
+from typing import Optional
+
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 from seleniumbase import BaseCase
 
@@ -53,7 +56,9 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
             col_name,
         )
 
-    def assert_col_sort_state(self, col_name: str, state) -> None:
+    def assert_col_sort_state(
+        self, col_name: str, state: Optional[str]
+    ) -> None:
         # state: 'asc', 'desc', or None (unsorted)
         element = self.test_case.find_element(
             f'[data-testid="col-header-{col_name}"]'
@@ -82,7 +87,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         )
 
     def wait_for_col_sort_state(
-        self, col_name: str, state, timeout: float = 5
+        self, col_name: str, state: Optional[str], timeout: float = 5
     ) -> None:
         # Polls data-sort on the column header until it matches `state`. Use
         # after do_click_col_sort_btn_without_scrolling, which dispatches the
@@ -269,7 +274,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # MutationObserver that re-applies the row filter: is_displayed() is
         # immediate and would race the observer callback that sets `hidden` on
         # the new row elements.
-        def _all_hidden(_) -> bool:
+        def _all_hidden(_: WebDriver) -> bool:
             rows = self.test_case.find_elements(
                 f'tr[data-row-type="{row_type}"]'
             )
@@ -594,7 +599,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # execute_script is immediate and would race against the fetch response
         # updating the DOM, so a plain assert_cell_dom_text immediately after the
         # trigger would fail intermittently.
-        def _cell_text_equals(_) -> bool:
+        def _cell_text_equals(_: WebDriver) -> bool:
             actual = self.test_case.execute_script(
                 f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
                 f"return c ? c.textContent.trim() : null;"
@@ -609,7 +614,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         # Polls the cell's textContent until it contains `text`. Use after a
         # save that triggers cross-node turbo-stream updates: those arrive
         # asynchronously, so an immediate substring check would race.
-        def _cell_text_contains(_) -> bool:
+        def _cell_text_contains(_: WebDriver) -> bool:
             actual = self.test_case.execute_script(
                 f"const c = document.getElementById('cell-{node_mid}-{field_name}');"
                 f"return c ? c.textContent.trim() : null;"

@@ -33,25 +33,25 @@ pytestmark = pytest.mark.filterwarnings(
 )
 
 
-def child_process_that_multiplies_by_two(input_number) -> int:
+def child_process_that_multiplies_by_two(input_number: int) -> int:
     return input_number * 2
 
 
-def child_process_that_fails(_) -> NoReturn:
+def child_process_that_fails(_: int) -> NoReturn:
     msg = "This child process always fails."
     raise AssertionError(msg)
 
 
-def child_that_sigterms_itself_and_hangs(_) -> None:
+def child_that_sigterms_itself_and_hangs(_: int) -> None:
     os.kill(os.getpid(), signal.SIGTERM)
     sleep(120)
 
 
-def child_process_that_reads_the_worker_context(_) -> Any:
+def child_process_that_reads_the_worker_context(_: int) -> Any:
     return get_worker_context()
 
 
-def child_process_that_returns_its_process_id(_) -> int:
+def child_process_that_returns_its_process_id(_: int) -> int:
     return os.getpid()
 
 
@@ -63,12 +63,12 @@ class ExceptionWithKeywordOnlyInit(Exception):
     exception has to be pickled back from a worker process.
     """
 
-    def __init__(self, *, title) -> None:
+    def __init__(self, *, title: str) -> None:
         super().__init__(title)
         self.title = title
 
 
-def child_process_that_raises_an_unpicklable_exception(_) -> NoReturn:
+def child_process_that_raises_an_unpicklable_exception(_: int) -> NoReturn:
     raise ExceptionWithKeywordOnlyInit(title="This exception is not picklable.")
 
 
@@ -324,7 +324,7 @@ def test_run_parallel_below_the_threshold_raises_the_child_process_exception() -
 
 @pytest.mark.parametrize("dynamic", [False, True])
 def test_run_parallel_with_context_runs_in_process_below_the_threshold(
-    dynamic,
+    dynamic: bool,
 ) -> None:
     parallelizer = MultiprocessingParallelizer(dynamic=dynamic)
 

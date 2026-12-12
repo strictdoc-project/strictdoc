@@ -15,7 +15,7 @@ class Screen_SourceFileCoverage:
         self.test_case.wait_for_ready_state_complete()
         self.assert_no_js_errors()
 
-    def assert_contains_text(self, text) -> None:
+    def assert_contains_text(self, text: str) -> None:
         self.test_case.assert_element(
             f"//*[contains(., '{text}')]",
             by=By.XPATH,

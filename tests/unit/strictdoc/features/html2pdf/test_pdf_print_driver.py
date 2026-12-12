@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 from subprocess import CalledProcessError
 from typing import List, Tuple
 
@@ -23,7 +24,7 @@ RuntimeError: GET request failed: https://example.com/LATEST_RELEASE
 
 
 @pytest.fixture(name="home")
-def fixture_home(monkeypatch, tmp_path) -> str:
+def fixture_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> str:
     home = str(tmp_path / "home")
     # os.path.expanduser() reads HOME on POSIX and USERPROFILE on Windows.
     monkeypatch.setenv("HOME", home)
@@ -35,7 +36,7 @@ def fixture_home(monkeypatch, tmp_path) -> str:
 
 
 def get_html2pdf4doc_cache_dir(
-    monkeypatch, project_config: ProjectConfig
+    monkeypatch: pytest.MonkeyPatch, project_config: ProjectConfig
 ) -> str:
     commands: List[List[str]] = []
 
@@ -58,7 +59,9 @@ def get_html2pdf4doc_cache_dir(
 
 
 @pytest.mark.usefixtures("home")
-def test_10_default_config_uses_the_user_cache_dir(monkeypatch) -> None:
+def test_10_default_config_uses_the_user_cache_dir(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     project_config = ProjectConfig.default_config()
     assert project_config.is_default_dir_for_sdoc_cache
 
@@ -70,7 +73,9 @@ def test_10_default_config_uses_the_user_cache_dir(monkeypatch) -> None:
 
 
 @pytest.mark.usefixtures("home")
-def test_11_configured_cache_dir_is_used(monkeypatch, tmp_path) -> None:
+def test_11_configured_cache_dir_is_used(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     project_config = ProjectConfig(dir_for_sdoc_cache=str(tmp_path / "cache"))
     assert not project_config.is_default_dir_for_sdoc_cache
 
@@ -80,7 +85,9 @@ def test_11_configured_cache_dir_is_used(monkeypatch, tmp_path) -> None:
 
 
 @pytest.mark.usefixtures("home")
-def test_12_cache_dir_from_environment_is_used(monkeypatch) -> None:
+def test_12_cache_dir_from_environment_is_used(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setenv("STRICTDOC_CACHE_DIR", "Output/_cache")
     project_config = ProjectConfig.default_config()
     assert not project_config.is_default_dir_for_sdoc_cache
@@ -130,7 +137,9 @@ def test_22_message_shows_the_last_stderr_line() -> None:
 
 
 @pytest.mark.usefixtures("home")
-def test_23_failed_print_raises_with_the_message(monkeypatch) -> None:
+def test_23_failed_print_raises_with_the_message(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setattr(
         PDFPrintDriver,
         "run_html2pdf4doc",
@@ -146,7 +155,9 @@ def test_23_failed_print_raises_with_the_message(monkeypatch) -> None:
     )
 
 
-def test_30_stderr_is_passed_through_and_its_tail_is_kept(capfd) -> None:
+def test_30_stderr_is_passed_through_and_its_tail_is_kept(
+    capfd: pytest.CaptureFixture[str],
+) -> None:
     # The child process writes \r\n line endings as bytes, as a Python
     # process does on Windows, so that the test is the same on all platforms.
     script = (

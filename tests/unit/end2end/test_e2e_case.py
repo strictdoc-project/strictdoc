@@ -6,7 +6,11 @@ from seleniumbase import BaseCase
 from tests.end2end.e2e_case import E2ECase
 
 
-def _assert_no_js_errors(base_case, *, exclude=None) -> None:  # noqa: ARG001
+def _assert_no_js_errors(
+    base_case: BaseCase,
+    *,
+    exclude: object = None,  # noqa: ARG001
+) -> None:
     base_case.driver.get_log("browser")
     msg = "Failed to load resource"
     raise AssertionError(msg)

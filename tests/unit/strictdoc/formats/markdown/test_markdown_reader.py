@@ -1178,7 +1178,7 @@ Grammar: requirements.gra.md
     ],
 )
 def test_043_front_matter_rejects_invalid_yaml(
-    front_matter, expected_error, expected_line
+    front_matter: str, expected_error: str, expected_line: int
 ) -> None:
     markdown_content = f"---\n{front_matter}---\n\n# Document title\n"
 

@@ -2,12 +2,15 @@
 @relation(SDOC-SRS-136, scope=file)
 """
 
+from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.formats.sdoc.writer import SDWriter
 
 
-def test_001_parent_relation_without_role(default_project_config) -> None:
+def test_001_parent_relation_without_role(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -47,7 +50,9 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_002_parent_relation_with_refines_role(default_project_config) -> None:
+def test_002_parent_relation_with_refines_role(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -89,7 +94,7 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_003_file_relations(default_project_config) -> None:
+def test_003_file_relations(default_project_config: ProjectConfig) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc
@@ -141,7 +146,9 @@ RELATIONS:
     assert input_sdoc == output
 
 
-def test_004_file_relations_element_and_id(default_project_config) -> None:
+def test_004_file_relations_element_and_id(
+    default_project_config: ProjectConfig,
+) -> None:
     input_sdoc = """
 [DOCUMENT]
 TITLE: Test Doc

@@ -9,6 +9,8 @@ extend-exclude = ["submodules"]
 select = [
   "A",
   # "ANN",
+  # Annotate the types of function arguments.
+  "ANN001",
   # Annotate the type of *args parameters.
   "ANN002",
   # Annotate the type of **kwargs parameters.

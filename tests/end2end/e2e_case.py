@@ -10,11 +10,12 @@ from urllib.parse import urlparse, urlunparse
 
 from selenium.common import WebDriverException
 from selenium.webdriver.common.by import By
+from selenium.webdriver.remote.webelement import WebElement
 from seleniumbase import BaseCase
 
 
 def selenium_connection_error_retry_handler(
-    times,
+    times: int,
 ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """
     Catching the Selenium exceptions to fix a sporadic ERR_CONNECTION_REFUSED
@@ -25,7 +26,7 @@ def selenium_connection_error_retry_handler(
     https://github.com/strictdoc-project/strictdoc/issues/1217
     """
 
-    def decorator(func) -> Callable[..., Any]:
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         def newfn(*args: Any, **kwargs: Any) -> Any:
             final_exception = None
             for attempt in range(1, times + 1):
@@ -63,11 +64,16 @@ def selenium_connection_error_retry_handler(
 
 class E2ECase(BaseCase):
     @selenium_connection_error_retry_handler(3)
-    def open(self, url) -> None:  # noqa: A003
+    def open(self, url: str) -> None:  # noqa: A003
         super().open(url)
 
     @selenium_connection_error_retry_handler(3)
-    def assert_element(self, selector, by="css selector", timeout=None) -> None:
+    def assert_element(
+        self,
+        selector: str,
+        by: str = "css selector",
+        timeout: Optional[float] = None,
+    ) -> None:
         super().assert_element(selector, by, timeout)
 
     def assert_no_js_errors(
@@ -125,7 +131,7 @@ class E2ECase(BaseCase):
                 raise AssertionError(msg) from exception
             raise
 
-    def do_paste_text_via_js(self, element, text: str) -> None:
+    def do_paste_text_via_js(self, element: WebElement, text: str) -> None:
         # Simulates a paste event on a DOM element with arbitrary text content.
         # Cross-platform clipboard access is unreliable in headless Selenium.
         self.execute_script(

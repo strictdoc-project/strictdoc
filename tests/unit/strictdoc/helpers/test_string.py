@@ -74,7 +74,7 @@ def test_is_safe_alphanumeric_string() -> None:
 
 
 def test_interpolate_at_pattern_lazy() -> None:
-    def resolver(variable_name) -> str:
+    def resolver(variable_name: str) -> str:
         replacements = {"GIT_VERSION": "abcd123", "GIT_BRANCH": "main"}
         return replacements[variable_name]
 

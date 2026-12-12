@@ -8,7 +8,7 @@ class Form_ImportReqIF(Form):  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         super().__init__(test_case)
 
-    def do_choose_file(self, path_to_reqif_sample) -> None:
+    def do_choose_file(self, path_to_reqif_sample: str) -> None:
         reqif_input_field = self.test_case.find_element(
             "//*[@data-testid='form-reqif_file-field']"
         )

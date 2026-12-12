@@ -2,6 +2,8 @@
 @relation(SDOC-SRS-34, SDOC-SRS-141, scope=file)
 """
 
+from typing import Optional
+
 import pytest
 
 from strictdoc.formats.sdoc.error_handling import StrictDocSemanticError
@@ -322,7 +324,9 @@ def test_30_parser_dedents_field_lines() -> None:
         "override default with user value",
     ],
 )
-def test_40_default_scope(input_string, default_scope, expected_type) -> None:
+def test_40_default_scope(
+    input_string: str, default_scope: Optional[str], expected_type: type
+) -> None:
     source_node = MarkerParser.parse(
         input_string=input_string,
         line_start=1,

@@ -6,7 +6,7 @@ from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.models.grammar_element import (
     GrammarElementFieldString,
 )
-from strictdoc.formats.sdoc.models.node import SDocNodeField
+from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
 
 
@@ -21,7 +21,7 @@ def test_01_empty_requirement_as_starting_point() -> None:
 
 
 def test_02_mutating_with_a_field() -> None:
-    def enumerate_field_titles(requirement) -> List[str]:
+    def enumerate_field_titles(requirement: SDocNode) -> List[str]:
         return list(map(lambda f: f.field_name, requirement.enumerate_fields()))
 
     document = SDocObjectFactory.create_document("TestDoc")

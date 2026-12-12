@@ -15,7 +15,7 @@ def _make_project_config(line_width: int) -> ProjectConfig:
 
 
 def test_sdwriter_no_wrap_when_line_width_not_set(
-    default_project_config,
+    default_project_config: ProjectConfig,
 ) -> None:
     long_line = "A" * 100
     input_sdoc = f"""\

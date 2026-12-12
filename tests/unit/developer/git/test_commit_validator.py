@@ -3,7 +3,7 @@ import pytest
 from developer.git.commit_validator import validate_commits
 
 
-def test_validate_commit(monkeypatch) -> None:
+def test_validate_commit(monkeypatch: pytest.MonkeyPatch) -> None:
     # WIP is a local-dev-only bypass: validate_commits() disables it whenever
     # GITHUB_ACTIONS is set (see is_github_ci()). Unset it here so the WIP
     # cases below exercise that bypass deterministically, regardless of

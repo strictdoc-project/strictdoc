@@ -18,7 +18,7 @@ UTF8_BOM_STR = UTF8_BOM_BYTES.decode("utf-8")
         ("Hello", "Hello"),
     ],
 )
-def test_file_open_read_utf8(initial_text, expected_text) -> None:
+def test_file_open_read_utf8(initial_text: str, expected_text: str) -> None:
     tmp_file = tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", delete=False
     )

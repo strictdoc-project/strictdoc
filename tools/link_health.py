@@ -25,12 +25,23 @@ response').
 
 import argparse
 import multiprocessing
+import multiprocessing.queues
 import re
 import sys
 from enum import Enum
 from pathlib import Path
 from queue import Empty
-from typing import Any, Iterator, List, Union
+from typing import (
+    Any,
+    Callable,
+    Dict,
+    Iterable,
+    Iterator,
+    List,
+    Optional,
+    Tuple,
+    Union,
+)
 
 import requests
 import yaml
@@ -66,12 +77,14 @@ class Parallelizer:
         return True
 
     @staticmethod
-    def create(parallelize) -> Union["Parallelizer", "NullParallelizer"]:
+    def create(parallelize: bool) -> Union["Parallelizer", "NullParallelizer"]:
         if parallelize:
             return Parallelizer()
         return NullParallelizer()
 
-    def run_parallel(self, contents, processing_func) -> Iterator[Any]:
+    def run_parallel(
+        self, contents: Iterable[Any], processing_func: Callable[[Any], Any]
+    ) -> Iterator[Any]:
         size = 0
         for content_idx, content in enumerate(contents):
             self.input_queue.put((content_idx, content, processing_func))
@@ -93,7 +106,10 @@ class Parallelizer:
         return map(lambda r: r[1], sorted(results, key=lambda r: r[0]))
 
     @staticmethod
-    def _run(input_queue, output_queue) -> None:
+    def _run(
+        input_queue: "multiprocessing.queues.Queue[Any]",
+        output_queue: "multiprocessing.queues.Queue[Any]",
+    ) -> None:
         while True:
             content_idx, content, processing_func = input_queue.get(block=True)
             result = processing_func(content)
@@ -104,7 +120,9 @@ class Parallelizer:
 
 class NullParallelizer:
     @staticmethod
-    def run_parallel(contents, processing_func) -> List[Any]:
+    def run_parallel(
+        contents: Iterable[Any], processing_func: Callable[[Any], Any]
+    ) -> List[Any]:
         results = []
         for content in contents:
             results.append(processing_func(content))
@@ -220,7 +238,7 @@ class ResponseData:
         self.expected = True
 
 
-def head_request(link) -> ResponseData:
+def head_request(link: str) -> ResponseData:
     try:
         response = requests.head(
             link, timeout=(CONNECT_TIMEOUT, CONNECT_TIMEOUT), headers=HEADERS
@@ -230,7 +248,7 @@ def head_request(link) -> ResponseData:
         return ResponseData.create_from_exception(link, exception)
 
 
-def get_request(*, link, verify: bool) -> ResponseData:
+def get_request(*, link: str, verify: bool) -> ResponseData:
     try:
         response = requests.get(
             link,
@@ -245,7 +263,9 @@ def get_request(*, link, verify: bool) -> ResponseData:
         return ResponseData.create_from_exception(link, exception)
 
 
-def check_link(link_and_exceptions) -> ResponseData:
+def check_link(
+    link_and_exceptions: Tuple[str, Dict[str, Optional[str]]],
+) -> ResponseData:
     link = link_and_exceptions[0]
     exceptions = link_and_exceptions[1]
 
@@ -291,7 +311,7 @@ def check_link(link_and_exceptions) -> ResponseData:
     return get_response
 
 
-def find_links(input_content) -> List[str]:
+def find_links(input_content: str) -> List[str]:
     # This regex is extremely simple, but it does the job for the links
     # encountered and put under test so far.
     part_regex = r"[A-Za-z0-9_\-%+]+"

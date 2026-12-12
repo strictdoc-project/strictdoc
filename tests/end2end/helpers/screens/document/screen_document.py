@@ -7,6 +7,7 @@ from selenium.webdriver import ActionChains
 from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 from seleniumbase import BaseCase
 
@@ -40,7 +41,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     def assert_not_empty_document(self) -> None:
         super().assert_not_empty_view("document-root-placeholder")
 
-    def assert_target_by_anchor(self, anchor) -> None:
+    def assert_target_by_anchor(self, anchor: str) -> None:
         # check if the link was successfully clicked
         # and that the target is highlighted
         targeted_anchor = f"sdoc-anchor[id='{anchor}']:target"
@@ -57,7 +58,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         # is the content div (js-toc_highlighting-content_root), which
         # clips its content via overflow, not the outer window, so
         # visibility must be checked against that container's own bounds.
-        def _node_is_in_viewport(_) -> bool:
+        def _node_is_in_viewport(_: WebDriver) -> bool:
             return self.test_case.execute_script(
                 """
                 const el = document.getElementById(arguments[0]);
@@ -144,7 +145,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         return top
 
     def wait_for_new_requirement_form_visible(self) -> None:
-        def _form_top(_) -> dict | None:
+        def _form_top(_: WebDriver) -> dict | None:
             return self.test_case.execute_script(
                 """
                 // New forms have data-js-scroll-into-view on the inner form.
@@ -255,7 +256,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     ) -> None:
         last_top: list[float | None] = [None]
 
-        def _anchor_top_matches(_) -> bool:
+        def _anchor_top_matches(_: WebDriver) -> bool:
             top = self.test_case.execute_script(
                 """
                 const anchor = document.getElementById(arguments[0]);
@@ -319,7 +320,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     ) -> None:
         last_gap: list[float | None] = [None]
 
-        def _scrolled_to_end(_) -> bool:
+        def _scrolled_to_end(_: WebDriver) -> bool:
             gap = self.test_case.execute_script(
                 """
                 const container = document.querySelector(
@@ -357,7 +358,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     ) -> None:
         last_top: list[float | None] = [None]
 
-        def _node_top_matches(_) -> bool:
+        def _node_top_matches(_: WebDriver) -> bool:
             top = self.test_case.execute_script(
                 """
                 const node = [...document.querySelectorAll('sdoc-node')]

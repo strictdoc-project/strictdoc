@@ -3,22 +3,25 @@
 """
 
 from types import SimpleNamespace
+from typing import List
 
 import pytest
 
 from strictdoc.core.document_tree import DocumentTree
+from strictdoc.core.project_config import ProjectConfig
 from strictdoc.core.traceability_index import TraceabilityIndex
 from strictdoc.core.traceability_index_builder import TraceabilityIndexBuilder
 from strictdoc.core.validation_error import (
     MultipleValidationErrorAsList,
 )
 from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.inline_link import InlineLink
 from tests.unit.helpers.document_builder import DocumentBuilder
 
 
 def _build_traceability_index(
-    document_list, project_config
+    document_list: List[SDocDocument], project_config: ProjectConfig
 ) -> TraceabilityIndex:
     document_tree = DocumentTree(
         file_tree=[],

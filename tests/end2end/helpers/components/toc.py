@@ -74,19 +74,23 @@ class TOC:  # pylint: disable=invalid-name
 
     # TOC links/anchors
 
-    def do_toc_go_to_anchor(self, anchor) -> None:
+    def do_toc_go_to_anchor(self, anchor: str) -> None:
         self.test_case.click_xpath(
             f"//*[@data-testid='toc-list']//a[@href='#{anchor}']"
         )
 
-    def assert_toc_link_has_attribute(self, anchor, attribute) -> None:
+    def assert_toc_link_has_attribute(
+        self, anchor: str, attribute: str
+    ) -> None:
         # toc link has attribute
         self.test_case.assert_element(
             f"//*[@data-testid='toc-list']//a[@href='#{anchor}'][@{attribute}]",
             by=By.XPATH,
         )
 
-    def assert_toc_link_has_not_attribute(self, anchor, attribute) -> None:
+    def assert_toc_link_has_not_attribute(
+        self, anchor: str, attribute: str
+    ) -> None:
         # toc link has not attribute
         self.test_case.assert_element(
             f"//*[@data-testid='toc-list']//a[@href='#{anchor}'][not(@{attribute})]",

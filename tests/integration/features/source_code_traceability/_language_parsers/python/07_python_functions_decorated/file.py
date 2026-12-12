@@ -1,16 +1,16 @@
 #
 # Some No-Op Decorators.
 #
-def decorator_1(func) -> object:
+def decorator_1(func: object) -> object:
     return func
 
-def decorator_2(func) -> object:
+def decorator_2(func: object) -> object:
     return func
 
-def decorator_3(func) -> object:
+def decorator_3(func: object) -> object:
     return func
 
-def decorator_4(func) -> object:
+def decorator_4(func: object) -> object:
     return func
 
 class Foo:

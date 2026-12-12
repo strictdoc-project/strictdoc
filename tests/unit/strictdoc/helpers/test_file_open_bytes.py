@@ -17,7 +17,9 @@ from strictdoc.helpers.file_system import UTF8_BOM_BYTES, file_open_read_bytes
         (b"Hello", b"Hello"),
     ],
 )
-def test_file_open_read_bytes(initial_bytes, expected_bytes) -> None:
+def test_file_open_read_bytes(
+    initial_bytes: bytes, expected_bytes: bytes
+) -> None:
     tmp_file = tempfile.NamedTemporaryFile(mode="wb", delete=False)
     tmp_path = tmp_file.name
 

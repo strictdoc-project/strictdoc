@@ -72,7 +72,7 @@ def test_13__project_features__all_features_expands_via_constructor() -> None:
 
 
 def test_14__project_features__all_features_expands_when_assigned_after_construction(
-    tmp_path,
+    tmp_path: Path,
 ) -> None:
     """
     An extending create_config() commonly assigns project_features to an
@@ -131,7 +131,9 @@ def test_33_exclude_source_paths_bad_mask() -> None:
         _ = ProjectConfig(exclude_source_paths=[" "])
 
 
-def test_34_exclude_paths_from_gitignore_tracked_separately(tmp_path) -> None:
+def test_34_exclude_paths_from_gitignore_tracked_separately(
+    tmp_path: Path,
+) -> None:
     (tmp_path / ".gitignore").write_text(
         "output/\n# a comment\n\nbuild/\n",
         encoding="utf8",
@@ -203,7 +205,7 @@ def test_62_validate_invalid_port() -> None:
 #
 # draw.io editor.
 #
-def test_65_drawio_url_default_and_custom(tmp_path) -> None:
+def test_65_drawio_url_default_and_custom(tmp_path: Path) -> None:
     project_config = ProjectConfig(project_features=["DRAWIO"])
     assert project_config.get_drawio_url() == "https://embed.diagrams.net"
     # The diagram widget works only on the server.
@@ -217,14 +219,14 @@ def test_65_drawio_url_default_and_custom(tmp_path) -> None:
     assert project_config.get_drawio_url() == "http://localhost:8080/"
 
 
-def test_66_drawio_url_must_be_http_url(tmp_path) -> None:
+def test_66_drawio_url_must_be_http_url(tmp_path: Path) -> None:
     project_config = ProjectConfig(drawio_url="localhost:8080")
     project_config.input_paths = [str(tmp_path)]
     with pytest.raises(ValueError, match="drawio_url"):
         project_config.validate_and_finalize()
 
 
-def test_67_drawio_path_folder_or_archive(tmp_path) -> None:
+def test_67_drawio_path_folder_or_archive(tmp_path: Path) -> None:
     (tmp_path / "drawio").mkdir()
     (tmp_path / "drawio" / "index.html").write_text("editor")
     with zipfile.ZipFile(tmp_path / "draw.war", "w") as archive:
@@ -248,7 +250,7 @@ def test_67_drawio_path_folder_or_archive(tmp_path) -> None:
     assert "/drawio/" in project_config.exclude_source_paths
 
 
-def test_68_drawio_path_errors(tmp_path) -> None:
+def test_68_drawio_path_errors(tmp_path: Path) -> None:
     (tmp_path / "empty").mkdir()
     (tmp_path / "draw.war").write_text("not an archive")
     for options_, message_ in (
@@ -322,7 +324,9 @@ def create_config():
         Path(path).unlink()
 
 
-def test_72_config_path_prefers_python_config_in_directory(tmp_path) -> None:
+def test_72_config_path_prefers_python_config_in_directory(
+    tmp_path: Path,
+) -> None:
     (tmp_path / "strictdoc_config.py").write_text(
         """\
 from strictdoc.core.project_config import ProjectConfig
@@ -343,7 +347,9 @@ def create_config():
     assert config.config_path == str(tmp_path / "strictdoc_config.py")
 
 
-def test_73_config_path_points_to_toml_config_in_directory(tmp_path) -> None:
+def test_73_config_path_points_to_toml_config_in_directory(
+    tmp_path: Path,
+) -> None:
     (tmp_path / "strictdoc.toml").write_text(
         '[project]\ntitle = "TOML config"\n'
     )
@@ -356,7 +362,9 @@ def test_73_config_path_points_to_toml_config_in_directory(tmp_path) -> None:
     assert config.config_path == str(tmp_path / "strictdoc.toml")
 
 
-def test_74_config_path_without_config_file_in_directory(tmp_path) -> None:
+def test_74_config_path_without_config_file_in_directory(
+    tmp_path: Path,
+) -> None:
     config = ProjectConfigLoader.load_from_path_or_get_default(
         path_to_config=str(tmp_path)
     )
@@ -365,7 +373,7 @@ def test_74_config_path_without_config_file_in_directory(tmp_path) -> None:
     assert config.config_path is None
 
 
-def test_80_lazy_document_loading_threshold_from_config(tmp_path) -> None:
+def test_80_lazy_document_loading_threshold_from_config(tmp_path: Path) -> None:
     path_to_config = tmp_path / "strictdoc_config.py"
     path_to_config.write_text(
         """\
@@ -383,7 +391,7 @@ def create_config():
 
 
 def test_81_lazy_document_loading_threshold_default_when_absent(
-    tmp_path,
+    tmp_path: Path,
 ) -> None:
     path_to_config = tmp_path / "strictdoc_config.py"
     path_to_config.write_text(
@@ -401,7 +409,7 @@ def create_config():
     assert project_config.lazy_document_loading_threshold == 200
 
 
-def test_90_gitignore_with_utf8_bom(tmp_path) -> None:
+def test_90_gitignore_with_utf8_bom(tmp_path: Path) -> None:
     path_to_config = tmp_path / "strictdoc_config.py"
     path_to_config.write_text(
         """\

@@ -27,7 +27,7 @@ MOBILE_SEC_REQ = "(Mobile App Component) Security Requirements"
 
 
 class ExportQuestionnaires:
-    def __init__(self, project_config, parallelizer) -> None:
+    def __init__(self, project_config: ProjectConfig, parallelizer: Parallelizer) -> None:
         self.project_config = project_config
         self.parallelizer = parallelizer
         self.traceability_index: Optional[TraceabilityIndex] = None
@@ -91,17 +91,17 @@ class ExportQuestionnaires:
                 # enforce columns width
                 ExcelGenerator._set_columns_width(workbook, worksheet, column_widths, fields)
 
-    def get_parent_criticality(self, node) -> str:
+    def get_parent_criticality(self, node: SDocNode) -> str:
         parent = self.get_parent(node)
         parent_criticality = parent.get_field_by_name("CRITICALITY").get_text_value().strip()
         return parent_criticality
 
-    def get_parent_statement(self, node) -> str:
+    def get_parent_statement(self, node: SDocNode) -> str:
         parent = self.get_parent(node)
         parent_statement = parent.get_field_by_name("STATEMENT").get_text_value().strip()
         return parent_statement
 
-    def get_parent(self, node) -> SDocNode:
+    def get_parent(self, node: SDocNode) -> SDocNode:
         parent: SDocNode
         parent = self.traceability_index.graph_database.get_link_values(
             link_type=GraphLinkType.NODE_TO_PARENT_NODES,
@@ -110,7 +110,7 @@ class ExportQuestionnaires:
         )[0]
         return parent
 
-    def find_doc(self, name) -> Optional[SDocDocument]:
+    def find_doc(self, name: str) -> Optional[SDocDocument]:
         document: SDocDocument
         applicable_doc = None
         for document in self.traceability_index.document_tree.document_list:

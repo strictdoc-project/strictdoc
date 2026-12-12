@@ -1,6 +1,9 @@
 from tests.end2end.e2e_case import E2ECase
 from tests.end2end.end2end_test_setup import End2EndTestSetup
 from tests.end2end.helpers.components.node.node import Node
+from tests.end2end.helpers.screens.document.screen_document import (
+    Screen_Document,
+)
 from tests.end2end.helpers.screens.project_index.screen_project_index import (
     Screen_ProjectIndex,
 )
@@ -94,7 +97,11 @@ class Test(E2ECase):
         assert test_setup.compare_sandbox_and_expected_output()
 
     def _move_top_node_above_viewport(
-        self, screen_document, *, moved_anchor: str, next_anchor: str
+        self,
+        screen_document: Screen_Document,
+        *,
+        moved_anchor: str,
+        next_anchor: str,
     ) -> None:
         # The document continues far below the moved node, so the end of the
         # document does not limit the scroll position.

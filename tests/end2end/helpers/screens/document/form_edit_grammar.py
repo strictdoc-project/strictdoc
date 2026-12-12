@@ -94,7 +94,9 @@ class Form_EditGrammar(Form):  # pylint: disable=invalid-name
             mid, "form-field-reserved_field_human_title", field_value
         )
 
-    def do_select_grammar_relation_type(self, mid, relation_type) -> None:
+    def do_select_grammar_relation_type(
+        self, mid: MID, relation_type: str
+    ) -> None:
         assert isinstance(mid, MID)
         assert isinstance(relation_type, str)
 
@@ -102,7 +104,9 @@ class Form_EditGrammar(Form):  # pylint: disable=invalid-name
 
         self.test_case.select_option_by_value(xpath, relation_type)
 
-    def do_fill_in_grammar_relation_role(self, mid, field_value) -> None:
+    def do_fill_in_grammar_relation_role(
+        self, mid: MID, field_value: str
+    ) -> None:
         assert isinstance(mid, MID)
         assert isinstance(field_value, str)
         super().do_fill_in_mid(mid, "form-field-relation-role", field_value)

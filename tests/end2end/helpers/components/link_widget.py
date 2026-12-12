@@ -3,6 +3,7 @@ from typing import List
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 
 from tests.end2end.helpers.components.field_widgets import FieldWidgets
@@ -24,7 +25,7 @@ class LinkWidget(FieldWidgets):  # pylint: disable=invalid-name
         The popup loads the options with a delay after the last keystroke.
         """
 
-        def options(_) -> List[str]:
+        def options(_: WebDriver) -> List[str]:
             return self.test_case.execute_script(
                 """
                 return [...document.querySelectorAll(arguments[0])]

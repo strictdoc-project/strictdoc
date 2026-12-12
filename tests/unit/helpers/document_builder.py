@@ -23,14 +23,14 @@ from strictdoc.helpers.paths import SDocRelativePath
 
 
 class DocumentBuilder:
-    def __init__(self, uid="DOC-1") -> None:
+    def __init__(self, uid: str = "DOC-1") -> None:
         self.project_config: ProjectConfig = ProjectConfig.default_config()
         self.document: SDocDocument = self._create_empty_document(
             self.project_config, uid
         )
         self.requirements = []
 
-    def add_requirement(self, uid) -> SDocNode:
+    def add_requirement(self, uid: str) -> SDocNode:
         parent = self.document
         statement = "System X shall do Y"
         statement_multiline = None
@@ -63,8 +63,8 @@ class DocumentBuilder:
         self,
         *,
         relation_type: str,
-        source_requirement_id,
-        target_requirement_id,
+        source_requirement_id: str,
+        target_requirement_id: str,
         role: Optional[str],
         reverse_role: Optional[str] = None,
     ) -> None:

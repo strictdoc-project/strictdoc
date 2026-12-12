@@ -155,6 +155,8 @@ def test_004_markdown_grammar_custom_grammar_relaxes_uid_and_statement_requireme
     None
 ):
     """
+    Check that a custom grammar relaxes the UID, MID and STATEMENT checks.
+
     When a document declares a Grammar import, _parse_markdown_node must accept
     heading nodes that lack UID/MID and STATEMENT, because those constraints
     belong to the default grammar only.  Field validation is deferred to the
@@ -267,6 +269,8 @@ def test_007_markdown_writer_auto_writes_mid_when_grammar_has_mid_field() -> (
     None
 ):
     """
+    Check that the writer writes the MID when the grammar declares it.
+
     When a document's grammar declares a MID field and a node doesn't have
     MID set in the file, the Markdown writer must auto-write the
     reserved_mid value so that the MID becomes permanent on the next read.
@@ -324,6 +328,8 @@ def test_008_markdown_writer_preserves_existing_mid_when_grammar_has_mid_field()
     None
 ):
     """
+    Check that the writer keeps an existing MID.
+
     When a document's grammar declares MID and a node already has a MID
     value in the document, the writer must preserve the existing MID value
     (no duplicate MID field).
@@ -381,6 +387,8 @@ def test_008_markdown_writer_preserves_existing_mid_when_grammar_has_mid_field()
 
 def test_009_markdown_writer_no_mid_when_grammar_has_no_mid_field() -> None:
     """
+    Check that the writer writes no MID when the grammar has no MID field.
+
     When the grammar does not declare a MID field, the writer must not
     inject any MID field into the output even though nodes carry a
     reserved_mid internally.
@@ -430,6 +438,8 @@ def test_010_markdown_writer_injects_mid_into_section_nodes_when_grammar_declare
     None
 ):
     """
+    Check that the writer writes the MID of SECTION nodes.
+
     When a grammar declares a MID field for the SECTION element, the writer
     auto-injects MID into SECTION nodes that do not already carry one, and
     also emits Type: SECTION as the first meta field so the reader does not
@@ -570,6 +580,8 @@ def test_011_markdown_grammar_reader_and_writer_roundtrip_reverse_role() -> (
 
 def test_012_markdown_grammar_field_declared_in_camel_case() -> None:
     """
+    Check a custom field that the grammar declares in Camel-Case.
+
     A custom grammar is free to declare an arbitrary (non-reserved) field
     name in ALL_CAPS, Camel-Case, or Camel Case. SDMarkdownReader no longer
     normalizes parsed field names, so a document must write such a field
@@ -620,6 +632,8 @@ def test_012_markdown_grammar_field_declared_in_camel_case() -> None:
 
 def test_013_markdown_grammar_reserved_field_declared_in_title_case() -> None:
     """
+    Check a reserved field that the grammar declares in another casing.
+
     The 8 reserved field roles (Title, Statement, Rationale, Comment, Level,
     Status, Tags, Prefix) back shared SDocNode accessors (reserved_title,
     reserved_statement, rationale, etc.) that hardcode the exact ALL_CAPS

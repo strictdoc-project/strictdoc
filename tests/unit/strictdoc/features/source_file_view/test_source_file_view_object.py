@@ -135,6 +135,8 @@ def test_01_view_object_holds_no_nodes_and_no_traceability_index(
 
 def test_04_node_without_statement_and_rationale(tmp_path: Path) -> None:
     """
+    Check a node without a statement and a rationale.
+
     The templates read the statement and the rationale of a node only if the
     node has them. SDocNode raises an exception for a missing field, so the
     view object must not read these fields of a node that lacks them.

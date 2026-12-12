@@ -19,8 +19,10 @@ from strictdoc.formats.sdoc_source_code.reader import (
 
 def create_lines(tmp_path: Path, source_input: str) -> List[SourceLine]:
     """
-    Read the markers of the source input and create the lines of its page,
-    the same way as SourceFileViewObject.render_screen().
+    Create the lines of the page of a source input.
+
+    The function reads the markers of the source input the same way as
+    SourceFileViewObject.render_screen().
     """
     path_to_file = tmp_path / "file.txt"
     path_to_file.write_text(source_input)

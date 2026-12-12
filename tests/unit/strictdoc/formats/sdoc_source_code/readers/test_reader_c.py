@@ -130,7 +130,8 @@ void hello_world_2(void) {
 
 def test_04_multiline_markers_with_underscores() -> None:
     """
-    Bug: requirements UID not detected in source code when there's an EOL #2130
+    Bug: requirements UID not detected in source code when there's an EOL #2130.
+
     https://github.com/strictdoc-project/strictdoc/issues/2130
     """
 
@@ -290,8 +291,10 @@ static int nforce2_target(struct cpufreq_policy *policy,
 
 def test_92_edge_case_capitalized_letters() -> None:
     """
-    Ensure that fragments such as "IP_VS_SCTP_S_COOKIE_REPLIED: C:COOKIE-ECHO"
-    do not trigger parsing errors.
+    Ensure that a field-like fragment with capital letters parses.
+
+    Fragments such as "IP_VS_SCTP_S_COOKIE_REPLIED: C:COOKIE-ECHO" must not
+    trigger parsing errors.
 
     Reduced fragment from this source file:
     https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/net/netfilter/ipvs/ip_vs_proto_sctp.c#n247
@@ -352,8 +355,10 @@ void sev_es_prepare_switch_to_guest(struct vcpu_svm *svm, struct sev_es_save_are
 
 def test_94_edge_case_field_name_then_newline_then_field_value() -> None:
     r"""
-    Ensure that fragments with <field name>\n<field value...> do not trigger
-    parsing errors.
+    Ensure that a field name followed by a newline parses.
+
+    Fragments with <field name>\n<field value...> must not trigger parsing
+    errors.
 
     Reduced fragment from this source file:
     https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/video/fbdev/i810/i810_gtf.c#n115
@@ -442,9 +447,10 @@ int add(int a, int b) {
 
 def test_97_multiline_function() -> None:
     r"""
-    Ensure functions defined on multiple lines due to linting
-    tools are parsed correctly. The saved name should not have any
-    extra spaces, or newline characters.
+    Ensure that functions defined on multiple lines are parsed correctly.
+
+    Linting tools can split a function over multiple lines. The saved name
+    should not have any extra spaces, or newline characters.
 
     """
     input_string = b"""\
@@ -469,8 +475,10 @@ int add(int a,
 
 def test_100_known_c_macro_zephyr_test() -> None:
     """
-    Ensure that Zephyr's function-like test macro is recognized as a
-    function with its full macro invocation as the display name.
+    Ensure that Zephyr's function-like test macro is recognized.
+
+    The reader recognizes the macro as a function with its full macro
+    invocation as the display name.
     """
 
     input_string = b"""\
@@ -502,8 +510,10 @@ ZTEST_USER(semaphore, test_k_sem_correct_count_limit)
 
 def test_101_known_c_macro_zephyr_test_with_comment() -> None:
     """
-    Ensure that Zephyr's function-like test macro is recognized as a
-    function with its full macro invocation as the display name.
+    Ensure that Zephyr's function-like test macro is recognized.
+
+    The reader recognizes the macro as a function with its full macro
+    invocation as the display name.
     """
 
     input_string = b"""\
@@ -623,6 +633,8 @@ SYSCALL_DEFINE2(clock_gettime, const clockid_t, which_clock,
 
 def test_103_error_recovery_linux_define_per_cpu_macro() -> None:
     """
+    Ensure that the C reader recovers from a DEFINE_PER_CPU macro.
+
     Ensure this snippet derived from Linux kernel/softirq.c doesn't drive the
     C reader into NotImplementedError. DEFINE_PER_CPU expectedly confuses the
     parser. The rest of the snippet is special context that triggered undefined
@@ -696,8 +708,9 @@ SomeType *some_function_declaration(void);
 
 def test_105_function_with_attribute_macro_prefix() -> None:
     """
-    Ensure that the reader detects functions with an attribute-like macro
-    prefix, for example "MY_ATTR void g(void)".
+    Ensure that the reader detects functions with a macro prefix.
+
+    The macro prefix is attribute-like, for example "MY_ATTR void g(void)".
 
     https://github.com/strictdoc-project/strictdoc/issues/3239
     """
@@ -740,8 +753,10 @@ MY_ATTR const uint8_t * k(void) { return 0; }
 
 def test_106_function_with_misparsed_macro_prefix() -> None:
     """
-    Ensure that the reader detects functions when tree-sitter puts the macros
-    before a function into separate sibling nodes.
+    Ensure that the reader detects functions after misparsed macros.
+
+    Tree-sitter can put the macros before a function into separate sibling
+    nodes.
 
     https://github.com/strictdoc-project/strictdoc/issues/3239
     """
@@ -804,8 +819,9 @@ def test_107_warning_for_scope_function_marker_without_function(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """
-    Ensure that the reader warns about a scope=function marker without a
-    function.
+    Ensure that the reader warns about a function marker without a function.
+
+    The marker is a scope=function marker.
 
     The C++ grammar cannot recover from 'static MY_ATTR(".text")': it reads
     the rest of the line as an unterminated string, so no function node exists.
@@ -837,8 +853,10 @@ def test_108_no_warning_for_scope_function_marker_with_function(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """
-    Ensure that the reader prints no warning when each scope=function marker
-    has a function definition or declaration below it.
+    Ensure that the reader prints no warning for valid function markers.
+
+    Each scope=function marker has a function definition or declaration
+    below it.
     """
 
     input_string = b"""\

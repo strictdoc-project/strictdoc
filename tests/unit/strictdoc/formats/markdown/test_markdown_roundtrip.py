@@ -733,7 +733,9 @@ def test_017_sdoc_to_markdown_roundtrip(
 
 
 def test_018_type_section_input_is_parsed_as_section() -> None:
-    """**Type**: SECTION in input creates a SECTION; writer drops TYPE for default grammar."""
+    """
+    **Type**: SECTION in input creates a SECTION; writer drops TYPE for default grammar.
+    """
     input_markdown = """\
 # Document title
 
@@ -758,7 +760,9 @@ def test_018_type_section_input_is_parsed_as_section() -> None:
 
 
 def test_019_type_section_with_body_strips_type_line() -> None:
-    """**Type**: SECTION with a body: TYPE is dropped in output, body text is preserved."""
+    """
+    **Type**: SECTION with a body: TYPE is dropped in output, body text is preserved.
+    """
     input_markdown = """\
 # Document title
 
@@ -793,6 +797,8 @@ Informative text.
 
 def test_020_type_requirement_in_default_grammar_strips_type() -> None:
     """
+    Check that the writer drops **Type**: REQUIREMENT for the default grammar.
+
     **Type**: REQUIREMENT in a default-grammar doc is accepted by the reader
     but not written back (TYPE is only emitted for custom-grammar documents).
     """
@@ -824,7 +830,9 @@ System shall do X.
 
 
 def test_021_type_custom_grammar_preserves_node_type() -> None:
-    """Custom-grammar documents: TYPE is written for every non-SECTION/TEXT node."""
+    """
+    Custom-grammar documents: TYPE is written for every non-SECTION/TEXT node.
+    """
     input_markdown = """\
 # Document title
 
@@ -913,6 +921,8 @@ Some assumption text.
 
 def test_023_type_section_mid_preserved() -> None:
     """
+    Check that the MID of a SECTION is preserved.
+
     SECTION MID from meta block is preserved as the section's reserved_mid
     (MD-27). A leading **STATEMENT**: label in the TEXT child's body is a
     human-authored mimic of the node's own field label and is stripped.
@@ -962,6 +972,8 @@ This is a TEXT node statement, not a SECTION node statement.
 
 def test_024_type_section_mid_with_text_mid_body() -> None:
     r"""
+    Check the MID of a SECTION and the MID of its TEXT body.
+
     SECTION MID is preserved; **Type**: TEXT \\ **MID**: ... prefix in the section
     body is parsed as the TEXT node's machine identifier (MD-28). A leading
     **STATEMENT**: label right after the prefix is a human-authored mimic of
@@ -1027,6 +1039,8 @@ def test_025_statement_body_with_fenced_code_block_containing_field_patterns() -
     None
 ):
     """
+    Check a STATEMENT with a fenced code block that contains field lines.
+
     A multiline STATEMENT whose body contains a fenced code block with
     **KEY**: value lines must NOT have those lines interpreted as duplicate
     field declarations.
@@ -1068,7 +1082,9 @@ A second example shows the TEXT prefix:
 
 
 def test_026_document_level_prefix_roundtrips() -> None:
-    """Document-level PREFIX is preserved across read/write cycles."""
+    """
+    Document-level PREFIX is preserved across read/write cycles.
+    """
     input_markdown = """\
 # Requirements specification
 
@@ -1085,7 +1101,9 @@ def test_026_document_level_prefix_roundtrips() -> None:
 
 
 def test_027_section_prefix_without_type_roundtrips() -> None:
-    """Section-level PREFIX (no explicit TYPE) is preserved across read/write cycles."""
+    """
+    Section-level PREFIX (no explicit TYPE) is preserved across read/write cycles.
+    """
     input_markdown = """\
 # Requirements specification
 
@@ -1159,6 +1177,8 @@ def test_030_document_level_metadata_roundtrip() -> None:
 
 def test_028_section_prefix_with_type_drops_type_on_output() -> None:
     """
+    Check a section PREFIX with an explicit TYPE: SECTION.
+
     Section-level PREFIX written with explicit TYPE: SECTION is accepted;
     the writer drops TYPE on output for default-grammar documents (matches
     the existing TYPE: SECTION normalisation behaviour).
@@ -1264,6 +1284,8 @@ STATEMENT: Statement nested seven levels below the document.
 
 def test_032_root_level_type_text_mid_body_is_parsed_as_text_node() -> None:
     r"""
+    Check the MID prefix of the root-level TEXT node.
+
     A **Type**: TEXT \\ **MID**: ... prefix directly under the H1 (before any
     subsection) is parsed as the document's root-level TEXT node's machine
     identifier, mirroring the section-level MD-28 convention (test_024). A
@@ -1607,6 +1629,7 @@ name: example-guide
 def test_042_type_section_uid_preserved() -> None:
     """
     A SECTION with a UID and no MID keeps its **Type**: SECTION marker.
+
     Without the marker, a re-read classifies the heading with a UID and
     prose as a REQUIREMENT.
     """

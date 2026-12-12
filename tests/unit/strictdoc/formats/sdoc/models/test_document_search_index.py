@@ -112,8 +112,9 @@ STATEMENT: Statement
 def test_05_cache_entry_of_an_earlier_build_is_a_cache_miss() -> None:
     class EarlierSearchIndex:
         """
-        Pickles like the search index of an earlier StrictDoc build, which
-        was a dataclass with the fields as its state.
+        Pickle like the search index of an earlier StrictDoc build.
+
+        The earlier search index was a dataclass with the fields as its state.
         """
 
         def __reduce__(self) -> Any:

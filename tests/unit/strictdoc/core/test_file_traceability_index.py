@@ -57,6 +57,8 @@ int Adder::add(const int& a, const int& b) {
 
 def test_calculate_code_coverage_counts_non_empty_covered_lines() -> None:
     """
+    Check that the code coverage counts only the non-empty lines.
+
     Lines 1-5 are covered, and line 3 is empty, so 4 of the 5 non-empty lines
     are covered.
     """

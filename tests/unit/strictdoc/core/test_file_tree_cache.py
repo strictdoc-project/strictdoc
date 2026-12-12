@@ -55,8 +55,9 @@ def create_files(root: Path, *paths: str) -> None:
 
 def make_folders_old(root: Path) -> None:
     """
-    Move the mtimes of all folders out of the window in which the cache does
-    not trust a folder.
+    Move the mtimes of all folders out of the distrust window of the cache.
+
+    In this window, the cache does not trust a folder.
     """
     old_time = time.time() - OLD_SECONDS
     for folder_path_, _, _ in os.walk(root / "project"):
@@ -105,6 +106,8 @@ def test_02_added_and_removed_files_are_found(tmp_path: Path) -> None:
 
 def test_03_recent_folder_is_scanned_again(tmp_path: Path) -> None:
     """
+    Check that a recently changed folder is scanned again.
+
     A file system with coarse timestamps can keep the mtime of a folder when
     a file is added right after the scan. A folder with an mtime close to
     the time the cache was written is scanned again.

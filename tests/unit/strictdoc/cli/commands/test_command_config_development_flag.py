@@ -22,6 +22,8 @@ ALL_COMMAND_CONFIGS = [
 
 def test_every_command_config_accepts_the_global_development_flag() -> None:
     """
+    Check that every command config accepts the --development flag.
+
     --development is a top-level argparse flag
     (strictdoc/cli/cli_arg_parser.py), so it is present in vars(args)
     regardless of which subcommand runs. Every *Command.__init__ builds

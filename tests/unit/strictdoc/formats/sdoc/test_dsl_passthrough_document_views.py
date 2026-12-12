@@ -93,6 +93,8 @@ def test_02_writer_without_view_option_keeps_fields_hidden_by_first_view(
     default_project_config: ProjectConfig,
 ) -> None:
     """
+    Check that the writer without a view option keeps the hidden fields.
+
     The writer is also used to save a document from the web UI. In that case,
     no view is selected, and the fields that the first view hides must stay in
     the .sdoc file.

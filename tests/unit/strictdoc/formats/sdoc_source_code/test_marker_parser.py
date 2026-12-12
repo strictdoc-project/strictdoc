@@ -267,6 +267,8 @@ def test_24_parses_multiline_marker() -> None:
 
 def test_30_parser_dedents_field_lines() -> None:
     """
+    Ensure that the parser dedents the field lines.
+
     Since source code fields will likely opt for text rendering (instead of RST),
     ensure that ASCII formating is preserved reasonably.
     """

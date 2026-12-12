@@ -57,6 +57,8 @@ def child_process_that_returns_its_process_id(_: int) -> int:
 
 class ExceptionWithKeywordOnlyInit(Exception):
     """
+    Raise an exception with a keyword-only __init__.
+
     Mirrors StrictDocSemanticError's shape: a keyword-only __init__ that
     forwards positional args to Exception.__init__(), which is exactly what
     breaks Exception's default __reduce__ (`type(exc)(*exc.args)`) when the
@@ -106,6 +108,8 @@ def test_if_child_process_raises_an_exception_with_a_non_standard_init_it_still_
     None
 ):
     """
+    Check that a worker exception with a keyword-only __init__ is reported.
+
     Regression test: a worker exception whose __init__ doesn't accept
     Exception's default __reduce__ round-trip (`type(exc)(*exc.args)`) used
     to make the wrapping StrictDocChildProcessException itself unpicklable,
@@ -304,6 +308,8 @@ def test_run_parallel_below_the_threshold_raises_the_child_process_exception() -
     None
 ):
     """
+    Check the exception of a failed task in the calling process.
+
     A failed task in the calling process raises the same exception as a
     failed task in a worker process.
     """

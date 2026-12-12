@@ -66,6 +66,8 @@ def test_02_format_and_feature_registries_do_not_import_optional_packages() -> (
 
 def test_03_server_startup_imports_only_the_server_packages() -> None:
     """
+    Check that the server startup imports only the server packages.
+
     The server routers import the packages of ReqIF, HTML2PDF, and the
     Markdown writer only in the routes that use them.
     """
@@ -98,6 +100,8 @@ def test_03_server_startup_imports_only_the_server_packages() -> None:
 
 def test_04_api_imports_excel_export_on_first_access() -> None:
     """
+    Check that strictdoc.api imports the Excel export on first access.
+
     Every export loads the project config, which usually imports
     strictdoc.api. The Excel export of strictdoc.api loads only on access.
     """
@@ -117,6 +121,7 @@ def test_05_markdown_document_from_cache_does_not_import_the_parser(
 ) -> None:
     """
     An export without changes reads the Markdown documents from the cache.
+
     The cache entry does not need the Markdown parser or PyYAML.
     """
     from strictdoc.formats.markdown.reader import (  # noqa: PLC0415
@@ -154,6 +159,8 @@ def test_06_export_without_changes_does_not_import_the_page_generators(
     tmp_path: Path,
 ) -> None:
     """
+    Check that an export without changes imports no page generators.
+
     An export without changes writes no pages, so it does not need the page
     generators of the HTML export and the packages of MarkupRenderer.
     """

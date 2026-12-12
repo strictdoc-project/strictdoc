@@ -1,4 +1,6 @@
 """
+Test that an HTMLTemplates object is pickled as a reference.
+
 An HTMLTemplates object is pickled as a reference, so that the tasks of the
 parallelizer can carry it to worker processes. Unpickling returns the
 HTMLTemplates object of the receiving process.

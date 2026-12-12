@@ -46,6 +46,8 @@ def ignore_connection_reset_on_windows(
     loop: asyncio.AbstractEventLoop, context: Dict[str, Any]
 ) -> None:
     """
+    Do not print the harmless connection reset error on Windows.
+
     On Windows, the Proactor event loop logs a full traceback
     ("Exception in callback _ProactorBasePipeTransport._call_connection_lost")
     whenever a browser closes a keep-alive connection abruptly

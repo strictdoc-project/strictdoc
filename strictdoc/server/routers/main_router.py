@@ -298,9 +298,10 @@ DRAWIO_NAME_PATTERN = re.compile(r"^[\w-][\w.-]*$")
 
 def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
     """
-    Return the reference path without the last extension, for example
-    "_assets/flow.drawio" for "_assets/flow.drawio.*", or None if the path
-    is not a diagram reference.
+    Return the reference path without the last extension.
+
+    For example, return "_assets/flow.drawio" for "_assets/flow.drawio.*".
+    Return None if the path is not a diagram reference.
 
     @relation(SDOC-LLR-227, scope=function)
     """
@@ -311,9 +312,10 @@ def get_drawio_diagram_stem(reference_path: str) -> Optional[str]:
 
 def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
     """
-    Return the first name that no diagram file in the folder uses:
-    "diagram-<number>" for a new diagram, or `base`, then "<base>-<number>",
-    for a diagram drawn on the image named `base`.
+    Return the first name that no diagram file in the folder uses.
+
+    The name is "diagram-<number>" for a new diagram. For a diagram drawn on
+    the image named `base`, the name is `base`, then "<base>-<number>".
     """
     number = 1
     while True:
@@ -331,9 +333,10 @@ def find_free_drawio_name(folder: str, base: Optional[str] = None) -> str:
 
 def resolve_path_in_directory(path: str, directory: str) -> Optional[str]:
     """
-    Return the path with the symbolic links and ".." resolved if it is
-    inside the directory, or None. A path from a request can contain ".." or
-    a link that leads out of the directory.
+    Return the resolved path if it is inside the directory, or None.
+
+    The symbolic links and ".." are resolved first. A path from a request
+    can contain ".." or a link that leads out of the directory.
 
     The check is a prefix check of the resolved path, the form that static
     analysis (CodeQL) recognizes as a check of a path from a request.
@@ -3077,9 +3080,11 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> Tuple[str, str]:
         """
-        Return the full paths of the SVG and PNG files of the diagram that
-        the reference path names. Both paths must be inside an assets folder
-        of the project, so a reference cannot read or write other files.
+        Return the full paths of the SVG and PNG files of a diagram.
+
+        The reference path names the diagram. Both paths must be inside an
+        assets folder of the project, so a reference cannot read or write
+        other files.
         """
         stem = get_drawio_diagram_stem(reference_path)
         if stem is None:
@@ -3096,8 +3101,9 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> str:
         """
-        Return the full path of a file that a reference in the document
-        names. The file must be inside an assets folder of the project.
+        Return the full path of a file that a reference in the document names.
+
+        The file must be inside an assets folder of the project.
         """
         assert document.meta is not None
         document_dir = os.path.dirname(document.meta.input_doc_full_path)
@@ -3119,8 +3125,9 @@ def create_main_router(
         document: SDocDocument, reference_path: str
     ) -> str:
         """
-        Return the full path of an ordinary image to draw on. The image is
-        a file of a supported format in an assets folder.
+        Return the full path of an ordinary image to draw on.
+
+        The image is a file of a supported format in an assets folder.
         """
         if (
             Path(reference_path).suffix.lower() not in SUPPORTED_IMAGE_FORMATS
@@ -3135,6 +3142,8 @@ def create_main_router(
         node: Optional[SDocNode], document: SDocDocument, node_mid: str
     ) -> Tuple[str, str, str]:
         """
+        Return the asset folders of a node.
+
         Return the _assets folder of the document, the folder of the node's
         assets in it (the same folder that the image upload uses), and the
         path of the node folder for a reference in the document.
@@ -3207,6 +3216,7 @@ def create_main_router(
     ) -> JSONResponse:
         """
         Return a name for a new diagram that no diagram in its folder uses.
+
         A new diagram goes into the folder of the node. With `next_to`, the
         diagram is drawn on this ordinary image and goes next to it, under
         the name of the image.
@@ -3237,10 +3247,11 @@ def create_main_router(
         node_mid: str, path: str, document_mid: Optional[str] = None
     ) -> JSONResponse:
         """
-        Return the file of a diagram as a data URI that the draw.io editor
-        loads. When both files exist, the SVG file is the diagram. For an
-        ordinary image, returns the image, which the widget puts into a new
-        diagram.
+        Return the file of a diagram as a data URI.
+
+        The draw.io editor loads the data URI. When both files exist, the SVG
+        file is the diagram. For an ordinary image, returns the image, which
+        the widget puts into a new diagram.
 
         @relation(SDOC-LLR-231, scope=function)
         """
@@ -5351,8 +5362,10 @@ def create_main_router(
         q: Optional[str] = None, document_mid: Optional[str] = None
     ) -> Response:
         """
-        Return the possible targets of a [LINK: <UID>] tag: documents,
-        sections, nodes, and anchors that have a UID.
+        Return the possible targets of a [LINK: <UID>] tag.
+
+        The targets are documents, sections, nodes, and anchors that have a
+        UID.
 
         A target matches if its UID and title together contain every word of
         the query. The target whose UID equals the query comes first, so the

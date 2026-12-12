@@ -196,8 +196,10 @@ class DocumentWatcher:
 
     def inhibit_next_change(self, path: str) -> None:
         """
-        Suppress the rebuild that would otherwise be triggered by the watchdog
-        event caused by an imminent server-side write to *path*.
+        Suppress the rebuild for an imminent server-side write to *path*.
+
+        Without this, the watchdog event of the write would trigger the
+        rebuild.
 
         Must be called **before** writing the file.  Because the inhibition is
         registered before the write, the debounce timer always fires into an

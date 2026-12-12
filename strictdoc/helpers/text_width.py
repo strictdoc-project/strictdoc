@@ -32,8 +32,9 @@ def text_width(text: str) -> int:
 @lru_cache(maxsize=1)
 def double_width_ranges() -> List[Tuple[int, int]]:
     """
-    Return the code point ranges of the double-width characters, as
-    (first, last) pairs in ascending order.
+    Return the code point ranges of the double-width characters.
+
+    The ranges are (first, last) pairs in ascending order.
     """
 
     ranges: List[Tuple[int, int]] = []

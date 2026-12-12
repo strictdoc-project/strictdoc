@@ -1,6 +1,7 @@
 """
-Tune Python's cyclic garbage collector for objects that live until the
-process exits.
+Tune Python's cyclic garbage collector.
+
+The tuning is for objects that live until the process exits.
 """
 
 import gc

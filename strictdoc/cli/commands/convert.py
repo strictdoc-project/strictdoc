@@ -15,6 +15,8 @@ from strictdoc.helpers.parallelizer import Parallelizer
 
 def _preparse_config_path() -> Optional[str]:
     """
+    Find the value of --config in sys.argv before the real parse.
+
     Best-effort pre-parse of sys.argv to discover --config's value (if any)
     before the real argparse parse happens. Only --config is extracted here
     -- unlike a full mirror of ConvertCLICommand's own arguments -- since that's

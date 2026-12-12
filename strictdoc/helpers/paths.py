@@ -7,8 +7,9 @@ def path_to_posix_path(path: str) -> str:
 
 def is_path_in_directory(path: str, directory: str) -> bool:
     """
-    Return True if the path is the directory or inside it, after the
-    symbolic links and ".." are resolved.
+    Return True if the path is the directory or inside it.
+
+    The check resolves the symbolic links and ".." first.
     """
     real_directory = os.path.realpath(directory)
     real_path = os.path.realpath(path)
@@ -22,9 +23,11 @@ def is_path_in_directory(path: str, directory: str) -> bool:
 
 def shorten_path(path: str) -> str:
     """
-    Collapse a deep relative path down to its first and last segments, e.g.
-    "tests/integration/features/.../file.py" -> "tests/.../file.py", so that
-    progress lines stay readable instead of being dominated by long paths.
+    Collapse a deep relative path down to its first and last segments.
+
+    For example, "tests/integration/features/.../file.py" becomes
+    "tests/.../file.py". Progress lines stay readable instead of being
+    dominated by long paths.
     """
     parts = path_to_posix_path(path).split("/")
     if len(parts) <= 5:

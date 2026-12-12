@@ -16,6 +16,8 @@ R = TypeVar("R")
 
 class SimpleNominalExit(Exception):
     """
+    Exit without printing the final performance result.
+
     A custom exception used for situations when we don't want to print the final
     performance result at the end of function execution.
 
@@ -102,6 +104,8 @@ def measure_performance_loop(
         short_title: Optional[str] = None,
     ) -> Iterator[None]:
         """
+        Report the progress of one item.
+
         short_title, if given, is used only for the in-place tty progress
         line below: --debug output always shows the full title, since it is
         printed once per item rather than overwritten in place.

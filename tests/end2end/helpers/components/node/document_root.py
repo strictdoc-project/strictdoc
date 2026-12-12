@@ -26,7 +26,7 @@ class DocumentRoot(Node):  # pylint: disable=invalid-name
         Should have the attribute and the menu button (may be invisible).
         """
 
-        # should have the attribute
+        # Should have the attribute.
         self.test_case.assert_attribute(
             f"{self.node_xpath}",
             "data-editable_node",
@@ -34,7 +34,7 @@ class DocumentRoot(Node):  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-        # should have the menu button (may be invisible)
+        # Should have the menu button (may be invisible).
         self.test_case.assert_element_present(
             f"{self.node_xpath}//*[@data-testid='document-edit-config-action']",
             by=By.XPATH,
@@ -118,7 +118,7 @@ class DocumentRoot(Node):  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    # forms
+    # Forms.
 
     def do_open_form_edit_config(self) -> Form_EditConfig:
         self.test_case.hover_and_click(

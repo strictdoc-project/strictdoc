@@ -25,43 +25,43 @@ class Test(E2ECase):
 
             screen_project_index = Screen_ProjectIndex(self)
 
-            # start: on the document tree
+            # Start: on the document tree.
             screen_project_index.assert_on_screen()
 
-            # go to document
+            # Go to document.
             screen_document = screen_project_index.do_click_on_first_document()
             screen_toc: TOC = screen_document.get_toc()
 
             viewtype_selector = ViewType_Selector(self)
 
-            # toc is on the document view, opened
+            # Toc is on the document view, opened.
             screen_document.assert_on_screen_document()
             screen_toc.assert_toc_opened()
 
-            # go to table view
+            # Go to table view.
             screen_table = viewtype_selector.do_go_to_table()
 
-            # toc is on the table view, opened
+            # Toc is on the table view, opened.
             screen_table.assert_on_screen_table()
             screen_toc.assert_toc_opened()
 
-            # hide the toc
+            # Hide the toc.
             screen_toc.do_toggle_toc()
 
-            # toc is on the table view, closed
+            # Toc is on the table view, closed.
             screen_table.assert_on_screen_table()
             screen_toc.assert_toc_closed()
 
-            # go back to document view
+            # Go back to document view.
             screen_document = viewtype_selector.do_go_to_document()
-            # toc is on the document view, closed
+            # Toc is on the document view, closed.
             screen_document.assert_on_screen_document()
             screen_toc.assert_toc_closed()
 
-            # show the toc
+            # Show the toc.
             screen_toc.do_toggle_toc()
 
-            # toc is open
+            # Toc is open.
             screen_document.assert_on_screen_document()
             screen_toc.assert_toc_opened()
 

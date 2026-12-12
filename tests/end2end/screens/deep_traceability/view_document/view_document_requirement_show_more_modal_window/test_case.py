@@ -53,7 +53,7 @@ class Test(E2ECase):
             modal = requirement.do_open_modal_requirement()
             modal.assert_modal()
 
-            # requirement in modal turns out to be the last one on the page
+            # Requirement in modal turns out to be the last one on the page.
             last = 3
 
             modal_requirement = screen_deep_traceability.get_requirement_modal(

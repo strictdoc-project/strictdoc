@@ -28,7 +28,7 @@ DOWNLOADED_FILES_XDIST_GROUP = pytest.mark.xdist_group(name="downloaded_files")
 test_environment: SDocTestEnvironment = SDocTestEnvironment.create_default()
 
 
-# tryfirst: pytest-xdist reads the xdist_group markers in its own
+# tryfirst=True: pytest-xdist reads the xdist_group markers in its own
 # pytest_collection_modifyitems hook. This hook must add the markers before.
 @pytest.hookimpl(tryfirst=True)
 def pytest_collection_modifyitems(

@@ -31,7 +31,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         super().__init__(test_case)
 
-    # overridden for Screen_Table
+    # Overridden for Screen_Table.
 
     def assert_on_screen_table(self) -> None:
         super().assert_on_screen("table")
@@ -59,7 +59,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
     def assert_col_sort_state(
         self, col_name: str, state: Optional[str]
     ) -> None:
-        # state: 'asc', 'desc', or None (unsorted)
+        # State: 'asc', 'desc', or None (unsorted).
         element = self.test_case.find_element(
             f'[data-testid="col-header-{col_name}"]'
         )
@@ -818,7 +818,7 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
         )
 
     def do_submit_cell_autocomplete(self) -> None:
-        # Click the table header to move focus away from the cell and trigger blur → save
+        # Click the table header to move focus away from the cell and trigger blur → save.
         self.test_case.click(".content-view-table thead th")
 
     def get_node_mid_from_row(self, row_order: int = 1) -> str:

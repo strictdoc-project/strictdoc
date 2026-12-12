@@ -69,11 +69,11 @@ class Test(E2ECase):
             normalized_mid = "00112233445566778899AABBCCDDEEFF"
 
             # The requirement mid is dynamic and unpredictable, so we normalize it here
-            # to the arbitraty requirement_mid 00112233445566778899AABBCCDDEEFF
+            # to the arbitraty requirement_mid 00112233445566778899AABBCCDDEEFF.
             if sandbox_doc_path.exists():
                 content = sandbox_doc_path.read_text(encoding="utf-8")
 
-                # We first look for the newly generated MID
+                # We first look for the newly generated MID.
                 match = re.search(
                     r"\[REQUIREMENT\]\s*MID:\s*([a-fA-F0-9]{32})", content
                 )
@@ -81,7 +81,7 @@ class Test(E2ECase):
                 if match:
                     dynamic_mid = match.group(1)
 
-                    # we normalize this MID so that it matches the expected_content
+                    # We normalize this MID so that it matches the expected_content.
                     sanitized_content = content.replace(
                         dynamic_mid, normalized_mid
                     )
@@ -92,7 +92,7 @@ class Test(E2ECase):
             assets_dir = Path(test_setup.path_to_sandbox) / "_assets"
             if assets_dir.exists() and assets_dir.is_dir():
                 for item in assets_dir.iterdir():
-                    # If it's a directory and exactly matches 32 hex characters
+                    # If it's a directory and exactly matches 32 hex characters.
                     if item.is_dir() and re.fullmatch(
                         r"[a-f0-9]{32}", item.name
                     ):

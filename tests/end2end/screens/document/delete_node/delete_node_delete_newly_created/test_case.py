@@ -60,7 +60,7 @@ class Test(E2ECase):
             #
             requirement = screen_document.get_node()
             requirement.assert_requirement_title("Requirement title")
-            requirement.do_delete_node()  # confirm is inside
+            requirement.do_delete_node()  # Confirm is inside.
 
             screen_document.assert_no_text("Requirement title")
             screen_document.assert_toc_contains_not("Requirement title")

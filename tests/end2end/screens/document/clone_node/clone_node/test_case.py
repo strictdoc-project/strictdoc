@@ -32,13 +32,13 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Assert clone button exists on Requirement
+            # Assert clone button exists on Requirement.
             self.assert_element_present(
                 "//*[@node-type='REQUIREMENT']"
                 "//*[@data-testid='node-clone-action']",
                 by=By.XPATH,
             )
-            # Assert clone button does not exist on Section
+            # Assert clone button does not exist on Section.
             section_xpath = "//sdoc-node[@node-type='SECTION']"
             self.assert_element_present(section_xpath, by=By.XPATH)
             self.assert_element_not_present(

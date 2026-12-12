@@ -33,14 +33,14 @@ class Test(E2ECase):
 
             screen_toc: TOC = screen_document.get_toc()
 
-            # toc is on the page, open and contains Section title
+            # Toc is on the page, open and contains Section title.
             screen_toc.assert_toc_opened()
             screen_toc.assert_toc_contains("Section title")
 
-            # hide the toc
+            # Hide the toc.
             screen_toc.do_toggle_toc()
 
-            # toc is hidden, but still contains Section title
+            # Toc is hidden, but still contains Section title.
             screen_toc.assert_toc_closed()
             screen_toc.assert_toc_contains("Section title")
 
@@ -51,10 +51,10 @@ class Test(E2ECase):
             # Wait for animation to complete.
             self.sleep(1)
 
-            # show the toc
+            # Show the toc.
             screen_toc.do_toggle_toc()
 
-            # toc is open
+            # Toc is open.
             screen_toc.assert_toc_opened()
 
         assert test_setup.compare_sandbox_and_expected_output()

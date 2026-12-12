@@ -7,7 +7,7 @@ class Confirm:  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         self.test_case: BaseCase = test_case
 
-    # base actions
+    # Base actions.
 
     def assert_confirm(self) -> None:
         self.test_case.assert_element(

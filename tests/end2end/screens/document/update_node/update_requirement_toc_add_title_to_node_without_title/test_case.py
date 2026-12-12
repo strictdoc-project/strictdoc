@@ -47,7 +47,7 @@ class Test(E2ECase):
                 "Requirement 3", "2"
             )
 
-            # Add title to the second (untitled) requirement
+            # Add title to the second (untitled) requirement.
             requirement = screen_document.get_node(2)
             form_edit_requirement: Form_EditRequirement = (
                 requirement.do_open_form_edit_requirement()

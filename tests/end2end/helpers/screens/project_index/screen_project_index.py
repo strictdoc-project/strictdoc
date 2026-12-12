@@ -68,7 +68,7 @@ class Screen_ProjectIndex(Screen):  # pylint: disable=invalid-name
         )
 
     def assert_document_is_hidden(self, document_title: str) -> None:
-        # fragment is hidden
+        # Fragment is hidden.
         self.test_case.assert_element_not_visible(
             "//*[@data-testid='tree-file-link']"
             f"//*[contains(., '{document_title}')]",
@@ -315,7 +315,7 @@ class Screen_ProjectIndex(Screen):  # pylint: disable=invalid-name
         self.test_case.assert_element("//sdoc-modal", by=By.XPATH)
         return Form_AddDocument(self.test_case)
 
-    # Import / Export
+    # Import / Export.
 
     def do_open_modal_import_reqif(self) -> Form_ImportReqIF:
         self.test_case.assert_element_not_present("//sdoc-modal", by=By.XPATH)
@@ -336,7 +336,7 @@ class Screen_ProjectIndex(Screen):  # pylint: disable=invalid-name
         self.test_case.click_xpath('//*[@data-testid="form-submit-action"]')
 
     # project_tree_controls
-    # Show/Hide fragments
+    # Show/Hide fragments.
 
     def assert_project_tree_controls_present(self) -> None:
         self.test_case.assert_element(

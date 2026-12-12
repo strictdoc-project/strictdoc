@@ -33,7 +33,7 @@ class Test(E2ECase):
             screen_project_index.assert_on_screen()
             screen_project_index.assert_contains_document("Document 1")
 
-            # Create Document 2 and change UID to DOC-2
+            # Create Document 2 and change UID to DOC-2.
             form_add_document: Form_AddDocument = (
                 screen_project_index.do_open_modal_form_add_document()
             )
@@ -52,7 +52,7 @@ class Test(E2ECase):
             form_edit_document.do_fill_in_document_uid("DOC-2")
             form_edit_document.do_form_submit()
 
-            # Go to Document 1 and link requirement statement to DOC-2
+            # Go to Document 1 and link requirement statement to DOC-2.
             screen_document.do_click_on_tree_document(1)
             screen_document.assert_header_document_title("Document 1")
 
@@ -65,7 +65,7 @@ class Test(E2ECase):
             )
             req_node_edit_form.do_form_submit()
 
-            # Click new link and verify it brings us to Document 2
+            # Click new link and verify it brings us to Document 2.
             self.click_xpath("//sdoc-node//a[contains(., 'Document 2')]")
             screen_document.assert_header_document_title("Document 2")
 

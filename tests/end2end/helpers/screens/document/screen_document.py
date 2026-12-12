@@ -42,8 +42,8 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         super().assert_not_empty_view("document-root-placeholder")
 
     def assert_target_by_anchor(self, anchor: str) -> None:
-        # check if the link was successfully clicked
-        # and that the target is highlighted
+        # Check if the link was successfully clicked
+        # and that the target is highlighted.
         targeted_anchor = f"sdoc-anchor[id='{anchor}']:target"
         self.test_case.assert_element_present(targeted_anchor)
 
@@ -428,7 +428,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
     def do_delete_document(self, confirm: bool = True) -> None:
         self.actions_menu.do_click_action("document-delete-action")
 
-        # Confirmation required
+        # Confirmation required.
         if confirm:
             confirm_dialog = Confirm(self.test_case)
             confirm_dialog.do_confirm_action()
@@ -1524,7 +1524,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
                 f"Test image not found at {absolute_image_path}"
             )
 
-        # Find the target editable field for the specific requirement
+        # Find the target editable field for the specific requirement.
         field_order_str = "last()" if field_order == -1 else str(field_order)
         xpath_field = (
             f"(//*[@data-testid='form-field-{field_name}'])[{field_order_str}]"
@@ -1571,7 +1571,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             return input;
         """
 
-        # Execute the script to create the input, then "upload" the file to it
+        # Execute the script to create the input, then "upload" the file to it.
         file_input = self.test_case.driver.execute_script(
             js_drop_files, target_element, uploaded_filenames
         )
@@ -1815,13 +1815,13 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         field_order: int = 1,
         wait_for_upload: bool = True,
     ) -> None:
-        # Verify the file exists locally
+        # Verify the file exists locally.
         absolute_image_path = os.path.abspath(image_path)
         assert Path(absolute_image_path).exists(), (
             f"Test image not found at {absolute_image_path}"
         )
 
-        # Find the target editable field for the specific requirement
+        # Find the target editable field for the specific requirement.
         field_order_str = "last()" if field_order == -1 else str(field_order)
         xpath_field = (
             f"(//*[@data-testid='form-field-{field_name}'])[{field_order_str}]"
@@ -1866,7 +1866,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
             return input;
         """
 
-        # Execute the script to create the input, then "upload" the file to it
+        # Execute the script to create the input, then "upload" the file to it.
         file_input = self.test_case.driver.execute_script(
             js_paste_files, target_element
         )
@@ -1880,7 +1880,7 @@ class Screen_Document(Screen):  # pylint: disable=invalid-name
         start_time = datetime.now(timezone.utc)
         while True:
             current_content = target_element.text
-            # Checking for both asset path variations just to be safe
+            # Checking for both asset path variations just to be safe.
             if ".. image:: ./_assets/" in current_content:
                 break
             if '<img src="./_assets/' in current_content:

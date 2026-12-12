@@ -29,7 +29,7 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
     SAVE_BUTTON = "[data-testid='fake-drawio-save']"
     EXIT_BUTTON = "[data-testid='fake-drawio-exit']"
 
-    # field
+    # Field.
 
     def assert_highlighted_diagrams(self, count: int) -> None:
         actual = self.test_case.execute_script(
@@ -119,7 +119,7 @@ class DrawioWidget(FieldWidgets):  # pylint: disable=invalid-name
         self.test_case.click_xpath(self.CLOSE_BUTTON)
         self.assert_modal_closed()
 
-    # editor
+    # Editor.
 
     def assert_loaded_diagram(self, text: str) -> None:
         """

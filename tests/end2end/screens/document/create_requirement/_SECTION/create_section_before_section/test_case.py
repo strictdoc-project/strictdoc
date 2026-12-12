@@ -36,7 +36,7 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # In the first place now is the single section section_old
+            # In the first place now is the single section section_old.
             existing_node_number = 1
 
             section_old = screen_document.get_node(existing_node_number)
@@ -50,11 +50,11 @@ class Test(E2ECase):
             form_edit_section.do_fill_in("TITLE", "Section A")
             form_edit_section.do_form_submit()
 
-            # In the first place now is the new section
+            # In the first place now is the new section.
             section_new = screen_document.get_node(existing_node_number)
             section_new.assert_requirement_title("Section A", "1")
 
-            # The old section shifted to second place
+            # The old section shifted to second place.
             section_old = screen_document.get_node(existing_node_number + 1)
             section_old.assert_requirement_title("Section B", "2")
 

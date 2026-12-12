@@ -26,9 +26,9 @@ class Test(E2ECase):
             screen_project_index.assert_project_tree_controls_present()
             screen_project_index.assert_contains_document("Including document")
             screen_project_index.assert_document_is_hidden("Fragment")
-            # show
+            # Show.
             screen_project_index.do_click_on_fragment_switcher()
             screen_project_index.assert_contains_document("Fragment")
-            # hide
+            # Hide.
             screen_project_index.do_click_on_fragment_switcher()
             screen_project_index.assert_document_is_hidden("Fragment")

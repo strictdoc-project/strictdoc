@@ -164,7 +164,8 @@ class Test(E2ECase):
             source_rect_fill = self.execute_script(
                 get_node_rect_fill_js, mermaid
             )
-            assert source_rect_fill == "rgb(236, 236, 255)"  # Mermaid's #ECECFF
+            # Mermaid's #ECECFF.
+            assert source_rect_fill == "rgb(236, 236, 255)"
 
             mermaid.click()
             media_zoom.assert_open()

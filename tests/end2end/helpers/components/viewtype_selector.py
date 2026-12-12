@@ -21,7 +21,7 @@ class ViewType_Selector:  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         self.test_case: BaseCase = test_case
 
-    # base actions
+    # Base actions.
 
     def assert_is_viewtype_selector(self) -> None:
         self.assert_viewtype_handler()
@@ -55,7 +55,7 @@ class ViewType_Selector:  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    # open pages
+    # Open pages.
 
     def do_go_to_document(self) -> Screen_Document:
         self.do_click_viewtype_handler()
@@ -83,7 +83,7 @@ class ViewType_Selector:  # pylint: disable=invalid-name
         )
         return Screen_Deep_Traceability(self.test_case)
 
-    # empty state assertions
+    # Empty state assertions.
 
     def assert_menu_item_is_empty(self, viewtype_link: str) -> None:
         self.test_case.assert_element(

@@ -475,7 +475,7 @@ class Test(E2ECase):
         # The complete regression contract and the required mutation checks
         # for any instrumentation change are documented in:
         # developer/tasks/20260728_pr3071_testing_lazy_loading/
-        # test_50px_upward_scroll_regression.md
+        # test_50px_upward_scroll_regression.md.
         self._assert_upward_scroll_preserves_short_last_node(50)
 
     def test_60px_upward_scroll_preserves_delayed_chunk_height_change(
@@ -627,7 +627,7 @@ class Test(E2ECase):
         # This is the deterministic lifecycle-ordering companion to the
         # production-shaped continuous-wheel tests. See the complete contract:
         # developer/tasks/20260728_pr3071_testing_lazy_loading/
-        # test_50px_upward_scroll_regression.md
+        # test_50px_upward_scroll_regression.md.
         test_setup = End2EndTestSetup(path_to_test_file=__file__)
         write_long_document_with_tall_chunk_above_viewport(test_setup)
 

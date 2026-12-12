@@ -36,12 +36,12 @@ class Test(E2ECase):
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
 
-            # Requirement 1
+            # Requirement 1.
             requirement_1 = screen_document.get_node(1)
             assert requirement_1 is not None
             requirement_1.assert_requirement_uid_contains("ZEP-1")
 
-            # Requirement 2
+            # Requirement 2.
             requirement_1_node_menu = requirement_1.do_open_node_menu()
             form_edit_requirement: Form_EditRequirement = (
                 requirement_1_node_menu.do_node_add_requirement_below()

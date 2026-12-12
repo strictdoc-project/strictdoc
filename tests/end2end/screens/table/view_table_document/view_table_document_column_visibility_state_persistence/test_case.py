@@ -33,7 +33,7 @@ class Test(E2ECase):
             screen_table = viewtype_selector.do_go_to_table()
             screen_table.assert_on_screen_table()
 
-            # Hide "Level" via the toolbar: URL gets ?hidden=Level
+            # Hide "Level" via the toolbar: URL gets ?hidden=Level.
             screen_table.do_open_toolbar_panel()
             screen_table.do_toggle_column("Level")
             self.assert_url_contains("hidden=Level")
@@ -44,7 +44,7 @@ class Test(E2ECase):
             self.reload_page_without_query()
             screen_table.assert_on_screen_table()
             screen_table.assert_column_header_hidden("Level")
-            # URL should reflect the storage state
+            # URL should reflect the storage state.
             self.assert_url_contains("hidden=Level")
 
             # This test intentionally leaves "Level" hidden in localStorage

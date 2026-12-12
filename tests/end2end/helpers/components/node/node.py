@@ -45,14 +45,14 @@ class Node:  # pylint: disable=invalid-name
         The root node has its own method from DocumentRoot(Node):
         assert_root_node_is_editable().
         """
-        # should have the attribute
+        # Should have the attribute.
         self.test_case.assert_attribute(
             f"{self.node_xpath}",
             "data-editable_node",
             "on",
             by=By.XPATH,
         )
-        # should have the menu button (may be invisible)
+        # Should have the menu button (may be invisible).
         self.test_case.assert_element_present(
             f"{self.node_xpath}//*[@data-testid='node-edit-action']",
             by=By.XPATH,
@@ -177,7 +177,7 @@ class Node:  # pylint: disable=invalid-name
         modal.assert_modal()
         return modal
 
-    # Node delete
+    # Node delete.
 
     def _get_node_delete_confirm(self) -> Confirm:
         """
@@ -194,7 +194,7 @@ class Node:  # pylint: disable=invalid-name
             hover_by=By.XPATH,
             click_by=By.XPATH,
         )
-        # Confirmation required
+        # Confirmation required.
         return Confirm(self.test_case)
 
     def do_delete_node(self, proceed_with_confirm: bool = True) -> None:
@@ -203,7 +203,7 @@ class Node:  # pylint: disable=invalid-name
         if proceed_with_confirm:
             confirm.do_confirm_action()
 
-    # Node actions
+    # Node actions.
 
     def do_open_node_menu(self) -> AddNode_Menu:
         # The document viewport has scroll-behavior: smooth, and
@@ -223,7 +223,7 @@ class Node:  # pylint: disable=invalid-name
         )
         return AddNode_Menu(self.test_case, self.node_xpath)
 
-    # forms
+    # Forms.
 
     def _do_node_edit(self) -> None:
         """Just click on the edit button"""

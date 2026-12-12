@@ -9,7 +9,7 @@ class TOC:  # pylint: disable=invalid-name
         assert isinstance(test_case, BaseCase)
         self.test_case: BaseCase = test_case
 
-    # base actions
+    # Base actions.
 
     def assert_is_toc(self) -> None:
         self.assert_toc_handler()
@@ -32,24 +32,24 @@ class TOC:  # pylint: disable=invalid-name
         )
 
     def assert_toc_opened(self) -> None:
-        # toc bar has attribute
+        # Toc bar has attribute.
         self.test_case.assert_element(
             '//*[@data-testid="toc-bar"][@data-state="open"]',
             by=By.XPATH,
         )
-        # toc is visible
+        # Toc is visible.
         self.test_case.assert_element_visible(
             '//*[@data-testid="toc-list"]',
             by=By.XPATH,
         )
 
     def assert_toc_closed(self) -> None:
-        # toc bar has attribute
+        # Toc bar has attribute.
         self.test_case.assert_element(
             '//*[@data-testid="toc-bar"][@data-state="closed"]',
             by=By.XPATH,
         )
-        # toc is hidden
+        # Toc is hidden.
         self.test_case.assert_element_not_visible(
             '//*[@data-testid="toc-list"]',
             by=By.XPATH,
@@ -72,7 +72,7 @@ class TOC:  # pylint: disable=invalid-name
             by=By.XPATH,
         )
 
-    # TOC links/anchors
+    # TOC links/anchors.
 
     def do_toc_go_to_anchor(self, anchor: str) -> None:
         self.test_case.click_xpath(
@@ -82,7 +82,7 @@ class TOC:  # pylint: disable=invalid-name
     def assert_toc_link_has_attribute(
         self, anchor: str, attribute: str
     ) -> None:
-        # toc link has attribute
+        # Toc link has attribute.
         self.test_case.assert_element(
             f"//*[@data-testid='toc-list']//a[@href='#{anchor}'][@{attribute}]",
             by=By.XPATH,
@@ -91,7 +91,7 @@ class TOC:  # pylint: disable=invalid-name
     def assert_toc_link_has_not_attribute(
         self, anchor: str, attribute: str
     ) -> None:
-        # toc link has not attribute
+        # Toc link has not attribute.
         self.test_case.assert_element(
             f"//*[@data-testid='toc-list']//a[@href='#{anchor}'][not(@{attribute})]",
             by=By.XPATH,

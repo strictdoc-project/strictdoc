@@ -21,7 +21,7 @@ class Test(E2ECase):
         ) as test_server:
             self.open(test_server.get_host_and_port())
 
-            # Navigate to the project index
+            # Navigate to the project index.
             screen_project_index = Screen_ProjectIndex(self)
             screen_project_index.assert_on_screen()
 

@@ -283,7 +283,8 @@ def highlight_source_file_lines(
             source_marker_tuple = SourceMarkerTuple(
                 ng_range_line_begin=marker.ng_range_line_begin,
                 ng_range_line_end=marker.ng_range_line_end,
-                source_line=Markup(pygmented_source_file_line),
+                # Pygments escapes the source code in its HTML output.
+                source_line=Markup(pygmented_source_file_line),  # noqa: S704
                 markers=[],
             )
             pygmented_source_file_lines[marker_line - 1] = source_marker_tuple
@@ -308,15 +309,21 @@ def highlight_source_file_lines(
         + html_formatter.get_style_defs(".highlight")
     )
 
-    return [_mark_safe(line) for line in pygmented_source_file_lines], Markup(
-        pygments_styles
-    )
+    # Pygments generates the CSS of its HTML formatter and the lexer name.
+    pygments_styles_markup = Markup(pygments_styles)  # noqa: S704
+
+    return [
+        _mark_safe(line) for line in pygmented_source_file_lines
+    ], pygments_styles_markup
 
 
 def _mark_safe(
     line: Union[str, SourceMarkerTuple],
 ) -> Union[Markup, SourceMarkerTuple]:
-    return line if isinstance(line, SourceMarkerTuple) else Markup(line)
+    if isinstance(line, SourceMarkerTuple):
+        return line
+    # Pygments escapes the source code in its HTML output.
+    return Markup(line)  # noqa: S704
 
 
 class SourceFileViewObject:

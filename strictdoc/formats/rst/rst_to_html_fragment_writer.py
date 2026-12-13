@@ -122,7 +122,8 @@ class RstToHtmlFragmentWriter:
 
         # Do not try to cache very small fragments.
         if len(rst_fragment) < 40:
-            return Markup(self._write_no_cache(rst_fragment))
+            # The HTML comes from docutils. RST can contain raw HTML.
+            return Markup(self._write_no_cache(rst_fragment))  # noqa: S704
 
         path_to_rst_fragment_bucket_dir = os.path.join(
             self.path_to_rst_cache_dir, str(len(rst_fragment))
@@ -141,7 +142,10 @@ class RstToHtmlFragmentWriter:
                 with file_open_read_bytes(
                     path_to_cached_fragment
                 ) as cached_fragment_file_:
-                    return Markup(cached_fragment_file_.read().decode("UTF-8"))
+                    # The HTML comes from docutils. RST can contain raw HTML.
+                    return Markup(  # noqa: S704
+                        cached_fragment_file_.read().decode("UTF-8")
+                    )
         else:
             Path(path_to_rst_fragment_bucket_dir).mkdir(
                 parents=True, exist_ok=True
@@ -181,7 +185,8 @@ class RstToHtmlFragmentWriter:
                         # Surface the original error.
                         raise
 
-        return Markup(rendered_html)
+        # The HTML comes from docutils. RST can contain raw HTML.
+        return Markup(rendered_html)  # noqa: S704
 
     def _write_no_cache(self, rst_fragment: str) -> str:
         assert isinstance(rst_fragment, str), rst_fragment

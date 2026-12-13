@@ -73,6 +73,10 @@ when the Git revisions are invalid, for example when the left revision is
 ``HEAD+`` or only one revision is given. The screen shows the error message,
 and the results frame stays empty. Before the fix, the server failed to
 render the results frame.
+
+4\) A link to a node in an RST or HTML field escapes the title of the node.
+Before the fix, a title with HTML characters, for example ``A <B> C``, broke
+the HTML of the link. Links in Markdown fields already escaped the title.
 <<<
 
 [[/SECTION]]

@@ -185,7 +185,8 @@ class MarkdownToHtmlFragmentWriter:
         )
         if self.flat_assets:
             html = _strip_dotdot_from_img_src(html)
-        return Markup(html)
+        # The Markdown parser allows raw HTML in the content on purpose.
+        return Markup(html)  # noqa: S704
 
     @staticmethod
     def write_with_validation(

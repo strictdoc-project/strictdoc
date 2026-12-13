@@ -11,4 +11,5 @@ def render_turbo_stream(content: str, action: str, target: str) -> Markup:
   </template>
 </turbo-stream>
 """
-    return Markup(turbo_stream)
+    # The callers pass rendered templates and fixed target names.
+    return Markup(turbo_stream)  # noqa: S704

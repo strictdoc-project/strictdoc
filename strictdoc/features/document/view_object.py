@@ -406,7 +406,7 @@ class DocumentScreenViewObject:
                     if part.title is not None:
                         output_parts.append(
                             HTMLFragmentWriter.write_anchor_link(
-                                str(escape(part.title)), href, with_icon=False
+                                part.title, href, with_icon=False
                             )
                         )
                     else:
@@ -425,7 +425,8 @@ class DocumentScreenViewObject:
                 # plain text there. Render defensively as literal text.
                 assert isinstance(part, Anchor)
                 output_parts.append(str(escape(f"[ANCHOR: {part.value}]")))
-        return Markup("".join(output_parts))
+        # The loop above escapes each part.
+        return Markup("".join(output_parts))  # noqa: S704
 
     def is_empty_tree(self) -> bool:
         return self.document_tree_iterator.is_empty_tree()
@@ -440,7 +441,8 @@ class DocumentScreenViewObject:
         yield from self.document_tree_iterator.iterator_files_first()
 
     def render_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_url(url))
+        # LinkRenderer.render_url() escapes the URL.
+        return Markup(self.link_renderer.render_url(url))  # noqa: S704
 
     def render_node_link(
         self, node: Union[SDocDocument, SDocNode, Anchor]
@@ -474,7 +476,8 @@ class DocumentScreenViewObject:
         )
 
     def render_static_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_static_url(url))
+        # The static file names come from the templates and the project config.
+        return Markup(self.link_renderer.render_static_url(url))  # noqa: S704
 
     def get_double_width_ranges(self) -> List[Tuple[int, int]]:
         return double_width_ranges()

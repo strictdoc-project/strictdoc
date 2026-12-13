@@ -166,7 +166,6 @@ class SDocTestServer:
     def __enter__(self) -> Self:
         try:
             self.run()
-            return self
         except Exception as e:
             # If a ReadTimeout or any other error happens during startup,
             # __exit__ will not be executed. We need to trigger the cleanup manually.
@@ -175,6 +174,8 @@ class SDocTestServer:
             )
             self.close(exit_due_exception=e)
             raise
+        else:
+            return self
 
     def __exit__(
         self,

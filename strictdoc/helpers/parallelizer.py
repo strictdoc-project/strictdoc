@@ -70,9 +70,10 @@ def processing_func_wrapper(
 ) -> Tuple[Optional[Any], Optional[StrictDocChildProcessException]]:
     try:
         result = func(input_arg)
-        return result, None
     except Exception as exception_:
         return None, StrictDocChildProcessException(ExceptionInfo(exception_))
+    else:
+        return result, None
 
 
 class Parallelizer(ABC):

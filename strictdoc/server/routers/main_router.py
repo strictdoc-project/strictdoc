@@ -6070,11 +6070,12 @@ def create_main_router(
                         parallelizer=parallelizer,
                     )
                 )
-            return None
         except DocumentTreeError as document_tree_error:
             return document_tree_error.to_print_message()
         except Exception as build_error:  # noqa: BLE001
             return str(build_error)
+        else:
+            return None
 
     def notify_clients_after_file_change() -> None:
         build_error = rebuild_index_after_file_change()

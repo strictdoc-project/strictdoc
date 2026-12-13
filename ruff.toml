@@ -125,6 +125,8 @@ select = [
   # Remove an else or elif branch after a break statement. The other RET
   # rules stay disabled.
   "RET508",
+  # Do not add empty parentheses to an exception class in a raise statement.
+  "RSE102",
   "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as

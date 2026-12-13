@@ -28,6 +28,8 @@ select = [
   "D",
 
   # "DTZ",
+  # Use datetime.now(tz=...) instead of datetime.utcnow().
+  "DTZ003",
   # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
   "DTZ005",
   "E",

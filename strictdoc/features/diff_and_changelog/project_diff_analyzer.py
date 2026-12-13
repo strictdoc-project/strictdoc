@@ -902,7 +902,7 @@ class ProjectDiffAnalyzer:
 
                 map_nodes_to_hashers[node] = hasher
             else:
-                raise AssertionError(node)
+                raise TypeError(node)
 
         for node_, _ in document_iterator.all_content(print_fragments=True):
             node_md5 = map_nodes_to_hashers[node_].hexdigest().encode("utf-8")

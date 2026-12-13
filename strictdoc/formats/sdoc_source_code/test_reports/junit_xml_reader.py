@@ -584,7 +584,8 @@ class JUnitXMLReader:
                 "JUnit property attribute must be a string: "
                 f"{attribute_name!r}."
             )
-            raise RuntimeError(msg)
+            # The JUnit reader raises RuntimeError for all invalid input.
+            raise RuntimeError(msg)  # noqa: TRY004
         return attribute_value
 
     @classmethod

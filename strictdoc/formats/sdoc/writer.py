@@ -625,5 +625,5 @@ class SDWriter:
                     output += "\n"
             else:
                 msg = "Must not reach here."  # pragma: no cover
-                raise AssertionError(msg)  # pragma: no cover
+                raise TypeError(msg)  # pragma: no cover
         return output

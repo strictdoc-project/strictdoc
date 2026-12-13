@@ -257,6 +257,8 @@ select = [
   "TRY002",
   # Do not pass long messages to exception classes outside the class.
   "TRY003",
+  # Raise TypeError when a type check fails.
+  "TRY004",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",
   # Remove an except block that only re-raises the caught exception.

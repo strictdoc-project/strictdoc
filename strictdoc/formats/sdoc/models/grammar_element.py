@@ -167,7 +167,7 @@ class GrammarElementRelationParent:  # noqa: PLW1641
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, GrammarElementRelationParent):
-            raise AssertionError(self, other)  # pragma: no cover
+            raise TypeError(self, other)  # pragma: no cover
         return (
             self.mid == other.mid
             and self.relation_type == other.relation_type

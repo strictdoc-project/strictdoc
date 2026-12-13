@@ -92,7 +92,7 @@ class DocumentFromFile(SDocDocumentFromFileIF):
             assert isinstance(including_document_, SDocDocumentIF)
             including_document = including_document_
         else:
-            raise AssertionError(including_document_or_section)
+            raise TypeError(including_document_or_section)
 
         resolved_document.ng_including_document_from_file = self
 

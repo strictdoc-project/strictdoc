@@ -58,6 +58,9 @@ select = [
   "PERF401",
   # Use list() or list.copy() instead of a for loop that copies a list.
   "PERF402",
+  # Use a dict comprehension instead of a for loop that adds items to a
+  # dict. The other PERF rules stay disabled.
+  "PERF403",
   "PGH",
   "PIE",
   "PL",  # Pylint

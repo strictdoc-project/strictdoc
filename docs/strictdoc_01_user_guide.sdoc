@@ -4795,6 +4795,7 @@ active/inactive when the option ``features`` is not specified.
                 # "REQIF",
                 # "HTML2PDF",
                 # "PROJECT_STATISTICS_SCREEN",
+                # "CHOICE_STATISTICS_SCREEN",
                 # "TRACEABILITY_MATRIX_SCREEN",
                 # "REQUIREMENT_TO_SOURCE_TRACEABILITY"
             ],
@@ -5891,6 +5892,56 @@ Example:
 <<<
 
 [[/SECTION]]
+
+[[/SECTION]]
+
+[[SECTION]]
+MID: 55c05eba1ad549be8e2d329b7ff544ee
+UID: SECTION-UG-Choice-statistics-screen
+TITLE: Choice statistics screen
+
+[TEXT]
+MID: bafe16b2945a49e9b80668066525cad0
+STATEMENT: >>>
+The choice statistics screen shows how often each option of a ``SingleChoice``
+field is used, broken down by document. A typical use case is a ``STATUS``
+field with options such as ``Proposed``, ``Agreed``, ``Implemented``, and
+``Verified``: a project manager sees the progress of every document at a
+glance.
+
+The screen has one table per ``SingleChoice`` field name:
+
+- One row per document with at least one node that has this field.
+- One column per option with the number of nodes.
+- A ``Not set`` column for nodes without a value. It appears only if such
+  nodes exist.
+- A ``Total`` column, a ``Total`` row, and a bar that shows the distribution of
+  the options.
+
+The feature can be activated as follows:
+
+.. code:: python
+
+    from strictdoc.core.project_config import ProjectConfig
+
+
+    def create_config() -> ProjectConfig:
+        config = ProjectConfig(
+            project_title="My project",
+            project_features=[
+                "CHOICE_STATISTICS_SCREEN"
+            ],
+        )
+        return config
+
+The following rules apply:
+
+- The grammars of several documents can define a field with the same name,
+  for example ``STATUS``, with different options. The table of this field
+  shows all options in the order of their first appearance.
+- The nodes of an included document, see ``[DOCUMENT_FROM_FILE]``, count for
+  the including document.
+<<<
 
 [[/SECTION]]
 

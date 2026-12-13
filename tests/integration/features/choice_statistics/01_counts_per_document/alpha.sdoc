@@ -1,0 +1,38 @@
+[DOCUMENT]
+TITLE: Alpha document
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    HUMAN_TITLE: Approval status
+    TYPE: SingleChoice(Proposed, Agreed, Implemented)
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+
+[TEXT]
+STATEMENT: A text node has no STATUS field and is not counted.
+
+[REQUIREMENT]
+UID: A-1
+STATUS: Proposed
+TITLE: Alpha one
+
+[REQUIREMENT]
+UID: A-2
+STATUS: Agreed
+TITLE: Alpha two
+
+[DOCUMENT_FROM_FILE]
+FILE: fragment.sdoc

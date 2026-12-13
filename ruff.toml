@@ -101,21 +101,7 @@ select = [
   "INT",
   "ISC",
   "ICN",
-  # "LOG",
-  # Create a logger with logging.getLogger() instead of logging.Logger().
-  "LOG001",
-  # Pass __name__ to logging.getLogger() instead of __file__ or
-  # __cached__.
-  "LOG002",
-  # Call logger.exception() only in an except block.
-  "LOG004",
-  # Do not pass exc_info=False to logging.exception().
-  "LOG007",
-  # Pass exc_info=True to a logging call only in an except block.
-  "LOG014",
-  # Log with a named logger instead of the root logger, for example
-  # logging.info(). The other LOG rules stay disabled.
-  "LOG015",
+  "LOG",
   # "N",
   # Use lowercase names for function arguments.
   "N803",

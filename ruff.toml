@@ -56,8 +56,11 @@ select = [
   "FAST",
   # "FBT",
   # "FIX",
-  # Do not leave XXX comments. The other FIX rules stay disabled.
+  # Do not leave XXX comments.
   "FIX003",
+  # Do not leave HACK comments. Describe a workaround with a Workaround:
+  # comment. The other FIX rules stay disabled.
+  "FIX004",
   "FLY",
   "FURB",
   "G",

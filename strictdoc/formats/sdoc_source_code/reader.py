@@ -244,7 +244,7 @@ class SourceFileTraceabilityReader:
             parse_context.map_reqs_to_markers
         )
 
-        # HACK:
+        # Workaround:
         # ProcessPoolExecutor doesn't work because of non-picklable parts
         # of textx. The offending fields are stripped down because they
         # are not used anyway.

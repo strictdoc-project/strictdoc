@@ -6,9 +6,9 @@ import sys
 # is not automatically added to sys.path.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from csv_format import CSVFormat  # noqa: E402
+from csv_format import CSVFormat
 
-from strictdoc.core.project_config import ProjectConfig  # noqa: E402
+from strictdoc.core.project_config import ProjectConfig
 
 
 def create_config() -> ProjectConfig:

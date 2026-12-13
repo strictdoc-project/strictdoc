@@ -16,8 +16,10 @@ from typing import Any, ClassVar, Dict
 import toml
 
 from strictdoc import __version__
+from strictdoc.cli.commands.export import EXPORT_FORMATS
 from strictdoc.features.launcher import git_action
 from strictdoc.helpers.frozen import get_strictdoc_command
+from strictdoc.helpers.module import import_from_path
 
 STRICTDOC_RES = files("strictdoc")
 
@@ -26,9 +28,6 @@ ICON = STRICTDOC_RES / "html" / "_static" / "favicon.ico"
 
 LOGO_PATH = str(LOGO)
 ICON_PATH = str(ICON)
-
-from strictdoc.cli.commands.export import EXPORT_FORMATS
-from strictdoc.helpers.module import import_from_path
 
 if sys.platform == "win32":
     try:

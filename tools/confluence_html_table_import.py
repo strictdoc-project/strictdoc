@@ -8,17 +8,16 @@ from typing import Dict, List
 import bs4
 from bs4 import BeautifulSoup
 
+from strictdoc.core.project_config import ProjectConfig
 from strictdoc.formats.sdoc.document_reference import DocumentReference
+from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.models.node import SDocNode
 from strictdoc.formats.sdoc.models.object_factory import SDocObjectFactory
+from strictdoc.formats.sdoc.writer import SDWriter
 
 STRICTDOC_ROOT_PATH = os.path.join(os.path.dirname(__file__), "..")
 sys.path.append(STRICTDOC_ROOT_PATH)
-
-from strictdoc.core.project_config import ProjectConfig
-from strictdoc.formats.sdoc.models.document import SDocDocument
-from strictdoc.formats.sdoc.writer import SDWriter
 
 
 class ConfluenceHTMLTableImport:

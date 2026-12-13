@@ -7,14 +7,14 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, ClassVar, Dict, Iterator, List, Optional
 
+from strictdoc.core.project_config import ProjectConfig
+from strictdoc.helpers.timing import measure_performance
+
 fcntl: Optional[Any]
 try:  # pragma: no cover
     import fcntl
 except ImportError:  # pragma: no cover
     fcntl = None
-
-from strictdoc.core.project_config import ProjectConfig
-from strictdoc.helpers.timing import measure_performance
 
 
 class GitClient:

@@ -54,6 +54,8 @@ select = [
   "ISC",
   "ICN",
   # "LOG",
+  # Create a logger with logging.getLogger() instead of logging.Logger().
+  "LOG001",
   # Log with a named logger instead of the root logger, for example
   # logging.info(). The other LOG rules stay disabled.
   "LOG015",

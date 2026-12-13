@@ -171,6 +171,8 @@ select = [
   # "S",
   # Do not call the exec() builtin.
   "S102",
+  # Pass a timeout to HTTP calls such as requests.get().
+  "S113",
   # Do not call the eval() builtin. Use ast.literal_eval() to parse literals.
   "S307",
   # Pass usedforsecurity=False to insecure hash functions such as

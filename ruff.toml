@@ -47,6 +47,10 @@ select = [
   "I",
   "ISC",
   "ICN",
+  # "LOG",
+  # Log with a named logger instead of the root logger, for example
+  # logging.info(). The other LOG rules stay disabled.
+  "LOG015",
   # "N",
   # Use lowercase names for function arguments.
   "N803",

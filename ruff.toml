@@ -219,23 +219,7 @@ select = [
   "PTH",
   "PYI",
   "Q",  # Quotes
-  # "RET",
-  # Do not return None explicitly from a function that returns only None.
-  "RET501",
-  # Return None explicitly from a function that also returns other values.
-  "RET502",
-  # Return a value directly instead of assigning the value to a variable
-  # right before the return statement.
-  "RET504",
-  # Remove an else or elif branch after a return statement.
-  "RET505",
-  # Remove an else or elif branch after a raise statement.
-  "RET506",
-  # Remove an else or elif branch after a continue statement.
-  "RET507",
-  # Remove an else or elif branch after a break statement. The other RET
-  # rules stay disabled.
-  "RET508",
+  "RET",
   # Do not add empty parentheses to an exception class in a raise statement.
   "RSE102",
   "RUF",
@@ -341,6 +325,8 @@ select = [
  "T20",
   "TC",
   # "TD",
+  # Add a colon after TODO.
+  "TD004",
   # Write TODO in uppercase.
   "TD006",
   # Add a space after the colon of TODO. The other TD rules stay disabled.
@@ -373,8 +359,6 @@ ignore = [
     # manual check.
     "ANN401",
 
-    # TBD: Unnecessary `list` comprehension (rewrite using `list()`)
-    "C416",
     # TBD: Unnecessary `map` usage (rewrite using a `list` comprehension)
     "C417",
 
@@ -435,9 +419,6 @@ ignore = [
     # warning: The following rules may cause conflicts when used with the formatter: `ISC001`.
     "ISC001",
 
-    # PGH004 Use specific rule codes when using ruff: noqa
-    "PGH004",
-
     # Too many return statements
     "PLR0911",
 
@@ -491,8 +472,6 @@ ignore = [
     # "b". Each call needs a manual choice between Path.stem and
     # Path.with_suffix("").
     "PTH122",
-
-    "UP035", # [*] Import from `collections.abc` instead: `Iterator`
 ]
 
 # Avoid trying to fix flake8-bugbear (`B`) violations.

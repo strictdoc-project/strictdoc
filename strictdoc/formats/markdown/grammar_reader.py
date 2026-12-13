@@ -354,6 +354,7 @@ class MarkdownGrammarReader:
             heading_node,
             file_path,
         )
+        raise AssertionError
 
     @staticmethod
     def _parse_relation(
@@ -391,6 +392,7 @@ class MarkdownGrammarReader:
             heading_node,
             file_path,
         )
+        raise AssertionError
 
     @staticmethod
     def _parse_properties(

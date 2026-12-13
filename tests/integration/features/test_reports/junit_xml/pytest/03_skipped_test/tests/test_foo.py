@@ -1,4 +1,4 @@
-# ruff: noqa
+# ruff: noqa: ANN201, B011, PT015
 import pytest
 
 

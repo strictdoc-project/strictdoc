@@ -54,7 +54,7 @@ class Test(E2ECase):
             requirement_1 = screen_document.get_node()
             requirement_1.assert_requirement_has_mid()
 
-        # FIXME
+        # FIXME:
         # Cannot compare the inputs/outputs because the newly generated MID is
         # always unique.
         # assert test_setup.compare_sandbox_and_expected_output()  # noqa: ERA001

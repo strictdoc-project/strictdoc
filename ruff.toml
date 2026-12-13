@@ -11,9 +11,27 @@ select = [
   "ANN",
   "ARG",
   # "ASYNC",
+  # Add an await to a timeout context such as asyncio.timeout(). Without an
+  # await, the timeout cannot trigger.
+  "ASYNC100",
+  # Await trio functions such as trio.sleep() right away.
+  "ASYNC105",
+  # Do not add a timeout parameter to async functions. Use a timeout context
+  # instead.
+  "ASYNC109",
+  # Use an Event instead of a while loop that awaits sleep().
+  "ASYNC110",
+  # Use a checkpoint function instead of sleep(0).
+  "ASYNC115",
+  # Use sleep_forever() instead of sleep() with an interval longer than 24
+  # hours.
+  "ASYNC116",
   # Do not call blocking HTTP methods such as requests.get() in async
   # functions.
   "ASYNC210",
+  # Do not call blocking httpx methods in async functions. Use
+  # httpx.AsyncClient instead.
+  "ASYNC212",
   # Do not create subprocesses with blocking calls such as subprocess.Popen()
   # in async functions.
   "ASYNC220",

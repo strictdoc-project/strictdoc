@@ -8,6 +8,8 @@ extend-exclude = ["submodules"]
 [lint]
 select = [
   "A",
+  # The code does not use Airflow.
+  # "AIR",
   "ANN",
   "ARG",
   # "ASYNC",
@@ -59,6 +61,8 @@ select = [
 
   "D",
 
+  # The code does not use Django.
+  # "DJ",
   # "DTZ",
   # Use datetime.now(tz=...) instead of datetime.utcnow().
   "DTZ003",
@@ -131,6 +135,10 @@ select = [
   # Use valid module names, for example lowercase names without hyphens. The
   # other N rules stay disabled.
   "N999",
+  # The code does not use NumPy.
+  # "NPY",
+  # The code does not use pandas.
+  # "PD",
   # Do not convert an iterable to a list only to iterate over it.
   "PERF101",
   # Iterate over values() or a dict itself instead of items() when the loop

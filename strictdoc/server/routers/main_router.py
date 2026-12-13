@@ -12,6 +12,7 @@ from mimetypes import guess_type
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
+    Annotated,
     Any,
     Dict,
     Iterator,
@@ -795,7 +796,7 @@ def create_main_router(
         "/actions/document/create_requirement", response_class=Response
     )
     def create_requirement(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict: Dict[str, str] = dict(request_form_data)
         requirement_mid: str = request_dict["requirement_mid"]
@@ -1050,7 +1051,7 @@ def create_main_router(
 
     @write_router.post("/actions/document/update_requirement")
     def document__update_requirement(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         """
         @relation(SDOC-SRS-55, scope=function)
@@ -1300,7 +1301,7 @@ def create_main_router(
 
     @write_router.post("/actions/table/add_node")
     def table__add_node(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict = dict(request_form_data)
         context_document_mid = request_dict["context_document_mid"]
@@ -1516,7 +1517,7 @@ def create_main_router(
 
     @write_router.post("/actions/table/update_node_field")
     def table__update_node_field(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict = dict(request_form_data)
         node_mid_str: str = request_dict["node_mid"]
@@ -1864,7 +1865,7 @@ def create_main_router(
         response_class=Response,
     )
     def table__update_document_config_field(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict: Dict[str, str] = dict(request_form_data)
         document_mid: str = request_dict["document_mid"]
@@ -2053,7 +2054,7 @@ def create_main_router(
         response_class=Response,
     )
     def table__update_document_custom_meta(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict: Dict[str, str] = dict(request_form_data)
         document_mid: str = request_dict["document_mid"]
@@ -2294,7 +2295,7 @@ def create_main_router(
         "/actions/table/update_node_field_multiline", response_class=Response
     )
     def table__update_node_field_multiline(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict = dict(request_form_data)
         node_mid_str: str = request_dict["node_mid"]
@@ -2414,7 +2415,7 @@ def create_main_router(
         "/actions/table/update_node_comments", response_class=Response
     )
     def table__update_node_comments(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict = dict(request_form_data)
         node_mid_str: str = request_dict["requirement_mid"]
@@ -2499,7 +2500,7 @@ def create_main_router(
         "/actions/table/update_node_relations", response_class=Response
     )
     def table__update_node_relations(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict = dict(request_form_data)
         node_mid_str: str = request_dict["requirement_mid"]
@@ -3299,11 +3300,11 @@ def create_main_router(
     async def drawio_save(
         svg: UploadFile,
         png: UploadFile,
-        node_mid: str = Form(...),
-        document_mid: Optional[str] = Form(None),
-        name: Optional[str] = Form(None),
-        path: Optional[str] = Form(None),
-        next_to: Optional[str] = Form(None),
+        node_mid: Annotated[str, Form()],
+        document_mid: Annotated[Optional[str], Form()] = None,
+        name: Annotated[Optional[str], Form()] = None,
+        path: Annotated[Optional[str], Form()] = None,
+        next_to: Annotated[Optional[str], Form()] = None,
     ) -> JSONResponse:
         """
         Write both files of a diagram.
@@ -3404,7 +3405,7 @@ def create_main_router(
 
     @write_router.post("/actions/document/move_node", response_class=Response)
     def move_node(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         """
         @relation(SDOC-SRS-92, scope=function)
@@ -3743,7 +3744,9 @@ def create_main_router(
     @write_router.post(
         "/actions/project_index/save_project_title", response_class=Response
     )
-    def save_project_title(project_title: str = Form("")) -> Response:
+    def save_project_title(
+        project_title: Annotated[str, Form()] = "",
+    ) -> Response:
         error_object = ErrorObject()
 
         new_title = project_title.strip() if project_title is not None else ""
@@ -3897,8 +3900,8 @@ def create_main_router(
         "/actions/project_index/create_document", response_class=Response
     )
     def document_tree__create_document(
-        document_title: str = Form(""),
-        document_path: str = Form(""),
+        document_title: Annotated[str, Form()] = "",
+        document_path: Annotated[str, Form()] = "",
     ) -> Response:
         """
         @relation(SDOC-SRS-107, scope=function)
@@ -4351,7 +4354,7 @@ def create_main_router(
 
     @write_router.post("/actions/document/save_config", response_class=Response)
     def document__save_edit_config(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         """
         @relation(SDOC-SRS-57, scope=function)
@@ -4447,7 +4450,7 @@ def create_main_router(
         "/actions/document/save_included_document", response_class=Response
     )
     def document__save_included_document(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         request_dict: Dict[str, str] = dict(request_form_data)
         document_mid: str = request_dict["document_mid"]
@@ -4644,7 +4647,7 @@ def create_main_router(
         "/actions/document/save_grammar", response_class=Response
     )
     def document__save_grammar(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         """
         @relation(SDOC-SRS-56, scope=function)
@@ -4786,7 +4789,7 @@ def create_main_router(
         "/actions/document/save_grammar_element", response_class=Response
     )
     def document__save_grammar_element(
-        request_form_data: FormData = Depends(parse_form_data),
+        request_form_data: Annotated[FormData, Depends(parse_form_data)],
     ) -> Response:
         """
         @relation(SDOC-SRS-56, scope=function)
@@ -5632,8 +5635,8 @@ def create_main_router(
     def get_document_chunk(
         document_mid: str,
         from_node: str,
-        count: int = FastAPIQuery(ge=1, le=CHUNK_SIZE),
-        chunk: int = FastAPIQuery(ge=0),
+        count: Annotated[int, FastAPIQuery(ge=1, le=CHUNK_SIZE)],
+        chunk: Annotated[int, FastAPIQuery(ge=0)],
     ) -> Response:
         """
         Serve a single lazily-loaded chunk of a document's content.

@@ -53,13 +53,7 @@ select = [
   "EXE",
   "ERA",
   "F",
-  # "FAST",
-  # Do not pass a response_model to a FastAPI route when the return type gives
-  # the same model.
-  "FAST001",
-  # Add each path parameter of a FastAPI route to the function signature. The
-  # other FAST rules stay disabled.
-  "FAST003",
+  "FAST",
   # "FBT",
   # "FIX",
   # Do not leave XXX comments. The other FIX rules stay disabled.
@@ -404,11 +398,7 @@ exclude = ["tests/**/invalid_file*"]
 # comments as unused.
 external = ["BLE001", "E501", "N801", "PLR0917", "SLF001"]
 
-# B008 Do not perform function calls in argument defaults.
-# The call is performed only once at function definition time.
-
 [lint.per-file-ignores]
-"strictdoc/server/routers/main_router.py" = ["B008"]
 # PT028 reports the Invoke tasks test_*() as pytest tests with default
 # argument values. The tasks are not pytest tests.
 "tasks.py" = ["PT028"]

@@ -406,7 +406,7 @@ class DocumentScreenViewObject:
                     if part.title is not None:
                         output_parts.append(
                             HTMLFragmentWriter.write_anchor_link(
-                                str(escape(part.title)), href, with_icon=False
+                                part.title, href, with_icon=False
                             )
                         )
                     else:

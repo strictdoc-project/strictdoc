@@ -156,16 +156,26 @@ class PDFPrintDriver:
         ):
             try:
                 returncode, stderr_tail = PDFPrintDriver.run_html2pdf4doc(cmd)
-                if returncode != 0:
-                    raise CalledProcessError(
-                        returncode, cmd, stderr=stderr_tail
-                    )
+                PDFPrintDriver.check_returncode(returncode, cmd, stderr_tail)
                 PDFPostprocessor.rewrite_cross_document_links(
                     path_to_input_root=path_to_input_root,
                     paths_to_print=paths_to_print,
                 )
             except Exception as e_:
                 raise PDFPrintDriverException(e_) from e_
+
+    @staticmethod
+    def check_returncode(
+        returncode: int, cmd: List[str], stderr_tail: str
+    ) -> None:
+        """
+        Raise CalledProcessError if html2pdf4doc exited with an error.
+
+        The caller wraps the CalledProcessError in a PDFPrintDriverException,
+        which builds its error message from the stderr lines.
+        """
+        if returncode != 0:
+            raise CalledProcessError(returncode, cmd, stderr=stderr_tail)
 
     @staticmethod
     def run_html2pdf4doc(cmd: List[str]) -> Tuple[int, str]:

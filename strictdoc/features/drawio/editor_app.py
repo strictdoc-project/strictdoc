@@ -110,9 +110,7 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
                         f"{downloaded // (1024 * 1024)} MB"
                     )
                     next_progress += _PROGRESS_STEP
-        if checksum.hexdigest() != DRAWIO_WAR_SHA256:
-            msg = "the file has another checksum than the draw.io release"
-            raise ValueError(msg)
+        _check_checksum(checksum.hexdigest())
     except (OSError, urllib.error.URLError, ValueError) as exception:
         if Path(partial_path).exists():
             Path(partial_path).unlink()
@@ -126,6 +124,18 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
         return None
     Path(partial_path).replace(war_path)
     return war_path
+
+
+def _check_checksum(checksum: str) -> None:
+    """
+    Raise ValueError if the checksum is not the one of the draw.io release.
+
+    _download() handles the ValueError like a failed download: it deletes
+    the partial file and prints the error.
+    """
+    if checksum != DRAWIO_WAR_SHA256:
+        msg = "the file has another checksum than the draw.io release"
+        raise ValueError(msg)
 
 
 def _unpack(war_path: str, project_config: ProjectConfig) -> str:

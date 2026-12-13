@@ -42,3 +42,18 @@ def test(project_config: ProjectConfig) -> None:
 
     response = client.get("/diff")
     assert response.status_code == 200
+
+
+def test_head_plus_as_left_revision_shows_an_error(
+    project_config: ProjectConfig,
+) -> None:
+    # HEAD+ stands for the uncommitted changes, so it can only be the right
+    # revision. The server rejects it as the left revision before it calls
+    # Git, shows the error message on the page and answers with 422.
+    client = TestClient(create_app(project_config=project_config))
+    response = client.get(
+        "/diff", params={"left_revision": "HEAD+", "right_revision": "HEAD"}
+    )
+    assert response.status_code == 422
+    assert "Left revision argument" in response.text
+    assert "is not supported" in response.text

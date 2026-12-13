@@ -265,6 +265,9 @@ select = [
   "TRY203",
   # Move a return statement at the end of a try block to an else block.
   "TRY300",
+  # Do not raise in a try block that catches the exception. Raise in a helper
+  # function.
+  "TRY301",
   # Use logging.exception() instead of logging.error() in an except block.
   "TRY400",
   # Do not pass the caught exception to logging.exception(). The other TRY

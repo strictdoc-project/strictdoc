@@ -125,8 +125,25 @@ select = [
   # Use lowercase names for variables in functions.
   "N806",
   # Do not use names that start and end with __ for functions that are not
-  # special methods. The other N rules stay disabled.
+  # special methods.
   "N807",
+  # Do not import a constant under a name that is not a constant.
+  "N811",
+  # Do not import a lowercase name under a name that is not lowercase.
+  "N812",
+  # Do not import a CamelCase name under a lowercase name.
+  "N813",
+  # Do not import a CamelCase name under a constant name.
+  "N814",
+  # Do not use mixedCase names for class variables.
+  "N815",
+  # Do not use mixedCase names for global variables.
+  "N816",
+  # Do not import a CamelCase name under an acronym.
+  "N817",
+  # Use valid module names, for example lowercase names without hyphens. The
+  # other N rules stay disabled.
+  "N999",
   # Do not convert an iterable to a list only to iterate over it.
   "PERF101",
   # Iterate over values() or a dict itself instead of items() when the loop

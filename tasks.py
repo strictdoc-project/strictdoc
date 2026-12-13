@@ -12,6 +12,7 @@ import invoke
 from invoke import task
 
 from developer.git.commit_validator import (
+    is_github_ci,
     validate_commits_locally_or_ci,
 )
 from strictdoc import __version__
@@ -919,13 +920,100 @@ def lint_commit(context: invoke.Context) -> None:  # noqa: ARG001
         raise invoke.exceptions.Exit(message=str(e), code=1) from None
 
 
+FIXIT_PATHS = (
+    "strictdoc/",
+    "developer/",
+    "docs/",
+    "tools/",
+    "tasks.py",
+    "strictdoc_config.py",
+    "tests/end2end/",
+    "tests/screencast/",
+    "tests/unit/",
+    "tests/unit_server/",
+)
+
+# A change to these files can change the Fixit result for any file.
+FIXIT_CONFIG_PATHS = ("developer/fixit/", "pyproject.toml")
+
+
+def get_fixit_changed_paths(context: invoke.Context) -> Optional[str]:
+    """
+    Return the Python files that a branch or a pull request changes.
+
+    Locally, the files are compared with origin/main, and uncommitted and
+    untracked files are included. On GitHub Actions, a pull request is
+    checked out as a merge commit. Its first parent is the base branch, so
+    the files are compared with that parent. The function returns None when
+    all files must be checked: when the base is not available, when the CI
+    run is not for a pull request, or when a Fixit rule or the Fixit
+    configuration has changed.
+    """
+
+    if is_github_ci():
+        if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+            print("lint-fixit: not a pull request, checking all files.")  # noqa: T201
+            return None
+        # HEAD~1 is the first parent. HEAD^1 is the same commit, but the
+        # Windows shell treats ^ as an escape character.
+        base_command = "git rev-parse HEAD~1"
+    else:
+        base_command = "git merge-base HEAD origin/main"
+
+    merge_base = context.run(base_command, hide=True, warn=True)
+    if merge_base is None or not merge_base.ok:
+        print("lint-fixit: base commit not found, checking all files.")  # noqa: T201
+        return None
+
+    changed = context.run(
+        f"git diff --name-only --diff-filter=d {merge_base.stdout.strip()}",
+        hide=True,
+    )
+    untracked = context.run(
+        "git ls-files --others --exclude-standard", hide=True
+    )
+    assert changed is not None
+    assert untracked is not None
+    changed_files = changed.stdout.splitlines() + untracked.stdout.splitlines()
+
+    if any(file_.startswith(FIXIT_CONFIG_PATHS) for file_ in changed_files):
+        print("lint-fixit: Fixit rules changed, checking all files.")  # noqa: T201
+        return None
+
+    changed_python_files = sorted(
+        {
+            file_
+            for file_ in changed_files
+            if file_.endswith(".py") and file_.startswith(FIXIT_PATHS)
+        }
+    )
+    return " ".join(f'"{file_}"' for file_ in changed_python_files)
+
+
 @task(aliases=["lf"])
 def lint_fixit(
     context: invoke.Context,
     fix: bool = False,
     auto: bool = False,
-    path: str = "strictdoc/",
+    everything: bool = False,
+    path: Optional[str] = None,
 ) -> None:
+    # Fixit is slow, so by default only the changed files are checked.
+    # Use --everything to check all files, or --path to check given files.
+    # The [tool.fixit] section of pyproject.toml selects the rules.
+    # tests/integration/ is not checked: its Python files are mostly inputs
+    # of the integration tests, and one of them is not valid UTF-8 on
+    # purpose, which Fixit cannot read.
+    if path is None:
+        path = " ".join(FIXIT_PATHS)
+        if not everything:
+            changed_paths = get_fixit_changed_paths(context)
+            if changed_paths is not None:
+                if len(changed_paths) == 0:
+                    print("lint-fixit: no changed Python files to check.")  # noqa: T201
+                    return
+                path = changed_paths
+
     if fix:
         auto_argument = "--automatic" if auto else ""
         run_invoke_with_uv(
@@ -946,35 +1034,13 @@ def lint_fixit(
         )
 
 
-@task
-def lint_long_dashes(
-    context: invoke.Context,
-    path: str = (
-        "strictdoc/ developer/ docs/ tools/ tasks.py strictdoc_config.py "
-        "tests/end2end/ tests/screencast/ tests/unit/ tests/unit_server/"
-    ),
-) -> None:
-    # Ruff reports the en dash but not the em dash, so this Fixit rule checks
-    # both. The other Fixit rules of lint-fixit do not run here.
-    # tests/integration/ is not checked: its Python files are mostly inputs
-    # of the integration tests, and one of them is not valid UTF-8 on
-    # purpose, which Fixit cannot read.
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        f"""
-            fixit --rules .developer.fixit.check_long_dashes lint {path}
-        """,
-    )
-
-
 @task(aliases=["l"])
 def lint(context: invoke.Context) -> None:
     lint_commit(context)
     lint_ruff_format(context)
     lint_ruff(context)
     lint_mypy(context)
-    lint_long_dashes(context)
+    lint_fixit(context)
 
 
 @task(aliases=["t"])

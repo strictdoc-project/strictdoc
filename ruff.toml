@@ -158,67 +158,7 @@ select = [
   "PGH",
   "PIE",
   "PL",  # Pylint
-  # "PT",  # pytest
-  # Write @pytest.fixture without parentheses when it has no arguments.
-  "PT001",
-  # Pass the arguments of @pytest.fixture as keyword arguments.
-  "PT002",
-  # Do not pass scope="function" to @pytest.fixture. The function scope is the
-  # default.
-  "PT003",
-  # Pass a tuple of names as the first argument of pytest.mark.parametrize.
-  "PT006",
-  # Pass a list of values as the second argument of pytest.mark.parametrize.
-  "PT007",
-  # Use return_value= instead of a lambda in a mock patch.
-  "PT008",
-  # Use a plain assert instead of a unittest assertion such as assertRegex.
-  "PT009",
-  # Pass an exception class to pytest.raises().
-  "PT010",
-  # Pass a specific exception class or a match argument to pytest.raises.
-  "PT011",
-  # Put only one simple statement in a pytest.raises block.
-  "PT012",
-  # Use import pytest instead of from pytest import.
-  "PT013",
-  # Do not repeat test cases in pytest.mark.parametrize.
-  "PT014",
-  # Raise AssertionError instead of an assert statement that always fails.
-  "PT015",
-  # Pass a message to pytest.fail().
-  "PT016",
-  # Use pytest.raises() instead of an assert statement in an except block.
-  "PT017",
-  # Split an assert statement with an and condition into one assert statement
-  # per condition.
-  "PT018",
-  # Use @pytest.mark.usefixtures for a fixture whose value the test does not
-  # use.
-  "PT019",
-  # Use @pytest.fixture instead of the deprecated @pytest.yield_fixture.
-  "PT020",
-  # Use yield instead of request.addfinalizer() in a fixture.
-  "PT021",
-  # Return from a fixture instead of yielding when the fixture has no
-  # teardown code.
-  "PT022",
-  # Write a pytest mark without parentheses when it has no arguments.
-  "PT023",
-  # Do not add pytest.mark.asyncio to fixtures.
-  "PT024",
-  # Do not add pytest.mark.usefixtures to fixtures. The mark has no effect on
-  # fixtures.
-  "PT025",
-  # Do not use pytest.mark.usefixtures without arguments.
-  "PT026",
-  # Use pytest.raises() instead of a unittest assertion such as assertRaises.
-  "PT027",
-  # Pass a specific warning class or a match argument to pytest.warns().
-  "PT030",
-  # Put only one simple statement in a pytest.warns() block. The other PT
-  # rules stay disabled.
-  "PT031",
+  "PT",
   "PTH",
   "PYI",
   "Q",  # Quotes
@@ -504,6 +444,9 @@ external = ["BLE001", "E501", "N801", "PLR0917", "SLF001"]
 
 [lint.per-file-ignores]
 "strictdoc/server/routers/main_router.py" = ["B008"]
+# PT028 reports the Invoke tasks test_*() as pytest tests with default
+# argument values. The tasks are not pytest tests.
+"tasks.py" = ["PT028"]
 # The C code input of this test mixes tabs and spaces on purpose. It
 # reproduces a parser bug from issue #2342.
 "tests/unit/strictdoc/formats/sdoc_source_code/readers/test_reader_c.py" = [

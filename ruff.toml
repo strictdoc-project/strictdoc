@@ -80,6 +80,8 @@ select = [
   "PIE",
   "PL",  # Pylint
   # "PT",  # pytest
+  # Write @pytest.fixture without parentheses when it has no arguments.
+  "PT001",
   # Pass a tuple of names as the first argument of pytest.mark.parametrize.
   "PT006",
   # Pass a list of values as the second argument of pytest.mark.parametrize.

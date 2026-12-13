@@ -743,7 +743,8 @@ class StrictDocLauncher(tk.Tk):
         path = os.path.abspath(self.workspace_dir)
         try:
             if sys.platform == "win32":
-                os.startfile(path)
+                # Open the folder in the file manager of Windows.
+                os.startfile(path)  # noqa: S606
             elif sys.platform == "darwin":
                 subprocess.run(["open", path], check=True)
             else:
@@ -1019,7 +1020,8 @@ class StrictDocLauncher(tk.Tk):
 
                 try:
                     if sys.platform.startswith("win"):
-                        os.startfile(output_dir)
+                        # Open the folder in the file manager of Windows.
+                        os.startfile(output_dir)  # noqa: S606
                     elif sys.platform.startswith("darwin"):
                         subprocess.run(["open", output_dir], check=True)
                     else:

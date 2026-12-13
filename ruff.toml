@@ -315,6 +315,8 @@ select = [
   "S604",
   # Do not start processes with a shell, for example with os.system().
   "S605",
+  # Do not start processes without a shell, for example with os.startfile().
+  "S606",
   # Do not build SQL queries with string formatting.
   "S608",
   # Do not use wildcards in shell commands.

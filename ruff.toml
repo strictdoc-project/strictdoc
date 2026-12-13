@@ -97,9 +97,7 @@ select = [
   "S324",
   "SIM",
   # "SLF",
-  # Define __slots__ in subclasses of str. The other SLOT rules stay
-  # disabled.
-  "SLOT000",
+  "SLOT",
  "T20",
   # "TCH",
   # Import first-party names that only type annotations use under

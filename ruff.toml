@@ -472,8 +472,6 @@ ignore = [
     # "b". Each call needs a manual choice between Path.stem and
     # Path.with_suffix("").
     "PTH122",
-
-    "UP035", # [*] Import from `collections.abc` instead: `Iterator`
 ]
 
 # Avoid trying to fix flake8-bugbear (`B`) violations.

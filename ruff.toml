@@ -327,6 +327,8 @@ select = [
   "S611",
   # Do not call logging.config.listen().
   "S612",
+  # Enable autoescape in Jinja2 environments.
+  "S701",
   # Do not use Mako templates. The other S rules stay disabled.
   "S702",
   "SIM",

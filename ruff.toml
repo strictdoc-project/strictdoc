@@ -73,6 +73,8 @@ select = [
   "ICN",
   "LOG",
   # "N",
+  # Use lowercase function names.
+  "N802",
   # Use lowercase names for function arguments.
   "N803",
   # Name the first argument of a class method cls.
@@ -418,3 +420,8 @@ external = ["BLE001", "E501", "N801", "PLR0917", "SLF001"]
 
 [lint.flake8-builtins]
 builtins-allowed-modules = ["math", "pickle", "string"]
+
+# The visitor classes of LibCST and Robot Framework call the methods by node
+# class name, for example visit_Comment() and leave_Module().
+[lint.pep8-naming]
+extend-ignore-names = ["visit_*", "leave_*"]

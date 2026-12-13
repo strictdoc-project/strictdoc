@@ -65,7 +65,7 @@ TITLE: Hello
     assert input_sdoc == output
 
 
-def test_005_requirement_UID_supports_special_characters(
+def test_005_requirement_uid_supports_special_characters(
     default_project_config: ProjectConfig,
 ) -> None:
     input_sdoc = """

@@ -11,8 +11,22 @@ select = [
   "ANN",
   "ARG",
   # "ASYNC",
+  # Do not call blocking HTTP methods such as requests.get() in async
+  # functions.
+  "ASYNC210",
+  # Do not create subprocesses with blocking calls such as subprocess.Popen()
+  # in async functions.
+  "ASYNC220",
+  # Do not run processes with blocking calls such as subprocess.run() in
+  # async functions.
+  "ASYNC221",
+  # Do not wait for processes with blocking calls such as os.waitpid() in
+  # async functions.
+  "ASYNC222",
   # Do not open files with blocking calls such as open() in async functions.
   "ASYNC230",
+  # Do not call input() in async functions.
+  "ASYNC250",
   # Do not call time.sleep() in async functions. The other ASYNC rules stay
   # disabled.
   "ASYNC251",
@@ -38,9 +52,14 @@ select = [
   # Parse a time zone with datetime.strptime(), for example with the %z
   # directive.
   "DTZ007",
-  # Use datetime.now(tz=...).date() instead of date.today(). The other DTZ
-  # rules stay disabled.
+  # Use datetime.now(tz=...).date() instead of date.today().
   "DTZ011",
+  # Use datetime.fromtimestamp(ts, tz=...).date() instead of
+  # date.fromtimestamp().
+  "DTZ012",
+  # Add a time zone to datetime.min and datetime.max, for example with
+  # datetime.min.replace(tzinfo=...). The other DTZ rules stay disabled.
+  "DTZ901",
   "E",
   "EM",
   "EXE",
@@ -59,8 +78,12 @@ select = [
   # Pass __name__ to logging.getLogger() instead of __file__ or
   # __cached__.
   "LOG002",
+  # Call logger.exception() only in an except block.
+  "LOG004",
   # Do not pass exc_info=False to logging.exception().
   "LOG007",
+  # Pass exc_info=True to a logging call only in an except block.
+  "LOG014",
   # Log with a named logger instead of the root logger, for example
   # logging.info(). The other LOG rules stay disabled.
   "LOG015",
@@ -148,6 +171,8 @@ select = [
   # "S",
   # Do not call the exec() builtin.
   "S102",
+  # Pass a timeout to HTTP calls such as requests.get().
+  "S113",
   # Do not call the eval() builtin. Use ast.literal_eval() to parse literals.
   "S307",
   # Pass usedforsecurity=False to insecure hash functions such as

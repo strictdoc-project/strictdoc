@@ -63,13 +63,11 @@ class StrictDocLauncher(tk.Tk):
         # Try to set a window icon. On Windows, use the .ico file via
         # iconbitmap(); on other platforms fall back to PhotoImage if
         # the format is supported. This is best-effort only.
-        try:
+        with contextlib.suppress(Exception):
             if ICON_PATH.lower().endswith(".ico") and sys.platform == "win32":
                 self.iconbitmap(ICON_PATH)
             else:
                 self.iconphoto(False, tk.PhotoImage(file=ICON_PATH))
-        except Exception:  # noqa: BLE001
-            pass
 
         # Allow resizing; layout will use grid weights so that
         # text fields and the log grow, while buttons keep
@@ -77,15 +75,14 @@ class StrictDocLauncher(tk.Tk):
         self.resizable(True, True)
         self.minsize(self.min_width, self.min_height)
 
-        try:
+        with contextlib.suppress(Exception):
             style = ttk.Style()
             style.configure("green.TButton", foreground="green")
             style.configure("red.TButton", foreground="red")
-        except Exception:  # noqa: BLE001
-            pass
 
         # Center the main window on the primary screen.
-        try:
+        # Best-effort only; do not fail the launcher if positioning fails.
+        with contextlib.suppress(Exception):
             screen_w = self.winfo_screenwidth()
             screen_h = self.winfo_screenheight()
             width = self._collapsed_min_width
@@ -93,9 +90,6 @@ class StrictDocLauncher(tk.Tk):
             x = max(0, (screen_w - width) // 2)
             y = max(0, (screen_h - height) // 2)
             self.geometry(f"{width}x{height}+{x}+{y}")
-        except Exception:
-            # Best-effort only; do not fail the launcher if positioning fails.
-            pass
 
         # State.
         self.workspace_dir: str | None = None
@@ -390,13 +384,11 @@ class StrictDocLauncher(tk.Tk):
         self.log_text.grid(row=0, column=0, sticky="nsew")
         scrollbar.grid(row=0, column=1, sticky="ns")
         # Configure tags for colored log output.
-        try:
+        with contextlib.suppress(Exception):
             self.log_text.tag_configure("error", foreground="#c00000")
             self.log_text.tag_configure("warning", foreground="#b06a00")
             self.log_text.tag_configure("success", foreground="#007a00")
             self.log_text.tag_configure("info", foreground="#000000")
-        except Exception:
-            pass
         self.log_frame.columnconfigure(0, weight=1)
         self.log_frame.rowconfigure(0, weight=1)
         # Layout weights.
@@ -548,7 +540,7 @@ class StrictDocLauncher(tk.Tk):
 
     def _save_launcher_settings(self, settings: dict[str, object]) -> None:
         if sys.platform == "win32" and winreg is not None:
-            try:
+            with contextlib.suppress(Exception):
                 payload = json.dumps(settings)
                 with winreg.CreateKey(
                     winreg.HKEY_CURRENT_USER,
@@ -561,18 +553,14 @@ class StrictDocLauncher(tk.Tk):
                         winreg.REG_SZ,
                         payload,
                     )
-            except Exception:  # noqa: BLE001
-                pass
             return
 
-        try:
+        with contextlib.suppress(Exception):
             settings_path = self._launcher_settings_path()
             with Path(settings_path).open(
                 "w", encoding="utf8"
             ) as settings_file:
                 json.dump(settings, settings_file, ensure_ascii=False, indent=2)
-        except Exception:  # noqa: BLE001
-            pass
 
     def _load_last_workspace(self) -> str | None:
         settings = self._load_launcher_settings()
@@ -772,9 +760,9 @@ class StrictDocLauncher(tk.Tk):
         config_py_path = os.path.join(workspace_dir, "strictdoc_config.py")
         config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
 
-        # 1) Prefer Python config
+        # 1) Prefer Python config.
         if Path(config_py_path).is_file():
-            try:
+            with contextlib.suppress(Exception):
                 module = import_from_path(config_py_path)
                 create_config = getattr(module, "create_config", None)
                 if callable(create_config):
@@ -785,12 +773,11 @@ class StrictDocLauncher(tk.Tk):
                         self._workspace_project_config = project_config
                         self._update_logo()
                         return
-            except Exception:  # noqa: BLE001
-                pass
 
-        # 2) TOML config (legacy)
+        # 2) TOML config (legacy).
         if Path(config_toml_path).is_file():
-            try:
+            # On any error, leave the field empty.
+            with contextlib.suppress(Exception):
                 config_dict = toml.load(config_toml_path)
                 project_section = config_dict.get("project", {})
                 title_value = project_section.get("title")
@@ -799,9 +786,6 @@ class StrictDocLauncher(tk.Tk):
                     self._workspace_project_config = None
                     self._update_logo()
                     return
-            except Exception:  # noqa: BLE001
-                # On any error, leave the field empty.
-                pass
 
         # 3) No config file: use folder name as initial value.
         if (
@@ -1739,7 +1723,8 @@ class StrictDocLauncher(tk.Tk):
 
         # If the server outputs an error/exception/traceback, auto-expand
         # the log area so the user can inspect the failure immediately.
-        try:
+        # Never let log-handling failures crash the launcher.
+        with contextlib.suppress(Exception):
             normalized = text.strip().lower()
             # Detect common error indicators. Use word-boundary for 'error'
             # to reduce false positives.
@@ -1749,14 +1734,14 @@ class StrictDocLauncher(tk.Tk):
                 or "failed" in normalized
                 or re.search(r"\berror\b", normalized)
             ):
-                try:
+                with contextlib.suppress(Exception):
                     if not self._log_expanded:
                         self._toggle_log()
                     # Try to bring the window to the front to draw attention.
-                    try:
+                    with contextlib.suppress(Exception):
                         self.lift()
                         self.focus_force()
-                        try:
+                        with contextlib.suppress(Exception):
                             # Temporarily set topmost to ensure visibility on some platforms.
                             self.attributes("-topmost", True)
 
@@ -1764,16 +1749,7 @@ class StrictDocLauncher(tk.Tk):
                                 self.attributes("-topmost", False)
 
                             self.after(200, _disable_topmost)
-                        except Exception:
-                            pass
-                    except Exception:
-                        pass
                     self.set_status("Server error detected. See log.")
-                except Exception:
-                    pass
-        except Exception:
-            # Never let log-handling failures crash the launcher.
-            pass
 
         if self._server_ready:
             return
@@ -1790,15 +1766,13 @@ class StrictDocLauncher(tk.Tk):
                 state="normal", style="green.TButton"
             )
             self.set_status("Server is ready.")
-            try:
+            with contextlib.suppress(Exception):
                 if (
                     getattr(self, "auto_open_browser_var", None)
                     and self.auto_open_browser_var.get()
                 ):
                     # Ensure we call open_browser on the main thread.
                     self.after(100, self.open_browser)
-            except Exception:
-                pass
 
     def _append_log(self, text: str) -> None:
         # Keep log text widget editable only internally.

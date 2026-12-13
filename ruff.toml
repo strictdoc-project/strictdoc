@@ -239,6 +239,9 @@ select = [
   "S106",
   # Do not use hardcoded passwords as default argument values.
   "S107",
+  # Do not use except: pass. Use contextlib.suppress() for errors that the
+  # code ignores on purpose.
+  "S110",
   # Do not use an except block with only a continue statement.
   "S112",
   # Pass a timeout to HTTP calls such as requests.get().

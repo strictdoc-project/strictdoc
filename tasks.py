@@ -1306,7 +1306,9 @@ def release(
 
 @task
 def release_pyinstaller(
-    context: invoke.Context, output_dir: str = "/tmp/strictdoc"
+    # The release task writes the build to a fixed folder on purpose.
+    context: invoke.Context,
+    output_dir: str = "/tmp/strictdoc",  # noqa: S108
 ) -> None:
     """
     Build a onedir StrictDoc binary with PyInstaller and zip it.

@@ -84,9 +84,9 @@ def test_custom_favicon_is_used_for_the_default_variant() -> None:
     project_config = _project_config(
         is_development_mode=False,
         is_test_env=False,
-        favicon_path="/tmp/some/logo.png",
+        favicon_path="/fake/some/logo.png",
     )
-    assert project_config.get_custom_favicon_path() == "/tmp/some/logo.png"
+    assert project_config.get_custom_favicon_path() == "/fake/some/logo.png"
     assert project_config.get_favicon_filename() == "favicon.png"
     assert project_config.get_favicon_mime_type() == "image/png"
 
@@ -96,9 +96,9 @@ def test_custom_favicon_overrides_dev_and_test_variants_too() -> None:
         project_config = _project_config(
             is_development_mode=is_development_mode,
             is_test_env=is_test_env,
-            favicon_path="/tmp/some/logo.png",
+            favicon_path="/fake/some/logo.png",
         )
-        assert project_config.get_custom_favicon_path() == "/tmp/some/logo.png"
+        assert project_config.get_custom_favicon_path() == "/fake/some/logo.png"
         assert project_config.get_favicon_filename() == "favicon.png"
         assert project_config.get_favicon_mime_type() == "image/png"
 

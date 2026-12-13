@@ -308,7 +308,7 @@ def test_31_single_node_field() -> None:
     )
 
 
-def test_31B_single_node_field() -> None:
+def test_31b_single_node_field() -> None:
     """
     Ensure that a single field can be parsed.
 
@@ -341,7 +341,7 @@ def test_31B_single_node_field() -> None:
     )
 
 
-def test_31C_single_node_field() -> None:
+def test_31c_single_node_field() -> None:
     """
     Ensure that a single field can be parsed.
 
@@ -408,7 +408,7 @@ def test_32_two_single_line_fields() -> None:
     )
 
 
-def test_32B_two_single_line_fields_consecutive() -> None:
+def test_32b_two_single_line_fields_consecutive() -> None:
     """
     Ensure that two consecutive fields can be parsed.
     """

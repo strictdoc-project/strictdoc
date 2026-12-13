@@ -95,8 +95,10 @@ def _is_destination_file_up_to_date(src_file: str, dst_file: str) -> bool:
 
 
 def get_portable_temp_dir() -> Path:
+    # On macOS, tempfile.gettempdir() returns a long path in /var/folders.
+    # The function uses /tmp on macOS on purpose.
     return Path(
-        "/tmp" if platform.system() == "Darwin" else tempfile.gettempdir()
+        "/tmp" if platform.system() == "Darwin" else tempfile.gettempdir()  # noqa: S108
     )
 
 

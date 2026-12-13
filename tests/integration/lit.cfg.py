@@ -97,7 +97,7 @@ if "TEST_HTML2PDF" in lit_config.params:
     config.name = "StrictDoc HTML2PDF integration tests"
 
     # In Linux CI, $HOME is required for Chrome as it needs to access things in ~/.local
-    config.environment["HOME"] = os.environ.get("HOME", "/tmp")
+    config.environment["HOME"] = os.environ.get("HOME", "/tmp")  # noqa: S108
 
     # In Windows CI, %ProgramW6432% is required for Selenium to properly detect browsers
     config.environment["ProgramW6432"] = os.environ.get("PROGRAMW6432", "")

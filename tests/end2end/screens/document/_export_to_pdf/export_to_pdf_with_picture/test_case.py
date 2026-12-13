@@ -47,7 +47,7 @@ class Test(E2ECase):
                 "Document with Picture"
             )
 
-            # TODO
+            # TODO:
             shutil.rmtree(DOWNLOADED_FILES_PATH, ignore_errors=True)
             assert not Path(path_to_expected_downloaded_file).exists()
 

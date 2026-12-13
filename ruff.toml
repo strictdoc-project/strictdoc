@@ -325,6 +325,8 @@ select = [
  "T20",
   "TC",
   # "TD",
+  # Add a colon after TODO.
+  "TD004",
   # Write TODO in uppercase.
   "TD006",
   # Add a space after the colon of TODO. The other TD rules stay disabled.

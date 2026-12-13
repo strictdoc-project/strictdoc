@@ -2,7 +2,18 @@ import re
 from typing import Callable, List, Match, Optional
 
 REGEX_TRAILING_WHITESPACE_SINGLELINE = re.compile(r"\s{2,}")
-REGEX_TRAILING_WHITESPACE_MULTILINE = re.compile(r" +\n")
+
+# Match the spaces at the end of a line, before the newline.
+#
+# The lookbehind (?<! ) makes the regex start a match only at the first space
+# of a run of spaces. Without the lookbehind, the pattern " +\n" is slow on a
+# long run of spaces without a newline: the regex engine starts a match at
+# each space of the run, reads to the end of the run, and fails. For n spaces,
+# the engine needs about n * n / 2 steps, and a form field with a few hundred
+# thousand spaces blocks the server for minutes. With the lookbehind, each run
+# of spaces costs one attempt, so the time grows linearly with the length of
+# the field. The result of the substitution does not change.
+REGEX_TRAILING_WHITESPACE_MULTILINE = re.compile(r"(?<! ) +\n")
 
 UTF8_BOM = "\ufeff"
 

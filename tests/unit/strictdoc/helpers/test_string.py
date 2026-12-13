@@ -1,3 +1,5 @@
+import time
+
 from strictdoc.helpers.string import (
     interpolate_at_pattern_lazy,
     is_safe_alphanumeric_string,
@@ -57,6 +59,27 @@ Hello world!
     """  # noqa: W291
     sanitized_field = sanitize_html_form_field(field, multiline=True)
     assert sanitized_field == "Hello world!\n\nHello world!\n\nHello world!"
+
+
+def test_sanitize_11_keeps_spaces_inside_and_at_the_start_of_lines() -> None:
+    field = "Hello  world!   \n  Indented line \nLast line"
+    sanitized_field = sanitize_html_form_field(field, multiline=True)
+    assert sanitized_field == "Hello  world!\n  Indented line\nLast line"
+
+
+def test_sanitize_12_long_run_of_spaces_takes_linear_time() -> None:
+    # A long run of spaces without a newline made the old regex " +\n" take
+    # quadratic time: about 5 seconds for 100 000 spaces. The current regex
+    # takes a few milliseconds. The time limit is generous so that a slow CI
+    # machine does not fail the test.
+    field = "a" + " " * 100_000 + "b"
+
+    time_start = time.perf_counter()
+    sanitized_field = sanitize_html_form_field(field, multiline=True)
+    time_spent = time.perf_counter() - time_start
+
+    assert sanitized_field == field
+    assert time_spent < 1.0
 
 
 def test_is_safe_alphanumeric_string() -> None:

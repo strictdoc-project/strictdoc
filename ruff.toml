@@ -93,9 +93,11 @@ select = [
   "RET505",
   # Remove an else or elif branch after a raise statement.
   "RET506",
-  # Remove an else or elif branch after a continue statement. The other RET
-  # rules stay disabled.
+  # Remove an else or elif branch after a continue statement.
   "RET507",
+  # Remove an else or elif branch after a break statement. The other RET
+  # rules stay disabled.
+  "RET508",
   "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as

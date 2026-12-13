@@ -247,18 +247,98 @@ select = [
   # "S",
   # Do not call the exec() builtin.
   "S102",
+  # Do not set permissive file permissions with os.chmod().
+  "S103",
+  # Do not bind a server to all network interfaces, for example 0.0.0.0.
+  "S104",
+  # Do not pass hardcoded passwords as function arguments.
+  "S106",
+  # Do not use hardcoded passwords as default argument values.
+  "S107",
+  # Do not use an except block with only a continue statement.
+  "S112",
   # Pass a timeout to HTTP calls such as requests.get().
   "S113",
+  # Do not run a Flask app with debug=True.
+  "S201",
+  # Check the members of a tar archive before tarfile.extractall().
+  "S202",
+  # Do not load data with the marshal module.
+  "S302",
+  # Do not use insecure hash classes of cryptography libraries, such as MD5.
+  "S303",
+  # Do not use insecure ciphers. Use a secure cipher such as AES.
+  "S304",
+  # Do not use insecure block cipher modes such as ECB.
+  "S305",
+  # Use tempfile.mkstemp() instead of the deprecated tempfile.mktemp().
+  "S306",
   # Do not call the eval() builtin. Use ast.literal_eval() to parse literals.
   "S307",
+  # Do not call mark_safe() of Django.
+  "S308",
+  # Do not use Telnet.
+  "S312",
+  # Do not parse XML with xml.etree.cElementTree. Use defusedxml instead.
+  "S313",
+  # Do not parse XML with xml.etree.ElementTree. Use defusedxml instead.
+  "S314",
+  # Do not parse XML with xml.sax.expatreader. Use defusedxml instead.
+  "S315",
+  # Do not parse XML with xml.dom.expatbuilder. Use defusedxml instead.
+  "S316",
+  # Do not parse XML with xml.sax. Use defusedxml instead.
+  "S317",
+  # Do not parse XML with xml.dom.minidom. Use defusedxml instead.
+  "S318",
+  # Do not parse XML with xml.dom.pulldom. Use defusedxml instead.
+  "S319",
+  # Do not use FTP.
+  "S321",
+  # Do not create an SSL context with ssl._create_unverified_context().
+  "S323",
   # Pass usedforsecurity=False to insecure hash functions such as
   # hashlib.md5().
   "S324",
+  # Do not pass verify=False to HTTP calls.
+  "S501",
+  # Do not use insecure SSL or TLS protocol versions.
+  "S502",
+  # Do not use insecure SSL or TLS protocol versions as default argument
+  # values.
+  "S503",
+  # Pass ssl_version to ssl.wrap_socket().
+  "S504",
+  # Do not create cryptographic keys that are too short.
+  "S505",
   # Use yaml.safe_load() instead of yaml.load() with an unsafe loader.
   "S506",
+  # Do not trust unknown SSH host keys in Paramiko.
+  "S507",
+  # Do not use SNMPv1 or SNMPv2.
+  "S508",
+  # Do not use SNMPv3 without encryption.
+  "S509",
+  # Check the input of Paramiko exec_command() calls.
+  "S601",
   # Do not pass shell=True to subprocess functions such as subprocess.run().
-  # The other S rules stay disabled.
   "S602",
+  # Do not pass shell=True to functions outside the subprocess module.
+  "S604",
+  # Do not start processes with a shell, for example with os.system().
+  "S605",
+  # Do not build SQL queries with string formatting.
+  "S608",
+  # Do not use wildcards in shell commands.
+  "S609",
+  # Do not call QuerySet.extra() of Django.
+  "S610",
+  # Do not use RawSQL of Django.
+  "S611",
+  # Do not call logging.config.listen().
+  "S612",
+  # Do not use Mako templates. The other S rules stay disabled.
+  "S702",
   "SIM",
   # "SLF",
   "SLOT",

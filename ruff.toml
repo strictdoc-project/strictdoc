@@ -12,8 +12,10 @@ select = [
   "ARG",
   # "ASYNC",
   # Do not open files with blocking calls such as open() in async functions.
-  # The other ASYNC rules stay disabled.
   "ASYNC230",
+  # Do not call time.sleep() in async functions. The other ASYNC rules stay
+  # disabled.
+  "ASYNC251",
   "B",
   # "BLE",
   "C",
@@ -26,6 +28,11 @@ select = [
   "D",
 
   # "DTZ",
+  # Use datetime.now(tz=...) instead of datetime.utcnow().
+  "DTZ003",
+  # Use datetime.fromtimestamp(ts, tz=...) instead of
+  # datetime.utcfromtimestamp().
+  "DTZ004",
   # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
   "DTZ005",
   "E",
@@ -40,9 +47,17 @@ select = [
   "I",
   "ISC",
   "ICN",
+  # "LOG",
+  # Log with a named logger instead of the root logger, for example
+  # logging.info(). The other LOG rules stay disabled.
+  "LOG015",
   # "N",
   # Use lowercase names for function arguments.
   "N803",
+  # Name the first argument of a class method cls.
+  "N804",
+  # Name the first argument of a method self.
+  "N805",
   # Use lowercase names for variables in functions.
   "N806",
   # Do not use names that start and end with __ for functions that are not
@@ -65,6 +80,8 @@ select = [
   "PIE",
   "PL",  # Pylint
   # "PT",  # pytest
+  # Write @pytest.fixture without parentheses when it has no arguments.
+  "PT001",
   # Pass a tuple of names as the first argument of pytest.mark.parametrize.
   "PT006",
   # Pass a list of values as the second argument of pytest.mark.parametrize.
@@ -83,8 +100,11 @@ select = [
   # Raise AssertionError instead of an assert statement that always fails.
   "PT015",
   # Return from a fixture instead of yielding when the fixture has no
-  # teardown code. The other PT rules stay disabled.
+  # teardown code.
   "PT022",
+  # Write a pytest mark without parentheses when it has no arguments. The
+  # other PT rules stay disabled.
+  "PT023",
   "PTH",
   "PYI",
   "Q",  # Quotes
@@ -105,11 +125,16 @@ select = [
   # Remove an else or elif branch after a break statement. The other RET
   # rules stay disabled.
   "RET508",
+  # Do not add empty parentheses to an exception class in a raise statement.
+  "RSE102",
   "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as
-  # hashlib.md5(). The other S rules stay disabled.
+  # hashlib.md5().
   "S324",
+  # Use yaml.safe_load() instead of yaml.load() with an unsafe loader. The
+  # other S rules stay disabled.
+  "S506",
   "SIM",
   # "SLF",
   "SLOT",

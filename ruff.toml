@@ -82,6 +82,8 @@ select = [
   "PYI",
   "Q",  # Quotes
   # "RET",
+  # Do not return None explicitly from a function that returns only None.
+  "RET501",
   # Return a value directly instead of assigning the value to a variable
   # right before the return statement.
   "RET504",

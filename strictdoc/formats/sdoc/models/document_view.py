@@ -75,9 +75,10 @@ class ViewElement(NullViewElement):
 @auto_described()
 class DefaultViewElement(ViewElement):
     """
-    FIXME: It is not great to provide a default implementation this way.
+    View element that shows all fields of all node types.
 
-    The default implementation works fine for now.
+    FIXME: It is not great to provide a default implementation this way but it
+    works fine for now.
     """
 
     def includes_field(self, node_type: str, field_name: str) -> bool:  # noqa: ARG002

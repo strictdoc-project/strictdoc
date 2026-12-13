@@ -36,8 +36,11 @@ select = [
   # Pass a time zone to datetime.now().
   "DTZ005",
   # Parse a time zone with datetime.strptime(), for example with the %z
-  # directive. The other DTZ rules stay disabled.
+  # directive.
   "DTZ007",
+  # Use datetime.now(tz=...).date() instead of date.today(). The other DTZ
+  # rules stay disabled.
+  "DTZ011",
   "E",
   "EM",
   "EXE",

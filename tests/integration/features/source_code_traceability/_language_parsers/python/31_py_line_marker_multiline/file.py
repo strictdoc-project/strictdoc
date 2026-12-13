@@ -1,4 +1,4 @@
-# ruff: noqa
+# ruff: noqa: ANN201, ERA001
 
 def hello_world():
     # @relation(

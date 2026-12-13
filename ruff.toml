@@ -113,6 +113,9 @@ select = [
   "TRY300",
   # Use logging.exception() instead of logging.error() in an except block.
   "TRY400",
+  # Do not pass the caught exception to logging.exception(). The other TRY
+  # rules stay disabled.
+  "TRY401",
   "UP",
   "W",
   "YTT",

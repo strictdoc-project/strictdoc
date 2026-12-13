@@ -91,6 +91,9 @@ select = [
   # other FAST rules stay disabled.
   "FAST003",
   # "FBT",
+  # "FIX",
+  # Do not leave XXX comments. The other FIX rules stay disabled.
+  "FIX003",
   "FLY",
   "FURB",
   "G",

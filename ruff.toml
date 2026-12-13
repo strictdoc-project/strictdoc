@@ -84,6 +84,8 @@ select = [
   # "RET",
   # Do not return None explicitly from a function that returns only None.
   "RET501",
+  # Return None explicitly from a function that also returns other values.
+  "RET502",
   # Return a value directly instead of assigning the value to a variable
   # right before the return statement.
   "RET504",

@@ -48,6 +48,8 @@ select = [
   # Do not use names that start and end with __ for functions that are not
   # special methods. The other N rules stay disabled.
   "N807",
+  # Do not convert an iterable to a list only to iterate over it.
+  "PERF101",
   # Iterate over values() or a dict itself instead of items() when the loop
   # uses only the values or only the keys.
   "PERF102",

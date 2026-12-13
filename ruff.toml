@@ -25,6 +25,8 @@ select = [
   "ASYNC222",
   # Do not open files with blocking calls such as open() in async functions.
   "ASYNC230",
+  # Do not call input() in async functions.
+  "ASYNC250",
   # Do not call time.sleep() in async functions. The other ASYNC rules stay
   # disabled.
   "ASYNC251",

@@ -261,6 +261,8 @@ select = [
   "S307",
   # Do not call mark_safe() of Django.
   "S308",
+  # Check the URL scheme before urllib.request.urlopen().
+  "S310",
   # Do not use Telnet.
   "S312",
   # Do not parse XML with xml.etree.cElementTree. Use defusedxml instead.

@@ -67,6 +67,12 @@ passed the checks when the project configuration did not set
 2\) The web server removes the trailing spaces of multiline form fields in
 linear time. Before the fix, a field with a very long run of spaces could
 block the server for minutes.
+
+3\) The diff and changelog screens no longer fail to load their results frame
+when the Git revisions are invalid, for example when the left revision is
+``HEAD+`` or only one revision is given. The screen shows the error message,
+and the results frame stays empty. Before the fix, the server failed to
+render the results frame.
 <<<
 
 [[/SECTION]]

@@ -146,6 +146,8 @@ select = [
   "RSE102",
   "RUF",
   # "S",
+  # Do not call the exec() builtin.
+  "S102",
   # Pass usedforsecurity=False to insecure hash functions such as
   # hashlib.md5().
   "S324",

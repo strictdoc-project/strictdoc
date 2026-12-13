@@ -33,8 +33,11 @@ select = [
   # Use datetime.fromtimestamp(ts, tz=...) instead of
   # datetime.utcfromtimestamp().
   "DTZ004",
-  # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
+  # Pass a time zone to datetime.now().
   "DTZ005",
+  # Parse a time zone with datetime.strptime(), for example with the %z
+  # directive. The other DTZ rules stay disabled.
+  "DTZ007",
   "E",
   "EM",
   "EXE",

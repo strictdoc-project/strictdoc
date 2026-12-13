@@ -144,6 +144,8 @@ select = [
   "S106",
   # Do not use hardcoded passwords as default argument values.
   "S107",
+  # Do not hardcode temporary paths such as /tmp. Use the tempfile module.
+  "S108",
   # Do not use except: pass. Use contextlib.suppress() for errors that the
   # code ignores on purpose.
   "S110",

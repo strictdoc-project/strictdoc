@@ -4,7 +4,7 @@ from strictdoc.cli.cli_arg_parser import (
 )
 from strictdoc.cli.main import COMMAND_REGISTRY
 
-FAKE_STRICTDOC_ROOT_PATH = "/tmp/strictdoc-123"
+FAKE_STRICTDOC_ROOT_PATH = "/fake/strictdoc-123"
 
 
 def cli_args_parser() -> SDocArgumentParser:

@@ -512,7 +512,7 @@ TITLE: Test Doc
 STATEMENT: ...
 RELATIONS:
 - TYPE: File
-  VALUE: /tmp/sample.cpp
+  VALUE: /fake/sample.cpp
 """.lstrip()
 
     reader = SDReader()
@@ -527,7 +527,7 @@ RELATIONS:
     reference: FileReference = relations[0]
     assert isinstance(reference, FileReference)
     assert reference.ref_type == ReferenceType.FILE
-    assert reference.g_file_entry.g_file_path == "/tmp/sample.cpp"
+    assert reference.g_file_entry.g_file_path == "/fake/sample.cpp"
 
     writer = SDWriter(default_project_config)
     output = writer.write(document)

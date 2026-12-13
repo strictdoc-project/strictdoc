@@ -32,7 +32,7 @@ def create_document_screen_view_object(
     project_config.custom_css_path = custom_css_path
     # Required by get_project_hash(), which the page head calls into via
     # static_search_head.jinja whenever a screen is actually rendered.
-    project_config.input_paths = ["/tmp/some/project"]
+    project_config.input_paths = ["/fake/some/project"]
 
     document_tree = DocumentTree(
         file_tree=[],

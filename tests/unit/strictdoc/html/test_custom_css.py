@@ -74,7 +74,7 @@ def test_export_strictdoc_assets_writes_no_custom_css_when_not_configured(
 # source, so it catches a future head_css/head_custom_css block reordering.
 def test_custom_css_loads_after_screen_specific_stylesheets() -> None:
     view_object = create_document_screen_view_object(
-        custom_css_path="/tmp/some/custom.css",
+        custom_css_path="/fake/some/custom.css",
     )
 
     html = str(view_object.render_screen())

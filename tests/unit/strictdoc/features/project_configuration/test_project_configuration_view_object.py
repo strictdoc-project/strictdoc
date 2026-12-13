@@ -88,7 +88,7 @@ def test_05_split_path_for_display_hides_absolute_prefix() -> None:
     assert view_object.split_path_for_display(
         "/home/user/project/custom.css"
     ) == ("/home/user", "/project/custom.css")
-    assert view_object.split_path_for_display("/tmp/output/server") == (
-        "/tmp/output",
+    assert view_object.split_path_for_display("/fake/output/server") == (
+        "/fake/output",
         "/server",
     )

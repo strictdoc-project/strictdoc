@@ -54,8 +54,10 @@ select = [
   # uses only the values or only the keys.
   "PERF102",
   # Use a list comprehension or list.extend() instead of a for loop that
-  # appends to a list. The other PERF rules stay disabled.
+  # appends to a list.
   "PERF401",
+  # Use list() or list.copy() instead of a for loop that copies a list.
+  "PERF402",
   "PGH",
   "PIE",
   "PL",  # Pylint

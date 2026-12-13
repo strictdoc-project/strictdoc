@@ -50,6 +50,28 @@ releases:
 <<<
 
 [[SECTION]]
+MID: c7699a9f9ae0450aa84306cc9d537c5a
+TITLE: Unreleased
+
+[TEXT]
+MID: d04cf2acc2ec45f8a697eb3f3dd37b5c
+STATEMENT: >>>
+This release contains the following enhancements:
+
+1\) The web server no longer creates a document outside of the project
+folder. The "Add document" form now rejects a document path with a ".." or
+"." segment, for example ``../outside.sdoc``. Before the fix, such a path
+passed the checks when the project configuration did not set
+``include_doc_paths`` or ``exclude_doc_paths``.
+
+2\) The web server removes the trailing spaces of multiline form fields in
+linear time. Before the fix, a field with a very long run of spaces could
+block the server for minutes.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
 MID: 418880f99d324ea2a7c2f9a1fd7fc55e
 TITLE: 0.33.1 (2026-12-11)
 

@@ -94,7 +94,8 @@ def _download(project_config: ProjectConfig) -> Optional[str]:
     )
     checksum = hashlib.sha256()
     try:
-        with urllib.request.urlopen(
+        # DRAWIO_WAR_URL is a fixed https:// URL.
+        with urllib.request.urlopen(  # noqa: S310
             DRAWIO_WAR_URL, timeout=60
         ) as response, Path(partial_path).open("wb") as war_file:
             downloaded = 0

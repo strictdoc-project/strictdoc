@@ -16,6 +16,7 @@ def test_assert() -> None:
             }
         ),
         extensions=[AssertExtension],
+        autoescape=True,
     )
 
     template = env.get_template("my_template")

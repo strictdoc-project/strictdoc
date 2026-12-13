@@ -24,15 +24,16 @@ def mutate_and_print(path_to_input_file: str) -> bool:
     # Parse HTML into DOM.
     tree = html.fromstring(text)
 
-    # Pick a random element
+    # Pick a random element.
     elems = tree.xpath("//p | //td")
     if elems:
         for _ in range(10):
-            node = random.choice(elems)
+            # The fuzzer needs random test input, not secure random values.
+            node = random.choice(elems)  # noqa: S311
 
             print("Mutating node:", node.tag)  # noqa: T201
 
-            n_sentences = random.randint(1, 100)
+            n_sentences = random.randint(1, 100)  # noqa: S311
 
             fake = Faker()
             extra_text = fake.text(max_nb_chars=10 * n_sentences)

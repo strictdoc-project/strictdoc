@@ -233,6 +233,8 @@ select = [
   "S103",
   # Do not bind a server to all network interfaces, for example 0.0.0.0.
   "S104",
+  # Do not hardcode passwords in strings.
+  "S105",
   # Do not pass hardcoded passwords as function arguments.
   "S106",
   # Do not use hardcoded passwords as default argument values.
@@ -259,6 +261,10 @@ select = [
   "S307",
   # Do not call mark_safe() of Django.
   "S308",
+  # Check the URL scheme before urllib.request.urlopen().
+  "S310",
+  # Do not use the random module for security purposes.
+  "S311",
   # Do not use Telnet.
   "S312",
   # Do not parse XML with xml.etree.cElementTree. Use defusedxml instead.
@@ -309,6 +315,8 @@ select = [
   "S604",
   # Do not start processes with a shell, for example with os.system().
   "S605",
+  # Do not start processes without a shell, for example with os.startfile().
+  "S606",
   # Do not build SQL queries with string formatting.
   "S608",
   # Do not use wildcards in shell commands.
@@ -319,6 +327,8 @@ select = [
   "S611",
   # Do not call logging.config.listen().
   "S612",
+  # Enable autoescape in Jinja2 environments.
+  "S701",
   # Do not use Mako templates. The other S rules stay disabled.
   "S702",
   "SIM",

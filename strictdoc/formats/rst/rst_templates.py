@@ -4,7 +4,8 @@ from strictdoc import environment
 
 
 class RSTTemplates:
-    jinja_environment = Environment(
+    # The templates produce RST, not HTML, so HTML escaping does not apply.
+    jinja_environment = Environment(  # noqa: S701
         loader=FileSystemLoader(environment.get_path_to_rst_templates()),
         undefined=StrictUndefined,
     )

@@ -77,17 +77,7 @@ select = [
   # teardown code. The other PT rules stay disabled.
   "PT022",
   "PTH",
-  # Remove duplicate members from a type union.
-  "PYI016",
-  # Annotate the second parameter of __eq__ and __ne__ with object instead
-  # of Any.
-  "PYI032",
-  # Annotate __new__ and __enter__ with Self when they return an instance of
-  # their class.
-  "PYI034",
-  # Annotate the exception parameter of __exit__ with BaseException instead
-  # of a narrower type. The other PYI rules stay disabled.
-  "PYI036",
+  "PYI",
   "Q",  # Quotes
   # "RET",
   # Return a value directly instead of assigning the value to a variable

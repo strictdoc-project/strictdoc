@@ -94,6 +94,22 @@ def test_is_safe_alphanumeric_string() -> None:
     assert is_safe_alphanumeric_string("docs/document.ext.sdoc") is True
     assert is_safe_alphanumeric_string("docs/docs2/document.sdoc") is True
     assert is_safe_alphanumeric_string("docs/document1.sdoc") is True
+    assert is_safe_alphanumeric_string("docs\\document.sdoc") is True
+    assert is_safe_alphanumeric_string(".hidden.sdoc") is True
+    assert is_safe_alphanumeric_string("docs/doc..sdoc") is True
+
+
+def test_is_safe_alphanumeric_string_rejects_dot_segments() -> None:
+    # A path with a ".." segment points outside of the folder it is relative
+    # to. A segment of only dots is never a document or a folder name.
+    assert is_safe_alphanumeric_string("..") is False
+    assert is_safe_alphanumeric_string("../outside.sdoc") is False
+    assert is_safe_alphanumeric_string("../../outside.sdoc") is False
+    assert is_safe_alphanumeric_string("docs/../../outside.sdoc") is False
+    assert is_safe_alphanumeric_string("docs\\..\\outside.sdoc") is False
+    assert is_safe_alphanumeric_string("./document.sdoc") is False
+    assert is_safe_alphanumeric_string("docs/./document.sdoc") is False
+    assert is_safe_alphanumeric_string(".../document.sdoc") is False
 
 
 def test_interpolate_at_pattern_lazy() -> None:

@@ -71,8 +71,24 @@ def is_uppercase_underscore_string(string: str) -> bool:
 
 
 def is_safe_alphanumeric_string(string: str) -> bool:
+    """
+    Check that a string is a safe relative path, for example docs/doc.sdoc.
+
+    The path consists of segments of letters, digits, underscores and dots,
+    separated by slashes or backslashes.
+
+    A segment that consists only of dots, for example ".." or ".", is not
+    allowed. The regex alone accepts such segments because a segment can
+    contain dots. A path with a ".." segment points outside of the folder it
+    is relative to: for example, the web server would create the document
+    "../outside.sdoc" outside of the project folder.
+    """
     pattern = re.compile(r"^[\w.]+([/\\][\w.]+?)*$")
-    return pattern.match(string) is not None
+    if pattern.match(string) is None:
+        return False
+    return all(
+        segment_.strip(".") != "" for segment_ in re.split(r"[/\\]", string)
+    )
 
 
 def create_safe_acronym(string: str) -> str:

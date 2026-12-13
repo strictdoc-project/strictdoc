@@ -83,6 +83,13 @@ select = [
   "EXE",
   "ERA",
   "F",
+  # "FAST",
+  # Do not pass a response_model to a FastAPI route when the return type gives
+  # the same model.
+  "FAST001",
+  # Add each path parameter of a FastAPI route to the function signature. The
+  # other FAST rules stay disabled.
+  "FAST003",
   # "FBT",
   "FLY",
   "FURB",

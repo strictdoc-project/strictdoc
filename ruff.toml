@@ -73,6 +73,8 @@ select = [
   "PT018",
   # Use import pytest instead of from pytest import.
   "PT013",
+  # Raise AssertionError instead of an assert statement that always fails.
+  "PT015",
   # Return from a fixture instead of yielding when the fixture has no
   # teardown code. The other PT rules stay disabled.
   "PT022",

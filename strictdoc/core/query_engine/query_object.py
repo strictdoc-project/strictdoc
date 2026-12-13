@@ -302,7 +302,7 @@ class QueryObject:
                 self._evaluate_list_in(node, lhs_expr_, expression.rhs_expr)
                 for lhs_expr_ in expression.lhs_expr.strings
             )
-        assert 0, expression
+        raise AssertionError(expression)
 
     def _evaluate_list_in(
         self,
@@ -348,7 +348,7 @@ class QueryObject:
             return expression.string
         if isinstance(expression, NoneExpression):
             return None
-        assert 0, expression
+        raise AssertionError(expression)
 
     def _evaluate_node_field_expression(
         self,

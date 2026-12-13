@@ -1,6 +1,6 @@
 class Foo:
-    class Bar:
-        class Baz:
+    class Bar:  # noqa: D106
+        class Baz:  # noqa: D106
             def hello_world(self) -> None:
                 print("hello world")  # noqa: T201
 

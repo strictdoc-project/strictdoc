@@ -35,18 +35,7 @@ select = [
   "F",
   # "FBT",
   "FLY",
-  # Call print() without an argument instead of with an empty string.
-  "FURB105",
-  # Use x or y instead of x if x else y.
-  "FURB110",
-  # Iterate over a file object directly instead of over readlines().
-  "FURB129",
-  # Use the full names of regular expression flags, for example re.MULTILINE
-  # instead of re.M.
-  "FURB167",
-  # Use == instead of a membership test against a single-item collection.
-  # The other FURB rules stay disabled.
-  "FURB171",
+  "FURB",
   "G",
   "I",
   "ISC",

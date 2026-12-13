@@ -85,10 +85,14 @@ class SDocTestHTMLExporter:
             )
         args.extend([self.path_to_tdoc_folder])
 
-        self.log_file_out = Path(self.path_to_out_log).open("wb")
-        self.log_file_err = Path(self.path_to_err_log).open("wb")
-        self.exit_stack.enter_context(self.log_file_out)
-        self.exit_stack.enter_context(self.log_file_err)
+        # The exit stack closes the log files. Ruff does not see this because
+        # the exit stack is an attribute and not a with statement.
+        self.log_file_out = self.exit_stack.enter_context(
+            Path(self.path_to_out_log).open("wb")  # noqa: SIM115
+        )
+        self.log_file_err = self.exit_stack.enter_context(
+            Path(self.path_to_err_log).open("wb")  # noqa: SIM115
+        )
 
         args_string = " ".join(args)
         print(  # noqa: T201

@@ -101,7 +101,8 @@ def _main() -> None:
     # How to make python 3 print() utf8
     # https://stackoverflow.com/a/3597849/598057
     # sys.stdout.reconfigure(encoding='utf-8') for Python 3.7
-    sys.stdout = open(  # pylint: disable=bad-option-value,consider-using-with
+    # The file stays open as stdout, so it cannot use a with statement.
+    sys.stdout = open(  # pylint: disable=bad-option-value,consider-using-with  # noqa: SIM115
         1, "w", encoding="utf-8", closefd=False
     )
 

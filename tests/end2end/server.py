@@ -9,6 +9,7 @@ https://stackoverflow.com/a/68564737/598057
 @relation(SDOC-SRS-46, scope=file)
 """
 
+import contextlib
 import datetime
 import os
 import re
@@ -191,10 +192,14 @@ class SDocTestServer:
                 tempfile.TemporaryDirectory()
             )
 
-        self.log_file_out = Path(self.path_to_out_log).open("wb")
-        self.log_file_err = Path(self.path_to_err_log).open("wb")
-        self.exit_stack.enter_context(self.log_file_out)
-        self.exit_stack.enter_context(self.log_file_err)
+        # The exit stack closes the log files. Ruff does not see this because
+        # the exit stack is an attribute and not a with statement.
+        self.log_file_out = self.exit_stack.enter_context(
+            Path(self.path_to_out_log).open("wb")  # noqa: SIM115
+        )
+        self.log_file_err = self.exit_stack.enter_context(
+            Path(self.path_to_err_log).open("wb")  # noqa: SIM115
+        )
 
         strictdoc_args, strictdoc_env = self._get_strictdoc_command()
 
@@ -280,14 +285,12 @@ class SDocTestServer:
             # process is being terminated.
             #
             self.process.send_signal(signal.SIGTERM)
-            try:
+            # The server process may not exit within 1 second, e.g. when
+            # running with code coverage which does extra work (flushing
+            # coverage data) on SIGTERM. It is still given a chance to
+            # exit gracefully below, together with the child processes.
+            with contextlib.suppress(subprocess.TimeoutExpired):
                 self.process.wait(timeout=1)
-            except subprocess.TimeoutExpired:
-                # The server process may not exit within 1 second, e.g. when
-                # running with code coverage which does extra work (flushing
-                # coverage data) on SIGTERM. It is still given a chance to
-                # exit gracefully below, together with the child processes.
-                pass
             self.process.terminate()
 
             for process_ in child_processes:

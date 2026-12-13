@@ -12,8 +12,9 @@ if not Path(input_file).is_file():
 
 # How to make python 3 print() utf8
 # https://stackoverflow.com/a/68007720/598057
-sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)
+# The file stays open as stdout, so it cannot use a with statement.
+sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)  # noqa: SIM115
 
 # How to print without a newline or space
 # https://stackoverflow.com/a/71272802/598057
-print(Path(input_file).open(encoding="utf-8").read(), end="")  # noqa: T201
+print(Path(input_file).read_text(encoding="utf-8"), end="")  # noqa: T201

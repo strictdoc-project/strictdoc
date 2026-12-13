@@ -58,6 +58,9 @@ select = [
 
   # Not clear if this check is useful. Too many commas everywhere.
   # "COM",
+  # Do not end a statement with a trailing comma that makes a bare tuple, for
+  # example x = 1,. The other COM rules stay disabled.
+  "COM818",
 
   "D",
 

@@ -47,4 +47,5 @@ def get_colored_html_diff_string(old: str, new: str, flag: str) -> Markup:
                 result += green(new[code[3] : code[4]])
         else:
             raise NotImplementedError(code)  # pragma: no cover
-    return Markup(result)
+    # red(), green() and the plain spans above escape the text.
+    return Markup(result)  # noqa: S704

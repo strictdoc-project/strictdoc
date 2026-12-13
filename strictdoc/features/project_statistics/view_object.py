@@ -55,7 +55,9 @@ class ProjectStatisticsViewObject:
         )
 
     def render_static_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_static_url(url))
+        # The static file names come from the templates and the project config.
+        return Markup(self.link_renderer.render_static_url(url))  # noqa: S704
 
     def render_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_url(url))
+        # LinkRenderer.render_url() escapes the URL.
+        return Markup(self.link_renderer.render_url(url))  # noqa: S704

@@ -32,7 +32,8 @@ class TreeMapViewObject:
         self.traceability_index: TraceabilityIndex = traceability_index
         self.project_config: ProjectConfig = project_config
         self.link_renderer: LinkRenderer = link_renderer
-        self.tree_map_json: Markup = Markup(
+        # The JSON escapes &, < and > below, so it cannot end the script tag.
+        self.tree_map_json: Markup = Markup(  # noqa: S704
             tree_map_data.to_json()
             .replace("&", "\\u0026")
             .replace("<", "\\u003c")
@@ -56,7 +57,9 @@ class TreeMapViewObject:
         )
 
     def render_static_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_static_url(url))
+        # The static file names come from the templates and the project config.
+        return Markup(self.link_renderer.render_static_url(url))  # noqa: S704
 
     def render_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_url(url))
+        # LinkRenderer.render_url() escapes the URL.
+        return Markup(self.link_renderer.render_url(url))  # noqa: S704

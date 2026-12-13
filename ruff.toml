@@ -236,8 +236,12 @@ select = [
   "S612",
   # Enable autoescape in Jinja2 environments.
   "S701",
-  # Do not use Mako templates. The other S rules stay disabled.
+  # Do not use Mako templates.
   "S702",
+  # Do not pass dynamic text to markupsafe.Markup(). Escape the text, or
+  # explain in a comment why the text is safe HTML. The other S rules stay
+  # disabled.
+  "S704",
   "SIM",
   # "SLF",
   "SLOT",

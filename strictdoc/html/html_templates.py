@@ -36,7 +36,8 @@ class JinjaEnvironment:
     def render_template_as_markup(
         self, template: str, *args: Any, **kwargs: Any
     ) -> Markup:
-        return Markup(
+        # Jinja escapes the variables of the template: autoescape=True.
+        return Markup(  # noqa: S704
             self.environment.get_template(template).render(*args, **kwargs)
         )
 

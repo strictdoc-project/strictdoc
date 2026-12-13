@@ -276,7 +276,10 @@ class MarkupRenderer:
         if link_placeholders is not None:
             # Markup.replace() would escape the link HTML, so the
             # placeholders are replaced in a plain string.
-            output = Markup(link_placeholders.replace_placeholders(str(output)))
+            # Field HTML. write_anchor_link() escapes the link titles.
+            output = Markup(  # noqa: S704
+                link_placeholders.replace_placeholders(str(output))
+            )
         self.cache[(document_type, node_field)] = output
 
         return output

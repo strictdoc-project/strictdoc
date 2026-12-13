@@ -97,7 +97,8 @@ class SearchScreenViewObject:
         document_folder = posixpath.dirname(document.meta.get_html_doc_link())
         if len(document_folder) == 0:
             return statement
-        return Markup(
+        # The statement is HTML. The regex only rewrites image src paths.
+        return Markup(  # noqa: S704
             RELATIVE_IMG_SRC_REGEX.sub(
                 lambda match_: f"{match_.group(1)}{document_folder}/",
                 statement,
@@ -116,7 +117,8 @@ class SearchScreenViewObject:
         yield from self.document_tree_iterator.iterator_files_first()
 
     def render_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_url(url))
+        # LinkRenderer.render_url() escapes the URL.
+        return Markup(self.link_renderer.render_url(url))  # noqa: S704
 
     def render_static_url_with_prefix(self, url: str) -> str:
         return self.link_renderer.render_static_url_with_prefix(url)
@@ -134,7 +136,8 @@ class SearchScreenViewObject:
     def render_source_file_link_from_root_2(
         self, source_file: SourceFile
     ) -> str:
-        return Markup(
+        # The link is the path of a source file of the project.
+        return Markup(  # noqa: S704
             self.link_renderer.render_source_file_link_from_root_2(source_file)
         )
 

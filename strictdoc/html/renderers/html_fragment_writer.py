@@ -6,7 +6,8 @@ from markupsafe import Markup
 class HTMLFragmentWriter:
     @staticmethod
     def write(text_fragment: str) -> Markup:
-        return Markup(text_fragment)
+        # An HTML field contains HTML on purpose.
+        return Markup(text_fragment)  # noqa: S704
 
     @staticmethod
     def write_anchor_link(title: str, href: str, with_icon: bool = True) -> str:

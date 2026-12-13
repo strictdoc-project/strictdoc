@@ -65,8 +65,14 @@ class ProjectConfigurationViewObject:
             remaining_text = (
                 ", ".join(remaining_features) if remaining_features else "None"
             )
-            return Markup(f"<b>ALL_FEATURES:</b><br/> {remaining_text}")
-        return Markup(", ".join(active_features) if active_features else "None")
+            # The feature names come from the project configuration.
+            return Markup(  # noqa: S704
+                f"<b>ALL_FEATURES:</b><br/> {remaining_text}"
+            )
+        # The feature names come from the project configuration.
+        return Markup(  # noqa: S704
+            ", ".join(active_features) if active_features else "None"
+        )
 
     def drawio_editor_display(self) -> Union[str, Markup]:
         if self.project_config.drawio_path is not None:
@@ -93,10 +99,12 @@ class ProjectConfigurationViewObject:
         )
 
     def render_static_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_static_url(url))
+        # The static file names come from the templates and the project config.
+        return Markup(self.link_renderer.render_static_url(url))  # noqa: S704
 
     def render_url(self, url: str) -> Markup:
-        return Markup(self.link_renderer.render_url(url))
+        # LinkRenderer.render_url() escapes the URL.
+        return Markup(self.link_renderer.render_url(url))  # noqa: S704
 
     def active_configuration_path(self) -> str:
         if self.project_config.config_path is not None:

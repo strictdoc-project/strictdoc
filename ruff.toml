@@ -329,6 +329,7 @@ select = [
   "SIM",
   # "SLF",
   "SLOT",
+  "T10",
  "T20",
   "TC",
   # "TD",

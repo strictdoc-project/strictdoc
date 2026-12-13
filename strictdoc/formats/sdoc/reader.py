@@ -135,7 +135,7 @@ class SDReader:
 
         sdoc.fragments_from_files = parse_context.fragments_from_files
 
-        # HACK:
+        # Workaround:
         # ProcessPoolExecutor doesn't work because of non-picklable parts
         # of textx. The offending fields are stripped down because they
         # are not used anyway.

@@ -336,7 +336,7 @@ class JSONGenerator:
                     relation_dict["ROLE"] = child_reference.role
             else:
                 msg = "Must not reach here."  # pragma: no cover
-                raise AssertionError(msg)  # pragma: no cover
+                raise TypeError(msg)  # pragma: no cover
 
             relations_list.append(relation_dict)
 

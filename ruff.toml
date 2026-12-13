@@ -56,8 +56,11 @@ select = [
   "FAST",
   # "FBT",
   # "FIX",
-  # Do not leave XXX comments. The other FIX rules stay disabled.
+  # Do not leave XXX comments.
   "FIX003",
+  # Do not leave HACK comments. Describe a workaround with a Workaround:
+  # comment. The other FIX rules stay disabled.
+  "FIX004",
   "FLY",
   "FURB",
   "G",
@@ -254,12 +257,17 @@ select = [
   "TRY002",
   # Do not pass long messages to exception classes outside the class.
   "TRY003",
+  # Raise TypeError when a type check fails.
+  "TRY004",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",
   # Remove an except block that only re-raises the caught exception.
   "TRY203",
   # Move a return statement at the end of a try block to an else block.
   "TRY300",
+  # Do not raise in a try block that catches the exception. Raise in a helper
+  # function.
+  "TRY301",
   # Use logging.exception() instead of logging.error() in an except block.
   "TRY400",
   # Do not pass the caught exception to logging.exception(). The other TRY

@@ -79,20 +79,18 @@ def create_other_router(
             and len(right_revision) > 0
         ):
             git_client = GitClient(".")
-            try:
-                if left_revision != "HEAD+":
+            if left_revision == "HEAD+":
+                error_message = (
+                    "Left revision argument 'HEAD+' is not supported. "
+                    "'HEAD+' can only be used as a right revision argument."
+                )
+            else:
+                try:
                     git_client.check_revision(left_revision)
-                else:
-                    msg = (
-                        "Left revision argument 'HEAD+' is not supported. "
-                        "'HEAD+' can only be used as a right revision argument."
-                    )
-                    raise LookupError(msg)
-
-                if right_revision != "HEAD+":
-                    git_client.check_revision(right_revision)
-            except LookupError as exception_:
-                error_message = exception_.args[0]
+                    if right_revision != "HEAD+":
+                        git_client.check_revision(right_revision)
+                except LookupError as exception_:
+                    error_message = exception_.args[0]
         elif (left_revision is not None and len(left_revision) > 0) or (
             right_revision is not None and len(right_revision) > 0
         ):
@@ -146,28 +144,26 @@ def create_other_router(
             and len(right_revision) > 0
         ):
             git_client = GitClient(".")
-            try:
-                if left_revision != "HEAD+":
+            if left_revision == "HEAD+":
+                error_message = (
+                    "Left revision argument 'HEAD+' is not supported. "
+                    "'HEAD+' can only be used as a right revision argument."
+                )
+            else:
+                try:
                     left_revision_resolved = git_client.check_revision(
                         left_revision
                     )
-                else:
-                    msg = (
-                        "Left revision argument 'HEAD+' is not supported. "
-                        "'HEAD+' can only be used as a right revision argument."
-                    )
-                    raise LookupError(msg)
+                    if right_revision == "HEAD+":
+                        right_revision_resolved = "HEAD+"
+                    else:
+                        right_revision_resolved = git_client.check_revision(
+                            right_revision
+                        )
 
-                if right_revision == "HEAD+":
-                    right_revision_resolved = "HEAD+"
-                else:
-                    right_revision_resolved = git_client.check_revision(
-                        right_revision
-                    )
-
-                results = True
-            except LookupError as exception_:
-                error_message = exception_.args[0]
+                    results = True
+                except LookupError as exception_:
+                    error_message = exception_.args[0]
         elif (left_revision is not None and len(left_revision) > 0) or (
             right_revision is not None and len(right_revision) > 0
         ):

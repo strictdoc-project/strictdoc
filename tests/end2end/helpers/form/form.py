@@ -393,7 +393,7 @@ class Form:  # pylint: disable=invalid-name
 
     def do_clear_field(self, field_name: str, field_order: int = 1) -> None:
         assert isinstance(field_name, str)
-        # HACK: The only way the field is actually cleared.
+        # Workaround: The only way the field is actually cleared.
         self.test_case.type(
             f"(//*[@data-testid='form-field-{field_name}'])[{field_order}]",
             "1",

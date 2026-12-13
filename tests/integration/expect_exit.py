@@ -8,9 +8,9 @@ if len(sys.argv) <= 2:
 expected_exit_code_arg = sys.argv[1]
 try:
     expected_exit_code = int(expected_exit_code_arg)
-    if expected_exit_code < 0 or expected_exit_code > 127:
-        raise ValueError
 except ValueError:
+    expected_exit_code = -1
+if expected_exit_code < 0 or expected_exit_code > 127:
     print(  # noqa: T201
         "error: expect_exit: "
         "expect numeric exit code within range [0, 127]: "

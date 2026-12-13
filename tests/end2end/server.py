@@ -26,7 +26,7 @@ from queue import Empty, Queue
 from threading import Thread
 from time import sleep
 from types import TracebackType
-from typing import IO, Dict, List, Optional, Tuple, Type
+from typing import IO, Dict, List, NoReturn, Optional, Tuple, Type
 
 import psutil
 from psutil import NoSuchProcess
@@ -467,6 +467,24 @@ class SDocTestServer:
         with closing(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) as sock:
             return sock.connect_ex((host, port)) == 0
 
+    @staticmethod
+    def _raise_read_timeout(
+        seconds_passed: float, received_input: List[str]
+    ) -> NoReturn:
+        """
+        Print the server output received so far and raise ReadTimeout.
+
+        The output helps to see why the server did not respond as expected.
+        """
+        timeout_exception = ReadTimeout(seconds_passed)
+        print(  # noqa: T201
+            "\nFailed to get an expected response from the server within "
+            f"{timeout_exception.seconds_passed} seconds."
+        )
+        received_lines = "".join(received_input)
+        print(f"\n--- Received input ---\n\n{received_lines}")  # noqa: T201
+        raise timeout_exception
+
     def capture_expected_server_stderr_response(
         self, expectations: List[str]
     ) -> None:
@@ -474,35 +492,26 @@ class SDocTestServer:
 
         start_time = datetime.datetime.now(datetime.timezone.utc)
 
-        try:
-            while len(expectations) > 0:
-                check_time = datetime.datetime.now(datetime.timezone.utc)
-                diff_time = (check_time - start_time).total_seconds()
-                if diff_time > float(test_environment.wait_timeout_seconds):
-                    raise ReadTimeout(diff_time)
+        while len(expectations) > 0:
+            check_time = datetime.datetime.now(datetime.timezone.utc)
+            diff_time = (check_time - start_time).total_seconds()
+            if diff_time > float(test_environment.wait_timeout_seconds):
+                self._raise_read_timeout(diff_time, received_input)
 
-                try:
-                    line_bytes = self.stderr_queue.get(
-                        timeout=test_environment.poll_timeout_seconds
-                    )
-                    assert isinstance(line_bytes, bytes), line_bytes
-                    self.log_file_err.write(line_bytes)
+            try:
+                line_bytes = self.stderr_queue.get(
+                    timeout=test_environment.poll_timeout_seconds
+                )
+                assert isinstance(line_bytes, bytes), line_bytes
+                self.log_file_err.write(line_bytes)
 
-                    if len(expectations) > 0:
-                        line_string = line_bytes.decode("utf-8")
-                        current_expectation = expectations[0]
-                        received_input.append(line_string)
-                        # The expectation must occur in the line. The
-                        # reverse check accepted any empty line.
-                        if current_expectation in line_string:
-                            expectations.pop(0)
-                except Empty:
-                    pass
-        except ReadTimeout as timeout_exception:
-            print(  # noqa: T201
-                "\nFailed to get an expected response from the server within "
-                f"{timeout_exception.seconds_passed} seconds."
-            )
-            received_lines = "".join(received_input)
-            print(f"\n--- Received input ---\n\n{received_lines}")  # noqa: T201
-            raise ReadTimeout(timeout_exception.seconds_passed) from None
+                if len(expectations) > 0:
+                    line_string = line_bytes.decode("utf-8")
+                    current_expectation = expectations[0]
+                    received_input.append(line_string)
+                    # The expectation must occur in the line. The
+                    # reverse check accepted any empty line.
+                    if current_expectation in line_string:
+                        expectations.pop(0)
+            except Empty:
+                pass

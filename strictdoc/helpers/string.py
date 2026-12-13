@@ -2,7 +2,18 @@ import re
 from typing import Callable, List, Match, Optional
 
 REGEX_TRAILING_WHITESPACE_SINGLELINE = re.compile(r"\s{2,}")
-REGEX_TRAILING_WHITESPACE_MULTILINE = re.compile(r" +\n")
+
+# Match the spaces at the end of a line, before the newline.
+#
+# The lookbehind (?<! ) makes the regex start a match only at the first space
+# of a run of spaces. Without the lookbehind, the pattern " +\n" is slow on a
+# long run of spaces without a newline: the regex engine starts a match at
+# each space of the run, reads to the end of the run, and fails. For n spaces,
+# the engine needs about n * n / 2 steps, and a form field with a few hundred
+# thousand spaces blocks the server for minutes. With the lookbehind, each run
+# of spaces costs one attempt, so the time grows linearly with the length of
+# the field. The result of the substitution does not change.
+REGEX_TRAILING_WHITESPACE_MULTILINE = re.compile(r"(?<! ) +\n")
 
 UTF8_BOM = "\ufeff"
 
@@ -60,8 +71,24 @@ def is_uppercase_underscore_string(string: str) -> bool:
 
 
 def is_safe_alphanumeric_string(string: str) -> bool:
+    """
+    Check that a string is a safe relative path, for example docs/doc.sdoc.
+
+    The path consists of segments of letters, digits, underscores and dots,
+    separated by slashes or backslashes.
+
+    A segment that consists only of dots, for example ".." or ".", is not
+    allowed. The regex alone accepts such segments because a segment can
+    contain dots. A path with a ".." segment points outside of the folder it
+    is relative to: for example, the web server would create the document
+    "../outside.sdoc" outside of the project folder.
+    """
     pattern = re.compile(r"^[\w.]+([/\\][\w.]+?)*$")
-    return pattern.match(string) is not None
+    if pattern.match(string) is None:
+        return False
+    return all(
+        segment_.strip(".") != "" for segment_ in re.split(r"[/\\]", string)
+    )
 
 
 def create_safe_acronym(string: str) -> str:

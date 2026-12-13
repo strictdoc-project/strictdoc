@@ -337,6 +337,7 @@ select = [
   "TD006",
   # Add a space after the colon of TODO. The other TD rules stay disabled.
   "TD007",
+  "TID",
   # "TRY",
   # Raise a specific exception class instead of the base Exception class.
   "TRY002",

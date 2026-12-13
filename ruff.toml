@@ -59,6 +59,8 @@ select = [
   # Pass __name__ to logging.getLogger() instead of __file__ or
   # __cached__.
   "LOG002",
+  # Do not pass exc_info=False to logging.exception().
+  "LOG007",
   # Log with a named logger instead of the root logger, for example
   # logging.info(). The other LOG rules stay disabled.
   "LOG015",

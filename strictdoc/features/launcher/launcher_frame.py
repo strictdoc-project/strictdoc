@@ -1182,7 +1182,6 @@ class StrictDocLauncher(tk.Tk):
                     config_file.write(new_text)
 
                 self.set_status(f"Config gespeichert: {config_py_path}")
-                return
             except Exception as exc:  # noqa: BLE001
                 messagebox.showerror(
                     "Configuration error",
@@ -1191,6 +1190,8 @@ class StrictDocLauncher(tk.Tk):
                         f"Details: {exc}"
                     ),
                 )
+                return
+            else:
                 return
 
         # 2) Only strictdoc.toml exists -> keep legacy path.
@@ -1207,7 +1208,6 @@ class StrictDocLauncher(tk.Tk):
                     toml.dump(config_dict, config_file)
 
                 self.set_status(f"Config gespeichert: {config_toml_path}")
-                return
             except Exception as exc:  # noqa: BLE001
                 messagebox.showerror(
                     "Configuration error",
@@ -1216,6 +1216,8 @@ class StrictDocLauncher(tk.Tk):
                         f"Details: {exc}"
                     ),
                 )
+                return
+            else:
                 return
 
         # 3) No config file -> create new strictdoc_config.py with minimal content.

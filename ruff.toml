@@ -48,12 +48,19 @@ select = [
   # Do not use names that start and end with __ for functions that are not
   # special methods. The other N rules stay disabled.
   "N807",
+  # Do not convert an iterable to a list only to iterate over it.
+  "PERF101",
   # Iterate over values() or a dict itself instead of items() when the loop
   # uses only the values or only the keys.
   "PERF102",
   # Use a list comprehension or list.extend() instead of a for loop that
-  # appends to a list. The other PERF rules stay disabled.
+  # appends to a list.
   "PERF401",
+  # Use list() or list.copy() instead of a for loop that copies a list.
+  "PERF402",
+  # Use a dict comprehension instead of a for loop that adds items to a
+  # dict. The other PERF rules stay disabled.
+  "PERF403",
   "PGH",
   "PIE",
   "PL",  # Pylint
@@ -73,6 +80,8 @@ select = [
   "PT018",
   # Use import pytest instead of from pytest import.
   "PT013",
+  # Raise AssertionError instead of an assert statement that always fails.
+  "PT015",
   # Return from a fixture instead of yielding when the fixture has no
   # teardown code. The other PT rules stay disabled.
   "PT022",
@@ -80,6 +89,10 @@ select = [
   "PYI",
   "Q",  # Quotes
   # "RET",
+  # Do not return None explicitly from a function that returns only None.
+  "RET501",
+  # Return None explicitly from a function that also returns other values.
+  "RET502",
   # Return a value directly instead of assigning the value to a variable
   # right before the return statement.
   "RET504",
@@ -87,9 +100,11 @@ select = [
   "RET505",
   # Remove an else or elif branch after a raise statement.
   "RET506",
-  # Remove an else or elif branch after a continue statement. The other RET
-  # rules stay disabled.
+  # Remove an else or elif branch after a continue statement.
   "RET507",
+  # Remove an else or elif branch after a break statement. The other RET
+  # rules stay disabled.
+  "RET508",
   "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as
@@ -105,9 +120,15 @@ select = [
   "TRY002",
   # Use a bare raise to re-raise the caught exception in an except block.
   "TRY201",
-  # Remove an except block that only re-raises the caught exception. The
-  # other TRY rules stay disabled.
+  # Remove an except block that only re-raises the caught exception.
   "TRY203",
+  # Move a return statement at the end of a try block to an else block.
+  "TRY300",
+  # Use logging.exception() instead of logging.error() in an except block.
+  "TRY400",
+  # Do not pass the caught exception to logging.exception(). The other TRY
+  # rules stay disabled.
+  "TRY401",
   "UP",
   "W",
   "YTT",

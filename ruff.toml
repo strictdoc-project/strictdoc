@@ -117,9 +117,11 @@ select = [
   # Return from a fixture instead of yielding when the fixture has no
   # teardown code.
   "PT022",
-  # Write a pytest mark without parentheses when it has no arguments. The
-  # other PT rules stay disabled.
+  # Write a pytest mark without parentheses when it has no arguments.
   "PT023",
+  # Use pytest.raises() instead of a unittest assertion such as
+  # assertRaises. The other PT rules stay disabled.
+  "PT027",
   "PTH",
   "PYI",
   "Q",  # Quotes

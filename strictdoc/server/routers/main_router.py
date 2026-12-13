@@ -2877,18 +2877,20 @@ def create_main_router(
         assert document.meta is not None
         assert project_config.input_paths is not None
         assert export_action.traceability_index.asset_manager is not None
-        requirement_mid = os.path.normpath(Path(requirement_mid).name)
+        # The os.path calls in this function, except for the file system
+        # calls below, only compute paths and do not block.
+        requirement_mid = os.path.normpath(Path(requirement_mid).name)  # noqa: ASYNC240
         if not re.match(r"^[a-fA-F0-9]{32}$", requirement_mid):
             raise HTTPException(
                 status_code=400, detail="Invalid requirement MID format"
             )
-        full_input_path = os.path.abspath(project_config.input_paths[0])
+        full_input_path = os.path.abspath(project_config.input_paths[0])  # noqa: ASYNC240
         path_to_doc_root_base = os.path.dirname(full_input_path)
         doc_assets_rel_path = (
             document.meta.input_doc_assets_dir_rel_path.relative_path
         )
 
-        assets_folder_full_path = os.path.normpath(
+        assets_folder_full_path = os.path.normpath(  # noqa: ASYNC240
             os.path.join(path_to_doc_root_base, doc_assets_rel_path)
         )
         asset_manager = export_action.traceability_index.asset_manager
@@ -2934,10 +2936,14 @@ def create_main_router(
             assets_folder_full_path
         ):
             raise HTTPException(status_code=400, detail="not allowed")
-        Path(assets_node_specific_subfolder).mkdir(parents=True, exist_ok=True)
+        await run_in_threadpool(
+            Path(assets_node_specific_subfolder).mkdir,
+            parents=True,
+            exist_ok=True,
+        )
 
         # And make sure that the asset manager tracks it...
-        rel_assets_path = os.path.relpath(
+        rel_assets_path = os.path.relpath(  # noqa: ASYNC240
             assets_folder_full_path, os.path.dirname(full_input_path)
         )
         has_assets_root = any(
@@ -2964,7 +2970,7 @@ def create_main_router(
                 assets_node_specific_subfolder, rst_safe_filename
             )
             if not full_file_save_path.startswith(
-                os.path.abspath(assets_node_specific_subfolder)
+                os.path.abspath(assets_node_specific_subfolder)  # noqa: ASYNC240
             ):
                 raise HTTPException(status_code=400, detail="Invalid filename")
 
@@ -2986,11 +2992,17 @@ def create_main_router(
         # Resolve Sphinx wildcard (.*) paths for the uploaded files.
         # @relation(SDOC-LLR-216, scope=range_start)
         existing_image_stems_to_ext_set: dict[str, set[str]] = defaultdict(set)
-        for sibling_path in Path(assets_node_specific_subfolder).iterdir():
-            sibling = sibling_path.name
-            full_path = os.path.join(assets_node_specific_subfolder, sibling)
-            if not Path(full_path).is_file():
-                continue
+
+        def list_sibling_files() -> list[str]:
+            return [
+                sibling_path.name
+                for sibling_path in Path(
+                    assets_node_specific_subfolder
+                ).iterdir()
+                if sibling_path.is_file()
+            ]
+
+        for sibling in await run_in_threadpool(list_sibling_files):
             stem, extension = os.path.splitext(sibling)
             if extension.lower() in SUPPORTED_IMAGE_FORMATS:
                 existing_image_stems_to_ext_set[stem].add(extension.lower())
@@ -3354,13 +3366,17 @@ def create_main_router(
             if new_svg_path is None or new_png_path is None:
                 raise HTTPException(status_code=400, detail="not allowed")
             svg_path, png_path = new_svg_path, new_png_path
-            if Path(svg_path).exists() or Path(png_path).exists():
+            if await run_in_threadpool(
+                Path(svg_path).exists
+            ) or await run_in_threadpool(Path(png_path).exists):
                 raise HTTPException(
                     status_code=409,
                     detail=f"A diagram with the name {name} already exists.",
                 )
             if next_to is None:
-                Path(diagram_folder).mkdir(parents=True, exist_ok=True)
+                await run_in_threadpool(
+                    Path(diagram_folder).mkdir, parents=True, exist_ok=True
+                )
                 track_drawio_assets_folder(assets_folder)
             reference_path = (
                 f"{reference_folder}/{name}.drawio"

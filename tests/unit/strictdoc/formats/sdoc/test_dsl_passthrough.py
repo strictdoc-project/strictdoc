@@ -1122,9 +1122,8 @@ COMMENT: >>>
     assert exc_info.type is StrictDocException
     assert (
         "Expected '^\\[ANCHOR: ' or '[LINK: ' or "
-        "'(?ms)(?!^<<<)(?!\\[LINK: "
-        "([\\w]+[\\w()\\-\\/.: ]*))(?!^\\[ANCHOR: "
-        "([\\w]+[\\w()\\-\\/.: ]*)).'" in exc_info.value.args[0]
+        "'(?ms)(?:(?!^<<<)(?!\\[LINK: \\w)(?!^\\[ANCHOR: \\w).)+'"
+        in exc_info.value.args[0]
     )
 
 

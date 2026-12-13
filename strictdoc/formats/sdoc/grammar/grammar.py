@@ -11,8 +11,10 @@ NEGATIVE_MULTILINE_STRING_START = "(?!>>>\r?\n)"
 NEGATIVE_MULTILINE_STRING_END = "(?!^<<<)"
 NEGATIVE_RELATIONS = "(?!^RELATIONS)"
 NEGATIVE_UID = "(?!^UID)"
-NEGATIVE_INLINE_LINK_START = rf"(?!\[LINK: {REGEX_UID})"
-NEGATIVE_ANCHOR_START = rf"(?!^\[ANCHOR: {REGEX_UID})"
+# A UID starts with a word character (see REGEX_UID), so a lookahead only
+# checks the first character of the UID.
+NEGATIVE_INLINE_LINK_START = r"(?!\[LINK: \w)"
+NEGATIVE_ANCHOR_START = r"(?!^\[ANCHOR: \w)"
 
 # The InlineLink and Anchor syntax is also written by the field widgets
 # (link_widget.js, anchor_widget.js).
@@ -26,8 +28,12 @@ SingleLineTextPart[noskipws]:
   (Anchor | InlineLink | /{NEGATIVE_MULTILINE_STRING_START}\S[^\r\n]*/)
 ;
 
+// One regex matches the text up to the next anchor, the next inline link,
+// or the end of the multiline string. A textX repetition of a
+// one-character regex is about 4x slower: textX creates and processes one
+// parse node for each character.
 NormalString[noskipws]:
-  (/(?ms){NEGATIVE_MULTILINE_STRING_END}{NEGATIVE_INLINE_LINK_START}{NEGATIVE_ANCHOR_START}./)+
+  /(?ms)(?:{NEGATIVE_MULTILINE_STRING_END}{NEGATIVE_INLINE_LINK_START}{NEGATIVE_ANCHOR_START}.)+/
 ;
 
 InlineLink[noskipws]:

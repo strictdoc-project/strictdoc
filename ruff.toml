@@ -112,6 +112,8 @@ select = [
   "PT013",
   # Raise AssertionError instead of an assert statement that always fails.
   "PT015",
+  # Use pytest.raises() instead of an assert statement in an except block.
+  "PT017",
   # Return from a fixture instead of yielding when the fixture has no
   # teardown code.
   "PT022",

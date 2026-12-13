@@ -100,8 +100,11 @@ select = [
   # Raise AssertionError instead of an assert statement that always fails.
   "PT015",
   # Return from a fixture instead of yielding when the fixture has no
-  # teardown code. The other PT rules stay disabled.
+  # teardown code.
   "PT022",
+  # Write a pytest mark without parentheses when it has no arguments. The
+  # other PT rules stay disabled.
+  "PT023",
   "PTH",
   "PYI",
   "Q",  # Quotes

@@ -29,13 +29,7 @@ select = [
   # Pass a time zone to datetime.now(). The other DTZ rules stay disabled.
   "DTZ005",
   "E",
-  # "EM",
-  # Assign a string literal exception message to a variable before the raise
-  # statement.
-  "EM101",
-  # Assign an f-string exception message to a variable before the raise
-  # statement. The other EM rules stay disabled.
-  "EM102",
+  "EM",
   "EXE",
   "ERA",
   "F",

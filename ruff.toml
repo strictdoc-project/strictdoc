@@ -99,16 +99,7 @@ select = [
   # "SLF",
   "SLOT",
  "T20",
-  # "TCH",
-  # Import first-party names that only type annotations use under
-  # TYPE_CHECKING.
-  "TC001",
-  # Move third-party imports that only type annotations use into an
-  # if TYPE_CHECKING block.
-  "TC002",
-  # Quote the type expression in typing.cast() calls. The other TC rules stay
-  # disabled.
-  "TC006",
+  "TC",
   # "TRY",
   # Raise a specific exception class instead of the base Exception class.
   "TRY002",

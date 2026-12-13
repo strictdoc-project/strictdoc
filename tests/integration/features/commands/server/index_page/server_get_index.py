@@ -1,6 +1,7 @@
 """
-Start "strictdoc server" with the given command, request the index page,
-and print its HTTP status.
+Request the index page of "strictdoc server" and print its HTTP status.
+
+The script starts "strictdoc server" with the given command.
 
 Usage: python server_get_index.py <input path> <output path> <strictdoc...>
 """

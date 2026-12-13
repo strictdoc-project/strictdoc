@@ -93,8 +93,10 @@ class SDocDocumentIterator:
         update_levels: bool = True,
     ) -> Iterator[Tuple[SDocIteratedElementIF, DocumentIterationContext]]:
         """
-        FIXME: update_levels is hack. Change the design so that the node state
-               is not patched during the iteration.
+        FIXME: update_levels is hack.
+
+        Change the design so that the node state is not patched during the
+        iteration.
         """
 
         if isinstance(node, SDocNode):

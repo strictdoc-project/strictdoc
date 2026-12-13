@@ -1,10 +1,11 @@
 """
-Example of a user-defined custom Format, registered via a project's own
-`strictdoc_config.py` (see the sibling file in this directory), that lets
-StrictDoc convert between SDoc and a simple flat CSV representation in both
-directions: `strictdoc convert` (CSV -> SDoc) and `strictdoc export
---formats=csv` (SDoc -> CSV, the tree-wide direction, same as any other
-export format).
+Example of a user-defined custom Format for SDoc and CSV.
+
+A project registers the Format via its own `strictdoc_config.py` (see the
+sibling file in this directory). The Format lets StrictDoc convert between
+SDoc and a simple flat CSV representation in both directions: `strictdoc
+convert` (CSV -> SDoc) and `strictdoc export --formats=csv` (SDoc -> CSV,
+the tree-wide direction, same as any other export format).
 
 This is intentionally minimal: it only supports a document made of
 top-level sections directly containing requirements (UID/TITLE/STATEMENT),

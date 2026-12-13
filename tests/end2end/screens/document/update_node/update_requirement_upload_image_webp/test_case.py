@@ -1,6 +1,5 @@
 """
-@relation(SDOC-LLR-214, scope=file)
-@relation(SDOC-LLR-215, scope=file)
+@relation(SDOC-LLR-214, SDOC-LLR-215, scope=file)
 """
 
 from typing import TYPE_CHECKING

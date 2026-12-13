@@ -1,8 +1,10 @@
 """
-Print the files of the Jinja bytecode cache in the given temporary folder,
-with their modification times. On POSIX systems, Jinja stores the files in
-the folder _jinja2-cache-<uid> in the temporary folder. On Windows, Jinja
-stores them in the temporary folder itself.
+Print the files of the Jinja bytecode cache in the given temporary folder.
+
+The script also prints the modification times of the files. On POSIX
+systems, Jinja stores the files in the folder _jinja2-cache-<uid> in the
+temporary folder. On Windows, Jinja stores them in the temporary folder
+itself.
 """
 
 import sys

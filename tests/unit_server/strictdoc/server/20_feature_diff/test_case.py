@@ -4,6 +4,7 @@
 
 import os
 from pathlib import Path
+from typing import Dict
 
 import pytest
 from fastapi.testclient import TestClient
@@ -57,3 +58,23 @@ def test_head_plus_as_left_revision_shows_an_error(
     assert response.status_code == 422
     assert "Left revision argument" in response.text
     assert "is not supported" in response.text
+
+
+@pytest.mark.parametrize("tab", ["diff", "changelog"])
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"left_revision": "HEAD+", "right_revision": "HEAD"},
+        {"left_revision": "HEAD"},
+    ],
+)
+def test_diff_result_with_invalid_revisions_renders_an_empty_frame(
+    project_config: ProjectConfig, tab: str, params: Dict[str, str]
+) -> None:
+    # The /diff page shows the error message. The result frame of the page
+    # loads /diff_result, which must answer with an empty frame instead of
+    # failing to render its template.
+    client = TestClient(create_app(project_config=project_config))
+    response = client.get("/diff_result", params={**params, "tab": tab})
+    assert response.status_code == 422
+    assert '<turbo-frame id="diff_result">' in response.text

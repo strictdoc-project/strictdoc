@@ -3,7 +3,6 @@
 """
 
 import os
-import urllib
 from contextlib import ExitStack
 from copy import deepcopy
 from pathlib import Path
@@ -12,8 +11,6 @@ from typing import TYPE_CHECKING, Optional
 from fastapi import APIRouter
 from starlette.responses import HTMLResponse, Response
 
-from strictdoc import __version__
-from strictdoc.core.document_type import DocumentType
 from strictdoc.core.project_config import ProjectConfig
 from strictdoc.features.diff_and_changelog.change_generator import (
     ChangeGenerator,
@@ -26,7 +23,6 @@ from strictdoc.features.diff_and_changelog.diff_screen_view_object import (
 )
 from strictdoc.features.diff_and_changelog.git_client import GitClient
 from strictdoc.html.html_templates import HTMLTemplates
-from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.server.helpers.hierarchical_rw_lock_manager import (
     HierarchicalRWLockManager,
 )
@@ -182,34 +178,19 @@ def create_other_router(
             path_to_template
         )
 
-        link_renderer = LinkRenderer(
-            root_path="", static_path=project_config.dir_for_sdoc_assets
-        )
-
-        left_revision_urlencoded = (
-            urllib.parse.quote(left_revision)
-            if left_revision is not None
-            else ""
-        )
-        right_revision_urlencoded = (
-            urllib.parse.quote(right_revision)
-            if right_revision is not None
-            else ""
-        )
-
         if not results:
+            # The result templates read only view_object.results and render
+            # an empty frame without results. The /diff page around the
+            # frame shows the error message.
             output = template.render(
-                project_config=project_config,
-                document_type=DocumentType.DOCUMENT.value,
-                link_document_type=DocumentType.DOCUMENT.value,
-                strictdoc_version=__version__,
-                link_renderer=link_renderer,
-                results=False,
-                left_revision=left_revision,
-                left_revision_urlencoded=left_revision_urlencoded,
-                right_revision=right_revision,
-                right_revision_urlencoded=right_revision_urlencoded,
-                error_message=error_message,
+                view_object=DiffScreenViewObject(
+                    project_config=project_config,
+                    results=False,
+                    left_revision=left_revision,
+                    right_revision=right_revision,
+                    error_message=error_message,
+                    tab=tab,
+                )
             )
             status_code = 200 if error_message is None else 422
             return HTMLResponse(content=output, status_code=status_code)

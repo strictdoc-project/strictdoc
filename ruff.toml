@@ -109,9 +109,10 @@ select = [
   "TRY201",
   # Remove an except block that only re-raises the caught exception.
   "TRY203",
-  # Move a return statement at the end of a try block to an else block. The
-  # other TRY rules stay disabled.
+  # Move a return statement at the end of a try block to an else block.
   "TRY300",
+  # Use logging.exception() instead of logging.error() in an except block.
+  "TRY400",
   "UP",
   "W",
   "YTT",

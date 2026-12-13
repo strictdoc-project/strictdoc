@@ -17,6 +17,9 @@ select = [
   # Do not create subprocesses with blocking calls such as subprocess.Popen()
   # in async functions.
   "ASYNC220",
+  # Do not run processes with blocking calls such as subprocess.run() in
+  # async functions.
+  "ASYNC221",
   # Do not open files with blocking calls such as open() in async functions.
   "ASYNC230",
   # Do not call time.sleep() in async functions. The other ASYNC rules stay

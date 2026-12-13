@@ -130,8 +130,11 @@ select = [
   "RUF",
   # "S",
   # Pass usedforsecurity=False to insecure hash functions such as
-  # hashlib.md5(). The other S rules stay disabled.
+  # hashlib.md5().
   "S324",
+  # Use yaml.safe_load() instead of yaml.load() with an unsafe loader. The
+  # other S rules stay disabled.
+  "S506",
   "SIM",
   # "SLF",
   "SLOT",

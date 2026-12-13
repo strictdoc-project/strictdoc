@@ -153,9 +153,11 @@ select = [
   # Pass usedforsecurity=False to insecure hash functions such as
   # hashlib.md5().
   "S324",
-  # Use yaml.safe_load() instead of yaml.load() with an unsafe loader. The
-  # other S rules stay disabled.
+  # Use yaml.safe_load() instead of yaml.load() with an unsafe loader.
   "S506",
+  # Do not pass shell=True to subprocess functions such as subprocess.run().
+  # The other S rules stay disabled.
+  "S602",
   "SIM",
   # "SLF",
   "SLOT",

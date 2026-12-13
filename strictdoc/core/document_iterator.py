@@ -93,8 +93,10 @@ class SDocDocumentIterator:
         update_levels: bool = True,
     ) -> Iterator[Tuple[SDocIteratedElementIF, DocumentIterationContext]]:
         """
+        Yield each node of the given node tree with its iteration context.
+
         FIXME: update_levels is hack. Change the design so that the node state
-               is not patched during the iteration.
+        is not patched during the iteration.
         """
 
         if isinstance(node, SDocNode):

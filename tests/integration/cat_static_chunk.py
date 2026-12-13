@@ -1,6 +1,8 @@
 """
-Print the HTML stored in a static-export chunk .js file
-(window.StrictDoc.chunks[...] = {"z": base64(gzip(html))}).
+Print the HTML stored in a static-export chunk .js file.
+
+The chunk file has the form
+window.StrictDoc.chunks[...] = {"z": base64(gzip(html))}.
 """
 
 import base64

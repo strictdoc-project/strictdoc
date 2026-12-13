@@ -63,7 +63,7 @@ class Test(E2ECase):
 
             # FIXME: Activate this check when the exported ReqIF identifiers
             #        are stable.
-            if False and not filecmp.cmp(
+            if False and not filecmp.cmp(  # noqa: SIM223
                 path_to_exported_downloaded_file,
                 path_to_expected_downloaded_file,
             ):

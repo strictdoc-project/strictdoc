@@ -33,7 +33,8 @@ from tools.server_check import free_strictdoc_port
 # seems to work.
 # FIXME: If you are a Windows user and expert, please advise on how to do this
 # properly.
-sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)
+# The file stays open as stdout, so it cannot use a with statement.
+sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)  # noqa: SIM115
 
 STRICTDOC_TMP_DIR = os.path.join(tempfile.gettempdir(), "strictdoc_tmp_dir")
 TEST_REPORTS_DIR = "build/test_reports"

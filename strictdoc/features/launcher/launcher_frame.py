@@ -1,3 +1,4 @@
+import contextlib
 import json
 import os
 import re
@@ -478,10 +479,8 @@ class StrictDocLauncher(tk.Tk):
         except Exception:
             # Best-effort only; ignore failures to load the image.
             self._logo_image = None
-            try:
+            with contextlib.suppress(Exception):
                 self.logo_label.configure(image="")
-            except Exception:
-                pass
 
     def _open_help_link(self, selection: str | None = None) -> None:
         """
@@ -1707,10 +1706,8 @@ class StrictDocLauncher(tk.Tk):
             process.wait(timeout=5)
             self.set_status("Server stopped.")
         except Exception:  # noqa: BLE001
-            try:
+            with contextlib.suppress(Exception):
                 process.kill()
-            except Exception:  # noqa: BLE001
-                pass
             self.set_status("Server process was terminated.")
         finally:
             self.server_process = None
@@ -1836,10 +1833,8 @@ class StrictDocLauncher(tk.Tk):
 
             self.log_text.see("end")
         finally:
-            try:
+            with contextlib.suppress(Exception):
                 self.log_text.configure(state="disabled")
-            except Exception:
-                pass
 
     def _clear_log(self) -> None:
         # Clear all text from the log widget.

@@ -13,7 +13,8 @@ if len(sys.argv) != 2:
     print("error: expect one argument: input file.")  # noqa: T201
     sys.exit(1)
 
-sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)
+# The file stays open as stdout, so it cannot use a with statement.
+sys.stdout = open(1, "w", encoding="utf-8", closefd=False, buffering=1)  # noqa: SIM115
 
 with Path(sys.argv[1]).open(encoding="utf-8") as input_file:
     content = input_file.read()

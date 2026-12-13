@@ -11,6 +11,9 @@ select = [
   "ANN",
   "ARG",
   # "ASYNC",
+  # Do not call blocking HTTP methods such as requests.get() in async
+  # functions.
+  "ASYNC210",
   # Do not open files with blocking calls such as open() in async functions.
   "ASYNC230",
   # Do not call time.sleep() in async functions. The other ASYNC rules stay

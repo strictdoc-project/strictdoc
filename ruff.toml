@@ -359,8 +359,6 @@ ignore = [
     # manual check.
     "ANN401",
 
-    # TBD: Unnecessary `list` comprehension (rewrite using `list()`)
-    "C416",
     # TBD: Unnecessary `map` usage (rewrite using a `list` comprehension)
     "C417",
 

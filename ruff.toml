@@ -20,6 +20,9 @@ select = [
   # Do not run processes with blocking calls such as subprocess.run() in
   # async functions.
   "ASYNC221",
+  # Do not wait for processes with blocking calls such as os.waitpid() in
+  # async functions.
+  "ASYNC222",
   # Do not open files with blocking calls such as open() in async functions.
   "ASYNC230",
   # Do not call time.sleep() in async functions. The other ASYNC rules stay

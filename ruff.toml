@@ -233,6 +233,8 @@ select = [
   "S103",
   # Do not bind a server to all network interfaces, for example 0.0.0.0.
   "S104",
+  # Do not hardcode passwords in strings.
+  "S105",
   # Do not pass hardcoded passwords as function arguments.
   "S106",
   # Do not use hardcoded passwords as default argument values.

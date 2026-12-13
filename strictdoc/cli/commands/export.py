@@ -49,8 +49,8 @@ def _preparse_config_path() -> Optional[str]:
     try:
         export_index = next(
             i
-            for i, token in enumerate(sys.argv[1:], start=1)
-            if token == "export"
+            for i, arg_ in enumerate(sys.argv[1:], start=1)
+            if arg_ == "export"
         )
     except StopIteration:
         return None

@@ -23,7 +23,8 @@ from markdown_it import MarkdownIt
 from markdown_it.rules_block.state_block import StateBlock
 from markdown_it.token import Token
 
-FRONT_MATTER_TOKEN_TYPE = "front_matter"
+# The name is a markdown-it token type, not a password.
+FRONT_MATTER_TOKEN_TYPE = "front_matter"  # noqa: S105
 FRONT_MATTER_DELIMITER = "---"
 
 

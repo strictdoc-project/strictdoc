@@ -34,7 +34,7 @@ def hello_world_2() -> None:
         nested_function()
 
 class Outer:
-    class Inner:
+    class Inner:  # noqa: D106
         def hello_world(self) -> None:
             """
             @relation(REQ-5, scope=function)

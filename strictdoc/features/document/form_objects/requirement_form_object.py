@@ -206,6 +206,10 @@ class RequirementFormField:
 @auto_described
 class RequirementReferenceFormField:
     class FieldType(str, Enum):
+        """
+        Relation type of a reference field: Parent, Child or File.
+        """
+
         PARENT = "Parent"
         CHILD = "Child"
         FILE = "File"

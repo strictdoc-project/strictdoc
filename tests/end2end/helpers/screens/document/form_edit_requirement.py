@@ -10,6 +10,10 @@ from tests.end2end.helpers.form.form import Form
 
 class Form_EditRequirement(Form):  # pylint: disable=invalid-name
     class XPATH:
+        """
+        XPath locators of the elements in the requirement form.
+        """
+
         RELATION_ROW = "(//*[@data-testid='requirement-form-relation-row'])"
 
     def __init__(self, test_case: BaseCase) -> None:

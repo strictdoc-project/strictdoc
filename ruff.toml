@@ -159,6 +159,9 @@ select = [
   "S201",
   # Check the members of a tar archive before tarfile.extractall().
   "S202",
+  # Do not load untrusted data with the pickle module. Mark the load of data
+  # that StrictDoc wrote itself with a noqa comment.
+  "S301",
   # Do not load data with the marshal module.
   "S302",
   # Do not use insecure hash classes of cryptography libraries, such as MD5.

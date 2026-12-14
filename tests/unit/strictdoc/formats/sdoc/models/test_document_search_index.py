@@ -28,7 +28,7 @@ def create_search_index() -> SDocDocumentSearchIndex:
 def test_01_pickle_round_trip_keeps_the_data() -> None:
     search_index = create_search_index()
 
-    search_index_copy = pickle.loads(pickle.dumps(search_index))
+    search_index_copy = pickle.loads(pickle.dumps(search_index))  # noqa: S301
 
     assert search_index_copy.document_index == search_index.document_index
     assert search_index_copy.map_nodes_by_mid == search_index.map_nodes_by_mid
@@ -37,7 +37,7 @@ def test_01_pickle_round_trip_keeps_the_data() -> None:
 def test_02_unpickled_data_is_decoded_once_on_first_access(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    search_index_copy = pickle.loads(pickle.dumps(create_search_index()))
+    search_index_copy = pickle.loads(pickle.dumps(create_search_index()))  # noqa: S301
 
     decoded: List[bytes] = []
     loads = pickle.loads

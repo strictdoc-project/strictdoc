@@ -166,7 +166,7 @@ def test_02_pickled_view_object_renders_the_same_html(
     jinja_environment = html_templates.jinja_environment()
 
     html = view_object.render_screen(jinja_environment)
-    unpickled_view_object = pickle.loads(pickle.dumps(view_object))
+    unpickled_view_object = pickle.loads(pickle.dumps(view_object))  # noqa: S301
     unpickled_html = unpickled_view_object.render_screen(jinja_environment)
 
     assert unpickled_html == html

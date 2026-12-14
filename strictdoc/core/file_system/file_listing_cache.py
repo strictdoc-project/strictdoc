@@ -156,7 +156,8 @@ class FileListingCache:
         assert self.path_to_cache is not None
         try:
             with Path(self.path_to_cache).open("rb") as cache_file:
-                content = pickle.load(cache_file)
+                # StrictDoc wrote the cache file itself, see save().
+                content = pickle.load(cache_file)  # noqa: S301
         except (OSError, pickle.UnpicklingError, EOFError, AttributeError):
             return
         if not isinstance(content, dict) or content.get("key") != self.key:

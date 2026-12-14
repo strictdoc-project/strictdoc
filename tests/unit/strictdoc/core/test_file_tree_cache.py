@@ -151,7 +151,7 @@ def test_05_folder_with_symlink_is_never_reused(tmp_path: Path) -> None:
 
     (path_to_cache,) = (tmp_path / "cache" / "file_listing").glob("*")
     with Path(path_to_cache).open("rb") as cache_file:
-        cached_folders = pickle.load(cache_file)["folders"]
+        cached_folders = pickle.load(cache_file)["folders"]  # noqa: S301
     assert str(tmp_path / "project" / "src") not in cached_folders
     assert str(tmp_path / "project" / "targets") in cached_folders
 

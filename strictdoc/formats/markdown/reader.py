@@ -1384,37 +1384,35 @@ class SDMarkdownReader:
         return parsed_fields, True
 
     @staticmethod
-    def _compute_fence_interior_lines(body_lines: List[str]) -> Set[int]:
+    def _compute_opaque_block_lines(body_lines: List[str]) -> Set[int]:
         """
-        Return indices of lines inside fenced code blocks (opaque content).
+        Return indices of lines that belong to opaque CommonMark blocks.
+
+        A **Key**: line inside a fenced code block, an indented code block or
+        an HTML block is content of that block, not a field header. The lines
+        of these blocks come from the line maps of the markdown-it block
+        tokens, so a fence indented by 1 to 3 spaces and an HTML block are
+        recognized the same way CommonMark recognizes them.
         """
-        fence_interior: Set[int] = set()
-        _fence_open_re = re.compile(r"^(`{3,}|~{3,})")
-        line_count = len(body_lines)
-        _fi = 0
-        while _fi < line_count:
-            _m = _fence_open_re.match(
-                SDMarkdownReader._line_without_line_ending(body_lines[_fi])
-            )
-            if _m:
-                _fence_char = _m.group(1)[0]
-                _fence_min = len(_m.group(1))
-                _close_re = re.compile(
-                    rf"^{re.escape(_fence_char)}{{{_fence_min},}}\s*$"
-                )
-                _fi += 1
-                while _fi < line_count:
-                    _inner = SDMarkdownReader._line_without_line_ending(
-                        body_lines[_fi]
-                    )
-                    if _close_re.match(_inner):
-                        _fi += 1
-                        break
-                    fence_interior.add(_fi)
-                    _fi += 1
-            else:
-                _fi += 1
-        return fence_interior
+        opaque_lines: Set[int] = set()
+        # A fence or an HTML block that can hold a column-0 **Key**: line
+        # starts with a backtick, a tilde or "<" after its indentation. Most
+        # bodies have none, so they skip the extra parse.
+        if not any(
+            line.lstrip(" ").startswith(("`", "~", "<")) for line in body_lines
+        ):
+            return opaque_lines
+        tokens: List[Token] = SDMarkdownReader.markdown_parser.parse(
+            "".join(body_lines)
+        )
+        for token in tokens:
+            if token.type not in ("fence", "code_block", "html_block"):
+                continue
+            if token.map is None:
+                continue
+            block_start, block_end = token.map
+            opaque_lines.update(range(block_start, block_end))
+        return opaque_lines
 
     @staticmethod
     def _find_flat_record_boundaries(
@@ -1436,12 +1434,10 @@ class SDMarkdownReader:
         `**Type**: SECTION` heading.
         """
         body_lines = body.splitlines(keepends=True)
-        fence_interior = SDMarkdownReader._compute_fence_interior_lines(
-            body_lines
-        )
+        opaque_lines = SDMarkdownReader._compute_opaque_block_lines(body_lines)
         boundaries: List[int] = []
         for line_index, line in enumerate(body_lines):
-            if line_index in fence_interior:
+            if line_index in opaque_lines:
                 continue
             if line_index > 0 and not SDMarkdownReader._is_empty_line(
                 body_lines[line_index - 1]
@@ -1498,11 +1494,11 @@ class SDMarkdownReader:
         line_index = 0
         line_count = len(body_lines)
 
-        # Pre-compute line indices that fall *inside* fenced code blocks
-        # (between the opening and closing fence markers).  Those lines must
-        # not be matched against plain_field_pattern: they are opaque content.
-        fence_interior: Set[int] = (
-            SDMarkdownReader._compute_fence_interior_lines(body_lines)
+        # Pre-compute line indices of fenced code blocks, indented code
+        # blocks and HTML blocks. Those lines must not be matched against
+        # plain_field_pattern: they are opaque content.
+        opaque_lines: Set[int] = SDMarkdownReader._compute_opaque_block_lines(
+            body_lines
         )
 
         while line_index < line_count:
@@ -1550,7 +1546,7 @@ class SDMarkdownReader:
 
             line_text = SDMarkdownReader._line_without_line_ending(line)
             plain_match = SDMarkdownReader.plain_field_pattern.match(line_text)
-            if plain_match is not None and line_index not in fence_interior:
+            if plain_match is not None and line_index not in opaque_lines:
                 field_name = plain_match.group("name")
                 inline_value = SDMarkdownReader._trim_single_space_prefix(
                     plain_match.group("value")
@@ -1571,7 +1567,7 @@ class SDMarkdownReader:
                                 candidate_line_text
                             )
                             is not None
-                            and line_index not in fence_interior
+                            and line_index not in opaque_lines
                         ):
                             break
                         continuation_lines.append(candidate_line)
@@ -1626,7 +1622,7 @@ class SDMarkdownReader:
                             candidate_line_text
                         )
                         is not None
-                        and line_index not in fence_interior
+                        and line_index not in opaque_lines
                     ):
                         break
                     if is_list_field and SDMarkdownReader._is_empty_line(
@@ -1656,7 +1652,7 @@ class SDMarkdownReader:
                     SDMarkdownReader.plain_field_pattern.match(
                         candidate_line_text
                     )
-                    and line_index not in fence_interior
+                    and line_index not in opaque_lines
                 ):
                     break
                 statement_lines.append(candidate_line)

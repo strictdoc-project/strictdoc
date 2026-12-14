@@ -1239,3 +1239,58 @@ def test_045_unclosed_front_matter_is_content_before_h1() -> None:
         SDMarkdownReader.read(markdown_content, file_path=None)
 
     assert "the first content of the document" in exc_info.value.title
+
+
+@pytest.mark.parametrize(
+    "statement_block",
+    [
+        '<div class="note">\n**Rationale**: inside the block.\n</div>\n',
+        "   ```\n**Rationale**: inside the block.\n   ```\n",
+        "~~~\n**Rationale**: inside the block.\n~~~\n",
+    ],
+    ids=["html_block", "indented_fence", "tilde_fence"],
+)
+def test_046_field_line_inside_html_block_or_fence_is_content(
+    statement_block: str,
+) -> None:
+    markdown_content = (
+        "# Document\n\n## Requirement\n\n**UID**: REQ-1\n\n**Statement**:\n\n"
+        + statement_block
+    )
+
+    document = SDMarkdownReader.read(markdown_content, file_path=None)
+
+    requirement = document.section_contents[0]
+    assert isinstance(requirement, SDocNode)
+    assert "RATIONALE" not in requirement.ordered_fields_lookup
+    statement = requirement.ordered_fields_lookup["STATEMENT"][0]
+    assert statement.get_text_value().strip() == statement_block.strip()
+
+
+def test_047_field_after_html_block_still_starts_a_field() -> None:
+    markdown_content = """\
+# Document
+
+## Requirement
+
+**UID**: REQ-1
+
+**Statement**:
+
+<div class="note">
+Some HTML.
+</div>
+
+**Rationale**: outside the block.
+"""
+
+    document = SDMarkdownReader.read(markdown_content, file_path=None)
+
+    requirement = document.section_contents[0]
+    assert isinstance(requirement, SDocNode)
+    statement = requirement.ordered_fields_lookup["STATEMENT"][0]
+    assert statement.get_text_value().strip() == (
+        '<div class="note">\nSome HTML.\n</div>'
+    )
+    rationale = requirement.ordered_fields_lookup["RATIONALE"][0]
+    assert rationale.get_text_value() == "outside the block."

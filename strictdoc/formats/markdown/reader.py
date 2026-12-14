@@ -109,9 +109,14 @@ class SDMarkdownReader:
     # characters are recognized so that documents nested deeper than six
     # levels survive the SDoc -> Markdown -> SDoc round-trip. The parser
     # also recognizes a YAML front matter block at the start of a document.
+    #
+    # The parser runs only the block pass. The readers use the block tokens
+    # and the raw text of the heading tokens. The readers do not use the
+    # inline tokens (token.children), so the parser skips the inline pass.
+    # The inline pass took about 40% of the read time.
     markdown_parser = add_front_matter_rule(
         create_lax_heading_markdown_parser()
-    )
+    ).disable(["inline", "text_join"])
     default_meta_style = "backslash"
     plain_field_pattern = re.compile(
         r"^\*\*(?P<name>[A-Za-z0-9][A-Za-z0-9 _-]*)\*\*:(?P<value>.*)$"

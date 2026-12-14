@@ -88,7 +88,7 @@ class JUnitXMLReader:
         try:
             soup = BeautifulSoup(content, "xml")
 
-        except Exception as exception:  # pylint: disable=broad-except
+        except Exception as exception:  # noqa: BLE001
             raise RuntimeError(str(exception)) from None
 
         xml_format = JUnitXMLDialect.create_from_path(doc_file.full_path)

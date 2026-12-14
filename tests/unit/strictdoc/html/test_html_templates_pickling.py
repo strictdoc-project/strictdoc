@@ -39,7 +39,7 @@ def test_01_templates_are_pickled_as_a_reference() -> None:
     data = pickle.dumps(templates)
 
     assert len(data) < 1000
-    assert pickle.loads(data) is templates
+    assert pickle.loads(data) is templates  # noqa: S301
 
 
 def test_02_templates_in_a_process_without_templates(
@@ -49,13 +49,13 @@ def test_02_templates_in_a_process_without_templates(
     data = pickle.dumps(templates)
     _forget_templates_of_this_process(monkeypatch)
 
-    unpickled_templates = pickle.loads(data)
+    unpickled_templates = pickle.loads(data)  # noqa: S301
 
     assert isinstance(unpickled_templates, HTMLTemplates)
     assert unpickled_templates is not templates
     assert unpickled_templates.jinja_environment().get_template(TEMPLATE)
     # The later tasks in the same process reuse the object.
-    assert pickle.loads(data) is unpickled_templates
+    assert pickle.loads(data) is unpickled_templates  # noqa: S301
 
 
 def test_03_templates_in_a_spawned_worker_process() -> None:

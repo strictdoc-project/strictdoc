@@ -16,15 +16,15 @@ class TestFoo(unittest.TestCase):
         """
         assert foo()
 
-    @unittest.skipIf(False, "This test is never skipped")
+    @unittest.skipIf(condition=False, reason="This test is never skipped")
     def test_with_decorator(self) -> None:
         """
         @relation(REQ-3, scope=function)
         """
         assert foo()
 
-    @unittest.skipIf(False, "This test is never skipped")
-    @unittest.skipUnless(True, "This test is never skipped")
+    @unittest.skipIf(condition=False, reason="This test is never skipped")
+    @unittest.skipUnless(condition=True, reason="This test is never skipped")
     def test_with_multiple_decorators(self) -> None:
         """
         @relation(REQ-4, scope=function)

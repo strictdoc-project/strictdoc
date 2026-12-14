@@ -4983,7 +4983,7 @@ def create_main_router(
             )
         # Catch unexpected errors but exclude from code coverage, because it is
         # not clear yet how to write a test that triggers this.
-        except Exception as exception:  # pragma: no cover
+        except Exception as exception:  # noqa: BLE001  # pragma: no cover
             error_object.add_error("reqif_file", str(exception))
 
         if error_object.any_errors():
@@ -5226,7 +5226,7 @@ def create_main_router(
                         node_query = QueryObject(
                             query, export_action.traceability_index
                         )
-                    except Exception as e:
+                    except Exception as e:  # noqa: BLE001
                         error = f"error: {e}"
                 else:
                     (

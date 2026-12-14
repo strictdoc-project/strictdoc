@@ -73,7 +73,7 @@ def _main() -> None:
     # The parser can raise when no arguments or incorrect arguments are provided.
     try:
         parser = SDocArgsParser.create_sdoc_args_parser(COMMAND_REGISTRY)
-    except Exception as exception_:
+    except Exception as exception_:  # noqa: BLE001
         print(f"error: {exception_!s}", flush=True)  # noqa: T201
         sys.exit(1)
 
@@ -118,7 +118,7 @@ def _main() -> None:
         raise
     except StrictDocChildProcessException as exception_info_:
         exception_info = exception_info_.exception_info
-    except Exception as exception_:
+    except Exception as exception_:  # noqa: BLE001
         exception_info = ExceptionInfo(exception_)
     finally:
         parallelizer.shutdown()

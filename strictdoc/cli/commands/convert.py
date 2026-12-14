@@ -51,7 +51,7 @@ def _load_project_config_for_preparse() -> ProjectConfig:
         return ProjectConfigLoader.load_from_path_or_get_default(
             path_to_config=config_path
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         # A broken config surfaces properly later, when ConvertCLICommand.run()
         # loads it for real.
         return ProjectConfig.default_config()

@@ -67,12 +67,12 @@ class StrictDocLauncher(tk.Tk):
             if ICON_PATH.lower().endswith(".ico") and sys.platform == "win32":
                 self.iconbitmap(ICON_PATH)
             else:
-                self.iconphoto(False, tk.PhotoImage(file=ICON_PATH))
+                self.iconphoto(False, tk.PhotoImage(file=ICON_PATH))  # noqa: FBT003
 
         # Allow resizing; layout will use grid weights so that
         # text fields and the log grow, while buttons keep
         # their natural size.
-        self.resizable(True, True)
+        self.resizable(width=True, height=True)
         self.minsize(self.min_width, self.min_height)
 
         with contextlib.suppress(Exception):
@@ -467,7 +467,7 @@ class StrictDocLauncher(tk.Tk):
                 # Remove image if none available.
                 self._logo_image = None
                 self.logo_label.configure(image="")
-        except Exception:
+        except Exception:  # noqa: BLE001
             # Best-effort only; ignore failures to load the image.
             self._logo_image = None
             with contextlib.suppress(Exception):
@@ -497,7 +497,7 @@ class StrictDocLauncher(tk.Tk):
     def _get_strictdoc_version(self) -> str:
         try:
             return __version__
-        except Exception:
+        except Exception:  # noqa: BLE001
             return "unknown"
 
     def _launcher_settings_path(self) -> str:
@@ -839,7 +839,7 @@ class StrictDocLauncher(tk.Tk):
 
                     self.after(0, _call_on_error_with_msg)
 
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
 
                 def _call_on_error_with_exc(error: Exception = exc) -> None:
                     on_error(str(error))
@@ -865,7 +865,7 @@ class StrictDocLauncher(tk.Tk):
         dialog.title("Export")
         dialog.transient(self)
         dialog.grab_set()
-        dialog.resizable(False, False)
+        dialog.resizable(width=False, height=False)
         dialog.columnconfigure(0, weight=1)
 
         padding: dict[str, Any] = {"padx": 6, "pady": 3}
@@ -883,7 +883,7 @@ class StrictDocLauncher(tk.Tk):
         progress_area.grid(
             row=2, column=0, columnspan=3, sticky="we", pady=(6, 0)
         )
-        progress_area.grid_propagate(False)
+        progress_area.grid_propagate(flag=False)
         progress_area.columnconfigure(0, weight=1)
 
         # Export format -------------------------------------------------
@@ -1010,7 +1010,7 @@ class StrictDocLauncher(tk.Tk):
                         subprocess.run(["open", output_dir], check=True)
                     else:
                         subprocess.run(["xdg-open", output_dir], check=True)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     messagebox.showerror(
                         "Error opening folder",
                         f"The export folder could not be opened:\n{exc}",
@@ -1743,10 +1743,10 @@ class StrictDocLauncher(tk.Tk):
                         self.focus_force()
                         with contextlib.suppress(Exception):
                             # Temporarily set topmost to ensure visibility on some platforms.
-                            self.attributes("-topmost", True)
+                            self.attributes("-topmost", True)  # noqa: FBT003
 
                             def _disable_topmost() -> None:
-                                self.attributes("-topmost", False)
+                                self.attributes("-topmost", False)  # noqa: FBT003
 
                             self.after(200, _disable_topmost)
                     self.set_status("Server error detected. See log.")
@@ -1802,7 +1802,7 @@ class StrictDocLauncher(tk.Tk):
             if tag:
                 try:
                     self.log_text.insert("end", text, (tag,))
-                except Exception:
+                except Exception:  # noqa: BLE001
                     # Fall back to plain insert if tag insertion fails.
                     self.log_text.insert("end", text)
             else:

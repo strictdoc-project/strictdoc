@@ -76,7 +76,9 @@ def front_matter_rule(
     token.hidden = True
     token.markup = FRONT_MATTER_DELIMITER
     token.block = True
-    token.content = state.getLines(start_line + 1, closing_line, 0, False)
+    token.content = state.getLines(
+        start_line + 1, closing_line, 0, keepLastLF=False
+    )
     token.map = [start_line, closing_line + 1]
 
     state.line = closing_line + 1

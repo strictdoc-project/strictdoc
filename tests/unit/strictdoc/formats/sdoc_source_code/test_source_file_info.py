@@ -24,7 +24,7 @@ CONTENT 2
 def test_01_pickle_leaves_out_the_lines_and_keeps_the_markers() -> None:
     traceability_info = SourceFileTraceabilityReader().read(SOURCE_INPUT)
 
-    traceability_info_copy = pickle.loads(pickle.dumps(traceability_info))
+    traceability_info_copy = pickle.loads(pickle.dumps(traceability_info))  # noqa: S301
 
     assert not hasattr(traceability_info_copy, "g_parts")
     assert [marker_.reqs for marker_ in traceability_info_copy.markers] == [

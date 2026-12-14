@@ -99,7 +99,8 @@ class SDocDocumentSearchIndex:
     def _get_data(self) -> SearchIndexData:
         if self._data is None:
             assert self._pickled_data is not None
-            self._data = pickle.loads(self._pickled_data)
+            # The data comes from pickle.dumps() of this class.
+            self._data = pickle.loads(self._pickled_data)  # noqa: S301
         return self._data
 
     def __getstate__(self) -> Dict[str, bytes]:

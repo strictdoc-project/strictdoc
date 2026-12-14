@@ -21,7 +21,7 @@ from strictdoc.core.query_engine.query_reader import QueryReader
 def assert_query_rejected(query: str) -> None:
     try:
         QueryReader.read(query)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return
     msg = f"Query was expected to be rejected: {query}"
     raise AssertionError(msg)

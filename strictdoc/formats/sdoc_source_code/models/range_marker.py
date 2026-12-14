@@ -118,7 +118,7 @@ class ForwardFileMarker(ForwardRangeMarker):
     def __init__(
         self, reqs_objs: List[Req], role: Optional[str] = None
     ) -> None:
-        super().__init__(True, reqs_objs, role)
+        super().__init__(start_or_end=True, reqs_objs=reqs_objs, role=role)
 
     def get_description(self) -> Optional[str]:
         return "entire file"

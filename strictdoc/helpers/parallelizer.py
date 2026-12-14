@@ -70,7 +70,7 @@ def processing_func_wrapper(
 ) -> Tuple[Optional[Any], Optional[StrictDocChildProcessException]]:
     try:
         result = func(input_arg)
-    except Exception as exception_:
+    except Exception as exception_:  # noqa: BLE001
         return None, StrictDocChildProcessException(ExceptionInfo(exception_))
     else:
         return result, None

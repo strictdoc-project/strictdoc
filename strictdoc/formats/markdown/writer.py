@@ -442,6 +442,11 @@ class SDMarkdownWriter:
             statement_value = format_pipe_tables(statement_value)
         if line_width is not None:
             statement_value = wrap_md_text(statement_value, line_width)
+        # The Markdown reader rejects two or more consecutive empty lines
+        # outside code blocks and blockquotes.
+        statement_value = SDMarkdownReader.collapse_redundant_empty_lines(
+            statement_value
+        )
 
         # When the grammar's TEXT element declares a MID field, emit
         # **Type**: TEXT \ **MID**: <mid> before the statement body so that
@@ -528,6 +533,11 @@ class SDMarkdownWriter:
             normalized_value = format_pipe_tables(normalized_value)
         if line_width is not None:
             normalized_value = wrap_md_text(normalized_value, line_width)
+        # The Markdown reader rejects two or more consecutive empty lines
+        # outside code blocks and blockquotes.
+        normalized_value = SDMarkdownReader.collapse_redundant_empty_lines(
+            normalized_value
+        )
         if len(normalized_value) == 0:
             return f"**{field_name}**:"
         use_block = SDMarkdownWriter._is_multi_paragraph(

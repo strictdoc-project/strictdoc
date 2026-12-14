@@ -57,6 +57,9 @@ select = [
   "F",
   "FAST",
   # "FBT",
+  # Pass a boolean value in a function call as a keyword argument, for example
+  # resizable(width=True, height=True). The other FBT rules stay disabled.
+  "FBT003",
   # "FIX",
   # Do not leave XXX comments.
   "FIX003",

@@ -369,7 +369,7 @@ class TraceabilityIndex:
                 )
             except StrictDocSemanticError as exception_:
                 incompatibilities.append(
-                    f"{subtree_node_.get_display_title(False)}: "
+                    f"{subtree_node_.get_display_title(include_toc_number=False)}: "
                     f"{exception_.title}"
                 )
         return incompatibilities

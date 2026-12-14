@@ -370,7 +370,9 @@ class QueryObject:
             grammar_field_titles = list(map(lambda f: f.title, element.fields))
             if field_name not in grammar_field_titles:
                 return None
-            field_value = requirement._get_cached_field(field_name, False)
+            field_value = requirement._get_cached_field(
+                field_name, singleline_only=False
+            )
             if field_value is not None:
                 return field_value
             return None

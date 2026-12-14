@@ -145,7 +145,7 @@ if __name__ == "__main__":
         input_path=input_path, output_dir=output_dir
     )
 
-    parallelizer = Parallelizer.create(False)
+    parallelizer = Parallelizer.create(parallelize=False)
 
     export_action = ExportQuestionnaires(project_config=project_config, parallelizer=parallelizer)
     export_action.build_index()

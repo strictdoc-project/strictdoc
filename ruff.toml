@@ -14,7 +14,9 @@ select = [
   "ARG",
   "ASYNC",
   "B",
-  # "BLE",
+  # Do not catch the base class Exception. Catch a specific exception class,
+  # or mark a deliberate catch-all except block with a noqa comment.
+  "BLE",
   "C",
   "C4",
   # "C90"  mccabe
@@ -405,10 +407,10 @@ unfixable = ["B"]
 exclude = ["tests/**/invalid_file*"]
 
 # The code has noqa comments for these rules, although ruff.toml does not
-# enable them. The comments mark deliberate code, for example the catch-all
-# except blocks (BLE001). Without this list, RUF100 reports these noqa
+# enable them. The comments mark deliberate code, for example the access to
+# private members (SLF001). Without this list, RUF100 reports these noqa
 # comments as unused.
-external = ["BLE001", "E501", "N801", "PLR0917", "SLF001"]
+external = ["E501", "N801", "PLR0917", "SLF001"]
 
 [lint.per-file-ignores]
 # PT028 reports the Invoke tasks test_*() as pytest tests with default

@@ -59,7 +59,7 @@ class GCovJSONReader:
             raise RuntimeError(msg)
         try:
             json_content = json.loads(content)
-        except Exception as exception:  # pylint: disable=broad-except
+        except Exception as exception:  # noqa: BLE001
             raise RuntimeError(str(exception)) from None
 
         document = SDocDocument(

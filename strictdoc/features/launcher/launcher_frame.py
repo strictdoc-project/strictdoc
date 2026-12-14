@@ -467,7 +467,7 @@ class StrictDocLauncher(tk.Tk):
                 # Remove image if none available.
                 self._logo_image = None
                 self.logo_label.configure(image="")
-        except Exception:
+        except Exception:  # noqa: BLE001
             # Best-effort only; ignore failures to load the image.
             self._logo_image = None
             with contextlib.suppress(Exception):
@@ -497,7 +497,7 @@ class StrictDocLauncher(tk.Tk):
     def _get_strictdoc_version(self) -> str:
         try:
             return __version__
-        except Exception:
+        except Exception:  # noqa: BLE001
             return "unknown"
 
     def _launcher_settings_path(self) -> str:
@@ -839,7 +839,7 @@ class StrictDocLauncher(tk.Tk):
 
                     self.after(0, _call_on_error_with_msg)
 
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
 
                 def _call_on_error_with_exc(error: Exception = exc) -> None:
                     on_error(str(error))
@@ -1010,7 +1010,7 @@ class StrictDocLauncher(tk.Tk):
                         subprocess.run(["open", output_dir], check=True)
                     else:
                         subprocess.run(["xdg-open", output_dir], check=True)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     messagebox.showerror(
                         "Error opening folder",
                         f"The export folder could not be opened:\n{exc}",
@@ -1802,7 +1802,7 @@ class StrictDocLauncher(tk.Tk):
             if tag:
                 try:
                     self.log_text.insert("end", text, (tag,))
-                except Exception:
+                except Exception:  # noqa: BLE001
                     # Fall back to plain insert if tag insertion fails.
                     self.log_text.insert("end", text)
             else:

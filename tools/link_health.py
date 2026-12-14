@@ -241,7 +241,7 @@ def head_request(link: str) -> ResponseData:
             link, timeout=(CONNECT_TIMEOUT, CONNECT_TIMEOUT), headers=HEADERS
         )
         return ResponseData.create_from_response(link, response)
-    except Exception as exception:
+    except Exception as exception:  # noqa: BLE001
         return ResponseData.create_from_exception(link, exception)
 
 
@@ -256,7 +256,7 @@ def get_request(*, link: str, verify: bool) -> ResponseData:
         return ResponseData.create_from_response(link, response)
     except requests.exceptions.ReadTimeout as exception:
         return ResponseData.create_from_read_timeout_expected(link, exception)
-    except Exception as exception:
+    except Exception as exception:  # noqa: BLE001
         return ResponseData.create_from_exception(link, exception)
 
 

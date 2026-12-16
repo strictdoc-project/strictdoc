@@ -324,10 +324,7 @@ class SDocNode(SDocNodeIF):
         include_toc_number: bool = True,
     ) -> str:
         if self.reserved_title is not None:
-            if (
-                include_toc_number
-                and self.context.title_number_string is not None
-            ):
+            if include_toc_number and self.context.title_number_string:
                 return (
                     f"{self.context.title_number_string}. {self.reserved_title}"
                 )

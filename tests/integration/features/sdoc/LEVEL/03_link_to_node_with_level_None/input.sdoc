@@ -1,0 +1,27 @@
+[DOCUMENT]
+TITLE: Hello world doc
+
+[[SECTION]]
+LEVEL: None
+TITLE: Unnumbered section
+
+[REQUIREMENT]
+UID: REQ-001
+TITLE: Unnumbered requirement
+STATEMENT: >>>
+This requirement has no number.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Numbered section
+
+[REQUIREMENT]
+UID: REQ-002
+TITLE: Numbered requirement
+STATEMENT: >>>
+Links to [LINK: REQ-001] and [LINK: REQ-002].
+<<<
+
+[[/SECTION]]

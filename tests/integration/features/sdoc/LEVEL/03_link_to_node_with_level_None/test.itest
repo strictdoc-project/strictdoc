@@ -1,0 +1,5 @@
+RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
+CHECK: Export completed.
+
+RUN: %cat %T/html/03_link_to_node_with_level_None/input.sdoc.html | filecheck %s --dump-input=fail --check-prefix CHECK-HTML
+CHECK-HTML: Links to <a href="#REQ-001">🔗&nbsp;Unnumbered requirement</a> and <a href="#REQ-002">🔗&nbsp;1.1. Numbered requirement</a>.

@@ -77,6 +77,10 @@ render the results frame.
 4\) A link to a node in an RST or HTML field escapes the title of the node.
 Before the fix, a title with HTML characters, for example ``A <B> C``, broke
 the HTML of the link. Links in Markdown fields already escaped the title.
+
+5\) A link to a node with ``LEVEL: None`` shows the title of the node without
+a number. Before the fix, the link text started with a dot and a space, for
+example ``. Requirement title``.
 <<<
 
 [[/SECTION]]

@@ -13,20 +13,29 @@
   <script src="{{ view_object.render_static_url('project_tree_preserve_scroll.js') }}"></script>
   <script src="{{ view_object.render_static_url('toc_highlighting.js') }}"></script>
 
-  {%- if view_object.project_config.is_activated_mathjax() -%}
+  {# ================================================================ #}
+  {# MathJax                                                          #}
+  {# ================================================================ #}
   <script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
-  {%- endif -%}
-  {%- if view_object.project_config.is_activated_mermaid() -%}
-    <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
-    <script>
-      mermaid.initialize({ startOnLoad: false });
-    </script>
-  {%- endif -%}
-  {%- if view_object.project_config.is_activated_plantuml() -%}
-    <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
-    <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
-    <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
-  {%- endif -%}
+
+  {# ================================================================ #}
+  {# Mermaid                                                          #}
+  {# ================================================================ #}
+  <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false });
+  </script>
+
+  {# ================================================================ #}
+  {# PlantUML                                                         #}
+  {# ================================================================ #}
+  <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
+  <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
+  <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
+
+  {# ================================================================ #}
+  {# HTML2PDF                                                         #}
+  {# ================================================================ #}
   {%- if view_object.project_config.is_activated_html2pdf() -%}
   <script
     data-init="manual"
@@ -52,12 +61,8 @@
       noHangingSelectors: ".html2pdf4doc-no-hanging sdoc-section-title sdoc-anchor sdoc-meta .admonition-title sdoc-node-title sdoc-node-field-label strong:only-child",
       renderReady: function () {
         var diagramRenderers = [];
-        {%- if view_object.project_config.is_activated_mermaid() %}
         diagramRenderers.push(mermaid.run());
-        {%- endif %}
-        {%- if view_object.project_config.is_activated_plantuml() %}
         diagramRenderers.push(window.strictdocRenderPlantUML());
-        {%- endif %}
         return Promise.all(diagramRenderers);
       },
     });

@@ -1049,7 +1049,7 @@ unless the other nodes, such as ``REQUIREMENT``, are used instead.
 
 .. warning::
 
-    If your project still uses older ``[FREETEXT]`` tags, consider migrating to the new ``[TEXT]`` syntax. The rationale behind FREETEXT-TEXT change and the migration path are described in [LINK: SECTION-UG-FREETEXT-TEXT].
+    StrictDoc no longer parses the old ``[FREETEXT]`` syntax. To migrate to ``[TEXT]``, see [LINK: SECTION-UG-FREETEXT-TEXT].
 <<<
 
 [[/SECTION]]
@@ -6637,66 +6637,10 @@ TITLE: FREETEXT-TEXT migration (June 2024)
 [TEXT]
 MID: 2509cce7ee634c7a8878c5e1094b83f2
 STATEMENT: >>>
-A new grammar node called ``TEXT`` has been introduced in the SDoc grammar,
-replacing the ``FREETEXT`` node as a more powerful feature.
+In June 2024, the ``TEXT`` node replaced the ``FREETEXT`` node. StrictDoc no
+longer parses ``FREETEXT``.
 
-The reasons for the migration:
-
-- The ``[FREETEXT]..[/FREETEXT]`` markup element is limited. Unlike
-  ``REQUIREMENT`` it is not possible to attach fields like MID or UID, which can
-  be important for change tracking and importing/exporting from formats like
-  ReqIF and SPDX, which assign unique identifiers to all nodes of the document /
-  requirements graph, not just the requirements nodes.
-- Historically, the ``[FREETEXT]`` node was implemented differently compared to
-  the ``REQUIREMENT`` node, creating a lot of branching and requiring two
-  separate sets of code to handle free text and requirements slightly
-  differently.
-- 15000 lines of code are removed, eliminating numerous branches, such as ``if
-  node.is_requirement ... elif node.is_free_text``.
-
-.. image:: _assets/StrictDoc_Workspace-FREETEXT-TEXT.drawio.png
-   :alt: The FREE-TEXT migration
-   :class: image
-   :width: 100%
-
-There are three important consequences of this migration.
-
-**Consequence #1:** The ``TEXT`` nodes can now have ``UID`` (if declared in a
-grammar) and ``MID`` (if the ``ENABLE_MID: True`` option is enabled), but the
-automatic generation of UIDs is disabled for ``TEXT`` nodes in the first version
-after the migration. User feedback regarding the potential use cases for
-``TEXT`` node's UID/MID identifiers would be nice to have.
-
-**Consequence #2:** Now it is possible to create a ``[LINK]`` to any custom
-elements, not only ``FREETEXT`` elements like it was before.
-
-**Consequence #3**: It is now possible to place ``[TEXT]`` nodes anywhere within
-a document or a section. Previously, ``[FREETEXT]`` nodes could only be placed
-directly after the Document or Section titles. This limitation originated from
-the original implementation of ``FREETEXT`` but has now been removed. This
-should improve the experience for users whose documents contain a mix of
-requirements and text nodes.
-
-**Consequence #4**: Previously, it was not possible to reference FREETEXT nodes
-from source files because FREETEXT lacked a UID field. Now, TEXT nodes can be
-referenced by a UID, just like any other REQUIREMENT-like node.
-<<<
-
-[[SECTION]]
-MID: bbe50de9a4d845a7aa91e32dd9335abe
-TITLE: How to migrate from FREETEXT to TEXT
-
-[TEXT]
-MID: 5d2f033604824264b1cc05840997c6b8
-STATEMENT: >>>
-The backward compatibility is preserved. The users can still create SDoc
-documents with ``FREETEXT`` but internally the free text nodes will be anyway
-converted to ``TEXT`` nodes, and the FREETEXT node no longer exist in the SDoc
-document model.
-
-The users are encouraged to perform the migration as follows.
-
-The free text node:
+To migrate, replace each ``FREETEXT`` node with a ``TEXT`` node:
 
 .. code:: text
 
@@ -6704,7 +6648,7 @@ The free text node:
     This is a free text node.
     [/FREETEXT]
 
-becomes
+becomes:
 
 .. code:: strictdoc
 
@@ -6712,41 +6656,7 @@ becomes
     STATEMENT: >>>
     This is a free text node.
     <<<
-
-The ``TEXT`` node is now included to a default StrictDoc grammar by default. If
-a custom grammar is used, the default grammar definition for the ``TEXT`` node
-is as follows:
-
-.. code:: strictdoc
-
-    [GRAMMAR]
-    ELEMENTS:
-    - TAG: TEXT
-      FIELDS:
-      - TITLE: UID
-        TYPE: String
-        REQUIRED: False
-      - TITLE: STATEMENT
-        TYPE: String
-        REQUIRED: True
-    - TAG: REQUIREMENT
-      FIELDS:
-      - TITLE: UID
-        TYPE: String
-        REQUIRED: False
-      - TITLE: TITLE
-        TYPE: String
-        REQUIRED: False
-      - TITLE: STATEMENT
-        TYPE: String
-        REQUIRED: True
-
-The ``strictdoc export --formats sdoc --free-text-to-text ...`` command can be
-used for converting all FREETEXT nodes to TEXT nodes automatically. See
-``strictdoc export --help`` for more details.
 <<<
-
-[[/SECTION]]
 
 [[/SECTION]]
 
@@ -6758,77 +6668,19 @@ TITLE: [[NODE]] migration (2025 Q2-Q3)
 [TEXT]
 MID: 9d55b69bf789487e814210da06fc4164
 STATEMENT: >>>
-As of 2025 Q2, the following changes are made to StrictDoc's grammar in a
-partially backward-incompatible manner. The relevant GitHub issue related to the
-migration:
+In 2025, StrictDoc merged sections, nodes and composite nodes into one node
+model. See
+`issue #2193 <https://github.com/strictdoc-project/strictdoc/issues/2193>`_.
+The following changes affect existing documents:
 
-`Migration: SDoc model: Merge Section, Node, Composite Node into just Node #2193 <https://github.com/strictdoc-project/strictdoc/issues/2193>`_
+- Sections use the ``[[SECTION]]`` syntax. StrictDoc no longer parses the old
+  ``[SECTION]`` syntax.
+- The ``[COMPOSITE_REQUIREMENT]`` node is removed. A grammar can declare any
+  composite node, see [LINK: UG_COMPOSITE_NODE].
+- The document field ``REQ_PREFIX`` is renamed to ``PREFIX``.
 
-1\) The ``[[CUSTOM_NODE]]`` syntax with two square brackets around the element
-name has been introduced for composite nodes.
-
-Example of declaring a composite node in a grammar and using it in a document:
-
-.. code:: strictdoc
-
-    [GRAMMAR]
-    ELEMENTS:
-    - TAG: SECTION
-      PROPERTIES:
-        IS_COMPOSITE: True
-        PREFIX: None
-        VIEW_STYLE: Narrative
-      FIELDS:
-      - TITLE: MID
-        TYPE: String
-        REQUIRED: False
-      - TITLE: UID
-        TYPE: String
-        REQUIRED: False
-      - TITLE: TITLE
-        TYPE: String
-        REQUIRED: True
-
-    [[SECTION]]
-    TITLE: Section #1
-
-    [[/SECTION]]
-
-Using the new syntax, it is now possible to declare any custom composite
-element, such as what ``[COMPOSITE_REQUIREMENT]`` used to provide before.
-
-2\) StrictDoc no longer parses the old ``[SECTION]`` syntax with one square
-bracket around SECTION. Migrate all ``[SECTION]`` elements to the
-``[[SECTION]]`` syntax as the next section describes. To support the new syntax,
-the grammar must include a declaration for a composite SECTION element similar
-to the example provided above.
-
-3\) The ``[COMPOSITE_REQUIREMENT]`` node has been removed from the codebase.
-This is a backward-incompatible change, but it is assumed that no users should
-be affected since this feature has never been developed enough to be useful.
-
-4\) The document-level ``REQ_PREFIX`` has been renamed to ``PREFIX``. StrictDoc
-no longer recognizes ``REQ_PREFIX``.
-<<<
-
-[[SECTION]]
-MID: 6f15ef6876ba48598d5560aaf4664ec9
-TITLE: How to migrate from [SECTION] to [[SECTION]]
-
-[TEXT]
-MID: 19fe5099aa034eddb960cc88953ace0e
-STATEMENT: >>>
-To migrate from ``[SECTION]`` to the new composite ``[[SECTION]]`` syntax,
-update all instances of ``[SECTION]`` to ``[[SECTION]]`` manually, or use a
-combination of ``find`` and ``sed``. Additionally, make sure to update all
-document grammar declarations to include the new composite ``[[SECTION]]``
-element like described in the previous section.
-
-.. note::
-
-    StrictDoc can automatically create the ``[[SECTION]]`` element even if it is not explicitly defined in the document grammar. However, since 2025 Q2, it is recommended that users always define explicit grammars with the SECTION element included.
-
-Examples of a sed command for Linux and macOS:
+To migrate ``[SECTION]`` to ``[[SECTION]]``, run one of the following commands
+in the project folder:
 
 .. code:: text
 
@@ -6837,9 +6689,10 @@ Examples of a sed command for Linux and macOS:
 
     # macOS
     find . -type f -name '*.sdoc' -exec sed -i '' -e 's/^\[SECTION\]/[[SECTION]]/g' -e 's/^\[\/SECTION\]/[[\/SECTION]]/g' {} +
-<<<
 
-[[/SECTION]]
+A custom grammar should also declare a composite ``SECTION`` element, see
+[LINK: ELEMENT_SECTION].
+<<<
 
 [[/SECTION]]
 
@@ -6851,50 +6704,12 @@ TITLE: Migrating StrictDoc Configuration: Python Replaces TOML (2025 Q4)
 [TEXT]
 MID: f72351be40d84f23970f93720c3625c7
 STATEMENT: >>>
-Until 2025-Q4, StrictDoc used TOML for its ``strictdoc.toml`` configuration
-file. Since 2025-Q4, the configuration format is Python. StrictDoc removed the
-TOML support in 2026-Q4 and now ignores a ``strictdoc.toml`` file.
+Until 2025-Q4, StrictDoc read its configuration from a ``strictdoc.toml`` file.
+Since 2025-Q4, StrictDoc reads a Python file, ``strictdoc_config.py``. StrictDoc
+removed the TOML support in 2026-Q4 and now ignores a ``strictdoc.toml`` file.
 
-The rationale for this change is that configuring StrictDoc with a Python file
-provides greater flexibility for users who need to:
-
-- Create custom generators
-- Remove existing generators
-- Customize requirement and document tree validations
-- Customize project statistics
-
-With a configuration file written directly in Python, it becomes much easier for
-users to inject their own Python code into StrictDoc’s traceability pipeline.
-Achieving the same with TOML would require additional layers of indirection.
-
-Instead of using ``strictdoc.toml``, the new approach includes
-``strictdoc_config.py`` with the following syntax:
-
-.. code:: python
-
-    from strictdoc.core.project_config import ProjectConfig
-
-
-    def create_config() -> ProjectConfig:
-        config = ProjectConfig(
-            project_title="StrictDoc Documentation",
-            dir_for_sdoc_assets="assets",
-            dir_for_sdoc_cache="output/_cache",
-            project_features=[
-                "TRACEABILITY_SCREEN",
-                "SEARCH",
-            ],
-            # ...
-        )
-        return config
-
-See
-`StrictDoc's own config file <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc_config.py>`_
-for a realistic example.
-
-Refer to the
-`ProjectConfig <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc/core/project_config.py>`_
-class for a complete overview of all available options.
+To migrate, replace ``strictdoc.toml`` with ``strictdoc_config.py``, see
+[LINK: SDOC_UG_OPTIONS_PROJECT_LEVEL].
 <<<
 
 [[/SECTION]]

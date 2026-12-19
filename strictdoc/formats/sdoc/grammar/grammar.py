@@ -100,9 +100,7 @@ DocumentConfig[noskipws]:
     ('  AUTO_LEVELS: ' (auto_levels = AutoLevelsChoice) '\n')?
     ('  LAYOUT: ' (layout = LayoutChoice) '\n')?
     ('  VIEW_STYLE: ' (requirement_style = RequirementStyleChoice) '\n')?
-    ('  ' node_in_toc_tag = /(NODE_IN_TOC|REQUIREMENT_IN_TOC)/ ': '
-        (requirement_in_toc = RequirementHasTitleChoice) '\n'
-    )?
+    ('  NODE_IN_TOC: ' (requirement_in_toc = RequirementHasTitleChoice) '\n')?
     ('  DEFAULT_VIEW: ' default_view = SingleLineString '\n')?
   )?
   ('METADATA:' '\n' custom_metadata = DocumentCustomMetadata)?

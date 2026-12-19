@@ -1,0 +1,10 @@
+#
+# VIEW_STYLE: Inline of a grammar element renders the "inline" node view,
+# the same view as the document-level VIEW_STYLE: Inline.
+#
+
+RUN: %strictdoc export %S --output-dir %T/
+
+RUN: cat Output/html/%THIS_TEST_FOLDER/input.sdoc.html | filecheck %s
+
+CHECK: node-view="inline"

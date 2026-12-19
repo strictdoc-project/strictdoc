@@ -58,13 +58,13 @@ class Requirement(Node):  # pylint: disable=invalid-name
     #
     # Requirement style.
     #
-    def assert_requirement_style_simple(self) -> None:
+    def assert_requirement_style_inline(self) -> None:
         """
         Make sure that the normal (not table-based) requirement is rendered.
         """
         self.test_case.assert_element(
             f"{self.node_xpath}"
-            '//sdoc-node-content[@data-testid="requirement-style-simple"]',
+            '//sdoc-node-content[@data-testid="requirement-style-inline"]',
             by=By.XPATH,
         )
 

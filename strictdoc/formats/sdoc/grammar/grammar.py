@@ -143,7 +143,7 @@ MarkupChoice[noskipws]:
 ;
 
 RequirementStyleChoice[noskipws]:
-  'Plain' | 'Inline' | 'Simple' | 'Narrative' | 'Table' | 'Zebra'
+  'Plain' | 'Inline' | 'Narrative' | 'Table' | 'Zebra'
 ;
 
 RequirementHasTitleChoice[noskipws]:

@@ -4,8 +4,8 @@
 #}
 
 {#  sdoc-node-content:
-    attribute node-view can be either of: [simple, table, zebra].
-    Without this attribute sdoc-node-content will look like a 'simple' view.
+    attribute node-view can be either of: [narrative, inline, table, zebra, plain].
+    Without this attribute sdoc-node-content will look like an 'inline' view.
     If the container becomes smaller than the set parameter (300px default),
     the 'columns' view degrades to 'zebra'.
 #}
@@ -13,7 +13,7 @@
 {#  user_requirement_style:
     refers to the parameter set in the grammar;
     can be overridden when calling a template,
-    e.g. cards only use a 'simple' node-view.
+    e.g. cards only use an 'inline' node-view.
 #}
 
 {% set user_requirement_style = sdoc_entity.get_requirement_style_mode() %}

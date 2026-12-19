@@ -140,8 +140,7 @@ class DocumentConfig:
                 layout = None
         self.layout: Optional[str] = layout
 
-        # Possible requirement styles:
-        # Simple, Table, Rows.
+        # The VIEW_STYLE option: Narrative, Inline, Table, Zebra or Plain.
         self.requirement_style: Optional[str] = requirement_style
         self.view_style_tag: Optional[str] = view_style_tag
 
@@ -162,23 +161,9 @@ class DocumentConfig:
         return self.markup
 
     def get_requirement_style_mode(self) -> str:
-        if (
-            self.requirement_style is None
-            or self.requirement_style == "Narrative"
-        ):
+        if self.requirement_style is None:
             return "narrative"
-        if self.requirement_style == "Plain":
-            return "plain"
-        if self.requirement_style in (
-            "Inline",
-            "Simple",
-        ):
-            return "simple"
-        if self.requirement_style == "Table":
-            return "table"
-        if self.requirement_style == "Zebra":
-            return "zebra"
-        raise NotImplementedError(self.requirement_style)
+        return self.requirement_style.lower()
 
     def is_requirement_in_toc(self) -> bool:
         return (

@@ -644,3 +644,25 @@ ELEMENTS:
 
     with pytest.raises(StrictDocException):
         _ = reader.read(input_sdoc)
+
+
+def test_202_element_view_style_simple_raises_exception() -> None:
+    input_sdoc = """
+[DOCUMENT]
+TITLE: Test Doc
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  PROPERTIES:
+    VIEW_STYLE: Simple
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+""".lstrip()
+
+    reader = SDReader()
+
+    with pytest.raises(StrictDocException):
+        _ = reader.read(input_sdoc)

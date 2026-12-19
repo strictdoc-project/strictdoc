@@ -5,11 +5,11 @@
   >
 
     {%- set node_view=sdoc_entity.get_requirement_style_mode() -%}
-    {# Table-like: 'Inline' | 'Simple' | 'Table' | 'Zebra' #}
+    {# Table-like: 'Inline' | 'Table' | 'Zebra' #}
     {# Doc-like: 'Narrative' #}
     {%- set title_has_h_level = true
         if sdoc_entity.is_composite
-        and node_view not in ['table', 'zebra', 'simple', 'inline']
+        and node_view not in ['table', 'zebra', 'inline']
     -%}
 
     {%- set h_level = sdoc_entity.context.ng_level + 1

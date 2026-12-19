@@ -119,7 +119,6 @@ class ProjectFeature(str, Enum):
     TRACEABILITY_MATRIX_SCREEN = "TRACEABILITY_MATRIX_SCREEN"
     REQUIREMENT_TO_SOURCE_TRACEABILITY = "REQUIREMENT_TO_SOURCE_TRACEABILITY"
 
-    MERMAID = "MERMAID"
     NESTOR = "NESTOR"
     DRAWIO = "DRAWIO"
 
@@ -132,9 +131,9 @@ class ProjectFeature(str, Enum):
 
 # Features that are now enabled by default and are no longer needed in the
 # project configuration. ALL_FEATURES does not activate these features.
-DEPRECATED_FEATURES: List[str] = [
-    ProjectFeature.MERMAID,
-]
+# The list is empty now. We expect to use it again when another feature
+# becomes enabled by default.
+DEPRECATED_FEATURES: List[str] = []
 
 
 # The StrictDoc server serves a local draw.io editor (drawio_editor="local"
@@ -955,15 +954,6 @@ class ProjectConfig:
             print(  # noqa: T201
                 "warning: defining source_nodes without enabling REQUIREMENT_TO_SOURCE_TRACEABILITY "
                 "has no effect"
-            )
-
-        if ProjectFeature.MERMAID in self.project_features:
-            DEPRECATION_ENGINE.add_message(
-                "MERMAID_feature_deprecated",
-                "The MERMAID feature is now enabled by default and no longer "
-                "needs to be listed in the project configuration. "
-                "Please remove it from the project_features list in your "
-                "strictdoc_config.py file.",
             )
 
         #

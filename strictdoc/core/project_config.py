@@ -14,7 +14,6 @@ from enum import Enum
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
-    Any,
     Callable,
     ClassVar,
     Dict,
@@ -23,8 +22,6 @@ from typing import (
     Tuple,
     Union,
 )
-
-import toml
 
 from strictdoc import __version__, environment
 from strictdoc.cli.commands.convert_config import ConvertCLICommandConfig
@@ -44,7 +41,6 @@ from strictdoc.core.plugin import StrictDocPlugin
 from strictdoc.formats.reqif.sdoc_reqif_fields import ReqIFProfile
 from strictdoc.formats.sdoc.constants import SDocMarkup
 from strictdoc.helpers.auto_described import auto_described
-from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.file_modification_time import get_file_modification_time
 from strictdoc.helpers.md5 import get_md5
@@ -275,7 +271,6 @@ class ProjectConfig:
     ) -> None:
         self.environment: SDocRuntimeEnvironment = environment
 
-        # Settings obtained from the strictdoc.toml config file.
         self.project_title: str = project_title
         self.dir_for_sdoc_assets: str = dir_for_sdoc_assets
 
@@ -923,7 +918,7 @@ class ProjectConfig:
         if export_config.reqif_profile is not None:
             self.reqif_profile = export_config.reqif_profile
 
-        # If the TOML file sets this to True, ignore what is in CLI.
+        # If the project config sets this to True, ignore what is in CLI.
         if not self.reqif_multiline_is_xhtml:
             self.reqif_multiline_is_xhtml = (
                 export_config.reqif_multiline_is_xhtml
@@ -1510,56 +1505,17 @@ class ProjectConfigLoader:
         if not Path(path_to_config).exists():
             return ProjectConfig.default_config()
         if Path(path_to_config).is_dir():
-            path_to_config_dir = path_to_config
-            # Prefer the Python config file when both are present.
-            path_to_py_config = os.path.join(
-                path_to_config_dir, "strictdoc_config.py"
-            )
-            path_to_toml_config = os.path.join(
-                path_to_config_dir, "strictdoc.toml"
-            )
-
-            if Path(path_to_py_config).is_file():
-                path_to_config = path_to_py_config
-            elif Path(path_to_toml_config).is_file():
-                path_to_config = path_to_toml_config
+            path_to_config = os.path.join(path_to_config, "strictdoc_config.py")
 
         if not Path(path_to_config).is_file():
             return ProjectConfig.default_config()
 
-        if path_to_config.endswith(".py"):
-            project_config = ProjectConfigLoader.load_from_python(
-                config_py_path=path_to_config
-            )
-            project_config.config_path = os.path.abspath(path_to_config)
-            return project_config
+        if not path_to_config.endswith(".py"):
+            msg = f"The config file must be a Python file: {path_to_config}."
+            raise StrictDocException(msg)
 
-        try:
-            config_content = toml.load(path_to_config)
-        except toml.decoder.TomlDecodeError as exception:
-            msg = (
-                f"Could not parse the config file {path_to_config}: "
-                f"{exception}."
-            )
-            raise StrictDocException(msg) from None
-        except Exception as exception:  # pragma: no cover
-            raise AssertionError from exception
-
-        DEPRECATION_ENGINE.add_message(
-            "DEPRECATED_CONFIG_TOML",
-            (
-                "WARNING: StrictDoc TOML configuration format is deprecated. "
-                "Replace the TOML config file with a Python config file.\n\n"
-                "See the migration guide for mode details:\n\n"
-                "https://strictdoc.readthedocs.io/en/stable/?a=SECTION-UG-MIGRATE-CONFIG-2025-Q4"
-            ),
-        )
-
-        config_last_update = get_file_modification_time(path_to_config)
-
-        project_config = ProjectConfigLoader._load_from_dictionary(
-            config_dict=config_content,
-            config_last_update=config_last_update,
+        project_config = ProjectConfigLoader.load_from_python(
+            config_py_path=path_to_config
         )
         project_config.config_path = os.path.abspath(path_to_config)
         return project_config
@@ -1577,222 +1533,3 @@ class ProjectConfigLoader:
             config_py_path
         )
         return project_config
-
-    @staticmethod
-    def _load_from_dictionary(
-        *,
-        config_dict: Dict[str, Any],
-        config_last_update: Optional[datetime.datetime],
-    ) -> ProjectConfig:
-        project_title = ProjectConfigDefault.DEFAULT_PROJECT_TITLE
-        dir_for_sdoc_assets = ProjectConfigDefault.DEFAULT_DIR_FOR_SDOC_ASSETS
-        dir_for_sdoc_cache = ProjectConfigDefault.DEFAULT_DIR_FOR_SDOC_CACHE
-        project_features: List[Union[str, Feature]] = list(
-            ProjectConfigDefault.DEFAULT_FEATURES
-        )
-        server_host = ProjectConfigDefault.DEFAULT_SERVER_HOST
-        server_port = ProjectConfigDefault.DEFAULT_SERVER_PORT
-        lazy_document_loading_threshold = (
-            ProjectConfigDefault.DEFAULT_LAZY_DOCUMENT_LOADING_THRESHOLD
-        )
-        include_doc_paths: List[str] = []
-        exclude_doc_paths: List[str] = []
-        source_root_path = None
-        include_source_paths: List[str] = []
-        exclude_source_paths: List[str] = []
-        test_report_root_dict: Dict[str, str] = {}
-        source_nodes: List[SourceNodesEntry] = []
-        html2pdf_strict: bool = False
-        html2pdf_template: Optional[str] = None
-        custom_css_path: Optional[str] = None
-        bundle_document_version = (
-            ProjectConfigDefault.DEFAULT_BUNDLE_DOCUMENT_VERSION
-        )
-        bundle_document_date = (
-            ProjectConfigDefault.DEFAULT_BUNDLE_DOCUMENT_COMMIT_DATE
-        )
-
-        traceability_matrix_relation_columns: Optional[
-            List[Tuple[str, Optional[str]]]
-        ] = None
-        reqif_profile = ReqIFProfile.P01_SDOC
-        reqif_multiline_is_xhtml = False
-        reqif_enable_mid = False
-        reqif_import_markup: Optional[str] = None
-        chromedriver: Optional[str] = None
-        chrome_binary: Optional[str] = None
-        html2pdf_disable_ssl_check: bool = False
-
-        section_behavior: str = ProjectConfigDefault.DEFAULT_SECTION_BEHAVIOR
-        statistics_generator: Optional[str] = None
-        document_line_width: Optional[int] = None
-
-        if "project" in config_dict:
-            project_content = config_dict["project"]
-            project_title = project_content.get("title", project_title)
-            dir_for_sdoc_assets = project_content.get(
-                "html_assets_strictdoc_dir", dir_for_sdoc_assets
-            )
-            dir_for_sdoc_cache = project_content.get(
-                "cache_dir", dir_for_sdoc_cache
-            )
-
-            project_features = project_content.get("features", project_features)
-
-            statistics_generator = project_content.get(
-                "statistics_generator", statistics_generator
-            )
-
-            include_doc_paths = project_content.get(
-                "include_doc_paths", include_doc_paths
-            )
-
-            exclude_doc_paths = project_content.get(
-                "exclude_doc_paths", exclude_doc_paths
-            )
-
-            source_root_path = project_content.get(
-                "source_root_path", source_root_path
-            )
-
-            include_source_paths = project_content.get(
-                "include_source_paths", include_source_paths
-            )
-
-            exclude_source_paths = project_content.get(
-                "exclude_source_paths", exclude_source_paths
-            )
-
-            html2pdf_strict = project_content.get(
-                "html2pdf_strict", html2pdf_strict
-            )
-
-            html2pdf_template = project_content.get(
-                "html2pdf_template", html2pdf_template
-            )
-
-            custom_css_path = project_content.get(
-                "custom_css_path", custom_css_path
-            )
-
-            bundle_document_version = project_content.get(
-                "bundle_document_version", bundle_document_version
-            )
-
-            bundle_document_date = project_content.get(
-                "bundle_document_date", bundle_document_date
-            )
-
-            traceability_matrix_relation_columns_config: Optional[List[str]] = (
-                project_content.get(
-                    "traceability_matrix_relation_columns", None
-                )
-            )
-            if traceability_matrix_relation_columns_config is not None:
-                assert isinstance(
-                    traceability_matrix_relation_columns_config, list
-                )
-                traceability_matrix_relation_columns = []
-                for (
-                    relation_column_string_
-                ) in traceability_matrix_relation_columns_config:
-                    relation_tuple = parse_relation_tuple(
-                        relation_column_string_
-                    )
-                    assert relation_tuple is not None
-                    traceability_matrix_relation_columns.append(relation_tuple)
-
-            chromedriver = project_content.get("chromedriver", chromedriver)
-
-            chrome_binary = project_content.get("chrome_binary", chrome_binary)
-
-            html2pdf_disable_ssl_check = project_content.get(
-                "html2pdf_disable_ssl_check", html2pdf_disable_ssl_check
-            )
-
-            if (
-                test_report_root_dict_ := project_content.get(
-                    "test_report_root_dict", None
-                )
-            ) is not None:
-                assert isinstance(test_report_root_dict_, list), (
-                    test_report_root_dict
-                )
-                for test_report_root_entry_ in test_report_root_dict_:
-                    assert isinstance(test_report_root_entry_, dict)
-                    test_report_root_dict.update(test_report_root_entry_)
-
-            section_behavior = project_content.get(
-                "section_behavior", section_behavior
-            )
-            assert section_behavior in ("[SECTION]", "[[SECTION]]")
-
-            document_line_width = project_content.get(
-                "document_line_width", document_line_width
-            )
-
-            if "source_nodes" in project_content:
-                source_nodes_config = project_content["source_nodes"]
-                assert isinstance(source_nodes_config, list)
-                for item_ in source_nodes_config:
-                    source_node_path = next(iter(item_))
-                    source_node_item = item_[source_node_path]
-                    source_nodes.append(
-                        SourceNodesEntry(
-                            path=source_node_path,
-                            uid=source_node_item["uid"],
-                            node_type=source_node_item["node_type"],
-                            sdoc_to_source_map=source_node_item.get("map", {}),
-                        )
-                    )
-
-        if "server" in config_dict:
-            server_content = config_dict["server"]
-            server_host = server_content.get("host", server_host)
-            server_port = server_content.get("port", server_port)
-            lazy_document_loading_threshold = server_content.get(
-                "lazy_document_loading_threshold",
-                lazy_document_loading_threshold,
-            )
-
-        if "reqif" in config_dict:
-            reqif_content = config_dict["reqif"]
-            reqif_multiline_is_xhtml = reqif_content.get(
-                "multiline_is_xhtml", False
-            )
-            reqif_enable_mid = reqif_content.get("enable_mid", False)
-            reqif_import_markup = reqif_content.get("import_markup", None)
-
-        return ProjectConfig(
-            project_title=project_title,
-            dir_for_sdoc_assets=dir_for_sdoc_assets,
-            dir_for_sdoc_cache=dir_for_sdoc_cache,
-            project_features=project_features,
-            server_host=server_host,
-            server_port=server_port,
-            lazy_document_loading_threshold=lazy_document_loading_threshold,
-            include_doc_paths=include_doc_paths,
-            exclude_doc_paths=exclude_doc_paths,
-            source_root_path=source_root_path,
-            include_source_paths=include_source_paths,
-            exclude_source_paths=exclude_source_paths,
-            test_report_root_dict=test_report_root_dict,
-            source_nodes=source_nodes,
-            html2pdf_strict=html2pdf_strict,
-            html2pdf_template=html2pdf_template,
-            custom_css_path=custom_css_path,
-            bundle_document_version=bundle_document_version,
-            bundle_document_date=bundle_document_date,
-            traceability_matrix_relation_columns=traceability_matrix_relation_columns,
-            reqif_profile=reqif_profile,
-            reqif_multiline_is_xhtml=reqif_multiline_is_xhtml,
-            reqif_enable_mid=reqif_enable_mid,
-            reqif_import_markup=reqif_import_markup,
-            chromedriver=chromedriver,
-            chrome_binary=chrome_binary,
-            html2pdf_disable_ssl_check=html2pdf_disable_ssl_check,
-            section_behavior=section_behavior,
-            statistics_generator=statistics_generator,
-            document_line_width=document_line_width,
-            _config_last_update=config_last_update,
-        )

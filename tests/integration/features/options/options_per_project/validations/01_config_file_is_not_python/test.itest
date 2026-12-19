@@ -1,0 +1,7 @@
+#
+# StrictDoc reads only a Python config file. A --config option that points to
+# a file that is not a Python file fails with an error.
+#
+
+RUN: %expect_exit 1 %strictdoc export %S --config %S/config.json --output-dir %T | filecheck %s --dump-input=fail
+CHECK: error: The config file must be a Python file: {{.*}}config.json.

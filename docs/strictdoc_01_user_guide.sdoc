@@ -4377,13 +4377,9 @@ TITLE: Configuration
 [TEXT]
 MID: 1b42e7a029f5452abbf1fe35411f8e3d
 STATEMENT: >>>
-.. warning::
-
-    StrictDoc is migrating from TOML to Python for its configuration files, see the migration note: [LINK: SECTION-UG-MIGRATE-CONFIG-2025-Q4].
-
-Once the new Python configuration syntax has been sufficiently tested, using
-TOML will trigger deprecation warnings. The removal of TOML support is expected
-to take place in 2026-Q1.
+StrictDoc reads its configuration from a Python file, ``strictdoc_config.py``.
+StrictDoc no longer reads the old ``strictdoc.toml`` file. To migrate, see
+[LINK: SECTION-UG-MIGRATE-CONFIG-2025-Q4].
 <<<
 
 [[SECTION]]
@@ -6895,13 +6891,9 @@ TITLE: Migrating StrictDoc Configuration: Python Replaces TOML (2025 Q4)
 [TEXT]
 MID: f72351be40d84f23970f93720c3625c7
 STATEMENT: >>>
-Until 2025-Q4, StrictDoc has been using TOML for its ``strictdoc.toml``
-configuration file.
-
-Since 2025-Q4, the new configuration format moving forward is Python. Once the
-new Python configuration syntax has been sufficiently tested, using TOML will
-trigger deprecation warnings. The removal of TOML support is expected to take
-place in 2026-Q1.
+Until 2025-Q4, StrictDoc used TOML for its ``strictdoc.toml`` configuration
+file. Since 2025-Q4, the configuration format is Python. StrictDoc removed the
+TOML support in 2026-Q4 and now ignores a ``strictdoc.toml`` file.
 
 The rationale for this change is that configuring StrictDoc with a Python file
 provides greater flexibility for users who need to:
@@ -6935,9 +6927,6 @@ Instead of using ``strictdoc.toml``, the new approach includes
             # ...
         )
         return config
-
-All TOML configuration options specified in StrictDoc’s documentation are still
-valid but must be migrated to their Python equivalents.
 
 See
 `StrictDoc's own config file <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc_config.py>`_

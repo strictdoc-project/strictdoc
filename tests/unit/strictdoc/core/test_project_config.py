@@ -14,6 +14,7 @@ from strictdoc.core.project_config import (
 )
 from strictdoc.features.html2pdf.html2pdf_format import HTML2PDFFormat
 from strictdoc.formats.sdoc.sdoc_format import SDocFormat
+from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.path_filter import PathFilter
 
 
@@ -314,7 +315,7 @@ def create_config():
         Path(path).unlink()
 
 
-def test_72_config_path_prefers_python_config_in_directory(
+def test_72_config_path_points_to_python_config_in_directory(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "strictdoc_config.py").write_text(
@@ -325,9 +326,6 @@ def create_config():
     return ProjectConfig(project_title="Python config")
 """
     )
-    (tmp_path / "strictdoc.toml").write_text(
-        '[project]\ntitle = "TOML config"\n'
-    )
 
     config = ProjectConfigLoader.load_from_path_or_get_default(
         path_to_config=str(tmp_path)
@@ -337,19 +335,16 @@ def create_config():
     assert config.config_path == str(tmp_path / "strictdoc_config.py")
 
 
-def test_73_config_path_points_to_toml_config_in_directory(
-    tmp_path: Path,
-) -> None:
-    (tmp_path / "strictdoc.toml").write_text(
-        '[project]\ntitle = "TOML config"\n'
-    )
+def test_73_config_file_is_not_python(tmp_path: Path) -> None:
+    path_to_config = tmp_path / "config.json"
+    path_to_config.write_text("{}")
 
-    config = ProjectConfigLoader.load_from_path_or_get_default(
-        path_to_config=str(tmp_path)
-    )
-
-    assert config.project_title == "TOML config"
-    assert config.config_path == str(tmp_path / "strictdoc.toml")
+    with pytest.raises(
+        StrictDocException, match="The config file must be a Python file"
+    ):
+        ProjectConfigLoader.load_from_path_or_get_default(
+            path_to_config=str(path_to_config)
+        )
 
 
 def test_74_config_path_without_config_file_in_directory(

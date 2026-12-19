@@ -13,8 +13,6 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, ClassVar, Dict
 
-import toml
-
 from strictdoc import __version__
 from strictdoc.cli.commands.export import EXPORT_FORMATS
 from strictdoc.features.launcher import git_action
@@ -114,7 +112,6 @@ class StrictDocLauncher(tk.Tk):
         self.export_format_var = tk.StringVar(value="html2pdf")
 
         # Optional project title, can be written into strictdoc_config.py
-        # (or the legacy strictdoc.toml, if that is what the workspace uses)
         # in the selected workspace.
         self.project_title_var = tk.StringVar()
 
@@ -749,8 +746,7 @@ class StrictDocLauncher(tk.Tk):
 
         Order:
         1. strictdoc_config.py (Python config) via create_config().project_title
-        2. strictdoc.toml ([project].title)
-        3. Workspace folder name as fallback suggestion
+        2. Workspace folder name as fallback suggestion
         """
         self.project_title_var.set("")
         if not self.workspace_dir:
@@ -758,9 +754,8 @@ class StrictDocLauncher(tk.Tk):
 
         workspace_dir = os.path.abspath(self.workspace_dir)
         config_py_path = os.path.join(workspace_dir, "strictdoc_config.py")
-        config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
 
-        # 1) Prefer Python config.
+        # 1) Python config.
         if Path(config_py_path).is_file():
             with contextlib.suppress(Exception):
                 module = import_from_path(config_py_path)
@@ -774,24 +769,8 @@ class StrictDocLauncher(tk.Tk):
                         self._update_logo()
                         return
 
-        # 2) TOML config (legacy).
-        if Path(config_toml_path).is_file():
-            # On any error, leave the field empty.
-            with contextlib.suppress(Exception):
-                config_dict = toml.load(config_toml_path)
-                project_section = config_dict.get("project", {})
-                title_value = project_section.get("title")
-                if isinstance(title_value, str) and title_value.strip():
-                    self.project_title_var.set(title_value)
-                    self._workspace_project_config = None
-                    self._update_logo()
-                    return
-
-        # 3) No config file: use folder name as initial value.
-        if (
-            not Path(config_py_path).is_file()
-            and not Path(config_toml_path).is_file()
-        ):
+        # 2) No config file: use folder name as initial value.
+        if not Path(config_py_path).is_file():
             folder_name = Path(workspace_dir.rstrip("/\\")).name
             if folder_name:
                 self.project_title_var.set(folder_name)
@@ -1107,11 +1086,9 @@ class StrictDocLauncher(tk.Tk):
         Write the project title from the launcher into the project configuration.
 
         Strategy / precedence:
-        - If strictdoc_config.py exists: update project_title there
-          (default for new/updated projects).
-        - If only strictdoc.toml exists: update [project].title there.
-        - If neither strictdoc_config.py nor strictdoc.toml exists:
-          create a minimal strictdoc_config.py with the project title.
+        - If strictdoc_config.py exists: update project_title there.
+        - If strictdoc_config.py does not exist: create a minimal
+          strictdoc_config.py with the project title.
         """
 
         if not self._ensure_workspace():
@@ -1126,7 +1103,6 @@ class StrictDocLauncher(tk.Tk):
         assert workspace_dir_value is not None
         workspace_dir = os.path.abspath(workspace_dir_value)
         config_py_path = os.path.join(workspace_dir, "strictdoc_config.py")
-        config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
 
         # 1) strictdoc_config.py exists -> try to update project_title there.
         if Path(config_py_path).is_file():
@@ -1180,33 +1156,7 @@ class StrictDocLauncher(tk.Tk):
             else:
                 return
 
-        # 2) Only strictdoc.toml exists -> keep legacy path.
-        if Path(config_toml_path).is_file():
-            try:
-                config_dict = toml.load(config_toml_path)
-                project_section = config_dict.get("project", {})
-                project_section["title"] = title
-                config_dict["project"] = project_section
-
-                with Path(config_toml_path).open(
-                    "w", encoding="utf8"
-                ) as config_file:
-                    toml.dump(config_dict, config_file)
-
-                self.set_status(f"Config gespeichert: {config_toml_path}")
-            except Exception as exc:  # noqa: BLE001
-                messagebox.showerror(
-                    "Configuration error",
-                    (
-                        "The TOML configuration (strictdoc.toml) could not be updated.\n\n"
-                        f"Details: {exc}"
-                    ),
-                )
-                return
-            else:
-                return
-
-        # 3) No config file -> create new strictdoc_config.py with minimal content.
+        # 2) No config file -> create new strictdoc_config.py with minimal content.
         try:
             title_literal = json.dumps(title)
             config_py_template = (
@@ -1237,11 +1187,10 @@ class StrictDocLauncher(tk.Tk):
 
     def _open_advanced_config_editor(self) -> None:
         """
-        Open a raw text editor for strictdoc.toml (advanced mode).
+        Open a raw text editor for strictdoc_config.py (advanced mode).
 
-        strictdoc_config.py (Python config) is preferred; if only
-        strictdoc.toml exists, that file is opened instead. New projects
-        use a Python configuration by default.
+        If strictdoc_config.py does not exist, the editor starts with a
+        minimal Python configuration.
         """
 
         if not self._ensure_workspace():
@@ -1250,22 +1199,7 @@ class StrictDocLauncher(tk.Tk):
         workspace_dir_value = self.workspace_dir
         assert workspace_dir_value is not None
         workspace_dir = os.path.abspath(workspace_dir_value)
-        config_py_path = os.path.join(workspace_dir, "strictdoc_config.py")
-        config_toml_path = os.path.join(workspace_dir, "strictdoc.toml")
-
-        # Decide which file should be edited.
-        target_path: str
-        mode: str  # "py" or "toml"
-        if Path(config_py_path).is_file():
-            target_path = config_py_path
-            mode = "py"
-        elif Path(config_toml_path).is_file():
-            target_path = config_toml_path
-            mode = "toml"
-        else:
-            # New project: by default, suggest a Python config file.
-            target_path = config_py_path
-            mode = "py"
+        target_path = os.path.join(workspace_dir, "strictdoc_config.py")
 
         initial_text = ""
         if Path(target_path).is_file():
@@ -1288,31 +1222,20 @@ class StrictDocLauncher(tk.Tk):
                 folder_name = Path(workspace_dir.rstrip("/\\")).name
                 title = folder_name
 
-            if mode == "py":
-                title_literal = json.dumps(title)
-                config_py_template = (
-                    "from strictdoc.core.project_config import ProjectConfig\n\n"
-                    "\n"
-                    "def create_config() -> ProjectConfig:\n"
-                    "    return ProjectConfig(\n"
-                    f"        project_title={title_literal},\n"
-                    "    )\n"
-                )
-                initial_text = config_py_template
-            else:
-                config_dict: dict[str, object] = {"project": {}}
-                if title:
-                    assert isinstance(config_dict["project"], dict)
-                    config_dict["project"]["title"] = title
-                initial_text = toml.dumps(config_dict)
+            title_literal = json.dumps(title)
+            config_py_template = (
+                "from strictdoc.core.project_config import ProjectConfig\n\n"
+                "\n"
+                "def create_config() -> ProjectConfig:\n"
+                "    return ProjectConfig(\n"
+                f"        project_title={title_literal},\n"
+                "    )\n"
+            )
+            initial_text = config_py_template
 
         editor = tk.Toplevel(self)
-        if mode == "py":
-            # lint-ignore: StrictDoc_NoLongDashes
-            editor.title("strictdoc_config.py – Advanced")  # noqa: RUF001
-        else:
-            # lint-ignore: StrictDoc_NoLongDashes
-            editor.title("strictdoc.toml – Advanced")  # noqa: RUF001
+        # lint-ignore: StrictDoc_NoLongDashes
+        editor.title("strictdoc_config.py – Advanced")  # noqa: RUF001
         editor.transient(self)
         editor.grab_set()
         editor.geometry("800x500")
@@ -1338,32 +1261,18 @@ class StrictDocLauncher(tk.Tk):
         def on_save_advanced() -> None:
             new_text = text_widget.get("1.0", "end-1c")
 
-            if mode == "py":
-                # Only check syntax, do not execute.
-                try:
-                    compile(new_text, target_path, "exec")
-                except SyntaxError as exc:
-                    messagebox.showerror(
-                        "Configuration error",
-                        (
-                            "strictdoc_config.py is syntactically invalid and was not saved.\n\n"
-                            f"Details: {exc}"
-                        ),
-                    )
-                    return
-            else:
-                try:
-                    # Validate TOML syntax before writing to disk.
-                    toml.loads(new_text)
-                except Exception as exc:  # noqa: BLE001
-                    messagebox.showerror(
-                        "Configuration error",
-                        (
-                            "strictdoc.toml is syntactically invalid and was not saved.\n\n"
-                            f"Details: {exc}"
-                        ),
-                    )
-                    return
+            # Only check syntax, do not execute.
+            try:
+                compile(new_text, target_path, "exec")
+            except SyntaxError as exc:
+                messagebox.showerror(
+                    "Configuration error",
+                    (
+                        "strictdoc_config.py is syntactically invalid and was not saved.\n\n"
+                        f"Details: {exc}"
+                    ),
+                )
+                return
 
             try:
                 with Path(target_path).open(

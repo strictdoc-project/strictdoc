@@ -1,0 +1,37 @@
+[DOCUMENT]
+TITLE: File relations
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: File
+  - TYPE: File
+    ROLE: Implementation
+
+[REQUIREMENT]
+UID: REQ-001
+TITLE: Requirement with file relations
+STATEMENT: The requirement links to files.
+RELATIONS:
+- TYPE: File
+  PATH: file.py
+- TYPE: File
+  ROLE: Implementation
+  PATH: file.py
+  ELEMENT: function
+  ID: hello_world
+  HASH: abc123
+- TYPE: File
+  PATH: file.c
+  LINE_RANGE: 2, 4

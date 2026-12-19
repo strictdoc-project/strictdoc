@@ -766,28 +766,9 @@ Key options configurable via "strictdoc_config.py" include:
 
 This configuration ensures that StrictDoc works according to the specific needs
 of a given project, making it more flexible and adaptable​.
-
-StrictDoc previously used a "strictdoc.toml" file for the same purpose. TOML
-configuration is deprecated and will trigger a warning; see
-SECTION-UG-MIGRATE-CONFIG-2025-Q4 for migration instructions.
 <<<
 DOCUMENTATION: >>>
 - [LINK: SDOC_UG_OPTIONS_PROJECT_LEVEL]
-<<<
-
-[[/SECTION]]
-
-[[SECTION]]
-MID: 275658296e5342acab72102589096f15
-TITLE: Screenshots
-
-[TEXT]
-MID: 100daefc4121415989324de1978d1f59
-STATEMENT: >>>
-.. image:: _assets/Feature_Screenshot_StrictDocTOML.png
-   :alt: StrictDoc config file (legacy strictdoc.toml format, superseded by strictdoc_config.py)
-   :class: image
-   :width: 100%
 <<<
 
 [[/SECTION]]

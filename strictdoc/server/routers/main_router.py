@@ -3773,56 +3773,22 @@ def create_main_router(
 
         # Try to persist the new title into the project configuration when available.
         project_root = project_config.get_project_root_path()
-        config_toml_path: Optional[str] = None
         config_py_path: Optional[str] = None
 
         if Path(project_root).is_dir():
-            # Prefer Python config when both exist.
             candidate_py = os.path.join(project_root, "strictdoc_config.py")
-            candidate_toml = os.path.join(project_root, "strictdoc.toml")
             if Path(candidate_py).is_file():
                 config_py_path = candidate_py
-            elif Path(candidate_toml).is_file():
-                config_toml_path = candidate_toml
         else:
             # project_root may point directly to a config file or to an
-            # input path next to the config files.
-            if project_root.endswith("strictdoc.toml"):
-                config_toml_path = project_root
-            elif project_root.endswith("strictdoc_config.py"):
+            # input path next to the config file.
+            if project_root.endswith("strictdoc_config.py"):
                 config_py_path = project_root
             else:
                 config_dir = os.path.dirname(project_root)
                 candidate_py = os.path.join(config_dir, "strictdoc_config.py")
-                candidate_toml = os.path.join(config_dir, "strictdoc.toml")
                 if Path(candidate_py).is_file():
                     config_py_path = candidate_py
-                elif Path(candidate_toml).is_file():
-                    config_toml_path = candidate_toml
-
-        # strictdoc.toml is not supported anymore.
-        if config_toml_path is not None:
-            error_object = ErrorObject()
-
-            error_object.add_error(
-                "project_title",
-                "Renaming project title is not supported with TOML config files. Switch from strictdoc.toml to strictdoc_config.py and try again.",
-            )
-
-            output = env().render_template_as_markup(
-                "actions/project_index/edit_project_title/"
-                "stream_form_edit_project_title.jinja.html",
-                error_object=error_object,
-                project_config=project_config,
-                new_title=new_title,
-            )
-            return HTMLResponse(
-                content=output,
-                status_code=400,
-                headers={
-                    "Content-Type": "text/vnd.turbo-stream.html",
-                },
-            )
 
         # Update strictdoc_config.py by editing its title using regex.
         # The implementation is pretty hacky but should work for now.

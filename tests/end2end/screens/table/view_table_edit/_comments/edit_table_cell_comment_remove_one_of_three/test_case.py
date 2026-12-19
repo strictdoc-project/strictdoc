@@ -10,7 +10,7 @@ from tests.end2end.helpers.screens.project_index.screen_project_index import (
 from tests.end2end.server import SDocTestServer
 
 _HIDDEN_COLUMNS = (
-    "Type|Level|UID|PREFIX|STATUS|TAGS|REFS|Title|Statement|Rationale"
+    "Type|Level|UID|PREFIX|STATUS|TAGS|Relations|Title|Statement|Rationale"
 )
 
 

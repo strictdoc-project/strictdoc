@@ -37,7 +37,7 @@ class Test(E2ECase):
 
             # Columns absent from every grammar element must not appear at all.
             screen_table.assert_column_header_not_present("Comment")
-            screen_table.assert_column_header_not_present("REFS")
+            screen_table.assert_column_header_not_present("Relations")
 
             # TESTNODE has only TITLE: its cells for columns defined in TEST
             # but absent from TESTNODE must carry the dimmed modifier class.

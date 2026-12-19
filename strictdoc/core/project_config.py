@@ -150,7 +150,6 @@ class ProjectConfigDefault:
     DEFAULT_LAZY_DOCUMENT_LOADING_THRESHOLD = 200
     DEFAULT_BUNDLE_DOCUMENT_VERSION = "@GIT_VERSION (Git branch: @GIT_BRANCH)"
     DEFAULT_BUNDLE_DOCUMENT_COMMIT_DATE = "@GIT_COMMIT_DATETIME"
-    DEFAULT_SECTION_BEHAVIOR = "[SECTION]"
     DEFAULT_DRAWIO_URL = "https://embed.diagrams.net"
     DEFAULT_DRAWIO_EDITOR = "online"
 
@@ -225,10 +224,6 @@ class ProjectConfig:
         diff_dir_revisions: Optional[Tuple[str, str]] = None,
         chromedriver: Optional[str] = None,
         chrome_binary: Optional[str] = None,
-        # FIXME: The section_behavior field will be removed by the end of 2025-Q4.
-        section_behavior: Optional[
-            str
-        ] = ProjectConfigDefault.DEFAULT_SECTION_BEHAVIOR,
         statistics_generator: Optional[str] = None,
         document_line_width: Optional[int] = None,
         # Logo path can be set in the project config to customize the launcher's appearance for a specific project.
@@ -528,7 +523,6 @@ class ProjectConfig:
 
         self.chromedriver: Optional[str] = chromedriver
         self.chrome_binary: Optional[str] = chrome_binary
-        self.section_behavior: Optional[str] = section_behavior
 
         self.statistics_generator: Optional[str] = statistics_generator
 

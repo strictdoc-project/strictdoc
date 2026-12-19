@@ -72,6 +72,5 @@ def create_config() -> ProjectConfig:
         launcher_logo_path=None,
         reqif_multiline_is_xhtml=True,
         reqif_enable_mid=True,
-        section_behavior="[[SECTION]]",
         statistics_generator="docs.sdoc_project_statistics.SDocStatisticsGenerator",
     )

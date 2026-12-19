@@ -6822,13 +6822,8 @@ TITLE: How to migrate from [SECTION] to [[SECTION]]
 [TEXT]
 MID: 19fe5099aa034eddb960cc88953ace0e
 STATEMENT: >>>
-The migration from ``[SECTION]`` to the new composite ``[[SECTION]]`` syntax is
-mostly straightforward and can be done manually. However, StrictDoc also
-provides a dedicated configuration option to assist with this migration.
-
-1\) **Manual approach**
-
-Update all instances of ``[SECTION]`` to ``[[SECTION]]`` manually, or use a
+To migrate from ``[SECTION]`` to the new composite ``[[SECTION]]`` syntax,
+update all instances of ``[SECTION]`` to ``[[SECTION]]`` manually, or use a
 combination of ``find`` and ``sed``. Additionally, make sure to update all
 document grammar declarations to include the new composite ``[[SECTION]]``
 element like described in the previous section.
@@ -6846,42 +6841,6 @@ Examples of a sed command for Linux and macOS:
 
     # macOS
     find . -type f -name '*.sdoc' -exec sed -i '' -e 's/^\[SECTION\]/[[SECTION]]/g' -e 's/^\[\/SECTION\]/[[\/SECTION]]/g' {} +
-
-2\) **Semi-automated approach (experimental)**
-
-StrictDoc can automatically migrate SDoc files if the project configuration
-option ``section_behavior`` is set as follows:
-
-.. code:: python
-
-    from strictdoc.core.project_config import ProjectConfig
-
-
-    def create_config() -> ProjectConfig:
-        config = ProjectConfig(
-            section_behavior="[[SECTION]]",
-        )
-        return config
-
-With this option enabled, StrictDoc's ``export`` command will convert all
-``[SECTION]`` nodes to ``[[SECTION]]`` when writing SDoc files.
-
-To perform the migration, run the export command:
-
-.. code:: text
-
-    strictdoc export . --formats=sdoc
-
-The resulting files will have all ``[SECTION]`` nodes replaced with
-``[[SECTION]]``.
-
-Additionally, when the section behavior is specified to ``[[SECTION]]``, the UI
-will mark the old section node as Deprecated.
-
-.. image:: _assets/StrictDoc_NodeMigration_DeprecatedSection.png
-   :alt: UI: The deprecated SECTION
-   :class: image
-   :width: 100%
 <<<
 
 [[/SECTION]]

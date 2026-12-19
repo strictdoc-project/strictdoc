@@ -981,6 +981,47 @@ OPTIONS:
     assert input_sdoc == output
 
 
+def test_089_document_config_enable_mid_false(
+    default_project_config: ProjectConfig,
+) -> None:
+    input_sdoc = """
+[DOCUMENT]
+TITLE: Test Doc
+OPTIONS:
+  ENABLE_MID: False
+""".lstrip()
+
+    reader = SDReader()
+
+    document: SDocDocument = reader.read(input_sdoc)
+    assert document.config.enable_mid is False
+
+    writer = SDWriter(default_project_config)
+    output = writer.write(document)
+
+    assert input_sdoc == output
+
+
+def test_089_document_config_root_false_without_enable_mid(
+    default_project_config: ProjectConfig,
+) -> None:
+    input_sdoc = """
+[DOCUMENT]
+TITLE: Test Doc
+ROOT: False
+""".lstrip()
+
+    reader = SDReader()
+
+    document: SDocDocument = reader.read(input_sdoc)
+    assert document.config.enable_mid is None
+
+    writer = SDWriter(default_project_config)
+    output = writer.write(document)
+
+    assert input_sdoc == output
+
+
 def test_090_byte_order_mark_symbol_does_not_cause_parsing_errors() -> None:
     input_sdoc = (
         "\ufeff"

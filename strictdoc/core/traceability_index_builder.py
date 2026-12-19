@@ -421,11 +421,6 @@ class TraceabilityIndexBuilder:
                 document.meta.output_document_full_path,
             )
 
-            if document.config.view_style_tag == "REQUIREMENT_STYLE":
-                DEPRECATION_ENGINE.add_message(
-                    "DEPRECATED_REQUIREMENT_STYLE",
-                    "WARNING: REQUIREMENT_STYLE is deprecated. Replace it to VIEW_STYLE.",
-                )
             if document.config.node_in_toc_tag == "REQUIREMENT_IN_TOC":
                 DEPRECATION_ENGINE.add_message(
                     "DEPRECATED_REQUIREMENT_IN_TOC",

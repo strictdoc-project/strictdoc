@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: Dummy Document
-REQ_PREFIX: SYS-Dummy-
+PREFIX: SYS-Dummy-
 
 [GRAMMAR]
 IMPORT_FROM_FILE: _sys_grammar.sgra

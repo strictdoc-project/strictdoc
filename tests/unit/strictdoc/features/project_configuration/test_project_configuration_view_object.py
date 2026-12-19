@@ -41,7 +41,6 @@ def test_02_project_features_display_hides_nestor_and_deprecated() -> None:
     project_config = ProjectConfig(
         project_features=[
             ProjectFeature.NESTOR,
-            ProjectFeature.MATHJAX,
             "MERMAID",
             ProjectFeature.SEARCH,
         ]
@@ -54,7 +53,7 @@ def test_02_project_features_display_hides_nestor_and_deprecated() -> None:
 
 def test_03_project_features_display_all_features() -> None:
     project_config = ProjectConfig(
-        project_features=["ALL_FEATURES", ProjectFeature.MATHJAX]
+        project_features=["ALL_FEATURES", ProjectFeature.MERMAID]
     )
 
     view_object = create_view_object(project_config)

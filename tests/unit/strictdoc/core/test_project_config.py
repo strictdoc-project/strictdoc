@@ -54,11 +54,10 @@ def test_12__project_features__all_features_keeps_explicit_deprecated_feature() 
     None
 ):
     project_config = ProjectConfig(
-        project_features=["ALL_FEATURES", ProjectFeature.MATHJAX]
+        project_features=["ALL_FEATURES", ProjectFeature.MERMAID]
     )
 
-    assert ProjectFeature.MATHJAX in project_config.project_features
-    assert ProjectFeature.MERMAID not in project_config.project_features
+    assert ProjectFeature.MERMAID in project_config.project_features
     assert ProjectFeature.REQIF in project_config.project_features
 
 

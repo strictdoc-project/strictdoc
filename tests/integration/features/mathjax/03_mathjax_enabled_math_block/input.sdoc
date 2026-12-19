@@ -3,7 +3,7 @@ TITLE: Hello math!
 
 [TEXT]
 STATEMENT: >>>
-When the ``MATHJAX`` feature is enabled, we support the sphinx math syntax. 
+StrictDoc supports the Sphinx math syntax.
 <<<
 
 [[SECTION]]

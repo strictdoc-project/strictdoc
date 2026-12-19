@@ -8,4 +8,3 @@ CHECK: Export completed.
 CHECK: DEPRECATION: This project has the following issues:
 CHECK: Issue #1
 CHECK: The MERMAID feature is now enabled by default
-CHECK-NOT: The MATHJAX feature

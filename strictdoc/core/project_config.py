@@ -109,8 +109,6 @@ class ProjectFeature(str, Enum):
     TRACEABILITY_SCREEN = "TRACEABILITY_SCREEN"
     DEEP_TRACEABILITY_SCREEN = "DEEP_TRACEABILITY_SCREEN"
 
-    MATHJAX = "MATHJAX"
-
     # Experimental features.
     SEARCH = "SEARCH"
     HTML2PDF = "HTML2PDF"
@@ -135,7 +133,6 @@ class ProjectFeature(str, Enum):
 # Features that are now enabled by default and are no longer needed in the
 # project configuration. ALL_FEATURES does not activate these features.
 DEPRECATED_FEATURES: List[str] = [
-    ProjectFeature.MATHJAX,
     ProjectFeature.MERMAID,
 ]
 
@@ -924,12 +921,6 @@ class ProjectConfig:
         if export_config.disable_ssl_check:
             self.html2pdf_disable_ssl_check = True
 
-        if (
-            export_config.enable_mathjax
-            and ProjectFeature.MATHJAX not in self.project_features
-        ):
-            self.project_features.append(ProjectFeature.MATHJAX)
-
         if export_config.reqif_profile is not None:
             self.reqif_profile = export_config.reqif_profile
 
@@ -964,15 +955,6 @@ class ProjectConfig:
             print(  # noqa: T201
                 "warning: defining source_nodes without enabling REQUIREMENT_TO_SOURCE_TRACEABILITY "
                 "has no effect"
-            )
-
-        if ProjectFeature.MATHJAX in self.project_features:
-            DEPRECATION_ENGINE.add_message(
-                "MATHJAX_feature_deprecated",
-                "The MATHJAX feature is now enabled by default and no longer "
-                "needs to be listed in the project configuration. "
-                "Please remove it from the project_features list in your "
-                "strictdoc_config.py file.",
             )
 
         if ProjectFeature.MERMAID in self.project_features:

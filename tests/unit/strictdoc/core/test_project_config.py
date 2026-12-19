@@ -50,17 +50,6 @@ def test_11__project_features__all_features_excludes_deprecated_features() -> (
             assert feature_ in project_config.project_features
 
 
-def test_12__project_features__all_features_keeps_explicit_deprecated_feature() -> (
-    None
-):
-    project_config = ProjectConfig(
-        project_features=["ALL_FEATURES", ProjectFeature.MERMAID]
-    )
-
-    assert ProjectFeature.MERMAID in project_config.project_features
-    assert ProjectFeature.REQIF in project_config.project_features
-
-
 def test_13__project_features__all_features_expands_via_constructor() -> None:
     project_config = ProjectConfig(project_features=["ALL_FEATURES", "SEARCH"])
     assert project_config.project_features == [

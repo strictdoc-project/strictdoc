@@ -13,14 +13,29 @@
   <script src="{{ view_object.render_static_url('project_tree_preserve_scroll.js') }}"></script>
   <script src="{{ view_object.render_static_url('toc_highlighting.js') }}"></script>
 
+  {# ================================================================ #}
+  {# MathJax                                                          #}
+  {# ================================================================ #}
   <script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
-    <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
-    <script>
-      mermaid.initialize({ startOnLoad: false });
-    </script>
-    <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
-    <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
-    <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
+
+  {# ================================================================ #}
+  {# Mermaid                                                          #}
+  {# ================================================================ #}
+  <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false });
+  </script>
+
+  {# ================================================================ #}
+  {# PlantUML                                                         #}
+  {# ================================================================ #}
+  <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
+  <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
+  <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
+
+  {# ================================================================ #}
+  {# HTML2PDF                                                         #}
+  {# ================================================================ #}
   {%- if view_object.project_config.is_activated_html2pdf() -%}
   <script
     data-init="manual"

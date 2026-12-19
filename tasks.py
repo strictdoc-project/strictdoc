@@ -1329,10 +1329,6 @@ def release_pyinstaller(
     # This behavior is not surprising because that's how the uvicorn loads the
     # application separately from the parent process.
     #
-    # Compatibility modules can be imported by user-provided statistics
-    # generators at runtime. PyInstaller cannot discover these imports
-    # statically because the generators live outside of StrictDoc's package.
-    #
     # --hidden-import strictdoc.api is needed for the same reason:
     # strictdoc.api is never imported anywhere inside StrictDoc's own
     # package (only by dynamically-loaded, external files such as a
@@ -1349,10 +1345,6 @@ def release_pyinstaller(
             --distpath {path_to_pyi_dist}
             --hidden-import strictdoc.api
             --hidden-import strictdoc.formats.rst.strictdoc_lexer
-            --hidden-import strictdoc.core.statistics.metric
-            --hidden-import strictdoc.export.html.generators.project_statistics
-            --hidden-import strictdoc.export.html.generators.view_objects.project_statistics_view_object
-            --hidden-import strictdoc.export.html.generators.view_objects.project_tree_stats
             --hidden-import strictdoc.server.app
             {html_template_data_options}
             {html_static_data_options}

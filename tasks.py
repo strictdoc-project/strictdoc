@@ -256,7 +256,7 @@ def screencast_server(
     project reused across restarts) when intentionally editing them.
     """
 
-    focus_argument = f"--focus {focus}" if focus is not None else ""
+    focus_argument = f'--focus "{focus}"' if focus is not None else ""
     edit_argument = "--edit" if edit else ""
 
     run_invoke_with_uv(
@@ -285,7 +285,7 @@ def docs(context: invoke.Context) -> None:
 def test_unit_server(
     context: invoke.Context, focus: Optional[str] = None
 ) -> None:
-    focus_argument = f"-k {focus}" if focus is not None else ""
+    focus_argument = f'-k "{focus}"' if focus is not None else ""
 
     Path(TEST_REPORTS_DIR).mkdir(parents=True, exist_ok=True)
 
@@ -391,7 +391,7 @@ def test_end2end(
     )
     shard_argument = f"--strictdoc-shard={shard}" if shard else ""
 
-    focus_argument = f"-k {focus}" if focus is not None else ""
+    focus_argument = f'-k "{focus}"' if focus is not None else ""
     exit_first_argument = "--exitfirst" if exit_first else ""
     headless_argument = "--headless2" if headless and not headed else "--gui"
     # pytest-xdist does not support --capture=no: the output that a worker
@@ -450,7 +450,7 @@ def test_screencast(
     or (re)recording of the corresponding .webm videos with --record-video.
     """
 
-    focus_argument = f"-k {focus}" if focus is not None else ""
+    focus_argument = f'-k "{focus}"' if focus is not None else ""
     record_video_argument = "--strictdoc-record-video" if record_video else ""
 
     Path(TEST_REPORTS_DIR).mkdir(parents=True, exist_ok=True)
@@ -484,7 +484,7 @@ def screencast_optimize_video(
     recordings this reads from.
     """
 
-    focus_argument = f"--focus {focus}" if focus is not None else ""
+    focus_argument = f'--focus "{focus}"' if focus is not None else ""
 
     run_invoke(
         context, f"python tests/screencast/optimize_video.py {focus_argument}"
@@ -505,7 +505,7 @@ def test_unit(
 
     Path(TEST_REPORTS_DIR).mkdir(parents=True, exist_ok=True)
 
-    focus_argument = f"-k {focus}" if focus is not None else ""
+    focus_argument = f'-k "{focus}"' if focus is not None else ""
     output_argument = "--capture=no" if output else ""
 
     cwd = str(Path.cwd())
@@ -654,7 +654,7 @@ def test_integration(
         )
 
     debug_opts = "-vv --show-all" if debug else ""
-    focus_or_none = f"--filter {focus}" if focus else ""
+    focus_or_none = f'--filter "{focus}"' if focus else ""
     fail_first_argument = "--max-failures 1" if fail_first else ""
     junit_xml_report_argument = (
         "--xunit-xml-output build/test_reports/tests_integration_html2pdf.lit.junit.xml"

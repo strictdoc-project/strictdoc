@@ -1660,3 +1660,70 @@ Some prose.
     assert isinstance(section_from_output, SDocNode)
     assert section_from_output.node_type == "SECTION"
     assert section_from_output.reserved_uid == "SECT-1"
+
+
+def test_043_sdoc_to_markdown_collapses_consecutive_empty_lines() -> None:
+    """
+    Write consecutive empty lines of an SDoc field as one empty line.
+
+    The Markdown reader rejects two or more consecutive empty lines outside
+    code blocks and blockquotes. Code blocks keep their empty lines.
+    """
+
+    input_sdoc = """\
+[DOCUMENT]
+TITLE: Blank lines
+
+[REQUIREMENT]
+UID: REQ-1
+TITLE: Requirement with two empty lines
+STATEMENT: >>>
+First paragraph.
+
+
+Second paragraph after two empty lines.
+
+```
+code
+
+
+kept
+```
+<<<
+
+[TEXT]
+STATEMENT: >>>
+Text one.
+
+
+
+Text two.
+<<<
+"""
+
+    expected_markdown = """\
+# Blank lines
+
+## Requirement with two empty lines
+
+**UID**: REQ-1
+
+**Statement**:
+
+First paragraph.
+
+Second paragraph after two empty lines.
+
+```
+code
+
+
+kept
+```
+
+Text one.
+
+Text two.
+"""
+
+    _assert_sdoc_to_markdown_roundtrip(input_sdoc, expected_markdown)

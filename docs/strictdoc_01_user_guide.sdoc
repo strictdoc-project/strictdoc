@@ -1339,12 +1339,9 @@ the table of contents and the document structure:
    |                    | in the same way as a comment.                        |
    +--------------------+------------------------------------------------------+
    | RELATIONS          | StrictDoc relies on this field to link requirements  |
-   | (previously REFS)  | together and build traceability information. This    |
+   |                    | together and build traceability information. This    |
    |                    | field must be declared after all other fields of a   |
    |                    | node.                                                |
-   |                    |                                                      |
-   |                    | Note: The ``REFS`` field is deprecated and replaced  |
-   |                    | with ``RELATIONS``.                                  |
    +--------------------+------------------------------------------------------+
 <<<
 

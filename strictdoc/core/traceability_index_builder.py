@@ -76,7 +76,6 @@ from strictdoc.formats.sdoc_source_code.caching_reader import (
     SourceFileTraceabilityCachingReader,
 )
 from strictdoc.helpers.cast import assert_cast
-from strictdoc.helpers.deprecation_engine import DEPRECATION_ENGINE
 from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.file_modification_time import (
     get_file_modification_time,
@@ -420,17 +419,6 @@ class TraceabilityIndexBuilder:
                 document.meta.input_doc_full_path,
                 document.meta.output_document_full_path,
             )
-
-            if document.config.view_style_tag == "REQUIREMENT_STYLE":
-                DEPRECATION_ENGINE.add_message(
-                    "DEPRECATED_REQUIREMENT_STYLE",
-                    "WARNING: REQUIREMENT_STYLE is deprecated. Replace it to VIEW_STYLE.",
-                )
-            if document.config.node_in_toc_tag == "REQUIREMENT_IN_TOC":
-                DEPRECATION_ENGINE.add_message(
-                    "DEPRECATED_REQUIREMENT_IN_TOC",
-                    "WARNING: REQUIREMENT_IN_TOC is deprecated. Replace it to NODE_IN_TOC.",
-                )
 
             #
             # First, resolve all grammars that are imported from grammar files.

@@ -1,7 +1,7 @@
 import os.path
 import re
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Union, cast
+from typing import Callable, Dict, List, Optional, Union, cast
 
 from textx import TextXSyntaxError, get_model
 
@@ -70,7 +70,6 @@ class SDocParsingProcessor:
             "DocumentGrammar": self.process_document_grammar,
             "GrammarElement": self.process_document_grammar_element,
             "DocumentView": self.process_document_view,
-            "SDocSection": self.process_section,
             "DocumentFromFile": self.process_document_from_file,
             "SDocCompositeNode": self.process_requirement,
             "SDocNode": self.process_requirement,
@@ -127,13 +126,6 @@ class SDocParsingProcessor:
         )
         document_view.ng_line_start = line_start
         document_view.ng_col_start = col_start
-
-    def process_section(self, _: Any) -> None:
-        msg = """
-[SECTION] elements are no longer supported by StrictDoc. See the migration guide for more details:\n"
-"https://strictdoc.readthedocs.io/en/latest/latest/docs/strictdoc_01_user_guide.html#SECTION-UG-NODE-MIGRATION."
-"""
-        raise StrictDocException(msg)
 
     def process_document_from_file(
         self, document_from_file: DocumentFromFile

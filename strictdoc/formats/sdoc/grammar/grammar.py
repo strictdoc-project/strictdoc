@@ -161,22 +161,8 @@ DocumentCustomMetadataKey: /[a-zA-Z_][a-zA-Z0-9_-]*/;
 """
 
 SECTION_GRAMMAR = rf"""
-SDocSection[noskipws]:
-  '[SECTION]'
-  '\n'
-  ('MID: ' mid = SingleLineString '\n')?
-  ('UID: ' uid = /{REGEX_UID}/ '\n')?
-  ('LEVEL: ' custom_level = SingleLineString '\n')?
-  'TITLE: ' title = SingleLineString '\n'
-  ('PREFIX: ' requirement_prefix = SingleLineString '\n')?
-  section_contents *= SectionOrRequirement
-  '\n'
-  '[/SECTION]'
-  '\n'
-;
-
 SectionOrRequirement[noskipws]:
-  '\n' (SDocSection | SDocCompositeNode | SDocNode | DocumentFromFile)
+  '\n' (SDocCompositeNode | SDocNode | DocumentFromFile)
 ;
 
 DocumentFromFile[noskipws]:

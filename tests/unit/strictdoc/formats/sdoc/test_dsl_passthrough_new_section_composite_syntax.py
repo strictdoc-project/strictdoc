@@ -8,7 +8,7 @@ from strictdoc.formats.sdoc.reader import SDReader
 from strictdoc.helpers.exception import StrictDocException
 
 
-def test_010_multiple_sections() -> None:
+def test_010_old_section_syntax_is_a_syntax_error() -> None:
     input_sdoc = """\
 [DOCUMENT]
 TITLE: Test Doc
@@ -42,7 +42,5 @@ This is a statement 3
         _ = reader.read(input_sdoc)
 
     assert exc_info.type is StrictDocException
-    assert (
-        "[SECTION] elements are no longer supported by StrictDoc. "
-        "See the migration guide for more details:"
-    ) in exc_info.value.args[0]
+    # The syntax error points to the first [SECTION] line.
+    assert "TextXSyntaxError: None:4:2:" in exc_info.value.args[0]

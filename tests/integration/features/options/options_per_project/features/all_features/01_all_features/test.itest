@@ -1,0 +1,11 @@
+#
+# ALL_FEATURES activates all features without deprecation warnings. MathJax
+# renders RST math.
+#
+
+RUN: %strictdoc export %S --formats=html --output-dir %T | filecheck %s --dump-input=fail
+CHECK: Export completed.
+CHECK-NOT: DEPRECATION
+
+RUN: %cat %T/html/01_all_features/input.sdoc.html | filecheck %s --check-prefix CHECK-HTML
+CHECK-HTML: <span class="math notranslate nohighlight">\( a^2 + b^2 = c^2 \)</span>

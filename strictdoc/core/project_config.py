@@ -109,8 +109,6 @@ class ProjectFeature(str, Enum):
     TRACEABILITY_SCREEN = "TRACEABILITY_SCREEN"
     DEEP_TRACEABILITY_SCREEN = "DEEP_TRACEABILITY_SCREEN"
 
-    MATHJAX = "MATHJAX"
-
     # Experimental features.
     SEARCH = "SEARCH"
     HTML2PDF = "HTML2PDF"
@@ -121,7 +119,6 @@ class ProjectFeature(str, Enum):
     TRACEABILITY_MATRIX_SCREEN = "TRACEABILITY_MATRIX_SCREEN"
     REQUIREMENT_TO_SOURCE_TRACEABILITY = "REQUIREMENT_TO_SOURCE_TRACEABILITY"
 
-    MERMAID = "MERMAID"
     NESTOR = "NESTOR"
     DRAWIO = "DRAWIO"
 
@@ -130,14 +127,6 @@ class ProjectFeature(str, Enum):
     @staticmethod
     def all() -> List[str]:
         return list(map(lambda c: c.value, ProjectFeature))
-
-
-# Features that are now enabled by default and are no longer needed in the
-# project configuration. ALL_FEATURES does not activate these features.
-DEPRECATED_FEATURES: List[str] = [
-    ProjectFeature.MATHJAX,
-    ProjectFeature.MERMAID,
-]
 
 
 # The StrictDoc server serves a local draw.io editor (drawio_editor="local"
@@ -612,9 +601,8 @@ class ProjectConfig:
         """
         Validate project_features and expand the ALL_FEATURES sentinel.
 
-        ALL_FEATURES expands into the ProjectFeature list without
-        DEPRECATED_FEATURES, preserving any explicitly listed deprecated
-        features and custom Feature instances.
+        ALL_FEATURES expands into the ProjectFeature list, preserving any
+        custom Feature instances.
         Called both from __init__ (a project_features constructor argument)
         and from validate_and_finalize() (a project_features attribute
         assigned after construction, as done by an extending create_config()
@@ -634,27 +622,12 @@ class ProjectConfig:
             )
 
         if ProjectFeature.ALL_FEATURES in project_features:
-            # A deprecated feature stays active only if the user lists it
-            # explicitly. In that case, the deprecation warning is printed.
-            explicit_deprecated_features = [
-                feature_
-                for feature_ in project_features
-                if feature_ in DEPRECATED_FEATURES
-            ]
             custom_features = [
                 feature_
                 for feature_ in project_features
                 if isinstance(feature_, Feature)
             ]
-            return [
-                *(
-                    feature_
-                    for feature_ in ProjectFeature.all()
-                    if feature_ not in DEPRECATED_FEATURES
-                ),
-                *explicit_deprecated_features,
-                *custom_features,
-            ]
+            return [*ProjectFeature.all(), *custom_features]
 
         return project_features
 
@@ -924,12 +897,6 @@ class ProjectConfig:
         if export_config.disable_ssl_check:
             self.html2pdf_disable_ssl_check = True
 
-        if (
-            export_config.enable_mathjax
-            and ProjectFeature.MATHJAX not in self.project_features
-        ):
-            self.project_features.append(ProjectFeature.MATHJAX)
-
         if export_config.reqif_profile is not None:
             self.reqif_profile = export_config.reqif_profile
 
@@ -964,24 +931,6 @@ class ProjectConfig:
             print(  # noqa: T201
                 "warning: defining source_nodes without enabling REQUIREMENT_TO_SOURCE_TRACEABILITY "
                 "has no effect"
-            )
-
-        if ProjectFeature.MATHJAX in self.project_features:
-            DEPRECATION_ENGINE.add_message(
-                "MATHJAX_feature_deprecated",
-                "The MATHJAX feature is now enabled by default and no longer "
-                "needs to be listed in the project configuration. "
-                "Please remove it from the project_features list in your "
-                "strictdoc_config.py file.",
-            )
-
-        if ProjectFeature.MERMAID in self.project_features:
-            DEPRECATION_ENGINE.add_message(
-                "MERMAID_feature_deprecated",
-                "The MERMAID feature is now enabled by default and no longer "
-                "needs to be listed in the project configuration. "
-                "Please remove it from the project_features list in your "
-                "strictdoc_config.py file.",
             )
 
         #

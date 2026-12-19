@@ -1,5 +1,4 @@
 from strictdoc.core.project_config import (
-    DEPRECATED_FEATURES,
     ProjectConfig,
     ProjectFeature,
 )
@@ -37,12 +36,10 @@ def test_01_project_features_display_shows_feature_handles() -> None:
     )
 
 
-def test_02_project_features_display_hides_nestor_and_deprecated() -> None:
+def test_02_project_features_display_hides_nestor() -> None:
     project_config = ProjectConfig(
         project_features=[
             ProjectFeature.NESTOR,
-            ProjectFeature.MATHJAX,
-            "MERMAID",
             ProjectFeature.SEARCH,
         ]
     )
@@ -53,9 +50,7 @@ def test_02_project_features_display_hides_nestor_and_deprecated() -> None:
 
 
 def test_03_project_features_display_all_features() -> None:
-    project_config = ProjectConfig(
-        project_features=["ALL_FEATURES", ProjectFeature.MATHJAX]
-    )
+    project_config = ProjectConfig(project_features=["ALL_FEATURES"])
 
     view_object = create_view_object(project_config)
 
@@ -63,8 +58,6 @@ def test_03_project_features_display_all_features() -> None:
     assert displayed_features.startswith("<b>ALL_FEATURES:</b><br/> ")
     assert ProjectFeature.SEARCH.value in displayed_features
     assert ProjectFeature.NESTOR.value not in displayed_features
-    for feature_ in DEPRECATED_FEATURES:
-        assert feature_ not in displayed_features
 
 
 def test_04_split_path_for_display_keeps_relative_path_whole() -> None:

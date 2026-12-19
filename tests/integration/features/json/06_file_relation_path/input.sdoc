@@ -1,0 +1,17 @@
+[DOCUMENT]
+TITLE: File relation path
+
+[REQUIREMENT]
+UID: REQ-001
+TITLE: Parent requirement
+STATEMENT: The parent requirement.
+
+[REQUIREMENT]
+UID: REQ-002
+TITLE: Requirement with relations
+STATEMENT: The requirement links to a parent and to a file.
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-001
+- TYPE: File
+  PATH: file.py

@@ -12,19 +12,19 @@ CHECK-JSON:      "TITLE": "Requirement with file relations",
 CHECK-JSON:      "RELATIONS": [
 CHECK-JSON-NEXT:   {
 CHECK-JSON-NEXT:     "TYPE": "File",
-CHECK-JSON-NEXT:     "VALUE": "file.py"
+CHECK-JSON-NEXT:     "PATH": "file.py"
 CHECK-JSON-NEXT:   },
 CHECK-JSON-NEXT:   {
 CHECK-JSON-NEXT:     "TYPE": "File",
 CHECK-JSON-NEXT:     "ROLE": "Implementation",
-CHECK-JSON-NEXT:     "VALUE": "file.py",
+CHECK-JSON-NEXT:     "PATH": "file.py",
 CHECK-JSON-NEXT:     "ELEMENT": "function",
 CHECK-JSON-NEXT:     "ID": "hello_world",
 CHECK-JSON-NEXT:     "HASH": "abc123"
 CHECK-JSON-NEXT:   },
 CHECK-JSON-NEXT:   {
 CHECK-JSON-NEXT:     "TYPE": "File",
-CHECK-JSON-NEXT:     "VALUE": "file.c",
+CHECK-JSON-NEXT:     "PATH": "file.c",
 CHECK-JSON-NEXT:     "LINE_RANGE": "2, 4"
 CHECK-JSON-NEXT:   }
 CHECK-JSON-NEXT: ]

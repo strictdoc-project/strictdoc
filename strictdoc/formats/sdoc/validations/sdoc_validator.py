@@ -259,7 +259,7 @@ class SDocValidator:
                 )
                 grammar_field = next(grammar_fields_iterator, None)
 
-        # REFS validation.
+        # Relations validation.
         for reference in requirement.relations:
             if not grammar_element.has_relation_type_role(
                 relation_type=reference.ref_type,

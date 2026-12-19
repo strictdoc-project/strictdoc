@@ -1,6 +1,5 @@
 import json
 import os.path
-from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, List, Tuple, Union
 
@@ -26,11 +25,6 @@ from strictdoc.helpers.cast import assert_cast
 
 if TYPE_CHECKING:
     from strictdoc.formats.sdoc.models.document_config import DocumentConfig
-
-
-class TAG(Enum):
-    REQUIREMENT = 1
-    COMPOSITE_REQUIREMENT = 2
 
 
 class JSONKey:

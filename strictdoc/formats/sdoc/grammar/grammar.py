@@ -50,17 +50,10 @@ AnchorTitle[noskipws]:
   /(["])[^"\r\n]+\1|[^,\]\r\n]+/
 ;
 
-// According to the Strict Grammar Rule #3, both SingleLineString and
-// MultiLineString can never be empty strings.
-// Both must eventualy start with a non-space character.
+// According to the Strict Grammar Rule #3, SingleLineString can never be an
+// empty string. It must start with a non-space character.
 SingleLineString:
   /{NEGATIVE_MULTILINE_STRING_START}\S[^\r\n]*/
-;
-
-MultiLineString[noskipws]:
-  />>>\r?\n/-
-    parts*=TextPart
-  /^<<</-
 ;
 
 FieldName[noskipws]:
@@ -177,10 +170,6 @@ DocumentFromFile[noskipws]:
   'FILE: ' file = /.+$/ '\n'
 ;
 
-ReservedKeyword[noskipws]:
-  'DOCUMENT' | 'GRAMMAR' | 'SECTION' | 'DOCUMENT_FROM_FILE'
-;
-
 SDocNode[noskipws]:
   '[' !/SECTION(?![A-Z_])/ node_type = RequirementType ']' '\n'
   fields += SDocNodeField
@@ -227,8 +216,4 @@ SDocNodeField[noskipws]:
     )
   )
 ;
-
-RequirementStatus[noskipws]:
-  'Draft' | 'Active' | 'Deleted';
-
 """

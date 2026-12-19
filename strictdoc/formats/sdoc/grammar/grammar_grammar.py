@@ -86,14 +86,6 @@ GrammarElementFieldTag[noskipws]:
   '    TYPE: Tag' '\n'
   '    REQUIRED: ' (required = BooleanChoice) '\n'
 ;
-
-ReferenceType[noskipws]:
-  ('ParentReqReference' | 'ChildReqReference' | 'FileReference')
-;
-
-ReferenceTypeXs[noskipws]:
-  /, /- ReferenceType
-;
 """
 
 GRAMMAR_WRAPPER = """

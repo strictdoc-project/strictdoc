@@ -122,7 +122,7 @@ class DocumentConfig:
         self.enable_mid: Optional[bool] = (
             True
             if enable_mid == "True"
-            else (False if root == "False" else None)
+            else (False if enable_mid == "False" else None)
         )
         self.relation_field: Optional[str] = (
             relation_field

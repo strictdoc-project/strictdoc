@@ -77,6 +77,11 @@ render the results frame.
 4\) A link to a node in an RST or HTML field escapes the title of the node.
 Before the fix, a title with HTML characters, for example ``A <B> C``, broke
 the HTML of the link. Links in Markdown fields already escaped the title.
+
+5\) Fixed: StrictDoc keeps the ``ENABLE_MID: False`` document option when it
+writes an SDoc file. Before the fix, StrictDoc read ``ENABLE_MID`` from the
+``ROOT`` option. As a result, StrictDoc dropped ``ENABLE_MID: False`` and added
+``ENABLE_MID: False`` to a document with ``ROOT: False``.
 <<<
 
 [[/SECTION]]

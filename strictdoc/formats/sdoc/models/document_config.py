@@ -101,7 +101,6 @@ class DocumentConfig:
         requirement_in_toc: Optional[str],
         default_view: Optional[str],
         custom_metadata: Optional[DocumentCustomMetadata],
-        view_style_tag: Optional[str] = None,
         node_in_toc_tag: Optional[str] = None,
     ) -> None:
         self.parent = parent
@@ -142,8 +141,6 @@ class DocumentConfig:
 
         # The VIEW_STYLE option: Narrative, Inline, Table, Zebra or Plain.
         self.requirement_style: Optional[str] = requirement_style
-        self.view_style_tag: Optional[str] = view_style_tag
-
         self.requirement_in_toc: Optional[str] = requirement_in_toc
         self.node_in_toc_tag: Optional[str] = node_in_toc_tag
 

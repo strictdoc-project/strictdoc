@@ -7,7 +7,7 @@ TITLE: Requirement Title #1
 STATEMENT: Requirement Statement #1
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
+  PATH: file.py
 
 [REQUIREMENT]
 UID: REQ-002

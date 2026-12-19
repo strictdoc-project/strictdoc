@@ -30,4 +30,4 @@ RATIONALE: Required to ensure predictable behavior on system power-up.
 VERIFICATION_METHOD: LLT
 RELATIONS:
 - TYPE: File
-  VALUE: try/try.c
+  PATH: try/try.c

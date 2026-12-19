@@ -30,7 +30,7 @@ TITLE: Requirement 1
 STATEMENT: REQ-1 references forward to file.adb:foo by file relation.
 RELATIONS:
 - TYPE: File
-  VALUE: file.adb
+  PATH: file.adb
 
 [REQUIREMENT]
 UID: REQ-2

@@ -45,7 +45,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-HIGH-REQS-MANAGEMENT
 - TYPE: File
-  VALUE: strictdoc/backend/sdoc/grammar/grammar.py
+  PATH: strictdoc/backend/sdoc/grammar/grammar.py
 
 [REQUIREMENT]
 UID: SDOC-HIGH-REQS-MANAGEMENT

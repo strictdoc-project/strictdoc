@@ -7,7 +7,7 @@ TITLE: Requirement to source reference
 STATEMENT: This requirement references the whole file from requirements.
 RELATIONS:
 - TYPE: File
-  VALUE: file.st
+  PATH: file.st
 
 [REQUIREMENT]
 UID: REQ-002
@@ -20,7 +20,7 @@ TITLE: Requirement to source range reference
 STATEMENT: This requirement references a range in the file from the requirement.
 RELATIONS:
 - TYPE: File
-  VALUE: file.st
+  PATH: file.st
   LINE_RANGE: 2, 4
 
 [REQUIREMENT]

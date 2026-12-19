@@ -1719,7 +1719,7 @@ The ``RELATIONS`` field is used to connect requirements to each other:
     - TYPE: Parent
       VALUE: REQ-001
     - TYPE: File
-      VALUE: /full/path/file.py
+      PATH: /full/path/file.py
 
 The supported relation types are: ``Parent``, ``Child``, and ``File``. To be
 used in a requirement, the relations must be first registered in the document
@@ -1733,9 +1733,9 @@ requirements by adding multiple ``TYPE``/``VALUE`` items. Defining circular
 references e.g. ``Req-A`` ⇒ ``Req-B`` ⇒ ``Reg-C`` ⇒ ``Req-A`` results in
 validation errors and must be avoided.
 
-The ``TYPE: File``-``VALUE`` attribute contains a filename referencing the
-implementation of (parts of) this requirement. A requirement may add multiple
-file references requirements by adding multiple ``TYPE: File``-``VALUE`` items.
+The ``PATH`` attribute of a ``TYPE: File`` relation contains the path to a
+file that implements a part of this requirement. A requirement can reference
+multiple files with multiple ``TYPE: File`` items.
 
 .. note::
 
@@ -2151,7 +2151,7 @@ Example:
     - TYPE: Parent
       VALUE: REQ-001
     - TYPE: File
-      VALUE: /full/path/file.py
+      PATH: /full/path/file.py
 <<<
 
 [[/SECTION]]
@@ -3715,7 +3715,7 @@ type ``File``.
     UID: REQ-001
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
+      PATH: file.py
     TITLE: File reference
     STATEMENT: This requirement references the file.
 
@@ -3729,7 +3729,7 @@ type ``File``.
     STATEMENT: This requirement references the file.py file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
+      PATH: file.py
       LINE_RANGE: 2, 4
 
 **3\) Linking a requirement to language items in a source file**
@@ -3742,17 +3742,21 @@ type ``File``.
     STATEMENT: This requirement references a function in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
-      FUNCTION: hello_world
+      PATH: file.py
+      ELEMENT: function
+      ID: hello_world
     - TYPE: File
-      VALUE: file.c
-      FUNCTION: Foo.hello_world_2
+      PATH: file.c
+      ELEMENT: function
+      ID: Foo.hello_world_2
     - TYPE: File
-      VALUE: file.rs
-      FUNCTION: <file::FooTuple as file::FooTrait>::bar
+      PATH: file.rs
+      ELEMENT: function
+      ID: <file::FooTuple as file::FooTrait>::bar
     - TYPE: File
-      VALUE: Rig/Check.mo
-      FUNCTION: Rig.Check.req1Check
+      PATH: Rig/Check.mo
+      ELEMENT: function
+      ID: Rig.Check.req1Check
 
 .. note::
 
@@ -3761,7 +3765,7 @@ type ``File``.
     For linking to any Rust identifier, `canonical paths`_ for a single file are used.
     A link to a Modelica class or component uses the fully qualified
     Modelica name, which starts with the package of the ``within`` clause.
-    ``FUNCTION`` and ``CLASS`` both link to classes and components.
+    ``ELEMENT: function`` and ``ELEMENT: class`` both link to classes and components.
     To show a link to a component as a component, use
     ``ELEMENT: component``. See the example below.
 
@@ -3777,8 +3781,9 @@ type ``File``.
     STATEMENT: This requirement references a class in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
-      CLASS: Foo
+      PATH: file.py
+      ELEMENT: class
+      ID: Foo
 
 **5\) Linking a requirement to a component in a source file (Modelica only)**
 
@@ -3790,12 +3795,12 @@ type ``File``.
     STATEMENT: This requirement references a component in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: Rig/Check.mo
+      PATH: Rig/Check.mo
       ELEMENT: component
       ID: Rig.Check.req1Check
 
-StrictDoc shows this link as ``component Rig.Check.req1Check``. A
-``FUNCTION`` relation to the same component shows as
+StrictDoc shows this link as ``component Rig.Check.req1Check``. A relation
+with ``ELEMENT: function`` to the same component shows as
 ``function Rig.Check.req1Check()``.
 <<<
 
@@ -3822,8 +3827,8 @@ To establish a forward link with a role from an SDoc node to a source file:
     STATEMENT: Bar
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
       ROLE: Test
+      PATH: file.py
 
 To establish a backward link from a source file to an SDoc node:
 

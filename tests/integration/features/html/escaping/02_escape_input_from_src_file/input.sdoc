@@ -8,7 +8,7 @@ Source files are external input, their content must be HTML escaped.
 <<<
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
+  PATH: file.py
 - TYPE: File
-  VALUE: file.py
+  PATH: file.py
   LINE_RANGE: 6, 7

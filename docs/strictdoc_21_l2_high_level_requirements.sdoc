@@ -398,15 +398,15 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-88
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/grammar/grammar.py
+  PATH: strictdoc/formats/sdoc/grammar/grammar.py
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/grammar/grammar_builder.py
+  PATH: strictdoc/formats/sdoc/grammar/grammar_builder.py
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/reader.py
+  PATH: strictdoc/formats/sdoc/reader.py
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/writer.py
+  PATH: strictdoc/formats/sdoc/writer.py
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/processor.py
+  PATH: strictdoc/formats/sdoc/processor.py
 
 [REQUIREMENT]
 MID: 1f147feed60245378de2e099facd196d
@@ -424,16 +424,16 @@ of the SDoc bi-directional import/export corruption.
 RELATIONS:
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough.py
+  PATH: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_document_views.py
+  PATH: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_document_views.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_grammar.py
+  PATH: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_grammar.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_relations.py
+  PATH: tests/unit/strictdoc/formats/sdoc/test_dsl_passthrough_relations.py
 - TYPE: Parent
   VALUE: SDOC-SSS-94
 
@@ -564,9 +564,9 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-52
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/grammar_reader.py
+  PATH: strictdoc/formats/sdoc/grammar_reader.py
 - TYPE: File
-  VALUE: strictdoc/formats/sdoc/grammar/grammar_grammar.py
+  PATH: strictdoc/formats/sdoc/grammar/grammar_grammar.py
 
 [REQUIREMENT]
 MID: 5405c74a9eba4e9193007f01ea98bc85
@@ -646,7 +646,7 @@ RELATIONS:
   VALUE: SDOC-SSS-55
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/sdoc/grammar/type_system.py
+  PATH: strictdoc/formats/sdoc/grammar/type_system.py
 - TYPE: Parent
   VALUE: SDOC-SSS-94
 
@@ -723,7 +723,7 @@ RELATIONS:
   VALUE: SDOC-SSS-47
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/core/tree_cycle_detector.py
+  PATH: strictdoc/core/tree_cycle_detector.py
 - TYPE: Parent
   VALUE: SDOC-SSS-94
 
@@ -835,7 +835,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-30
 - TYPE: File
-  VALUE: strictdoc/html/html_generator.py
+  PATH: strictdoc/html/html_generator.py
 
 [REQUIREMENT]
 MID: 37399be2a8ac46889e3437209f9dffa9
@@ -855,9 +855,9 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/server/app.py
+  PATH: strictdoc/server/app.py
 - TYPE: File
-  VALUE: strictdoc/server/routers/main_router.py
+  PATH: strictdoc/server/routers/main_router.py
 
 [REQUIREMENT]
 MID: f97dc050ddab4a08bf1689200118faaa
@@ -891,7 +891,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/html/_static/field_widgets.js
+  PATH: strictdoc/html/_static/field_widgets.js
 
 [REQUIREMENT]
 MID: 93321c779b8a4e94a13ee351115c325b
@@ -1161,10 +1161,10 @@ RELATIONS:
   VALUE: SDOC-SSS-80
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/core/analyzers/document_uid_analyzer.py
+  PATH: strictdoc/core/analyzers/document_uid_analyzer.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/cli/commands/manage_autouid_command.py
+  PATH: strictdoc/cli/commands/manage_autouid_command.py
 
 [REQUIREMENT]
 MID: 956371b6a7824d0b91caa5603faeeae2
@@ -1200,7 +1200,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/html/_static/copy_to_clipboard.js
+  PATH: strictdoc/html/_static/copy_to_clipboard.js
 
 [REQUIREMENT]
 MID: fa7fd8fd3a694d8e93953fd60e19fdde
@@ -1214,7 +1214,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/html/_static/table_editor.js
+  PATH: strictdoc/html/_static/table_editor.js
 
 [REQUIREMENT]
 MID: dc965b1181404f2cbbcf69a19a2ae437
@@ -1240,7 +1240,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-80
 - TYPE: File
-  VALUE: strictdoc/html/_static/drawio_widget.js
+  PATH: strictdoc/html/_static/drawio_widget.js
 
 [[/SECTION]]
 
@@ -1261,7 +1261,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-73
 - TYPE: File
-  VALUE: strictdoc/features/table/generator.py
+  PATH: strictdoc/features/table/generator.py
 
 [[/SECTION]]
 
@@ -1760,16 +1760,16 @@ RELATIONS:
   VALUE: SDOC-SSS-72
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/sdoc_source_code/grammar.py
+  PATH: strictdoc/formats/sdoc_source_code/grammar.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/sdoc_source_code/reader.py
+  PATH: strictdoc/formats/sdoc_source_code/reader.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/sdoc_source_code/models/range_marker.py
+  PATH: strictdoc/formats/sdoc_source_code/models/range_marker.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/sdoc_source_code/models/source_file_info.py
+  PATH: strictdoc/formats/sdoc_source_code/models/source_file_info.py
 
 [REQUIREMENT]
 MID: 61c25cab106e4283b2c6d64bf1db96b2
@@ -1990,10 +1990,10 @@ RELATIONS:
   VALUE: SDOC-SSS-60
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/excel/export/excel_generator.py
+  PATH: strictdoc/formats/excel/export/excel_generator.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/integration/features/excel/export/20_excel_export_multiple_docs/test.itest
+  PATH: tests/integration/features/excel/export/20_excel_export_multiple_docs/test.itest
 
 [REQUIREMENT]
 MID: 97b587f66dda402dbd58768e2740742f
@@ -2009,10 +2009,10 @@ RELATIONS:
   VALUE: SDOC-SSS-60
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/formats/excel/export/excel_generator.py
+  PATH: strictdoc/formats/excel/export/excel_generator.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: tests/integration/features/excel/export/20_excel_export_multiple_docs/test.itest
+  PATH: tests/integration/features/excel/export/20_excel_export_multiple_docs/test.itest
 
 [REQUIREMENT]
 MID: 5aa75848972249d5bec8a40812b99d86
@@ -2027,7 +2027,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-60
 - TYPE: File
-  VALUE: tests/integration/features/excel/export/03_custom_fields_to_export/test.itest
+  PATH: tests/integration/features/excel/export/03_custom_fields_to_export/test.itest
 
 [[/SECTION]]
 
@@ -2055,10 +2055,10 @@ RELATIONS:
   VALUE: SDOC-SSS-32
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/cli/main.py
+  PATH: strictdoc/cli/main.py
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/cli/cli_arg_parser.py
+  PATH: strictdoc/cli/cli_arg_parser.py
 
 [[/SECTION]]
 
@@ -2398,7 +2398,7 @@ RELATIONS:
   VALUE: SDOC-SSS-14
 - TYPE: File
   FORMAT: Sourcecode
-  VALUE: strictdoc/html/html_templates.py
+  PATH: strictdoc/html/html_templates.py
 
 [[/SECTION]]
 
@@ -2562,7 +2562,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-39
 - TYPE: File
-  VALUE: pyproject.toml
+  PATH: pyproject.toml
 
 [REQUIREMENT]
 MID: b22bf982e73246a79a5ba4ae653d21e5
@@ -2727,7 +2727,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-78
 - TYPE: File
-  VALUE: tasks.py
+  PATH: tasks.py
 
 [[/SECTION]]
 
@@ -2847,8 +2847,8 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SDOC-SSS-40
 - TYPE: File
-  VALUE: LICENSE
+  PATH: LICENSE
 - TYPE: File
-  VALUE: NOTICE
+  PATH: NOTICE
 
 [[/SECTION]]

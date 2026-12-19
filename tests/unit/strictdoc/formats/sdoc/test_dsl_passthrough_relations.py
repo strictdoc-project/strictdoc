@@ -121,18 +121,20 @@ This is a statement.
 <<<
 RELATIONS:
 - TYPE: File
-  VALUE: tools/testing/selftests/devmem/tests.c
+  PATH: tools/testing/selftests/devmem/tests.c
 - TYPE: File
-  VALUE: tools/testing/selftests/devmem/devmem.c
+  PATH: tools/testing/selftests/devmem/devmem.c
   LINE_RANGE: 27, 32
 - TYPE: File
   ROLE: TestDefinition
-  VALUE: tools/testing/selftests/devmem/devmem.c
-  FUNCTION: test_function
+  PATH: tools/testing/selftests/devmem/devmem.c
+  ELEMENT: function
+  ID: test_function
 - TYPE: File
   ROLE: TestDefinition
-  VALUE: tools/testing/selftests/devmem/devmem.c
-  CLASS: FooClass
+  PATH: tools/testing/selftests/devmem/devmem.c
+  ELEMENT: class
+  ID: FooClass
 """.lstrip()
 
     reader = SDReader()

@@ -7,7 +7,7 @@ TITLE: Whole file reference
 STATEMENT: This requirement references the whole file.
 RELATIONS:
 - TYPE: File
-  VALUE: file.cc
+  PATH: file.cc
 
 [REQUIREMENT]
 UID: REQ-002
@@ -15,7 +15,7 @@ TITLE: Source range reference
 STATEMENT: This requirement references a range in the file.
 RELATIONS:
 - TYPE: File
-  VALUE: file.cc
+  PATH: file.cc
 
 [REQUIREMENT]
 UID: REQ-003
@@ -23,4 +23,4 @@ TITLE: Source range reference
 STATEMENT: This requirement references a range in the file.
 RELATIONS:
 - TYPE: File
-  VALUE: file.cc
+  PATH: file.cc

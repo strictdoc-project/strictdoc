@@ -1251,24 +1251,6 @@ class ProjectConfig:
             return self.drawio_url
         return ProjectConfigDefault.DEFAULT_DRAWIO_URL
 
-    def is_activated_mathjax(self) -> bool:
-        # FIXME: Refactor Jinja templates to not rely on the MathJax feature
-        # flag, since MathJax is now a stable feature that is always included in
-        # the static assets.
-        return True
-
-    def is_activated_mermaid(self) -> bool:
-        # FIXME: Refactor Jinja templates to not rely on the Mermaid feature
-        # flag, since Mermaid is now a stable feature that is always included
-        # in the static assets.
-        return True
-
-    def is_activated_plantuml(self) -> bool:
-        # FIXME: Refactor Jinja templates to not rely on the PlantUML feature
-        # flag, since PlantUML is now a stable feature that is always
-        # included in the static assets.
-        return True
-
     def get_project_root_path(self) -> str:
         if self.input_paths is not None and len(self.input_paths) > 0:
             return self.input_paths[0]

@@ -23,24 +23,18 @@
   <script src="{{ view_object.render_static_url('action_button_guard.js') }}"></script>
   {%- endif -%}
 
-  {%- if view_object.project_config.is_activated_mathjax() -%}
   <script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
-  {%- endif -%}
 
-  {%- if view_object.project_config.is_activated_mermaid() -%}
     <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
     <script type="module">
       mermaid.initialize({ startOnLoad: true });
     </script>
-  {%- endif -%}
-  {%- if view_object.project_config.is_activated_plantuml() -%}
     <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
     <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
     <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
     <script>
       window.strictdocRenderPlantUML().catch(console.error);
     </script>
-  {%- endif -%}
   {{ super() }}
 {% endblock head_scripts %}
 {% block title %}{{ view_object.document.title }} - {{ view_object.get_page_title() }}{% endblock title %}

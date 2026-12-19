@@ -4,7 +4,6 @@
 #
 
 RUN: %strictdoc export %S --formats=html --output-dir %T | filecheck %s --dump-input=fail
-CHECK-NOT: SOURCE_FILE_LANGUAGE_PARSERS
 CHECK: Export completed.
 CHECK-NOT: DEPRECATION
 

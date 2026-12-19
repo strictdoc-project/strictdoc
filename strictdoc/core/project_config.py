@@ -120,7 +120,6 @@ class ProjectFeature(str, Enum):
     TREE_MAP_SCREEN = "TREE_MAP_SCREEN"
     TRACEABILITY_MATRIX_SCREEN = "TRACEABILITY_MATRIX_SCREEN"
     REQUIREMENT_TO_SOURCE_TRACEABILITY = "REQUIREMENT_TO_SOURCE_TRACEABILITY"
-    SOURCE_FILE_LANGUAGE_PARSERS = "SOURCE_FILE_LANGUAGE_PARSERS"
 
     MERMAID = "MERMAID"
     NESTOR = "NESTOR"
@@ -138,7 +137,6 @@ class ProjectFeature(str, Enum):
 DEPRECATED_FEATURES: List[str] = [
     ProjectFeature.MATHJAX,
     ProjectFeature.MERMAID,
-    ProjectFeature.SOURCE_FILE_LANGUAGE_PARSERS,
 ]
 
 
@@ -966,13 +964,6 @@ class ProjectConfig:
             print(  # noqa: T201
                 "warning: defining source_nodes without enabling REQUIREMENT_TO_SOURCE_TRACEABILITY "
                 "has no effect"
-            )
-
-        if ProjectFeature.SOURCE_FILE_LANGUAGE_PARSERS in self.project_features:
-            print(  # noqa: T201
-                "info: the SOURCE_FILE_LANGUAGE_PARSERS feature is no longer "
-                "experimental and is now enabled by default. "
-                "It can be safely removed from the project configuration."
             )
 
         if ProjectFeature.MATHJAX in self.project_features:

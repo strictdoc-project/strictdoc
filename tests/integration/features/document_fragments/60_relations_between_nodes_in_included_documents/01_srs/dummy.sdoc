@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: Dummy Software Requirements
-REQ_PREFIX: SRS-Dummy-
+PREFIX: SRS-Dummy-
 
 [GRAMMAR]
 IMPORT_FROM_FILE: _srs_grammar.sgra

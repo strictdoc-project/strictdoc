@@ -1,4 +1,3 @@
-from enum import Enum
 from typing import Optional
 
 from strictdoc.core.document_iterator import SDocDocumentIterator
@@ -10,12 +9,6 @@ from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.formats.sdoc.models.inline_link import InlineLink
 from strictdoc.formats.sdoc.models.node import SDocNode, SDocNodeField
 from strictdoc.helpers.rst import escape_str_after_inline_markup
-
-
-class TAG(Enum):
-    SECTION = 1
-    REQUIREMENT = 2
-    COMPOSITE_REQUIREMENT = 3
 
 
 class RSTWriter:

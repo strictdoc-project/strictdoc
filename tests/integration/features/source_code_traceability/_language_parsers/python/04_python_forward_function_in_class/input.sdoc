@@ -7,8 +7,9 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
-  FUNCTION: Foo.hello_world
+  PATH: file.py
+  ELEMENT: function
+  ID: Foo.hello_world
 
 [REQUIREMENT]
 UID: REQ-2
@@ -16,5 +17,6 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
-  FUNCTION: Foo.Bar.Baz.hello_world
+  PATH: file.py
+  ELEMENT: function
+  ID: Foo.Bar.Baz.hello_world

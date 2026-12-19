@@ -2,7 +2,7 @@
 @relation(SDOC-SRS-31, SDOC-SRS-101, scope=file)
 """
 
-from typing import Any, Optional, Tuple, Union
+from typing import Any, Optional, Tuple
 
 from strictdoc.formats.sdoc.models.grammar_element import ReferenceType
 from strictdoc.helpers.auto_described import auto_described
@@ -18,9 +18,6 @@ class FileEntry:
         g_file_format: Optional[str],
         g_file_path: str,
         g_line_range: Optional[str],
-        g_deprecated_file_path: Optional[str] = None,
-        function: Optional[str] = None,
-        clazz: Optional[str] = None,
         element: Optional[str] = None,
         id: Optional[str] = None,  # noqa: A002
         hash: Optional[str] = None,  # noqa: A002
@@ -29,14 +26,6 @@ class FileEntry:
 
         # Default: FileEntryFormat.SOURCECODE  # noqa: ERA001
         self.g_file_format: Optional[str] = g_file_format
-        self.g_deprecated_file_path: Optional[str] = None
-
-        if (
-            g_deprecated_file_path is not None
-            and len(g_deprecated_file_path) > 0
-        ):
-            g_file_path = g_deprecated_file_path
-            self.g_deprecated_file_path = g_deprecated_file_path
 
         # TODO: Might be worth to prohibit the use of Windows paths altogether.
         self.g_file_path: str = g_file_path
@@ -54,12 +43,6 @@ class FileEntry:
             if g_line_range is not None and len(g_line_range) > 0
             else None
         )
-        self.deprecated_function = (
-            function if function is not None and len(function) > 0 else None
-        )
-        self.deprecated_clazz = (
-            clazz if clazz is not None and len(clazz) > 0 else None
-        )
         _id = id if id is not None and len(id) > 0 else None
         element = element if element is not None and len(element) > 0 else None
         _hash = hash if hash is not None and len(hash) > 0 else None
@@ -75,44 +58,10 @@ class FileEntry:
             )
 
         self.id: Optional[str] = _id
-        if element is not None:
-            self.element: Optional[str] = element
-        elif self.deprecated_function is not None:
-            self.element = "function"
-            self.id = self.deprecated_function
-        elif self.deprecated_clazz is not None:
-            self.element = "class"
-            self.id = self.deprecated_clazz
-        else:
-            self.element = None
+        self.element: Optional[str] = element
 
         # Placeholder for drift-detection hash (no runtime functionality yet).
         self.hash: Optional[str] = _hash
-
-    def __setattr__(self, name: str, value: Union[str, Any]) -> None:
-        # Ignore legacy function and clazz from textX post-init. The attributes are already converted to
-        # during __init__.
-        if name in ("function", "clazz"):
-            return
-        object.__setattr__(self, name, value)
-
-    def function(self) -> Optional[str]:
-        if self.deprecated_function is not None:
-            return self.deprecated_function
-
-        if self.element == "function":
-            return self.id
-
-        return None
-
-    def clazz(self) -> Optional[str]:
-        if self.deprecated_clazz is not None:
-            return self.deprecated_clazz
-
-        if self.element == "class":
-            return self.id
-
-        return None
 
 
 class FileEntryFormat:

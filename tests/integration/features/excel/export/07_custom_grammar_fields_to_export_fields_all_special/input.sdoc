@@ -80,4 +80,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: REQ-002
 - TYPE: File
-  VALUE: src/samplefile.cpp
+  PATH: src/samplefile.cpp

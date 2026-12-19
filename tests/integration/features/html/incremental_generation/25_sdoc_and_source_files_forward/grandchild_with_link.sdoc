@@ -9,4 +9,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: REQ-CHILD
 - TYPE: File
-  VALUE: file_refs_grandchild.py
+  PATH: file_refs_grandchild.py

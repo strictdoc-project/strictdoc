@@ -7,5 +7,6 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.adb
-  FUNCTION: /Hello\.Hello_World_[34]/
+  PATH: file.adb
+  ELEMENT: function
+  ID: /Hello\.Hello_World_[34]/

@@ -5,4 +5,4 @@ TITLE: Hello world doc
 UID: REQ-001
 RELATIONS:
 - TYPE: File
-  VALUE: src1/test1.py
+  PATH: src1/test1.py

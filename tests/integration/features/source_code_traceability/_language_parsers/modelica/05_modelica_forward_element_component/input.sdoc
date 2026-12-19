@@ -7,7 +7,7 @@ TITLE: Test case 1
 STATEMENT: The check model checks the requirements.
 RELATIONS:
 - TYPE: File
-  VALUE: Rig.mo
+  PATH: Rig.mo
   ELEMENT: class
   ID: Rig.Check
 
@@ -17,6 +17,6 @@ TITLE: Requirement 1
 STATEMENT: The output rises.
 RELATIONS:
 - TYPE: File
-  VALUE: Rig.mo
+  PATH: Rig.mo
   ELEMENT: component
   ID: Rig.Check.req1Check

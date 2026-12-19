@@ -7,11 +7,13 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.robot
-  FUNCTION: My Test
+  PATH: file.robot
+  ELEMENT: function
+  ID: My Test
 - TYPE: File
-  VALUE: file.robot
-  FUNCTION: My Other Test
+  PATH: file.robot
+  ELEMENT: function
+  ID: My Other Test
 
 [REQUIREMENT]
 UID: REQ-2
@@ -19,8 +21,10 @@ TITLE: Requirement Title #2
 STATEMENT: Requirement Statement #2
 RELATIONS:
 - TYPE: File
-  VALUE: file.robot
-  FUNCTION: My Test
+  PATH: file.robot
+  ELEMENT: function
+  ID: My Test
 - TYPE: File
-  VALUE: file.robot
-  FUNCTION: My Other Test
+  PATH: file.robot
+  ELEMENT: function
+  ID: My Other Test

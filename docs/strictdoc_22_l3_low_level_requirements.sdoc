@@ -512,7 +512,8 @@ STATUS: Active
 TITLE: Forward relations to Rust items
 STATEMENT: >>>
 StrictDoc shall support linking from a requirement in SDoc to a language item in
-Rust code by using a :code:`FILE` relation of type :code:`FUNCTION`. For example
+Rust code by using a :code:`File` relation with :code:`ELEMENT: function`. For
+example
 
 .. code-block:: strictdoc
 
@@ -520,8 +521,9 @@ Rust code by using a :code:`FILE` relation of type :code:`FUNCTION`. For example
    UID: REQ-1
    RELATIONS:
    - TYPE: File
-     VALUE: file.rs
-     FUNCTION: file::foo
+     PATH: file.rs
+     ELEMENT: function
+     ID: file::foo
 
 This shall work for all kinds of Rust items that have a `canonical path`_,
 including const, enum, fn, mod, static, struct, trait, type, union.
@@ -586,8 +588,9 @@ Alas, a forward relation would be
    UID: REQ-1
    RELATIONS:
    - TYPE: File
-     VALUE: file.rs
-     FUNCTION: <lib::foo::Bar as lib::foo::Foo>::foo
+     PATH: file.rs
+     ELEMENT: function
+     ID: <lib::foo::Bar as lib::foo::Foo>::foo
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -803,8 +806,9 @@ follows:
     STATEMENT: ...
     RELATIONS:
     - TYPE: File
-      VALUE: tests/kernel/semaphore/semaphore/src/main.c
-      FUNCTION: /ZTEST_USER.*semaphore.*test_k_sem_correct_count_limit/
+      PATH: tests/kernel/semaphore/semaphore/src/main.c
+      ELEMENT: function
+      ID: /ZTEST_USER.*semaphore.*test_k_sem_correct_count_limit/
 
 shall match the following C source code macro definition:
 
@@ -910,9 +914,9 @@ UID: SDOC-LLR-222
 STATUS: Active
 TITLE: Forward relations to Modelica items
 STATEMENT: >>>
-StrictDoc shall link a :code:`File` relation with a :code:`CLASS` or
-:code:`FUNCTION` field to the Modelica class or component that has the
-qualified name of the field.
+StrictDoc shall link a :code:`File` relation with :code:`ELEMENT: class` or
+:code:`ELEMENT: function` to the Modelica class or component that has the
+qualified name in the :code:`ID` field.
 
 .. code-block:: strictdoc
 
@@ -920,8 +924,9 @@ qualified name of the field.
    UID: REQ-1
    RELATIONS:
    - TYPE: File
-     VALUE: Rig/Check.mo
-     FUNCTION: Rig.Check.req1Check
+     PATH: Rig/Check.mo
+     ELEMENT: function
+     ID: Rig.Check.req1Check
 <<<
 RELATIONS:
 - TYPE: Parent
@@ -964,13 +969,14 @@ StrictDoc shall show the link as :code:`component <qualified name>`.
    UID: REQ-1
    RELATIONS:
    - TYPE: File
-     VALUE: Rig/Check.mo
+     PATH: Rig/Check.mo
      ELEMENT: component
      ID: Rig.Check.req1Check
 <<<
 RATIONALE: >>>
-A Modelica component is not a function. A :code:`FUNCTION` relation to a
-component shows the link as :code:`function Rig.Check.req1Check()`.
+A Modelica component is not a function. A relation with
+:code:`ELEMENT: function` to a component shows the link as
+:code:`function Rig.Check.req1Check()`.
 <<<
 RELATIONS:
 - TYPE: Parent

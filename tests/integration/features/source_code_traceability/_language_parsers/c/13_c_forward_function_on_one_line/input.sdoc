@@ -7,8 +7,10 @@ TITLE: Requirement title
 STATEMENT: Requirement statement.
 RELATIONS:
 - TYPE: File
-  VALUE: file.c
-  FUNCTION: fn1
+  PATH: file.c
+  ELEMENT: function
+  ID: fn1
 - TYPE: File
-  VALUE: file.c
-  FUNCTION: fn2
+  PATH: file.c
+  ELEMENT: function
+  ID: fn2

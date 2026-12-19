@@ -14,4 +14,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: REQ-1
 - TYPE: File
-  VALUE: sub/file.py
+  PATH: sub/file.py

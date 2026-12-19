@@ -309,18 +309,30 @@ class JSONGenerator:
 
             if isinstance(reference, FileReference):
                 ref: FileReference = reference
+                file_entry = ref.g_file_entry
+                if ref.role is not None:
+                    relation_dict["ROLE"] = ref.role
+
                 file_format = ref.get_file_format()
                 if file_format is not None:
                     relation_dict["FORMAT"] = file_format
 
                 relation_dict["VALUE"] = ref.get_posix_path()
 
-                if ref.g_file_entry.line_range is not None:
+                if file_entry.element is not None:
+                    relation_dict["ELEMENT"] = file_entry.element
+                if file_entry.id is not None:
+                    relation_dict["ID"] = file_entry.id
+
+                if file_entry.line_range is not None:
                     relation_dict["LINE_RANGE"] = (
-                        str(ref.g_file_entry.line_range[0])
+                        str(file_entry.line_range[0])
                         + ", "
-                        + str(ref.g_file_entry.line_range[1])
+                        + str(file_entry.line_range[1])
                     )
+
+                if file_entry.hash is not None:
+                    relation_dict["HASH"] = file_entry.hash
 
             elif isinstance(reference, ParentReqReference):
                 parent_reference: ParentReqReference = reference

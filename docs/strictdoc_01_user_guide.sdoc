@@ -1185,7 +1185,7 @@ MID: 14e5fea31b1c41bf8c743f18e51053e0
 STATEMENT: >>>
 .. warning::
 
-    As of 2025 Q2, StrictDoc is switching to a new ``[[SECTION]]`` syntax for declaring sections (previously ``[SECTION]``). If you are an existing user, please follow the migration guide [LINK: SECTION-UG-NODE-MIGRATION].
+    Since 2025 Q2, StrictDoc declares sections with the ``[[SECTION]]`` syntax. StrictDoc no longer parses the old ``[SECTION]`` syntax. To migrate, see [LINK: SECTION-UG-NODE-MIGRATION].
 
 The ``[[SECTION]]`` element can used for creating document chapters and grouping
 requirements into logical groups. It is equivalent to the use of ``#``, ``##``,

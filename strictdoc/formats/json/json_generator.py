@@ -317,7 +317,7 @@ class JSONGenerator:
                 if file_format is not None:
                     relation_dict["FORMAT"] = file_format
 
-                relation_dict["VALUE"] = ref.get_posix_path()
+                relation_dict["PATH"] = ref.get_posix_path()
 
                 if file_entry.element is not None:
                     relation_dict["ELEMENT"] = file_entry.element

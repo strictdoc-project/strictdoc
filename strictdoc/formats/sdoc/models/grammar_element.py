@@ -266,7 +266,6 @@ class GrammarElement:
             "",
             "Plain",
             "Narrative",
-            "Simple",
             "Inline",
             "Table",
             "Zebra",
@@ -461,10 +460,6 @@ class GrammarElement:
 
     def get_view_style(self) -> Optional[str]:
         if self.property_view_style_lower is not None:
-            # Inline is a synonym of Simple, as in the document-level
-            # VIEW_STYLE. The HTML styles know only the "simple" view.
-            if self.property_view_style_lower == "inline":
-                return "simple"
             return self.property_view_style_lower
         # For backward compatibility with older versions that didn't have the
         # [[NODE]] syntax and didn't enter the corresponding template migration,

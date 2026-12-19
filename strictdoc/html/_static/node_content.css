@@ -73,8 +73,7 @@ sdoc-node-title * {
   font-size: 1em;
 }
 
-/* synonym to [node-view="inline"] */
-sdoc-node-content[node-view="simple"] sdoc-node-title {
+sdoc-node-content[node-view="inline"] sdoc-node-title {
   padding-left: calc(var(--base-rhythm)*2);
   padding-right: calc(var(--base-rhythm)*2);
   padding-top: calc(var(--base-rhythm)*1);
@@ -84,7 +83,6 @@ sdoc-node-content[node-view="simple"] sdoc-node-title {
   overflow-wrap: break-word;
 }
 
-/* sdoc-node-content[node-view="simple"] sdoc-node-title, */
 sdoc-node-content[node-view="table"] sdoc-node-title,
 sdoc-node-content[node-view="zebra"] sdoc-node-title {
   padding-left: calc(var(--base-rhythm)*2);
@@ -286,14 +284,13 @@ sdoc-node-content[node-view="zebra"]
     background-color: var(--requirement-bg-light-color);
   }
 
-/* node-view="simple" */
-/* synonym to "inline" */
+/* node-view="inline" */
 
-sdoc-node-content[node-view="simple"] {
+sdoc-node-content[node-view="inline"] {
   grid-template-columns: minmax(0, 1fr); /* issue#1370 https://css-tricks.com/preventing-a-grid-blowout/ */
 }
 
-sdoc-node-content[node-view="simple"]
+sdoc-node-content[node-view="inline"]
 sdoc-node-field-label {
   background-color: #fff;
   padding-bottom: 0;

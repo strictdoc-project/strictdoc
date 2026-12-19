@@ -1454,3 +1454,32 @@ STATEMENT: >>>
     output = writer.write(document)
 
     assert input_sdoc == output
+
+
+def test_view_style_inline_uses_inline_node_view() -> None:
+    input_sdoc = """
+[DOCUMENT]
+TITLE: Test Doc
+OPTIONS:
+  VIEW_STYLE: Inline
+""".lstrip()
+
+    reader = SDReader()
+
+    document = reader.read(input_sdoc)
+    assert isinstance(document, SDocDocument)
+    assert document.config.get_requirement_style_mode() == "inline"
+
+
+def test_view_style_simple_raises_exception() -> None:
+    input_sdoc = """
+[DOCUMENT]
+TITLE: Test Doc
+OPTIONS:
+  VIEW_STYLE: Simple
+""".lstrip()
+
+    reader = SDReader()
+
+    with pytest.raises(StrictDocException):
+        _ = reader.read(input_sdoc)

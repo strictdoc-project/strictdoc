@@ -5,7 +5,6 @@ def create_config() -> ProjectConfig:
     return ProjectConfig(
         project_features=[
             "REQUIREMENT_TO_SOURCE_TRACEABILITY",
-            "SOURCE_FILE_LANGUAGE_PARSERS",
         ],
         source_nodes=[
             SourceNodesEntry(

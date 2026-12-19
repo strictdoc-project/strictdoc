@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 
 from strictdoc.core.project_config import (
-    DEPRECATED_FEATURES,
     ProjectConfig,
     ProjectConfigLoader,
     ProjectFeature,
@@ -14,6 +13,7 @@ from strictdoc.core.project_config import (
 )
 from strictdoc.features.html2pdf.html2pdf_format import HTML2PDFFormat
 from strictdoc.formats.sdoc.sdoc_format import SDocFormat
+from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.path_filter import PathFilter
 
 
@@ -38,37 +38,9 @@ def test_10__project_features__accepts_strings_or_enums() -> None:
     assert project_config.is_activated_reqif()
 
 
-def test_11__project_features__all_features_excludes_deprecated_features() -> (
-    None
-):
-    project_config = ProjectConfig(project_features=["ALL_FEATURES"])
-
-    for feature_ in ProjectFeature.all():
-        if feature_ in DEPRECATED_FEATURES:
-            assert feature_ not in project_config.project_features
-        else:
-            assert feature_ in project_config.project_features
-
-
-def test_12__project_features__all_features_keeps_explicit_deprecated_feature() -> (
-    None
-):
-    project_config = ProjectConfig(
-        project_features=["ALL_FEATURES", ProjectFeature.MATHJAX]
-    )
-
-    assert ProjectFeature.MATHJAX in project_config.project_features
-    assert ProjectFeature.MERMAID not in project_config.project_features
-    assert ProjectFeature.REQIF in project_config.project_features
-
-
 def test_13__project_features__all_features_expands_via_constructor() -> None:
     project_config = ProjectConfig(project_features=["ALL_FEATURES", "SEARCH"])
-    assert project_config.project_features == [
-        feature_
-        for feature_ in ProjectFeature.all()
-        if feature_ not in DEPRECATED_FEATURES
-    ]
+    assert project_config.project_features == ProjectFeature.all()
 
 
 def test_14__project_features__all_features_expands_when_assigned_after_construction(
@@ -98,11 +70,7 @@ def create_config() -> ProjectConfig:
 
     project_config = ProjectConfigLoader.load(str(tmp_path))
 
-    assert project_config.project_features == [
-        feature_
-        for feature_ in ProjectFeature.all()
-        if feature_ not in DEPRECATED_FEATURES
-    ]
+    assert project_config.project_features == ProjectFeature.all()
 
 
 def test_30_include_doc_paths_bad_mask() -> None:
@@ -349,19 +317,27 @@ def create_config():
     assert config.config_path == str(tmp_path / "strictdoc_config.py")
 
 
-def test_73_config_path_points_to_toml_config_in_directory(
+def test_73_toml_config_in_directory_is_not_supported(
     tmp_path: Path,
 ) -> None:
     (tmp_path / "strictdoc.toml").write_text(
         '[project]\ntitle = "TOML config"\n'
     )
 
-    config = ProjectConfigLoader.load_from_path_or_get_default(
-        path_to_config=str(tmp_path)
-    )
+    with pytest.raises(StrictDocException, match="Unsupported config file"):
+        ProjectConfigLoader.load_from_path_or_get_default(
+            path_to_config=str(tmp_path)
+        )
 
-    assert config.project_title == "TOML config"
-    assert config.config_path == str(tmp_path / "strictdoc.toml")
+
+def test_75_toml_config_file_is_not_supported(tmp_path: Path) -> None:
+    path_to_config = tmp_path / "strictdoc.toml"
+    path_to_config.write_text('[project]\ntitle = "TOML config"\n')
+
+    with pytest.raises(StrictDocException, match="Unsupported config file"):
+        ProjectConfigLoader.load_from_path_or_get_default(
+            path_to_config=str(path_to_config)
+        )
 
 
 def test_74_config_path_without_config_file_in_directory(

@@ -12,5 +12,6 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
-  CLASS: Foo
+  PATH: file.py
+  ELEMENT: class
+  ID: Foo

@@ -1,3 +1,5 @@
+import pytest
+
 from strictdoc.cli.cli_arg_parser import (
     SDocArgsParser,
     SDocArgumentParser,
@@ -22,7 +24,6 @@ def test_export_01_minimal() -> None:
     assert args.input_paths == ["docs"]
     assert args.no_parallelization is False
     assert args.output_dir is None
-    assert args.enable_mathjax is False
 
 
 def test_export_02_output_dir() -> None:
@@ -95,14 +96,6 @@ def test_export_06_export_format_markdown() -> None:
     assert args.output_dir is None
 
 
-def test_export_07_enable_mathjax() -> None:
-    parser = cli_args_parser()
-    args = parser.parse_args(["export", "--enable-mathjax", "docs"])
-
-    assert args.command == "export"
-    assert args.enable_mathjax is True
-
-
 def test_export_08_project_title() -> None:
     parser = cli_args_parser()
 
@@ -134,6 +127,20 @@ def test_export_11_disable_ssl_check_enabled() -> None:
 
     assert args.command == "export"
     assert args.disable_ssl_check is True
+
+
+def test_export_12_reqif_profile() -> None:
+    parser = cli_args_parser()
+    args = parser.parse_args(["export", "docs", "--reqif-profile", "p01_sdoc"])
+
+    assert args.reqif_profile == "p01_sdoc"
+
+
+def test_export_13_reqif_profile_rejects_old_sdoc_alias() -> None:
+    parser = cli_args_parser()
+
+    with pytest.raises(SystemExit):
+        parser.parse_args(["export", "docs", "--reqif-profile", "sdoc"])
 
 
 def test_new_01_minimal() -> None:

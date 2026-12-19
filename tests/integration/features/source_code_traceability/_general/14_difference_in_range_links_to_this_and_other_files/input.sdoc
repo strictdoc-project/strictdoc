@@ -9,6 +9,6 @@ Declaring a large file range tagged before a small file breaks highlighting
 <<<
 RELATIONS:
 - TYPE: File
-  VALUE: file1.py
+  PATH: file1.py
 - TYPE: File
-  VALUE: file2.py
+  PATH: file2.py

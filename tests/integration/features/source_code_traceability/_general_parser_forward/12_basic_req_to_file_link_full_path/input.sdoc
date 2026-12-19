@@ -1,7 +1,7 @@
 [DOCUMENT]
 TITLE: Hello world doc
 OPTIONS:
-  REQUIREMENT_STYLE: Table
+  VIEW_STYLE: Table
 
 [REQUIREMENT]
 UID: REQ-001
@@ -9,4 +9,4 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
+  PATH: file.py

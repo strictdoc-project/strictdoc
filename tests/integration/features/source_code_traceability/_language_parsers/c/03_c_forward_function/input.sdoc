@@ -7,11 +7,11 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.c
+  PATH: file.c
   ELEMENT: function
   ID: hello_world
 - TYPE: File
-  VALUE: file.c
+  PATH: file.c
   ELEMENT: function
   ID: hello_world_2
 
@@ -21,8 +21,10 @@ TITLE: Requirement Title #2
 STATEMENT: Requirement Statement #2
 RELATIONS:
 - TYPE: File
-  VALUE: file.c
-  FUNCTION: hello_world
+  PATH: file.c
+  ELEMENT: function
+  ID: hello_world
 - TYPE: File
-  VALUE: file.c
-  FUNCTION: hello_world_2
+  PATH: file.c
+  ELEMENT: function
+  ID: hello_world_2

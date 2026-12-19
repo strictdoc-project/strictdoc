@@ -12,5 +12,6 @@ TITLE: Requirement Title #2
 STATEMENT: Requirement Statement #2
 RELATIONS:
 - TYPE: File
-  VALUE: pkg.adb
-  FUNCTION: pkg.hello_World
+  PATH: pkg.adb
+  ELEMENT: function
+  ID: pkg.hello_World

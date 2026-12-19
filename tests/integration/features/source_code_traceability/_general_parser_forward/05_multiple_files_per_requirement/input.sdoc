@@ -7,6 +7,6 @@ TITLE: Requirement Title
 STATEMENT: Requirement Statement
 RELATIONS:
 - TYPE: File
-  VALUE: file.py
+  PATH: file.py
 - TYPE: File
-  VALUE: file2.py
+  PATH: file2.py

@@ -8,7 +8,6 @@ from markupsafe import Markup
 from strictdoc import __version__
 from strictdoc.core.feature import Feature
 from strictdoc.core.project_config import (
-    DEPRECATED_FEATURES,
     ProjectConfig,
     ProjectConfigDefault,
     ProjectFeature,
@@ -17,12 +16,9 @@ from strictdoc.features.drawio.editor_app import DRAWIO_VERSION
 from strictdoc.html.html_templates import JinjaEnvironment
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 
-# NESTOR is hidden because the feature is still very immature. The deprecated
-# features are always enabled and no longer need to be listed in
-# project_features.
-_HIDDEN_OR_DEPRECATED_PROJECT_FEATURES: List[str] = [
+# NESTOR is hidden because the feature is still very immature.
+_HIDDEN_PROJECT_FEATURES: List[str] = [
     ProjectFeature.NESTOR,
-    *DEPRECATED_FEATURES,
 ]
 
 
@@ -53,8 +49,7 @@ class ProjectConfigurationViewObject:
         active_features = [
             _feature_handle(feature_)
             for feature_ in self.project_config.project_features
-            if _feature_handle(feature_)
-            not in _HIDDEN_OR_DEPRECATED_PROJECT_FEATURES
+            if _feature_handle(feature_) not in _HIDDEN_PROJECT_FEATURES
         ]
         if "ALL_FEATURES" in active_features:
             remaining_features = [

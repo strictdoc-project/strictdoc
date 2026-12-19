@@ -7,7 +7,7 @@ TITLE: Requirement Title #1
 STATEMENT: Requirement Statement #1
 RELATIONS:
 - TYPE: File
-  VALUE: file1.py
+  PATH: file1.py
 
 [REQUIREMENT]
 UID: REQ-002
@@ -15,7 +15,7 @@ TITLE: Requirement Title #2
 STATEMENT: Requirement Statement #2
 RELATIONS:
 - TYPE: File
-  VALUE: file2.py
+  PATH: file2.py
 
 [REQUIREMENT]
 UID: REQ-003
@@ -23,4 +23,4 @@ TITLE: Requirement Title #3
 STATEMENT: Requirement Statement #3
 RELATIONS:
 - TYPE: File
-  VALUE: file3.py
+  PATH: file3.py

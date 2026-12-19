@@ -821,11 +821,8 @@ The following ``DOCUMENT`` fields are allowed:
    | ``CLASSIFICATION``               | Security classification of the document, e.g. Public, Internal,          |
    |                                  | Restricted, Confidential                                                 |
    +----------------------------------+--------------------------------------------------------------------------+
-   | ``PREFIX (formerly REQ_PREFIX)`` | Requirement prefix that should be used for automatic generation of UIDs. |
-   |                                  | See [LINK: SECTION-UG-Automatic-assignment-of-requirements-UID]. This    |
-   |                                  | field used to be called ``REQ_PREFIX`` but it was deprecated since       |
-   |                                  | 2025-Q2. The ``REQ_PREFIX`` alias will be removed from the codebase in   |
-   |                                  | 2025-Q3.                                                                 |
+   | ``PREFIX``                       | Requirement prefix that should be used for automatic generation of UIDs. |
+   |                                  | See [LINK: SECTION-UG-Automatic-assignment-of-requirements-UID].         |
    +----------------------------------+--------------------------------------------------------------------------+
    | ``ROOT``                         | Defines whether a document is a root object in a traceability graph. A   |
    |                                  | root document is assumed to not have any parent requirements. The        |
@@ -1188,7 +1185,7 @@ MID: 14e5fea31b1c41bf8c743f18e51053e0
 STATEMENT: >>>
 .. warning::
 
-    As of 2025 Q2, StrictDoc is switching to a new ``[[SECTION]]`` syntax for declaring sections (previously ``[SECTION]``). If you are an existing user, please follow the migration guide [LINK: SECTION-UG-NODE-MIGRATION].
+    Since 2025 Q2, StrictDoc declares sections with the ``[[SECTION]]`` syntax. StrictDoc no longer parses the old ``[SECTION]`` syntax. To migrate, see [LINK: SECTION-UG-NODE-MIGRATION].
 
 The ``[[SECTION]]`` element can used for creating document chapters and grouping
 requirements into logical groups. It is equivalent to the use of ``#``, ``##``,
@@ -1719,7 +1716,7 @@ The ``RELATIONS`` field is used to connect requirements to each other:
     - TYPE: Parent
       VALUE: REQ-001
     - TYPE: File
-      VALUE: /full/path/file.py
+      PATH: /full/path/file.py
 
 The supported relation types are: ``Parent``, ``Child``, and ``File``. To be
 used in a requirement, the relations must be first registered in the document
@@ -1733,9 +1730,9 @@ requirements by adding multiple ``TYPE``/``VALUE`` items. Defining circular
 references e.g. ``Req-A`` ⇒ ``Req-B`` ⇒ ``Reg-C`` ⇒ ``Req-A`` results in
 validation errors and must be avoided.
 
-The ``TYPE: File``-``VALUE`` attribute contains a filename referencing the
-implementation of (parts of) this requirement. A requirement may add multiple
-file references requirements by adding multiple ``TYPE: File``-``VALUE`` items.
+The ``PATH`` attribute of a ``TYPE: File`` relation contains the path to a
+file that implements a part of this requirement. A requirement can reference
+multiple files with multiple ``TYPE: File`` items.
 
 .. note::
 
@@ -2151,7 +2148,7 @@ Example:
     - TYPE: Parent
       VALUE: REQ-001
     - TYPE: File
-      VALUE: /full/path/file.py
+      PATH: /full/path/file.py
 <<<
 
 [[/SECTION]]
@@ -3715,7 +3712,7 @@ type ``File``.
     UID: REQ-001
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
+      PATH: file.py
     TITLE: File reference
     STATEMENT: This requirement references the file.
 
@@ -3729,7 +3726,7 @@ type ``File``.
     STATEMENT: This requirement references the file.py file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
+      PATH: file.py
       LINE_RANGE: 2, 4
 
 **3\) Linking a requirement to language items in a source file**
@@ -3742,17 +3739,21 @@ type ``File``.
     STATEMENT: This requirement references a function in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
-      FUNCTION: hello_world
+      PATH: file.py
+      ELEMENT: function
+      ID: hello_world
     - TYPE: File
-      VALUE: file.c
-      FUNCTION: Foo.hello_world_2
+      PATH: file.c
+      ELEMENT: function
+      ID: Foo.hello_world_2
     - TYPE: File
-      VALUE: file.rs
-      FUNCTION: <file::FooTuple as file::FooTrait>::bar
+      PATH: file.rs
+      ELEMENT: function
+      ID: <file::FooTuple as file::FooTrait>::bar
     - TYPE: File
-      VALUE: Rig/Check.mo
-      FUNCTION: Rig.Check.req1Check
+      PATH: Rig/Check.mo
+      ELEMENT: function
+      ID: Rig.Check.req1Check
 
 .. note::
 
@@ -3761,7 +3762,7 @@ type ``File``.
     For linking to any Rust identifier, `canonical paths`_ for a single file are used.
     A link to a Modelica class or component uses the fully qualified
     Modelica name, which starts with the package of the ``within`` clause.
-    ``FUNCTION`` and ``CLASS`` both link to classes and components.
+    ``ELEMENT: function`` and ``ELEMENT: class`` both link to classes and components.
     To show a link to a component as a component, use
     ``ELEMENT: component``. See the example below.
 
@@ -3777,8 +3778,9 @@ type ``File``.
     STATEMENT: This requirement references a class in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
-      CLASS: Foo
+      PATH: file.py
+      ELEMENT: class
+      ID: Foo
 
 **5\) Linking a requirement to a component in a source file (Modelica only)**
 
@@ -3790,12 +3792,12 @@ type ``File``.
     STATEMENT: This requirement references a component in a file.
     RELATIONS:
     - TYPE: File
-      VALUE: Rig/Check.mo
+      PATH: Rig/Check.mo
       ELEMENT: component
       ID: Rig.Check.req1Check
 
-StrictDoc shows this link as ``component Rig.Check.req1Check``. A
-``FUNCTION`` relation to the same component shows as
+StrictDoc shows this link as ``component Rig.Check.req1Check``. A relation
+with ``ELEMENT: function`` to the same component shows as
 ``function Rig.Check.req1Check()``.
 <<<
 
@@ -3822,8 +3824,8 @@ To establish a forward link with a role from an SDoc node to a source file:
     STATEMENT: Bar
     RELATIONS:
     - TYPE: File
-      VALUE: file.py
       ROLE: Test
+      PATH: file.py
 
 To establish a backward link from a source file to an SDoc node:
 
@@ -4377,13 +4379,9 @@ TITLE: Configuration
 [TEXT]
 MID: 1b42e7a029f5452abbf1fe35411f8e3d
 STATEMENT: >>>
-.. warning::
-
-    StrictDoc is migrating from TOML to Python for its configuration files, see the migration note: [LINK: SECTION-UG-MIGRATE-CONFIG-2025-Q4].
-
-Once the new Python configuration syntax has been sufficiently tested, using
-TOML will trigger deprecation warnings. The removal of TOML support is expected
-to take place in 2026-Q1.
+StrictDoc reads its configuration from a Python file, ``strictdoc_config.py``.
+StrictDoc no longer reads the old ``strictdoc.toml`` file. To migrate, see
+[LINK: SECTION-UG-MIGRATE-CONFIG-2025-Q4].
 <<<
 
 [[SECTION]]
@@ -6809,9 +6807,8 @@ a composite SECTION element similar to the example provided above.
 This is a backward-incompatible change, but it is assumed that no users should
 be affected since this feature has never been developed enough to be useful.
 
-4\) The document-level ``REQ_PREFIX`` has been renamed/aliased to ``PREFIX``.
-The REQ_PREFIX form will still be recognized but writing SDoc files back to disk
-will result in the new PREFIX field to be written.
+4\) The document-level ``REQ_PREFIX`` has been renamed to ``PREFIX``. StrictDoc
+no longer recognizes ``REQ_PREFIX``.
 <<<
 
 [[SECTION]]
@@ -6821,13 +6818,8 @@ TITLE: How to migrate from [SECTION] to [[SECTION]]
 [TEXT]
 MID: 19fe5099aa034eddb960cc88953ace0e
 STATEMENT: >>>
-The migration from ``[SECTION]`` to the new composite ``[[SECTION]]`` syntax is
-mostly straightforward and can be done manually. However, StrictDoc also
-provides a dedicated configuration option to assist with this migration.
-
-1\) **Manual approach**
-
-Update all instances of ``[SECTION]`` to ``[[SECTION]]`` manually, or use a
+To migrate from ``[SECTION]`` to the new composite ``[[SECTION]]`` syntax,
+update all instances of ``[SECTION]`` to ``[[SECTION]]`` manually, or use a
 combination of ``find`` and ``sed``. Additionally, make sure to update all
 document grammar declarations to include the new composite ``[[SECTION]]``
 element like described in the previous section.
@@ -6845,42 +6837,6 @@ Examples of a sed command for Linux and macOS:
 
     # macOS
     find . -type f -name '*.sdoc' -exec sed -i '' -e 's/^\[SECTION\]/[[SECTION]]/g' -e 's/^\[\/SECTION\]/[[\/SECTION]]/g' {} +
-
-2\) **Semi-automated approach (experimental)**
-
-StrictDoc can automatically migrate SDoc files if the project configuration
-option ``section_behavior`` is set as follows:
-
-.. code:: python
-
-    from strictdoc.core.project_config import ProjectConfig
-
-
-    def create_config() -> ProjectConfig:
-        config = ProjectConfig(
-            section_behavior="[[SECTION]]",
-        )
-        return config
-
-With this option enabled, StrictDoc's ``export`` command will convert all
-``[SECTION]`` nodes to ``[[SECTION]]`` when writing SDoc files.
-
-To perform the migration, run the export command:
-
-.. code:: text
-
-    strictdoc export . --formats=sdoc
-
-The resulting files will have all ``[SECTION]`` nodes replaced with
-``[[SECTION]]``.
-
-Additionally, when the section behavior is specified to ``[[SECTION]]``, the UI
-will mark the old section node as Deprecated.
-
-.. image:: _assets/StrictDoc_NodeMigration_DeprecatedSection.png
-   :alt: UI: The deprecated SECTION
-   :class: image
-   :width: 100%
 <<<
 
 [[/SECTION]]
@@ -6895,13 +6851,10 @@ TITLE: Migrating StrictDoc Configuration: Python Replaces TOML (2025 Q4)
 [TEXT]
 MID: f72351be40d84f23970f93720c3625c7
 STATEMENT: >>>
-Until 2025-Q4, StrictDoc has been using TOML for its ``strictdoc.toml``
-configuration file.
-
-Since 2025-Q4, the new configuration format moving forward is Python. Once the
-new Python configuration syntax has been sufficiently tested, using TOML will
-trigger deprecation warnings. The removal of TOML support is expected to take
-place in 2026-Q1.
+Until 2025-Q4, StrictDoc used TOML for its ``strictdoc.toml`` configuration
+file. Since 2025-Q4, the configuration format is Python. StrictDoc removed the
+TOML support in 2026-Q4. A project with only a ``strictdoc.toml`` file now fails
+with an error.
 
 The rationale for this change is that configuring StrictDoc with a Python file
 provides greater flexibility for users who need to:
@@ -6936,8 +6889,33 @@ Instead of using ``strictdoc.toml``, the new approach includes
         )
         return config
 
-All TOML configuration options specified in StrictDoc’s documentation are still
-valid but must be migrated to their Python equivalents.
+Most TOML options have a ``ProjectConfig`` argument with the same name. The
+following options have a different name:
+
+.. list-table::
+   :header-rows: 1
+
+   * - TOML option
+     - ``ProjectConfig`` argument
+   * - ``[project] title``
+     - ``project_title``
+   * - ``[project] features``
+     - ``project_features``
+   * - ``[server] host``
+     - ``server_host``
+   * - ``[server] port``
+     - ``server_port``
+   * - ``[reqif] multiline_is_xhtml``
+     - ``reqif_multiline_is_xhtml``
+   * - ``[reqif] enable_mid``
+     - ``reqif_enable_mid``
+   * - ``[reqif] import_markup``
+     - ``reqif_import_markup``
+
+Two options also change their value type:
+
+- ``source_nodes``: a list of ``SourceNodesEntry`` objects.
+- ``test_report_root_dict``: one dictionary instead of a list of dictionaries.
 
 See
 `StrictDoc's own config file <https://github.com/strictdoc-project/strictdoc/blob/main/strictdoc_config.py>`_

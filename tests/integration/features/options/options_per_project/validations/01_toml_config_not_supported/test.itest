@@ -1,0 +1,8 @@
+#
+# StrictDoc reads only strictdoc_config.py. A project with only a
+# strictdoc.toml config file fails with an error that links to the migration
+# guide.
+#
+
+RUN: %expect_exit 1 %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
+CHECK: error: Unsupported config file: {{.*}}strictdoc.toml. StrictDoc reads only a Python config file (strictdoc_config.py). To migrate a strictdoc.toml config file, see: https://strictdoc.readthedocs.io/en/stable/?a=SECTION-UG-MIGRATE-CONFIG-2025-Q4

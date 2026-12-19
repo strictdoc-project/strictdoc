@@ -10,10 +10,10 @@ STATEMENT: >>>
 UID: REQ-001
 RELATIONS:
 - TYPE: File
-  VALUE: src1/test1.py
+  PATH: src1/test1.py
 
 [REQUIREMENT]
 UID: REQ-002
 RELATIONS:
 - TYPE: File
-  VALUE: src2/test2.py
+  PATH: src2/test2.py

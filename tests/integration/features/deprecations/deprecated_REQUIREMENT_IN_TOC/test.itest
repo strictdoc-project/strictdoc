@@ -1,3 +1,0 @@
-RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
-CHECK: Export completed.
-CHECK: WARNING: REQUIREMENT_IN_TOC is deprecated. Replace it to NODE_IN_TOC.

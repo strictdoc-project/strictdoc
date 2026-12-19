@@ -557,17 +557,11 @@ class SDWriter:
                     output += file_format
                     output += "\n"
 
-                if ref.g_file_entry.g_deprecated_file_path is not None:
-                    output += "  VALUE: "
-                else:
-                    output += "  PATH: "
-
+                output += "  PATH: "
                 output += ref.get_posix_path()
                 output += "\n"
                 if (
-                    ref.g_file_entry.deprecated_function is None
-                    and ref.g_file_entry.deprecated_clazz is None
-                    and ref.g_file_entry.element is not None
+                    ref.g_file_entry.element is not None
                     and ref.g_file_entry.id is not None
                 ):
                     output += "  ELEMENT: "
@@ -577,9 +571,7 @@ class SDWriter:
                     output += ref.g_file_entry.id
                     output += "\n"
                 elif (
-                    ref.g_file_entry.deprecated_function is None
-                    and ref.g_file_entry.deprecated_clazz is None
-                    and ref.g_file_entry.id is not None
+                    ref.g_file_entry.id is not None
                     and ref.g_file_entry.line_range is None
                 ):
                     output += "  ID: "
@@ -590,14 +582,6 @@ class SDWriter:
                     output += str(ref.g_file_entry.line_range[0])
                     output += ", "
                     output += str(ref.g_file_entry.line_range[1])
-                    output += "\n"
-                elif ref.g_file_entry.deprecated_function is not None:
-                    output += "  FUNCTION: "
-                    output += str(ref.g_file_entry.deprecated_function)
-                    output += "\n"
-                elif ref.g_file_entry.deprecated_clazz is not None:
-                    output += "  CLASS: "
-                    output += str(ref.g_file_entry.deprecated_clazz)
                     output += "\n"
 
                 if ref.g_file_entry.hash is not None:

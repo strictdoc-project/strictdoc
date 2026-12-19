@@ -23,4 +23,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: ID-001
 - TYPE: File
-  VALUE: /tmp/sample1.cpp
+  PATH: /tmp/sample1.cpp

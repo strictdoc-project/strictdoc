@@ -512,7 +512,7 @@ TITLE: Test Doc
 STATEMENT: ...
 RELATIONS:
 - TYPE: File
-  VALUE: /fake/sample.cpp
+  PATH: /fake/sample.cpp
 """.lstrip()
 
     reader = SDReader()
@@ -752,11 +752,11 @@ STATEMENT: System shall do X
 COMMENT: This requirement is very important
 RELATIONS:
 - TYPE: File
-  VALUE: /usr/local/bin/hexe
+  PATH: /usr/local/bin/hexe
 - TYPE: File
-  VALUE: /usr/local/bin/hexe
+  PATH: /usr/local/bin/hexe
 - TYPE: File
-  VALUE: /usr/local/bin/hexe
+  PATH: /usr/local/bin/hexe
 
 [REQUIREMENT]
 UID: REQ-001

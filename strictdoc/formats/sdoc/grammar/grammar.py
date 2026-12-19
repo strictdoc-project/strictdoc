@@ -50,17 +50,10 @@ AnchorTitle[noskipws]:
   /(["])[^"\r\n]+\1|[^,\]\r\n]+/
 ;
 
-// According to the Strict Grammar Rule #3, both SingleLineString and
-// MultiLineString can never be empty strings.
-// Both must eventualy start with a non-space character.
+// According to the Strict Grammar Rule #3, SingleLineString can never be an
+// empty string. It must start with a non-space character.
 SingleLineString:
   /{NEGATIVE_MULTILINE_STRING_START}\S[^\r\n]*/
-;
-
-MultiLineString[noskipws]:
-  />>>\r?\n/-
-    parts*=TextPart
-  /^<<</-
 ;
 
 FieldName[noskipws]:
@@ -91,7 +84,7 @@ DocumentConfig[noskipws]:
   ('VERSION: ' version = SingleLineString '\n')?
   ('DATE: ' date = SingleLineString '\n')?
   ('CLASSIFICATION: ' classification = SingleLineString '\n')?
-  (/(REQ_)?PREFIX/ ': ' requirement_prefix = SingleLineString '\n')?
+  ('PREFIX: ' requirement_prefix = SingleLineString '\n')?
   ('ROOT: ' (root = BooleanChoice) '\n')?
   ('OPTIONS:' '\n'
     ('  ENABLE_MID: ' (enable_mid = BooleanChoice) '\n')?
@@ -99,11 +92,8 @@ DocumentConfig[noskipws]:
     ('  MARKUP: ' (markup = MarkupChoice) '\n')?
     ('  AUTO_LEVELS: ' (auto_levels = AutoLevelsChoice) '\n')?
     ('  LAYOUT: ' (layout = LayoutChoice) '\n')?
-    ('  ' view_style_tag = /(VIEW_STYLE|REQUIREMENT_STYLE)/ ': '
-        (requirement_style = RequirementStyleChoice) '\n')?
-    ('  ' node_in_toc_tag = /(NODE_IN_TOC|REQUIREMENT_IN_TOC)/ ': '
-        (requirement_in_toc = RequirementHasTitleChoice) '\n'
-    )?
+    ('  VIEW_STYLE: ' (requirement_style = RequirementStyleChoice) '\n')?
+    ('  NODE_IN_TOC: ' (requirement_in_toc = RequirementHasTitleChoice) '\n')?
     ('  DEFAULT_VIEW: ' default_view = SingleLineString '\n')?
   )?
   ('METADATA:' '\n' custom_metadata = DocumentCustomMetadata)?
@@ -171,31 +161,13 @@ DocumentCustomMetadataKey: /[a-zA-Z_][a-zA-Z0-9_-]*/;
 """
 
 SECTION_GRAMMAR = rf"""
-SDocSection[noskipws]:
-  '[SECTION]'
-  '\n'
-  ('MID: ' mid = SingleLineString '\n')?
-  ('UID: ' uid = /{REGEX_UID}/ '\n')?
-  ('LEVEL: ' custom_level = SingleLineString '\n')?
-  'TITLE: ' title = SingleLineString '\n'
-  (/(REQ_)?PREFIX/ ': ' requirement_prefix = SingleLineString '\n')?
-  section_contents *= SectionOrRequirement
-  '\n'
-  '[/SECTION]'
-  '\n'
-;
-
 SectionOrRequirement[noskipws]:
-  '\n' (SDocSection | SDocCompositeNode | SDocNode | DocumentFromFile)
+  '\n' (SDocCompositeNode | SDocNode | DocumentFromFile)
 ;
 
 DocumentFromFile[noskipws]:
   '[DOCUMENT_FROM_FILE]' '\n'
   'FILE: ' file = /.+$/ '\n'
-;
-
-ReservedKeyword[noskipws]:
-  'DOCUMENT' | 'GRAMMAR' | 'SECTION' | 'DOCUMENT_FROM_FILE'
 ;
 
 SDocNode[noskipws]:
@@ -244,8 +216,4 @@ SDocNodeField[noskipws]:
     )
   )
 ;
-
-RequirementStatus[noskipws]:
-  'Draft' | 'Active' | 'Deleted';
-
 """

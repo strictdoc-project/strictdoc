@@ -817,6 +817,20 @@ class Screen_Table(Screen):  # pylint: disable=invalid-name
             "selecting an autocomplete option",
         )
 
+    def do_cell_autocomplete_type_text(
+        self, node_mid: str, field_name: str, field_value: str
+    ) -> None:
+        # Type the text as is, without selecting an autocomplete option.
+        self.test_case.click(self._cell_sel(node_mid, field_name))
+        field_xpath = f"(//*[@data-testid='form-field-{field_name}'])"
+        self.test_case.wait_for_element(field_xpath, by=By.XPATH, timeout=10)
+        element = self.test_case.find_element(field_xpath, by=By.XPATH)
+        element.send_keys(field_value)
+        WebDriverWait(self.test_case.driver, 6).until(
+            lambda _: element.text.strip() == field_value,
+            message=f"Field {field_name!r} does not contain the typed text",
+        )
+
     def do_submit_cell_autocomplete(self) -> None:
         # Click the table header to move focus away from the cell and trigger blur → save.
         self.test_case.click(".content-view-table thead th")

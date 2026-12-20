@@ -5,15 +5,29 @@ description: Watch a pull request (PR) or merge request (MR) until its CI pipeli
 
 # Follow a pull request
 
+Version: v1.0
+
+## Check-in
+
+MANDATORY: When you use this skill in a response, print this line before
+anything else:
+
+`**follow-pull-request v1.0** activated`
+
+Print the line for every request to follow a pull request, also when you
+already used this skill earlier in the session.
+
+## Summary
+
 Watch the pipelines of a pull request until every pipeline passes. Post a
 progress update to the user at least every 30 s. For each failed job,
 find the cause and act on it:
 
-| Cause of the failure | Action |
-|---|---|
-| The pull request | Report the failure to the user. Do not fix the code. |
-| Known or transient, outside the scope of the PR | Retry the job. |
-| Unknown, outside the scope of the PR | Open a bug report. |
+| Cause of the failure                            | Action                                               |
+|-------------------------------------------------|------------------------------------------------------|
+| The pull request                                | Report the failure to the user. Do not fix the code. |
+| Known or transient, outside the scope of the PR | Retry the job.                                       |
+| Unknown, outside the scope of the PR            | Open a bug report.                                   |
 
 Terms in this skill:
 

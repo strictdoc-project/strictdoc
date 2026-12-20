@@ -6,7 +6,7 @@ import sys
 import tempfile
 from enum import Enum
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 import invoke
 from invoke import task
@@ -140,6 +140,7 @@ def run_invoke_with_uv(
     command: str,
     environment: Optional[Dict] = None,
     pty: bool = False,
+    warn: bool = False,
 ) -> invoke.runners.Result:
     assert isinstance(environment_type, UvEnvironment)
     assert isinstance(command, str)
@@ -153,6 +154,8 @@ def run_invoke_with_uv(
     # --inexact: tasks like release_local pip-install the just-built
     # strictdoc artifact into this same venv outside of uv's tracking; a
     # plain `uv sync` would remove it again on the next call.
+    # warn: applies only to the command. A failed `uv sync` always stops the
+    # task.
     run_invoke(
         context,
         f"""
@@ -175,6 +178,7 @@ def run_invoke_with_uv(
             **(environment or {}),
         },
         pty=pty,
+        warn=warn,
     )
 
 
@@ -1086,104 +1090,40 @@ def changelog(context: invoke.Context, github_token: str) -> None:
 
 @task
 def check_dead_links(context: invoke.Context) -> None:
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_01_user_guide.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_02_feature_map.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_03_faq.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_04_release_notes.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_05_troubleshooting.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_10_contributing.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_11_developer_guide.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_24_development_plan.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_20_l1_system_requirements.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_21_l2_high_level_requirements.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py docs/strictdoc_25_design.sdoc
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py CONTRIBUTING.md
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py NOTICE
-        """,
-    )
-    run_invoke_with_uv(
-        context,
-        UvEnvironment.CHECK,
-        """
-            python tools/link_health.py README.md
-        """,
-    )
+    paths: List[str] = [
+        "docs/strictdoc_01_user_guide.sdoc",
+        "docs/strictdoc_02_feature_map.sdoc",
+        "docs/strictdoc_03_faq.sdoc",
+        "docs/strictdoc_04_release_notes.sdoc",
+        "docs/strictdoc_05_troubleshooting.sdoc",
+        "docs/strictdoc_10_contributing.sdoc",
+        "docs/strictdoc_11_developer_guide.sdoc",
+        "docs/strictdoc_24_development_plan.sdoc",
+        "docs/strictdoc_20_l1_system_requirements.sdoc",
+        "docs/strictdoc_21_l2_high_level_requirements.sdoc",
+        "docs/strictdoc_25_design.sdoc",
+        "CONTRIBUTING.md",
+        "NOTICE",
+        "README.md",
+    ]
+
+    # warn=True: the task checks all files before it fails.
+    failed_paths: List[str] = []
+    for path_ in paths:
+        result: invoke.runners.Result = run_invoke_with_uv(
+            context,
+            UvEnvironment.CHECK,
+            f"python tools/link_health.py {path_}",
+            warn=True,
+        )
+        if not result.ok:
+            failed_paths.append(path_)
+
+    if len(failed_paths) > 0:
+        message = "\n".join(
+            ["error: the link check failed for these files:", *failed_paths]
+        )
+        raise invoke.exceptions.Exit(message=message, code=1)
 
 
 @task

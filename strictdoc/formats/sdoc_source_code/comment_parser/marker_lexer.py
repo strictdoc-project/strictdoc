@@ -7,10 +7,8 @@ from typing import ClassVar, Optional
 
 from lark import Lark, ParseTree, UnexpectedToken
 
-from strictdoc.formats.sdoc_source_code.constants import (
-    REGEX_REQ,
-    RESERVED_KEYWORDS,
-)
+from strictdoc.formats.sdoc.models.constants import REGEX_REQ
+from strictdoc.formats.sdoc_source_code.constants import RESERVED_KEYWORDS
 
 
 class GrammarTemplate(Template):

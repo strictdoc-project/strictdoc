@@ -1,3 +1,5 @@
+from strictdoc.formats.sdoc.models.constants import REGEX_REQ
+
 REGEX_ROLE = r"[^)]+"
 
 SOURCE_FILE_GRAMMAR = f"""
@@ -40,7 +42,7 @@ LineMarker[noskipws]:
 ;
 
 Req[noskipws]:
-  uid = /(?!scope=)(?!role=)[A-Za-z][A-Za-z0-9_\\/\\.\\-]+/
+  uid = /{REGEX_REQ}/
 ;
 
 SingleLineString[noskipws]:

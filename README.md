@@ -22,7 +22,7 @@ pip install strictdoc
 ```
 
 See the
-[StrictDoc user guide](https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.html)
+[StrictDoc user guide](https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html)
 section of the Read the Docs site for more details.
 
 ## Quick start

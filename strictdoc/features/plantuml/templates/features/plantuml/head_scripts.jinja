@@ -1,0 +1,58 @@
+{#-
+  Parameters:
+  - plantuml__render: when PlantUML renders the diagrams.
+    - "immediate": PlantUML renders the diagrams where the page includes
+      this template.
+    - "idle": PlantUML renders the diagrams when the browser is idle
+      after the page loads. PlantUML renders the diagrams again after
+      Turbo updates and lazily loaded document chunks.
+    - "manual": the template only loads PlantUML. The page calls
+      window.strictdocRenderPlantUML().
+
+  FIXME: The screens use different modes. Check if all screens except
+  the HTML2PDF screen can use "idle", and remove "immediate". The screens
+  include this template in <head>, before the body exists. As a result,
+  "immediate" probably finds no diagrams to render.
+-#}
+
+{% assert plantuml__render in ("immediate", "idle", "manual") %}
+
+<script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
+<script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
+<script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
+
+{%- if plantuml__render == "immediate" %}
+
+<script>
+  window.strictdocRenderPlantUML().catch(console.error);
+</script>
+{%- elif plantuml__render == "idle" %}
+
+<script>
+  const kickPlantUML = () => window.strictdocRenderPlantUML().catch(console.error);
+  window.addEventListener('load', () => {
+    ('requestIdleCallback' in window)
+      ? requestIdleCallback(kickPlantUML, { timeout: 2000 })
+      : setTimeout(kickPlantUML, 0);
+  });
+
+  {%- if view_object.project_config.is_running_on_server %}
+
+  // Re-render PlantUML diagrams after node updates (i.e. after saving).
+  // The vendored turbo.min.js applies the stream action one
+  // requestAnimationFrame after this event, so a single rAF here would
+  // race it and run first, finding nothing new to render yet. Waiting
+  // two frames runs kickPlantUML after that action has landed.
+  document.addEventListener("turbo:before-stream-render", () => {
+    requestAnimationFrame(() => requestAnimationFrame(kickPlantUML));
+  });
+  {%- endif %}
+
+  // Lazily loaded document chunks (see frame_document_content.jinja.html)
+  // arrive after the initial idle-time rendering; re-run when one loads.
+  document.addEventListener("turbo:frame-load", (event) => {
+    if (!event.target.id?.startsWith("document-chunk-")) return;
+    requestAnimationFrame(kickPlantUML);
+  });
+</script>
+{%- endif %}

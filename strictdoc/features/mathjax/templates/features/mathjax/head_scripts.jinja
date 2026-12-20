@@ -1,0 +1,106 @@
+{#-
+  Parameters:
+  - mathjax__render: when MathJax typesets the math.
+    - "startup": MathJax typesets the page once when MathJax starts.
+      MathJax uses its default settings.
+    - "idle": MathJax typesets the math when the browser is idle after
+      the page loads. MathJax numbers the equations (AMS). On the
+      server, MathJax typesets the math again after Turbo updates.
+
+  FIXME: The screens use different modes. Check if all screens except
+  the HTML2PDF screen can use "idle", and remove "startup" for them.
+-#}
+
+{% assert mathjax__render in ("startup", "idle") %}
+
+{%- if mathjax__render == "idle" %}
+
+<script>
+  // configure mathjax to show equation numbers
+  window.MathJax = {
+    tex: {
+      tags: 'ams',
+    },
+    startup: {
+      // Defer the initial typeset off the critical render path:
+      // it is kicked at browser idle time below.
+      typeset: false,
+    },
+  };
+  // Typeset when the browser is idle instead of blocking first paint.
+  // Race handling: the MathJax script is loaded async, so when the idle
+  // callback fires it can be in one of three states:
+  // 1. fully started:    typesetPromise exists -> typeset directly;
+  // 2. loaded, starting: startup.promise exists -> typeset once startup
+  //                      is complete;
+  // 3. not executed yet: window.MathJax is still the plain config object
+  //                      above (no startup.promise) -> re-check shortly.
+  window.addEventListener('load', () => {
+    const kickMathJax = () => {
+      if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise().catch(console.error);
+      } else if (window.MathJax?.startup?.promise) {
+        MathJax.startup.promise
+          .then(() => MathJax.typesetPromise())
+          .catch(console.error);
+      } else {
+        setTimeout(kickMathJax, 100);
+      }
+    };
+    ('requestIdleCallback' in window)
+      ? requestIdleCallback(kickMathJax, { timeout: 2000 })
+      : setTimeout(kickMathJax, 0);
+  });
+</script>
+{%- endif %}
+
+<script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
+
+{%- if mathjax__render == "idle" and view_object.project_config.is_running_on_server %}
+
+<script>
+  // edits can break equation numbering, requiring a full MathJax re-typeset().
+  // To allow MathJax to reparse, the server stores the original math in an extra
+  // 'original-math' attribute on each affected div/span. This function then restores
+  // the original DOM state, for reprocessing.
+  function restoreOriginalMathElements(root = document)
+  {
+    // Select all div or span elements with class 'math' and an 'original-math' attribute
+    const mathElements = root.querySelectorAll('div.math[original-math], span.math[original-math]');
+
+    mathElements.forEach(el => {
+      const original = el.getAttribute('original-math');
+      if (original !== null) {
+          // Restore the original content
+          el.innerHTML = original;
+      }
+    });
+  }
+
+  // Full re-typeset of the whole document: required because edits and
+  // late-arriving content can break the 'ams' equation numbering.
+  function retypesetMathJax()
+  {
+    if (window.MathJax?.typesetPromise) {
+      requestAnimationFrame(() => {
+        restoreOriginalMathElements();                 // restore all math divs and spans in the DOM
+        MathJax.texReset();                            // reset all previous tex input state (eq numbering...)
+        MathJax.typesetClear();                        // remove all previous output state (typesetting, elements...)
+        MathJax.typesetPromise().catch(console.error); // typeset again, this re-creates the equation numbers
+      });
+    }
+  }
+
+  // This EventListener will hook to node updates and re-typeset the MathJax expressions (i.e. after saving)...
+  document.addEventListener("turbo:before-stream-render", (event) => {
+    retypesetMathJax();
+  });
+
+  // Lazily loaded document chunks (see frame_document_content.jinja.html)
+  // arrive after the initial idle-time typeset; re-typeset when one loads.
+  document.addEventListener("turbo:frame-load", (event) => {
+    if (!event.target.id?.startsWith("document-chunk-")) return;
+    retypesetMathJax();
+  });
+</script>
+{%- endif %}

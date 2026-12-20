@@ -900,6 +900,16 @@ class RequirementFormObject(ErrorObject):
             ):
                 self._validate_choice(grammar_element_field_)
 
+            elif grammar_element_field_.gef_type == RequirementFieldType.TAG:
+                if grammar_element_field_.title not in self.fields:
+                    continue
+                # A Tag value is a set. Save each tag only once, also when
+                # the user types a duplicate by hand.
+                field_0 = self.fields[grammar_element_field_.title][0]
+                field_0.field_value = deduplicate_comma_separated_value(
+                    field_0.field_value
+                )
+
         requirement_uid: Optional[str] = (
             self.fields["UID"][0].field_value if "UID" in self.fields else None
         )
@@ -1115,7 +1125,11 @@ class RequirementFormObject(ErrorObject):
                 or choice in ("TBD", "TBC")
                 for choice in choices
             ):
-                field_0.field_value = ", ".join(choices)
+                # A MultipleChoice value is a set. Save each choice only
+                # once, also when the user types a duplicate by hand.
+                field_0.field_value = deduplicate_comma_separated_value(
+                    ", ".join(choices)
+                )
             else:
                 self.add_error(
                     grammar_element_field.title,

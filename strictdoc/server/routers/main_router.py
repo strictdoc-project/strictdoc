@@ -1611,12 +1611,19 @@ def create_main_router(
                 content_entries=content_entries,
             )
         else:
+            # validate() can change the value, for example remove a duplicate
+            # value of a MultipleChoice or Tag field. Show the saved value.
+            saved_value: str = (
+                form_object.fields[field_name][0].field_value
+                if field_name in form_object.fields
+                else sanitized_value
+            )
             output = env().render_template_as_markup(
                 "features/table/actions/update_node_field/stream_update_node_field.jinja.html",
                 view_object=table_view_object,
                 node=node,
                 field_name=field_name,
-                field_value=sanitized_value,
+                field_value=saved_value,
             )
         return HTMLResponse(
             content=output,

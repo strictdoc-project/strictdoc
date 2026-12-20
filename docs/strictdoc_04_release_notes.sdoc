@@ -58,30 +58,168 @@ MID: d04cf2acc2ec45f8a697eb3f3dd37b5c
 STATEMENT: >>>
 This release contains the following enhancements:
 
-1\) The web server no longer creates a document outside of the project
+1\) **Breaking change:** The SDoc grammar no longer accepts the deprecated
+fields, options and values below. To migrate a document, make these changes:
+
+- Rename the ``REQ_PREFIX`` field to ``PREFIX``.
+- Rename the ``REQUIREMENT_IN_TOC`` document option to ``NODE_IN_TOC``.
+- Rename the ``REQUIREMENT_STYLE`` document option to ``VIEW_STYLE``.
+- Replace ``VIEW_STYLE: Simple`` with ``VIEW_STYLE: Inline``. Both values
+  named the same view style.
+- In a File relation, replace ``VALUE`` with ``PATH``. Replace
+  ``FUNCTION: <name>`` with ``ELEMENT: function`` and ``ID: <name>``. Replace
+  ``CLASS: <name>`` with ``ELEMENT: class`` and ``ID: <name>``. A File
+  relation now requires ``PATH``. The Parent and Child relations keep their
+  ``VALUE`` field.
+
+A File relation before the migration:
+
+.. code-block::
+
+    - TYPE: File
+      VALUE: file.py
+      FUNCTION: hello_world
+
+The same File relation after the migration:
+
+.. code-block::
+
+    - TYPE: File
+      PATH: file.py
+      ELEMENT: function
+      ID: hello_world
+
+A document with the old ``[SECTION]`` syntax, which StrictDoc removed in
+release 0.14.0, now fails with a syntax error at the ``[SECTION]`` line.
+Before, StrictDoc printed a message about the removed syntax.
+
+2\) **Breaking change:** The project configuration no longer accepts the
+deprecated options below. To migrate a project, make these changes:
+
+- Replace ``strictdoc.toml`` with ``strictdoc_config.py``. StrictDoc now
+  ignores a ``strictdoc.toml`` file. The ``--config`` option fails if the file
+  is not a Python file. See [LINK: SECTION-UG-MIGRATE-CONFIG-2025-Q4] for
+  migration instructions.
+- Delete ``MERMAID``, ``MATHJAX`` and ``SOURCE_FILE_LANGUAGE_PARSERS`` from
+  ``project_features``. StrictDoc enables these features by default. A
+  configuration that lists one of these features now fails with an "unknown
+  feature" error.
+- Delete the ``section_behavior`` option. The option had no effect since the
+  removal of ``[SECTION]``.
+
+3\) **Breaking change:** The command line no longer accepts two deprecated
+options:
+
+- Delete ``--enable-mathjax`` from the ``strictdoc export`` calls. StrictDoc
+  enables MathJax by default.
+- Replace ``--reqif-profile sdoc`` with ``--reqif-profile p01_sdoc``.
+
+4\) **Breaking change:** The JSON export writes the path of a File relation
+under the ``PATH`` key instead of ``VALUE``, like SDoc. The Parent and Child
+relations keep ``VALUE``. The JSON export also writes the ``ROLE``,
+``ELEMENT``, ``ID`` and ``HASH`` fields of a File relation. Before, the JSON
+export dropped these fields.
+
+5\) **Breaking change:** StrictDoc no longer provides the deprecated Python
+import paths below. Each of these paths printed a deprecation warning since
+release 0.22.0 or later. To migrate a script or a plugin, replace the old
+import paths:
+
+- ``strictdoc.backend.<module>``: use ``strictdoc.formats.<module>``.
+- ``strictdoc.export.html.html_templates``: use
+  ``strictdoc.html.html_templates``.
+- ``strictdoc.export.html.renderers.link_renderer``: use
+  ``strictdoc.html.renderers.link_renderer``.
+- ``strictdoc.core.actions.export_action``: use
+  ``strictdoc.features.export.export_action``.
+- ``strictdoc.core.statistics.metric``: use
+  ``strictdoc.features.project_statistics.metric``.
+- ``strictdoc.export.html.generators.project_statistics``: use
+  ``strictdoc.features.project_statistics.generator``.
+- ``strictdoc.export.html.generators.view_objects.project_statistics_view_object``:
+  use ``strictdoc.features.project_statistics.view_object``.
+- ``strictdoc.export.html.generators.view_objects.project_tree_stats``: use
+  ``strictdoc.features.project_statistics.models.project_tree_stats``.
+
+A custom statistics generator can also import these classes from
+``strictdoc.api``.
+
+6\) The table screen labels the RELATIONS column "Relations" instead of
+"REFS", the old name of the field. A user who hid the REFS column sees the
+Relations column again and can hide it again.
+
+7\) The web server no longer creates a document outside of the project
 folder. The "Add document" form now rejects a document path with a ".." or
 "." segment, for example ``../outside.sdoc``. Before the fix, such a path
 passed the checks when the project configuration did not set
 ``include_doc_paths`` or ``exclude_doc_paths``.
 
-2\) The web server removes the trailing spaces of multiline form fields in
+8\) The web server removes the trailing spaces of multiline form fields in
 linear time. Before the fix, a field with a very long run of spaces could
 block the server for minutes.
 
-3\) The diff and changelog screens no longer fail to load their results frame
+9\) The diff and changelog screens no longer fail to load their results frame
 when the Git revisions are invalid, for example when the left revision is
 ``HEAD+`` or only one revision is given. The screen shows the error message,
 and the results frame stays empty. Before the fix, the server failed to
 render the results frame.
 
-4\) A link to a node in an RST or HTML field escapes the title of the node.
+10\) A link to a node in an RST or HTML field escapes the title of the node.
 Before the fix, a title with HTML characters, for example ``A <B> C``, broke
 the HTML of the link. Links in Markdown fields already escaped the title.
 
-5\) Fixed: StrictDoc keeps the ``ENABLE_MID: False`` document option when it
+11\) Fixed: StrictDoc keeps the ``ENABLE_MID: False`` document option when it
 writes an SDoc file. Before the fix, StrictDoc read ``ENABLE_MID`` from the
 ``ROOT`` option. As a result, StrictDoc dropped ``ENABLE_MID: False`` and added
 ``ENABLE_MID: False`` to a document with ``ROOT: False``.
+
+12\) The web server and ``strictdoc format`` write all fields of a document
+that has the ``VIEWS`` document option. Before the fix, StrictDoc removed from
+the SDoc file every field that the first view hides, for example ``MID`` and
+``TITLE``. Now only the ``--view`` option of ``strictdoc export
+--formats=sdoc`` filters the fields.
+
+13\) The web UI saves each value of a MultipleChoice or Tag field only once.
+Before the fix, the web UI saved a duplicate value that a user typed by hand,
+for example ``A, B, A``. The web UI ignores the case of the values and keeps
+the first occurrence of each value. After a save, a table cell shows the saved
+value instead of the typed text.
+
+14\) StrictDoc reads back a document that it exported to Markdown in two more
+cases:
+
+- The Markdown reader no longer starts a new field at a ``**Key**:`` line
+  inside an HTML block or inside a fenced code block with an indent of 1 to 3
+  spaces. Before the fix, the Markdown reader cut such a block in two.
+- The Markdown export writes two or more consecutive empty lines of a field as
+  one empty line. The Markdown reader rejects consecutive empty lines. Code
+  blocks and blockquotes keep their empty lines.
+
+15\) A link to a node with ``LEVEL: None`` shows only the title of the node.
+Before the fix, the link text started with a period, for example ``. Title``.
+
+16\) The nodes of a grammar element with ``VIEW_STYLE: Inline`` get the
+layout of the Inline view. Before the fix, these nodes lost the layout. The
+``VIEW_STYLE`` document option was not affected.
+
+17\) The SDoc file of the SPDX export starts with an ``SPDX_DOCUMENT`` node,
+as the SPDX grammar defines. Before the fix, the document node had the type
+``SPDX_PACKAGE``. The SPDX export also puts a snippet into the Snippets
+section instead of the Files section.
+
+18\) The language-aware parsers report a relation marker with a backslash in
+its UID as a parse error. Before the fix, these parsers accepted the
+backslash. The SDoc grammar already rejected a backslash in a UID.
+
+19\) The web UI shows corrected labels and validation messages:
+
+- The ReqIF import button shows "Import ReqIF" instead of "Save".
+- The relation validation messages of the node form say "node" instead of
+  "requirement". These messages name the relation type, for example
+  "Parent", instead of "FieldType.PARENT".
+- The UID rename message says "parent or child relations" instead of "parent
+  relations".
+- The document form says "document UID" instead of "node UID".
 <<<
 
 [[/SECTION]]

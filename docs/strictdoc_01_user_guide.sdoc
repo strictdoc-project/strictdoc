@@ -3067,17 +3067,27 @@ top-left corner of a requirement or section block:
    :class: image
    :width: 400
 
-The stable links have the form of a URL pointing to the project's main index
-page, followed by the UID (or MID) as an anchor. For example:
+A stable link is the URL of the project's main index page with the UID (or MID)
+in the ``a`` query parameter. For example:
 
-``http://your-strictdoc-site/#SDOC_UG_HELLO_WORLD``
+``http://your-strictdoc-site/?a=SDOC_UG_HELLO_WORLD``
 
-``http://your-strictdoc-site/#742831d32ca54791b53c1dbbbd070b55``
+``http://your-strictdoc-site/?a=742831d32ca54791b53c1dbbbd070b55``
+
+When a user opens the HTML export from the local file system, the stable link
+names the index page:
+
+``file:///path/to/output/html/index.html?a=SDOC_UG_HELLO_WORLD``
 
 When such a link is opened, StrictDoc automatically resolves the UID (or MID)
 and forwards the user to the appropriate page and position within the project.
 This allows requirements to be moved between sections or files without breaking
 external references.
+
+StrictDoc also resolves the older form of stable links, which has the UID (or
+MID) as an anchor, for example
+``http://your-strictdoc-site/#SDOC_UG_HELLO_WORLD``. As a result, existing
+links of the older form keep working.
 <<<
 
 [[/SECTION]]

@@ -34,8 +34,9 @@
   // ANCHOR syntax.
   //
 
-  // The UID syntax of the SDoc grammar (REGEX_UID in grammar.py). Python's
-  // \w also matches non-Latin letters and digits, hence \p{L} and \p{N}.
+  // The UID syntax of the SDoc grammar (REGEX_UID in
+  // strictdoc/formats/sdoc/models/constants.py). Python's \w also matches
+  // non-Latin letters and digits, hence \p{L} and \p{N}.
   // @relation(SDOC-SRS-150, scope=line)
   const UID_PATTERN = /^[\p{L}\p{N}_][\p{L}\p{N}_()\-/.: ]*$/u;
 

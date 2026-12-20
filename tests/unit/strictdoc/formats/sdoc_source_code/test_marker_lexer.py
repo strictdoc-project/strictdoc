@@ -6,7 +6,7 @@ import threading
 from typing import Any, Callable, List, Optional
 
 import pytest
-from lark import Lark, Token, Tree
+from lark import Lark, Token, Tree, UnexpectedToken
 
 from strictdoc.formats.sdoc_source_code.comment_parser import marker_lexer
 from strictdoc.formats.sdoc_source_code.comment_parser.marker_lexer import (
@@ -109,6 +109,13 @@ def test_04_skip_markers() -> None:
         ["skip"],
         "file",
     )
+
+
+def test_05_uid_with_backslash_is_rejected() -> None:
+    # A UID in SDoc cannot contain a backslash, so a UID in a marker cannot
+    # either.
+    with pytest.raises(UnexpectedToken, match="Unexpected token"):
+        MarkerLexer.parse("@relation(REQ\\1, scope=function)")
 
 
 def test_10_single_marker_with_newline() -> None:

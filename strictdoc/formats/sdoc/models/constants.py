@@ -46,6 +46,17 @@ from strictdoc.formats.sdoc.models.reference import (
     Reference,
 )
 
+# The UID of a node in SDoc: the UID field, the values of LINK and ANCHOR,
+# and the ID of a view.
+# @relation(SDOC-SRS-22, scope=line)
+REGEX_UID = r"([\w]+[\w()\-\/.: ]*)"
+
+# The UID of a node in a relation marker in source code. It is narrower than
+# REGEX_UID: it allows only ASCII letters, digits, "_", "/", "." and "-", so
+# that a UID ends at the comma, space or bracket that follows it in a marker.
+# @relation(SDOC-SRS-33, scope=line)
+REGEX_REQ = r"(?!scope=)(?!role=)[A-Za-z][A-Za-z0-9_\/\.\-]+"
+
 SECTION_MODELS = [
     DocumentFromFile,
     SDocNode,

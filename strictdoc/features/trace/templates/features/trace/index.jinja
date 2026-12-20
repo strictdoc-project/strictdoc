@@ -23,28 +23,18 @@
   <script src="{{ view_object.render_static_url('action_button_guard.js') }}"></script>
   {%- endif -%}
 
-  {# ================================================================ #}
-  {# MathJax                                                          #}
-  {# ================================================================ #}
-  <script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
+  {%- with mathjax__render="startup" %}
+  {% include "features/mathjax/head_scripts.jinja" %}
+  {%- endwith %}
 
-  {# ================================================================ #}
-  {# Mermaid                                                          #}
-  {# ================================================================ #}
-  <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
-  <script type="module">
-    mermaid.initialize({ startOnLoad: true });
-  </script>
+  {%- with mermaid__render="on_load" %}
+  {% include "features/mermaid/head_scripts.jinja" %}
+  {%- endwith %}
 
-  {# ================================================================ #}
-  {# PlantUML                                                         #}
-  {# ================================================================ #}
-  <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
-  <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
-  <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
-  <script>
-    window.strictdocRenderPlantUML().catch(console.error);
-  </script>
+  {%- with plantuml__render="immediate" %}
+  {% include "features/plantuml/head_scripts.jinja" %}
+  {%- endwith %}
+
   {{ super() }}
 {% endblock head_scripts %}
 {% block title %}{{ view_object.document.title }} - {{ view_object.get_page_title() }}{% endblock title %}

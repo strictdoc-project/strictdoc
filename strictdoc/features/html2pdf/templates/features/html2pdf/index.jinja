@@ -13,25 +13,18 @@
   <script src="{{ view_object.render_static_url('project_tree_preserve_scroll.js') }}"></script>
   <script src="{{ view_object.render_static_url('toc_highlighting.js') }}"></script>
 
-  {# ================================================================ #}
-  {# MathJax                                                          #}
-  {# ================================================================ #}
-  <script id="MathJax-script" async src="{{ view_object.render_static_url('mathjax/tex-mml-chtml.js') }}"></script>
+  {%- with mathjax__render="startup" %}
+  {% include "features/mathjax/head_scripts.jinja" %}
+  {%- endwith %}
 
-  {# ================================================================ #}
-  {# Mermaid                                                          #}
-  {# ================================================================ #}
-  <script src="{{ view_object.render_static_url('mermaid/mermaid.min.js') }}"></script>
-  <script>
-    mermaid.initialize({ startOnLoad: false });
-  </script>
+  {#- HTML2PDF4DOC renders the diagrams in renderReady below. #}
+  {%- with mermaid__render="manual" %}
+  {% include "features/mermaid/head_scripts.jinja" %}
+  {%- endwith %}
 
-  {# ================================================================ #}
-  {# PlantUML                                                         #}
-  {# ================================================================ #}
-  <script src="{{ view_object.render_static_url('plantuml/viz-global.js') }}"></script>
-  <script src="{{ view_object.render_static_url('plantuml/plantuml-core.js') }}"></script>
-  <script src="{{ view_object.render_static_url('plantuml/plantuml.js') }}"></script>
+  {%- with plantuml__render="manual" %}
+  {% include "features/plantuml/head_scripts.jinja" %}
+  {%- endwith %}
 
   {# ================================================================ #}
   {# HTML2PDF                                                         #}

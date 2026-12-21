@@ -3,4 +3,5 @@
 REQUIRES: PLATFORM_IS_NOT_WINDOWS
 REQUIRES: TEST_HTML2PDF
 
-RUN: cd "%strictdoc_root/" && %strictdoc export "%strictdoc_root/" --formats=html2pdf --chromedriver="%chromedriver" --output-dir="%T"
+RUN: %strictdoc export "%strictdoc_root/" --formats=html2pdf --chromedriver="%chromedriver" --output-dir="%T"
+RUN: %check_exists --dir "%T/_cache"

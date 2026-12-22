@@ -44,17 +44,6 @@ ELEMENTS:
 """
 
 
-@pytest.fixture(autouse=True)
-def skip_validation(monkeypatch: pytest.MonkeyPatch) -> None:
-    """
-    Skip the validation.
-
-    The validation blocks the deletion of a node with a child node. These tests
-    cover the deletion.
-    """
-    monkeypatch.setattr(DeleteRequirementCommand, "validate", lambda _: None)
-
-
 def _create_document(name: str, content: str) -> str:
     return (
         f"[DOCUMENT]\nTITLE: Document {name}\nUID: DOC-{name}\n\n"

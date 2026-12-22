@@ -1,4 +1,3 @@
-from copy import copy
 from typing import Any, Dict, List, Optional, Tuple, Type
 
 from strictdoc.core.graph.abstract_bucket import ALL_EDGES, AbstractBucket
@@ -157,19 +156,3 @@ class ManyToManySet(AbstractBucket):
             else:
                 rhs_node_links_for_edge = rhs_node_links.get(edge, OrderedSet())
                 rhs_node_links_for_edge.discard(lhs_node)
-
-    def delete_all_links(
-        self,
-        *,
-        lhs_node: Any,
-    ) -> None:
-        assert isinstance(lhs_node, self._lhs_type), lhs_node
-
-        assert lhs_node in self._links
-
-        del self._links[lhs_node]
-
-        for existing_rhs_node_ in copy(self._links_reverse):
-            existing_rhs_node_links = self._links_reverse[existing_rhs_node_]
-            for edge_links_ in existing_rhs_node_links.values():
-                edge_links_.discard(lhs_node)

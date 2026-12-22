@@ -4054,7 +4054,7 @@ def create_main_router(
         errors: List[str] = []
         try:
             export_action.traceability_index.validate_can_remove_document(
-                document
+                document, project_config
             )
         except MultipleValidationErrorAsList as error_:
             errors = error_.errors

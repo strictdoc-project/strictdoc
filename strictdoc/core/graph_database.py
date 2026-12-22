@@ -105,11 +105,3 @@ class GraphDatabase:
         self._id_to_bucket[link_type].delete_link_weak(
             lhs_node=lhs_node, rhs_node=rhs_node
         )
-
-    def delete_all_links(
-        self,
-        *,
-        link_type: Hashable,
-        lhs_node: Any,
-    ) -> None:
-        self._id_to_bucket[link_type].delete_all_links(lhs_node=lhs_node)

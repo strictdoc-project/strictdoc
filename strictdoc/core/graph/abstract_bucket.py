@@ -63,10 +63,3 @@ class AbstractBucket(ABC):
         rhs_node: Any,
     ) -> None:
         raise NotImplementedError
-
-    def delete_all_links(
-        self,
-        *,
-        lhs_node: Any,
-    ) -> None:
-        raise NotImplementedError

@@ -1152,6 +1152,8 @@ class TraceabilityIndex:
     def delete_requirement(self, requirement: SDocNode) -> None:
         assert isinstance(requirement, SDocNode), requirement
 
+        self.remove_node_links(requirement)
+
         self.graph_database.delete_link(
             link_type=GraphLinkType.MID_TO_NODE,
             lhs_node=requirement.reserved_mid,
@@ -1163,28 +1165,50 @@ class TraceabilityIndex:
                 lhs_node=requirement.reserved_uid,
                 rhs_node=requirement,
             )
-            # Remove NODE_TO_CHILD_NODES links that point FROM parent nodes TO
-            # this requirement. delete_all_links only removes links where this
-            # requirement is the lhs_node (its own children), leaving stale
-            # reverse entries on parent nodes that block their own deletion.
-            parent_relations = self.graph_database.get_link_values_with_edges(
+
+    def remove_node_links(self, node: SDocNode) -> None:
+        """
+        Remove the relations and the LINKs of a node from the graph.
+
+        A leftover link on another node blocks the deletion of that node.
+        """
+        for field_ in node.enumerate_fields():
+            for part_ in field_.parts:
+                # The graph has no entry for a LINK in a source code comment.
+                if (
+                    isinstance(part_, InlineLink)
+                    and self.get_node_by_mid_weak(part_.reserved_mid)
+                    is not None
+                ):
+                    self.remove_inline_link(part_)
+
+        # Remove the relations in both directions. The two directions can have
+        # different roles, for example "has result" and "is result of".
+        for parent_node_ in self.get_parent_requirements(node):
+            self.graph_database.delete_link(
                 link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-                lhs_node=requirement,
+                lhs_node=node,
+                rhs_node=parent_node_,
+                edge=ALL_EDGES,
             )
-            for parent_node_, role_ in parent_relations:
-                self.graph_database.delete_link(
-                    link_type=GraphLinkType.NODE_TO_CHILD_NODES,
-                    lhs_node=parent_node_,
-                    rhs_node=requirement,
-                    edge=role_,
-                )
-            self.graph_database.delete_all_links(
-                link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-                lhs_node=requirement,
-            )
-            self.graph_database.delete_all_links(
+            self.graph_database.delete_link(
                 link_type=GraphLinkType.NODE_TO_CHILD_NODES,
-                lhs_node=requirement,
+                lhs_node=parent_node_,
+                rhs_node=node,
+                edge=ALL_EDGES,
+            )
+        for child_node_ in self.get_children_requirements(node):
+            self.graph_database.delete_link(
+                link_type=GraphLinkType.NODE_TO_CHILD_NODES,
+                lhs_node=node,
+                rhs_node=child_node_,
+                edge=ALL_EDGES,
+            )
+            self.graph_database.delete_link(
+                link_type=GraphLinkType.NODE_TO_PARENT_NODES,
+                lhs_node=child_node_,
+                rhs_node=node,
+                edge=ALL_EDGES,
             )
 
     def remove_requirement_parent_uid(

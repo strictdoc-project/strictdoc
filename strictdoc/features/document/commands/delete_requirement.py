@@ -57,6 +57,11 @@ class DeleteRequirementCommand:
     def perform(self) -> None:
         self.validate()
 
+        # The nodes below the deleted node keep their UIDs in the index until
+        # the next build, because the source file pages use these nodes.
+        for node_ in self._collect_subtree_nodes():
+            if node_ is not self.requirement:
+                self.traceability_index.remove_node_links(node_)
         self.traceability_index.delete_requirement(self.requirement)
 
         requirement_parent: Union[SDocDocumentIF, SDocNodeIF] = (
@@ -66,3 +71,25 @@ class DeleteRequirementCommand:
         requirement_parent.section_contents.remove(self.requirement)
 
         self.traceability_index.update_last_updated()
+
+    def _collect_subtree_nodes(self) -> List[SDocNode]:
+        """
+        Return the node to delete and all nodes below this node.
+
+        The nodes of an included document do not count, because the included
+        file stays on disk.
+        """
+        document: SDocDocument = assert_cast(
+            self.requirement.get_document(), SDocDocument
+        )
+        document_iterator = SDocDocumentIterator(document=document)
+        return [
+            node_
+            for node_, _ in document_iterator.all_node_content(
+                self.requirement,
+                print_fragments=False,
+                # FIXME: update_levels is a hack. See all_node_content().
+                update_levels=False,
+            )
+            if isinstance(node_, SDocNode)
+        ]

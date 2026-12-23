@@ -2,7 +2,10 @@
 @relation(SDOC-SRS-155, scope=file)
 """
 
-QUERY_GRAMMAR = r"""
+from strictdoc.formats.sdoc.grammar.grammar import REGEX_FIELD_NAME
+
+# A field name in a query follows the same rule as a field name in SDoc.
+QUERY_GRAMMAR = rf"""
 Query:
  root_expression = BooleanExpression
 ;
@@ -83,7 +86,7 @@ StringListExpression:
 ;
 
 NodeFieldExpression:
-  'node["' field_name = /[A-Za-z0-9]+/ '"]'
+  'node["' field_name = /{REGEX_FIELD_NAME}/ '"]'
 ;
 
 NodeContainsExpression:

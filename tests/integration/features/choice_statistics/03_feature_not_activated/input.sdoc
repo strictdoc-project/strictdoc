@@ -1,0 +1,31 @@
+[DOCUMENT]
+TITLE: Beta document
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    HUMAN_TITLE: Approval status
+    TYPE: SingleChoice(Proposed, Agreed, Implemented)
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+
+[REQUIREMENT]
+UID: B-1
+STATUS: Implemented
+TITLE: Beta one
+
+[REQUIREMENT]
+UID: B-2
+TITLE: Beta two without status

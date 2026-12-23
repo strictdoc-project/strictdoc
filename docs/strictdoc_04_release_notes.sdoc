@@ -220,6 +220,11 @@ backslash. The SDoc grammar already rejected a backslash in a UID.
 - The UID rename message says "parent or child relations" instead of "parent
   relations".
 - The document form says "document UID" instead of "node UID".
+
+20\) New experimental feature ``CHOICE_STATISTICS_SCREEN``: a screen with one
+table per ``SingleChoice`` field, for example ``STATUS``. The table shows the
+number of nodes per option and per document, the nodes without a value, and
+the totals. See [LINK: SECTION-UG-Choice-statistics-screen].
 <<<
 
 [[/SECTION]]

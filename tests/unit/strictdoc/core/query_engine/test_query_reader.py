@@ -59,6 +59,29 @@ node["TITLE"] == "FOO"\
     assert query_object.root_expression.rhs_expr.string == "FOO"
 
 
+def test_32_node_field_expression_with_underscore_and_hyphen() -> None:
+    query = """\
+node["VERIFICATION_METHOD"] == node["VERIFICATION-METHOD"]\
+"""
+    query_object = QueryReader.read(query)
+    assert isinstance(query_object, Query)
+    assert isinstance(query_object.root_expression, EqualExpression)
+    assert isinstance(
+        query_object.root_expression.lhs_expr, NodeFieldExpression
+    )
+    assert (
+        query_object.root_expression.lhs_expr.field_name
+        == "VERIFICATION_METHOD"
+    )
+    assert isinstance(
+        query_object.root_expression.rhs_expr, NodeFieldExpression
+    )
+    assert (
+        query_object.root_expression.rhs_expr.field_name
+        == "VERIFICATION-METHOD"
+    )
+
+
 def test_40_non_equal_expression() -> None:
     query = """\
 node["TITLE"] != node["TITLE2"]\

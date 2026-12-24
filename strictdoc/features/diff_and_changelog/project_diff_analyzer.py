@@ -236,7 +236,7 @@ class ChangeStats:
     def get_changes_documents_modified(self) -> Optional[int]:
         return sum(
             1
-            for change_ in self.changes
+            for change_ in set(self.map_nodes_to_changes.values())
             if isinstance(change_, DocumentChange)
             and change_.change_type == ChangeType.DOCUMENT_MODIFIED
             and not change_.is_included_document
@@ -378,7 +378,16 @@ class ChangeStats:
                 else:
                     title_modified = True
 
-                if uid_modified or title_modified:
+                # Included documents count through the including document. A
+                # document that includes itself has no hash.
+                content_modified: bool = (
+                    not document.document_is_included()
+                    and not other_stats.contains_document_md5(
+                        self_stats.get_md5_by_node(document)
+                    )
+                )
+
+                if uid_modified or title_modified or content_modified:
                     lhs_document: Optional[SDocDocument]
                     rhs_document: Optional[SDocDocument]
                     if side == "left":
@@ -410,7 +419,10 @@ class ChangeStats:
                         change_stats.map_nodes_to_changes[
                             other_document_or_none
                         ] = document_change
-                    change_stats.add_change(document_change)
+                    # A document with only modified content has nothing to show
+                    # in the list of changes.
+                    if uid_modified or title_modified:
+                        change_stats.add_change(document_change)
 
             #
             # The included documents are ignored. All their information should
@@ -852,6 +864,8 @@ class ProjectDiffAnalyzer:
                     )
                 hasher = hashlib.md5(usedforsecurity=False)
                 hasher.update(node.title.encode("utf-8"))
+                if node.reserved_uid is not None:
+                    hasher.update(node.reserved_uid.encode("utf-8"))
                 map_nodes_to_hashers[node] = hasher
 
             elif isinstance(node, SDocNode):

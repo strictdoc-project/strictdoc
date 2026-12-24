@@ -1,0 +1,9 @@
+[DOCUMENT]
+MID: SECOND-1
+TITLE: Hello world doc 2
+OPTIONS:
+  ENABLE_MID: True
+
+[REQUIREMENT]
+UID: REQ-1
+STATEMENT: System shall do 1.

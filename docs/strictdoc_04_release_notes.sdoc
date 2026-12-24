@@ -220,6 +220,13 @@ backslash. The SDoc grammar already rejected a backslash in a UID.
 - The UID rename message says "parent or child relations" instead of "parent
   relations".
 - The document form says "document UID" instead of "node UID".
+
+20\) The changelog screen also counts a document that the diff screen marks as
+modified, for example a document with a modified requirement. Before the fix,
+the screen could show "No documents were modified." next to a modified
+requirement. A modified node of an included document counts for the document
+that includes it. The diff screen now also marks a document when the UID of an
+included document changes.
 <<<
 
 [[/SECTION]]

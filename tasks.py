@@ -408,12 +408,15 @@ def test_end2end(
         if os.name == "nt"
         else ""
     )
+    # --cft runs the tests in Chrome for Testing instead of the installed Chrome.
+    # SeleniumBase downloads it on the first run.
     test_command = f"""
             {coverage_command_or_none}
             pytest
             --failed-first
             {capture_argument}
             --reuse-session
+            --cft
             {parallelize_argument}
             {shard_argument}
             {coverage_argument_or_none}

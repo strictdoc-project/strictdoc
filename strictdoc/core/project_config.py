@@ -117,6 +117,7 @@ class ProjectFeature(str, Enum):
 
     NESTOR = "NESTOR"
     DRAWIO = "DRAWIO"
+    STATIC_EDITING = "STATIC_EDITING"
 
     ALL_FEATURES = "ALL_FEATURES"
 
@@ -130,6 +131,12 @@ class ProjectFeature(str, Enum):
 # The list is empty now. We expect to use it again when another feature
 # becomes enabled by default.
 DEPRECATED_FEATURES: List[str] = []
+
+# Features that change the behavior of the exported HTML for its readers and
+# must be listed explicitly. ALL_FEATURES does not activate these features.
+OPT_IN_FEATURES: List[str] = [
+    ProjectFeature.STATIC_EDITING,
+]
 
 
 # The StrictDoc server serves a local draw.io editor (drawio_editor="local"
@@ -626,6 +633,11 @@ class ProjectConfig:
                 for feature_ in project_features
                 if feature_ in DEPRECATED_FEATURES
             ]
+            explicit_opt_in_features = [
+                feature_
+                for feature_ in project_features
+                if feature_ in OPT_IN_FEATURES
+            ]
             custom_features = [
                 feature_
                 for feature_ in project_features
@@ -636,8 +648,10 @@ class ProjectConfig:
                     feature_
                     for feature_ in ProjectFeature.all()
                     if feature_ not in DEPRECATED_FEATURES
+                    and feature_ not in OPT_IN_FEATURES
                 ),
                 *explicit_deprecated_features,
+                *explicit_opt_in_features,
                 *custom_features,
             ]
 
@@ -752,6 +766,9 @@ class ProjectConfig:
         from strictdoc.features.project_statistics.feature import (  # noqa: PLC0415
             ProjectStatisticsFeature,
         )
+        from strictdoc.features.static_editing.feature import (  # noqa: PLC0415
+            StaticEditingFeature,
+        )
         from strictdoc.features.tree_map.feature import (  # noqa: PLC0415
             TreeMapFeature,
         )
@@ -760,6 +777,7 @@ class ProjectConfig:
             feature.HANDLE: feature
             for feature in [
                 ProjectStatisticsFeature(),
+                StaticEditingFeature(),
                 TreeMapFeature(),
             ]
         }

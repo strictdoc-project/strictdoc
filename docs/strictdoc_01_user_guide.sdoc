@@ -1731,6 +1731,10 @@ The ``PATH`` attribute of a ``TYPE: File`` relation contains the path to a
 file that implements a part of this requirement. A requirement can reference
 multiple files with multiple ``TYPE: File`` items.
 
+The optional ``ELEMENT`` and ``ID`` attributes link to a function, class, or
+component in the file. The optional ``LINE_RANGE`` attribute links to a range of
+lines. See [LINK: SECTION-UG-Linking-requirements-to-source-code] for examples.
+
 .. note::
 
     In most requirements projects, only the Parent relations should be used, possibly with roles.
@@ -3699,6 +3703,7 @@ line and range markers of the file without classes and components.
 
 [[SECTION]]
 MID: a72c5eceff5c446c968c0e23bda3d933
+UID: SECTION-UG-Linking-requirements-to-source-code
 TITLE: Linking requirements to source code
 
 [TEXT]

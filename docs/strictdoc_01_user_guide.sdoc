@@ -451,6 +451,51 @@ Or you can add it to your system's packages with:
     ];
 <<<
 
+[TEXT]
+MID: 02d1ae8e5a9146999f50f7dbdc104536
+STATEMENT: >>>
+The StrictDoc repository is also a Nix flake. By default, it provides the
+current ``main`` branch. Releases are available starting from 0.28.2. The Nix
+features ``nix-command`` and ``flakes`` must be enabled.
+
+To run StrictDoc without installing it, pass its arguments after ``--``:
+
+.. code:: text
+
+    nix run github:strictdoc-project/strictdoc -- export docs/
+
+To run a specific release, append its tag:
+
+.. code:: text
+
+    nix run github:strictdoc-project/strictdoc/0.33.1 -- export docs/
+
+To open a shell where the ``strictdoc`` command is available:
+
+.. code:: text
+
+    nix shell github:strictdoc-project/strictdoc
+
+To add StrictDoc to your own flake, declare it as an input:
+
+.. code:: nix
+
+    inputs.strictdoc = {
+        url = "github:strictdoc-project/strictdoc";
+        # Optional: use the nixpkgs revision of your own flake.
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+Then add its package to your system's packages. For example, on
+``x86_64-linux``:
+
+.. code:: nix
+
+    environment.systemPackages = [
+        strictdoc.packages.x86_64-linux.default
+    ];
+<<<
+
 [[/SECTION]]
 
 [[SECTION]]

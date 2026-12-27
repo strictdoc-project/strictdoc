@@ -63,6 +63,10 @@ class Test(E2ECase):
             self.type(editor, "Corrected document")
             screen_table.do_save_inline_cell_by_outside_click()
 
+            # The open editor shows the corrected title before the server saves
+            # the title. Wait until the save response replaces the editor. The
+            # same response also clears the validation error.
+            self.assert_element_not_present(editor)
             self.assert_text("Corrected document", selector=title)
             self.assert_element_not_present(error)
             assert (

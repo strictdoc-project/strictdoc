@@ -25,14 +25,6 @@ def test_01_basic() -> None:
     assert many2many_set.get_link_values_reverse(rhs_node=3) == {1}
     assert many2many_set.get_link_values_reverse(rhs_node=4) == OrderedSet()
 
-    many2many_set.delete_all_links(lhs_node=1)
-    assert many2many_set.get_link_values(lhs_node=1) == OrderedSet()
-    assert many2many_set.get_link_values_reverse(rhs_node=2) == OrderedSet()
-    assert many2many_set.get_link_values_reverse(rhs_node=3) == OrderedSet()
-    assert many2many_set.get_link_values_reverse(rhs_node=4) == OrderedSet()
-
-    assert not many2many_set.has_any_link(lhs_node=1)
-
 
 def test_02_basic() -> None:
     many2many_set = ManyToManySet(int, int)

@@ -11,6 +11,7 @@ from typing import (
     Generator,
     List,
     Optional,
+    Sequence,
     Set,
     Tuple,
     Union,
@@ -53,13 +54,13 @@ from strictdoc.formats.sdoc_source_code.models.source_file_info import (
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.file_modification_time import set_file_modification_time
 from strictdoc.helpers.mid import MID
+from strictdoc.helpers.ordered_set import OrderedSet
 from strictdoc.helpers.paths import SDocRelativePath
 from strictdoc.helpers.sorting import alphanumeric_sort
 
 if TYPE_CHECKING:
     from strictdoc.core.asset_manager import AssetManager
     from strictdoc.formats.sdoc.node_filter import NodeFilter
-    from strictdoc.helpers.ordered_set import OrderedSet
 
 
 class TraceabilityIndex:
@@ -1152,6 +1153,8 @@ class TraceabilityIndex:
     def delete_requirement(self, requirement: SDocNode) -> None:
         assert isinstance(requirement, SDocNode), requirement
 
+        self.remove_node_links(requirement)
+
         self.graph_database.delete_link(
             link_type=GraphLinkType.MID_TO_NODE,
             lhs_node=requirement.reserved_mid,
@@ -1163,28 +1166,50 @@ class TraceabilityIndex:
                 lhs_node=requirement.reserved_uid,
                 rhs_node=requirement,
             )
-            # Remove NODE_TO_CHILD_NODES links that point FROM parent nodes TO
-            # this requirement. delete_all_links only removes links where this
-            # requirement is the lhs_node (its own children), leaving stale
-            # reverse entries on parent nodes that block their own deletion.
-            parent_relations = self.graph_database.get_link_values_with_edges(
+
+    def remove_node_links(self, node: SDocNode) -> None:
+        """
+        Remove the relations and the LINKs of a node from the graph.
+
+        A leftover link on another node blocks the deletion of that node.
+        """
+        for field_ in node.enumerate_fields():
+            for part_ in field_.parts:
+                # The graph has no entry for a LINK in a source code comment.
+                if (
+                    isinstance(part_, InlineLink)
+                    and self.get_node_by_mid_weak(part_.reserved_mid)
+                    is not None
+                ):
+                    self.remove_inline_link(part_)
+
+        # Remove the relations in both directions. The two directions can have
+        # different roles, for example "has result" and "is result of".
+        for parent_node_ in self.get_parent_requirements(node):
+            self.graph_database.delete_link(
                 link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-                lhs_node=requirement,
+                lhs_node=node,
+                rhs_node=parent_node_,
+                edge=ALL_EDGES,
             )
-            for parent_node_, role_ in parent_relations:
-                self.graph_database.delete_link(
-                    link_type=GraphLinkType.NODE_TO_CHILD_NODES,
-                    lhs_node=parent_node_,
-                    rhs_node=requirement,
-                    edge=role_,
-                )
-            self.graph_database.delete_all_links(
-                link_type=GraphLinkType.NODE_TO_PARENT_NODES,
-                lhs_node=requirement,
-            )
-            self.graph_database.delete_all_links(
+            self.graph_database.delete_link(
                 link_type=GraphLinkType.NODE_TO_CHILD_NODES,
-                lhs_node=requirement,
+                lhs_node=parent_node_,
+                rhs_node=node,
+                edge=ALL_EDGES,
+            )
+        for child_node_ in self.get_children_requirements(node):
+            self.graph_database.delete_link(
+                link_type=GraphLinkType.NODE_TO_CHILD_NODES,
+                lhs_node=node,
+                rhs_node=child_node_,
+                edge=ALL_EDGES,
+            )
+            self.graph_database.delete_link(
+                link_type=GraphLinkType.NODE_TO_PARENT_NODES,
+                lhs_node=child_node_,
+                rhs_node=node,
+                edge=ALL_EDGES,
             )
 
     def remove_requirement_parent_uid(
@@ -1425,39 +1450,111 @@ class TraceabilityIndex:
                 )
                 raise SingleValidationError(msg)
 
-    def validate_can_remove_node(
-        self, *, node: Union[SDocNode, Anchor]
-    ) -> None:
-        incoming_links: Optional[List[InlineLink]] = self.get_incoming_links(
-            node
+    def get_removal_errors(
+        self, removed_nodes: Sequence[Union[SDocDocument, SDocNode]]
+    ) -> List[str]:
+        """
+        Return the errors that block the removal of the given nodes.
+
+        The caller lists everything that leaves the project: the nodes and, for
+        a document, the document itself. The check includes the anchors of the
+        nodes.
+
+        Only a reference from outside the removed nodes blocks the removal,
+        because the next build fails on such a reference. The check covers:
+
+        - LINKs
+        - Parent and Child relations that another node declares
+        - @relation markers in source files.
+        """
+        errors: List[str] = []
+        removed_nodes_set: Set[Union[SDocDocument, SDocNode]] = set(
+            removed_nodes
         )
-        if incoming_links is not None and len(incoming_links) > 0:
-            link_list_message = ", ".join(
-                map(
-                    lambda l_: (
-                        f"'{l_.parent_node().get_display_title()}' -> '{l_.link}'"
-                    ),
-                    incoming_links,
+        nodes_and_anchors: List[Union[SDocDocument, SDocNode, Anchor]] = []
+        for removed_node_ in removed_nodes:
+            nodes_and_anchors.append(removed_node_)
+            if isinstance(removed_node_, SDocNode):
+                nodes_and_anchors.extend(removed_node_.get_anchors())
+
+        for node_ in nodes_and_anchors:
+            # A node or the METADATA of a document can have several LINKs to
+            # the same target. The error lists each node or document once.
+            incoming_links = self.get_incoming_links(node_)
+            outside_links: Dict[Union[SDocDocument, SDocNode], InlineLink] = {
+                link_.parent_node(): link_
+                for link_ in (
+                    incoming_links if incoming_links is not None else []
                 )
+                if link_.parent_node() not in removed_nodes_set
+            }
+            if len(outside_links) > 0:
+                node_kind = (
+                    "document" if isinstance(node_, SDocDocument) else "node"
+                )
+                link_list_message = ", ".join(
+                    f"'{outside_node_.get_display_title()}' -> '{link_.link}'"
+                    for outside_node_, link_ in outside_links.items()
+                )
+                errors.append(
+                    f"Cannot remove {node_kind} '{node_.get_display_title()}' "
+                    f"with incoming LINKs from: {link_list_message}."
+                )
+
+            if not isinstance(node_, SDocNode):
+                continue
+
+            # The graph does not record which node declares a relation. The
+            # relations of the linked nodes show the declaring node. In a cycle
+            # of two nodes, one node is both the child and the parent of the
+            # other node.
+            linked_nodes: OrderedSet[SDocNode] = OrderedSet(
+                [
+                    *self.get_children_requirements(node_),
+                    *self.get_parent_requirements(node_),
+                ]
             )
-            msg = f"Cannot remove node '{node.get_display_title()}' with incoming LINKs from: {link_list_message}."
-            raise SingleValidationError(msg)
-        if isinstance(node, SDocNode):
-            child_nodes: List[SDocNode] = self.get_children_requirements(node)
-            if child_nodes is not None and len(child_nodes) > 0:
-                nodes_list_message = ", ".join(
-                    map(
-                        lambda n_: "'" + n_.get_display_title() + "'",
-                        child_nodes,
+            outside_nodes: List[SDocNode] = [
+                linked_node_
+                for linked_node_ in linked_nodes
+                if linked_node_ not in removed_nodes_set
+                and any(
+                    isinstance(
+                        relation_, (ParentReqReference, ChildReqReference)
                     )
+                    and relation_.ref_uid == node_.reserved_uid
+                    for relation_ in linked_node_.relations
                 )
-                msg = (
-                    f"Cannot remove node '{node.get_display_title()}' "
+            ]
+            if len(outside_nodes) > 0:
+                nodes_list_message = ", ".join(
+                    f"'{outside_node_.get_display_title()}'"
+                    for outside_node_ in outside_nodes
+                )
+                errors.append(
+                    f"Cannot remove node '{node_.get_display_title()}' "
                     f"with incoming relations from:\n{nodes_list_message}."
                 )
-                raise SingleValidationError(msg)
 
-    def validate_can_remove_document(self, document: SDocDocument) -> None:
+            # A File relation of the removed node creates forward markers. Only
+            # the other markers come from the source file.
+            source_file_paths: List[str] = [
+                path_
+                for path_, markers_ in self.get_requirement_file_links(node_)
+                if any(not marker_.is_forward() for marker_ in markers_)
+            ]
+            if len(source_file_paths) > 0:
+                errors.append(
+                    f"Cannot remove node '{node_.get_display_title()}' "
+                    "with incoming @relation markers from: "
+                    f"{', '.join(source_file_paths)}."
+                )
+
+        return errors
+
+    def validate_can_remove_document(
+        self, document: SDocDocument, project_config: ProjectConfig
+    ) -> None:
         errors: List[str] = []
 
         if document.document_is_included():
@@ -1471,53 +1568,30 @@ class TraceabilityIndex:
                     f"Cannot remove document '{document.get_display_title()}' because it is included in another document."
                 )
 
-        incoming_links: Optional[List[InlineLink]] = self.get_incoming_links(
-            document
-        )
-        if incoming_links is not None and len(incoming_links) > 0:
-            link_list_message = ", ".join(
-                map(
-                    lambda l_: (
-                        f"'{l_.parent_node().get_display_title()}' -> '{l_.link}'"
-                    ),
-                    incoming_links,
-                )
+        # Without source traceability, the build does not read source_nodes.
+        if (
+            project_config.is_activated_requirements_to_source_traceability()
+            and any(
+                source_nodes_entry_.uid == document.reserved_uid
+                for source_nodes_entry_ in project_config.source_nodes
             )
-            errors.append(
-                f"Cannot remove document '{document.get_display_title()}' with incoming LINKs from: {link_list_message}."
-            )
-
-        document_iterator = SDocDocumentIterator(document=document)
-        for document_node_, _ in document_iterator.all_content(
-            print_fragments=True
         ):
-            if not isinstance(document_node_, SDocNode):
-                continue
-
-            nodes_with_incoming_links: List[Union[SDocNode, Anchor]] = [
-                document_node_,
-                *document_node_.get_anchors(),
-            ]
-            for node_ in nodes_with_incoming_links:
-                try:
-                    self.validate_can_remove_node(node=node_)
-                except SingleValidationError as exception_:
-                    errors.append(exception_.args[0])
-
-            parent_nodes: List[SDocNode] = self.get_parent_requirements(
-                document_node_
+            errors.append(
+                f"Cannot remove document '{document.get_display_title()}' "
+                "because the source_nodes option in strictdoc_config.py "
+                "names it."
             )
-            if len(parent_nodes) > 0:
-                nodes_list_message = ", ".join(
-                    map(
-                        lambda n_: "'" + n_.get_display_title() + "'",
-                        parent_nodes,
-                    )
-                )
-                errors.append(
-                    f"Cannot remove node '{document_node_.get_display_title()}' "
-                    f"with incoming relations from:\n{nodes_list_message}."
-                )
+
+        # The nodes of an included document do not count, because the included
+        # file stays on disk.
+        removed_nodes: List[Union[SDocDocument, SDocNode]] = [document]
+        document_iterator = SDocDocumentIterator(document=document)
+        removed_nodes.extend(
+            node_
+            for node_, _ in document_iterator.all_content(print_fragments=False)
+            if isinstance(node_, SDocNode)
+        )
+        errors.extend(self.get_removal_errors(removed_nodes))
 
         if len(errors) > 0:
             msg = "NOT_RELEVANT"

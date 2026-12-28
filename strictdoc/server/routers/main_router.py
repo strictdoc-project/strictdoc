@@ -3890,7 +3890,9 @@ def create_main_router(
                 "document_path", "Document path must not be empty."
             )
         else:
-            document_path = document_path.strip().lstrip("/")
+            # PathFilter matches only POSIX paths. Without the conversion, a
+            # path with "\" also becomes one file name on Linux and macOS.
+            document_path = document_path.strip().replace("\\", "/").lstrip("/")
             if not is_safe_alphanumeric_string(document_path):
                 error_object.add_error(
                     "document_path",

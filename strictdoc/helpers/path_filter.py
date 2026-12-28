@@ -7,14 +7,14 @@ REGEX_FILENAME = rf"{REGEX_NAME_PART}"
 REGEX_FOLDER = rf"{REGEX_NAME_PART}"
 
 REGEX_WILDCARD = REGEX_FILENAME
-# "**" matches any sequence of name characters and path separators, also an
+# "**" matches any sequence of name characters and "/" separators, also an
 # empty one. The regex is one character class on purpose. The earlier form
 # with nested groups, "(sep)?(name)?((sep)(name))*(sep)?", matched the same
 # paths, but it was slow: before the regex engine rejected a path, it tried
 # many ways to split the path into names and separators. Most paths match no
 # exclude mask, so every mask runs on almost every path. A mask with a leading
 # "**", or without a leading "/", took about 90 times longer than other masks.
-REGEX_DOUBLE_WILDCARD = rf"[{REGEX_NAME_CHARACTERS}\\/]*"
+REGEX_DOUBLE_WILDCARD = rf"[{REGEX_NAME_CHARACTERS}/]*"
 
 REGEX_MASK_VALIDATION = rf"[^(\\|\/)]{REGEX_DOUBLE_WILDCARD}"
 
@@ -65,6 +65,14 @@ def compile_regex_mask(path_mask: str) -> str:
 
 
 class PathFilter:
+    """
+    Match relative paths against path masks, for example "docs/**/*.sdoc".
+
+    PathFilter works with POSIX paths: "/" is the only path separator, both in
+    the "/" and in the "**" of a mask. A path with backslashes does not match,
+    so a caller that can receive such a path converts it to a POSIX path first.
+    """
+
     def __init__(
         self, filtered_paths: List[str], positive_or_negative: bool
     ) -> None:

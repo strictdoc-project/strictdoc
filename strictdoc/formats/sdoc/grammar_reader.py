@@ -11,7 +11,7 @@ from strictdoc.formats.sdoc.models.document_grammar import (
     DocumentGrammar,
     DocumentGrammarWrapper,
 )
-from strictdoc.formats.sdoc.pickle_cache import PickleCache
+from strictdoc.formats.sdoc.pickle_cache import FileState, PickleCache
 from strictdoc.helpers.cast import assert_optional_cast
 from strictdoc.helpers.exception import StrictDocException
 from strictdoc.helpers.file_system import file_open_read_utf8
@@ -102,12 +102,15 @@ class SDocGrammarReader:
         if cached_grammar is not None:
             return cached_grammar
 
+        file_state: FileState = PickleCache.get_file_state(file_path)
         with file_open_read_utf8(file_path) as file:
             grammar_content = file.read()
 
         grammar: DocumentGrammar = self.read(
             grammar_content, file_path=file_path
         )
-        PickleCache.save_to_cache(grammar, file_path, project_config, "grammar")
+        PickleCache.save_to_cache(
+            grammar, file_path, project_config, "grammar", file_state
+        )
 
         return grammar

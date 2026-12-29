@@ -5,7 +5,7 @@
 from typing import TYPE_CHECKING, Optional, Union
 
 from strictdoc.core.project_config import ProjectConfig
-from strictdoc.formats.sdoc.pickle_cache import PickleCache
+from strictdoc.formats.sdoc.pickle_cache import FileState, PickleCache
 from strictdoc.formats.sdoc_source_code.models.source_file_info import (
     SourceFileTraceabilityInfo,
 )
@@ -61,6 +61,7 @@ class SourceFileTraceabilityCachingReader:
             project_config,
             source_node_tags,
         )
+        file_state: FileState = PickleCache.get_file_state(path_to_file)
         # The FileFinder search step already filters out binary files, so the
         # reader does not expect a UnicodeDecodeError here.
         traceability_info = reader.read_from_file(path_to_file)
@@ -69,6 +70,7 @@ class SourceFileTraceabilityCachingReader:
             path_to_file,
             project_config,
             "source_file",
+            file_state,
         )
 
         return traceability_info

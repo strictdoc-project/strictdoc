@@ -220,6 +220,10 @@ backslash. The SDoc grammar already rejected a backslash in a UID.
 - The UID rename message says "parent or child relations" instead of "parent
   relations".
 - The document form says "document UID" instead of "node UID".
+
+20\) Fixed: after two quick saves of a file, ``strictdoc server --watch`` no
+longer keeps showing the content of the first save. StrictDoc could store the
+old content in its cache as the content of the new file.
 <<<
 
 [[/SECTION]]

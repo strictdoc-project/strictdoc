@@ -19,7 +19,7 @@ from strictdoc.formats.sdoc.models.document_grammar import DocumentGrammar
 from strictdoc.formats.sdoc.models.node import (
     SDocCompositeNode,
 )
-from strictdoc.formats.sdoc.pickle_cache import PickleCache
+from strictdoc.formats.sdoc.pickle_cache import FileState, PickleCache
 from strictdoc.formats.sdoc.processor import ParseContext, SDocParsingProcessor
 from strictdoc.helpers.cast import assert_cast, assert_optional_cast
 from strictdoc.helpers.exception import StrictDocException
@@ -125,6 +125,7 @@ class SDReader:
         if cached_document is not None:
             return cached_document
 
+        file_state: FileState = PickleCache.get_file_state(file_path)
         with file_open_read_utf8(file_path) as file:
             sdoc_content = file.read()
 
@@ -145,7 +146,9 @@ class SDReader:
         sdoc.build_search_index()
         # @relation(SDOC-SRS-155, scope=range_end)
 
-        PickleCache.save_to_cache(sdoc, file_path, project_config, "sdoc")
+        PickleCache.save_to_cache(
+            sdoc, file_path, project_config, "sdoc", file_state
+        )
 
         return sdoc
 

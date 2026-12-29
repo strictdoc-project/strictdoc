@@ -13,6 +13,13 @@ from strictdoc.helpers.md5 import get_file_md5
 from strictdoc.helpers.pickle import pickle_dump, pickle_load
 
 
+@dataclass(frozen=True)
+class FileState:
+    mtime_ns: int
+    size: int
+    md5: str
+
+
 @dataclass
 class PickleCacheEntry:
     mtime_ns: int
@@ -22,6 +29,20 @@ class PickleCacheEntry:
 
 
 class PickleCache:
+    @staticmethod
+    def get_file_state(file_path: str) -> FileState:
+        """
+        Return the state of a file, to be passed to save_to_cache().
+
+        Call this method before reading the file.
+        """
+        file_stat: os.stat_result = Path(file_path).stat()
+        return FileState(
+            mtime_ns=file_stat.st_mtime_ns,
+            size=file_stat.st_size,
+            md5=get_file_md5(file_path),
+        )
+
     @staticmethod
     def read_from_cache(
         file_path: str, project_config: ProjectConfig, content_kind: str
@@ -87,18 +108,25 @@ class PickleCache:
         file_path: str,
         project_config: ProjectConfig,
         content_kind: str,
+        file_state: FileState,
     ) -> None:
+        # If the file changed after file_state was taken, the content can belong
+        # to either version of the file. Do not cache it.
+        # The comparison includes the MD5, because a file system with coarse
+        # timestamps can give both versions the same mtime.
+        if PickleCache.get_file_state(file_path) != file_state:
+            return
+
         path_to_cached_file: str = PickleCache.get_cached_file_path(
             file_path, project_config, content_kind
         )
         path_to_cached_file_dir: str = os.path.dirname(path_to_cached_file)
         Path(path_to_cached_file_dir).mkdir(parents=True, exist_ok=True)
 
-        file_stat = Path(file_path).stat()
-        entry = PickleCacheEntry(
-            mtime_ns=file_stat.st_mtime_ns,
-            size=file_stat.st_size,
-            md5=get_file_md5(file_path),
+        entry: PickleCacheEntry = PickleCacheEntry(
+            mtime_ns=file_state.mtime_ns,
+            size=file_state.size,
+            md5=file_state.md5,
             content=content,
         )
         pickled_entry: bytes = pickle_dump(entry)

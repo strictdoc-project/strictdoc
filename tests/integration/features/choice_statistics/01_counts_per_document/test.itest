@@ -1,0 +1,53 @@
+#
+# The choice statistics screen counts the values of each SingleChoice field
+# per document. The nodes of an included document count for the including
+# document. A document without the field has no row.
+#
+# @relation(SDOC-SRS-219, scope=file)
+#
+
+RUN: %strictdoc export %S --output-dir %T | filecheck %s
+CHECK: Export completed.
+
+RUN: %check_exists --file "%T/html/choice_statistics.html"
+RUN: %check_exists --file "%T/html/_static/choice_statistics.css"
+
+RUN: %cat "%T/html/choice_statistics.html" | filecheck %s --check-prefix CHECK-HTML
+CHECK-HTML: data-testid="project-tree-link-choice-statistics"
+CHECK-HTML: data-field="STATUS"
+CHECK-HTML: Approval status
+CHECK-HTML: (STATUS)
+CHECK-HTML: Elements: REQUIREMENT
+CHECK-HTML: data-option="Proposed"
+CHECK-HTML: data-option="Agreed"
+CHECK-HTML: data-option="Implemented"
+CHECK-HTML: Not set
+CHECK-HTML: Total
+CHECK-HTML: Distribution
+
+CHECK-HTML: alpha.sdoc.html">Alpha document</a>
+CHECK-HTML: data-option="Proposed">2</td>
+CHECK-HTML: data-option="Agreed">1</td>
+CHECK-HTML: data-option="Implemented">0</td>
+CHECK-HTML: data-option="">0</td>
+CHECK-HTML: choice_statistics__count--total">3</td>
+CHECK-HTML: title="Proposed: 2 (66.7%)"
+
+CHECK-HTML: beta.sdoc.html">Beta document</a>
+CHECK-HTML: data-option="Proposed">0</td>
+CHECK-HTML: data-option="Agreed">0</td>
+CHECK-HTML: data-option="Implemented">1</td>
+CHECK-HTML: data-option="">1</td>
+CHECK-HTML: choice_statistics__count--total">2</td>
+CHECK-HTML: title="Not set: 1 (50%)"
+
+CHECK-HTML: data-testid="choice-statistics-total-row"
+CHECK-HTML: data-option="Proposed">2</td>
+CHECK-HTML: data-option="Agreed">1</td>
+CHECK-HTML: data-option="Implemented">1</td>
+CHECK-HTML: data-option="">1</td>
+CHECK-HTML: choice_statistics__count--total">5</td>
+
+RUN: %cat "%T/html/choice_statistics.html" | filecheck %s --check-prefix CHECK-NO-GAMMA
+CHECK-NO-GAMMA-NOT: Gamma document
+CHECK-NO-GAMMA-NOT: Fragment</a>

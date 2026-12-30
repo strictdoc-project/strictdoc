@@ -1,0 +1,14 @@
+#
+# Without CHOICE_STATISTICS_SCREEN, StrictDoc exports no choice statistics
+# screen and no link to it.
+#
+# @relation(SDOC-SRS-219, scope=file)
+#
+
+RUN: %strictdoc export %S --output-dir %T | filecheck %s
+CHECK: Export completed.
+
+RUN: %check_exists --invert --file "%T/html/choice_statistics.html"
+
+RUN: %cat "%T/html/index.html" | filecheck %s --check-prefix CHECK-HTML
+CHECK-HTML-NOT: project-tree-link-choice-statistics

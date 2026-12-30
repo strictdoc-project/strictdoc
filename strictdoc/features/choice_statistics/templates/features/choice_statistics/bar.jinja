@@ -1,0 +1,24 @@
+{# Stacked bar of the option counts of one row. #}
+<div class="choice_statistics__bar">
+  {%- for option_ in field_statistics_.options %}
+    {%- set count_ = bar_counts.get(option_, 0) %}
+    {%- if count_ > 0 %}
+      {%- set percentage_ = view_object.get_percentage(count_, bar_total) %}
+      <span
+        class="choice_statistics__segment"
+        data-color="{{ view_object.get_color_index(loop.index0) }}"
+        style="width: {{ percentage_ }}%"
+        title="{{ option_ }}: {{ count_ }} ({{ percentage_ }}%)"
+      ></span>
+    {%- endif %}
+  {%- endfor %}
+  {%- if bar_not_set > 0 %}
+    {%- set percentage_ = view_object.get_percentage(bar_not_set, bar_total) %}
+    <span
+      class="choice_statistics__segment"
+      data-color="not_set"
+      style="width: {{ percentage_ }}%"
+      title="Not set: {{ bar_not_set }} ({{ percentage_ }}%)"
+    ></span>
+  {%- endif %}
+</div>

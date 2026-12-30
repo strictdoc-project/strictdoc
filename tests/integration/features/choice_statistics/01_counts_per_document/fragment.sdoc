@@ -1,0 +1,27 @@
+[DOCUMENT]
+TITLE: Fragment
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    HUMAN_TITLE: Approval status
+    TYPE: SingleChoice(Proposed, Agreed, Implemented)
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+
+[REQUIREMENT]
+UID: F-1
+STATUS: Proposed
+TITLE: Fragment one

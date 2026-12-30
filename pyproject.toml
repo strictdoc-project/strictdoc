@@ -116,7 +116,7 @@ dependencies = [
     "watchdog >= 2.1.7",
 
     # HTML2PDF dependencies
-    "html2pdf4doc == 0.1.2",
+    "html2pdf4doc == 0.2.0",
     "pypdf>=6,<8",
 
     # Robot Framework dependencies

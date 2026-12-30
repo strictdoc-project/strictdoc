@@ -30,8 +30,13 @@ class Test(E2ECase):
 
             screen_project_index.assert_on_screen()
             screen_project_index.assert_contains_document("Document 1")
+            screen_project_index.assert_contains_document("Document 2")
 
-            screen_document = screen_project_index.do_click_on_first_document()
+            screen_document = (
+                screen_project_index.do_click_on_the_document_with_title(
+                    "Document 1"
+                )
+            )
 
             screen_document.assert_on_screen_document()
             screen_document.assert_header_document_title("Document 1")
@@ -57,12 +62,24 @@ class Test(E2ECase):
             requirement_1 = screen_document.get_node()
 
             requirement_1.assert_requirement_title("Requirement title #1", "1")
+            requirement_1.assert_requirement_uid_contains("REQ-1")
             screen_document.assert_toc_contains("Requirement title #1")
 
-            # Requirement 2.
-            requirement_1_node_menu = requirement_1.do_open_node_menu()
+            # Requirement 2 in a different document.
+            self.open(test_server.get_host_and_port())
+            screen_project_index.assert_on_screen()
+            screen_document = (
+                screen_project_index.do_click_on_the_document_with_title(
+                    "Document 2"
+                )
+            )
+            screen_document.assert_on_screen_document()
+            screen_document.assert_header_document_title("Document 2")
+
+            root_node = screen_document.get_root_node()
+            root_node_menu = root_node.do_open_node_menu()
             form_edit_requirement: Form_EditRequirement = (
-                requirement_1_node_menu.do_node_add_requirement_below()
+                root_node_menu.do_node_add_requirement_first()
             )
             form_edit_requirement.do_fill_in_field_title("Requirement title #2")
             form_edit_requirement.do_fill_in_field_statement(
@@ -75,8 +92,9 @@ class Test(E2ECase):
 
             # Expected for Requirement 2:
 
-            requirement_2 = screen_document.get_node(2)
-            requirement_2.assert_requirement_title("Requirement title #2", "2")
+            requirement_2 = screen_document.get_node()
+            requirement_2.assert_requirement_title("Requirement title #2", "1")
+            requirement_2.assert_requirement_uid_contains("REQ-2")
             screen_document.assert_toc_contains("Requirement title #2")
 
         assert test_setup.compare_sandbox_and_expected_output()

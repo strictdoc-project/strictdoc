@@ -42,7 +42,10 @@ def test_tree_map_data_serializes_nested_nodes_to_json() -> None:
         )
     )
 
-    serialized_data = json.loads(tree_map_data.to_json())
+    tree_map_json = tree_map_data.to_json()
+    serialized_data = json.loads(tree_map_json)
+
+    assert '"label":"Requirement one: ä"' in tree_map_json
 
     assert serialized_data == {
         "tree_maps": [

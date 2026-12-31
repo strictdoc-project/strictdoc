@@ -7,7 +7,7 @@ Data contract between Python tree map definitions and the browser renderer.
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
-import orjson
+from strictdoc.helpers.json_serializer import serialize_to_json_bytes
 
 
 @dataclass(frozen=True)
@@ -45,4 +45,4 @@ class TreeMapData:
     tree_maps: Tuple[TreeMap, ...]
 
     def to_json(self) -> str:
-        return orjson.dumps(self).decode("utf-8")
+        return serialize_to_json_bytes(self).decode("utf-8")

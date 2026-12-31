@@ -7,7 +7,6 @@ import gzip
 import os
 from pathlib import Path
 
-import orjson
 from markupsafe import Markup
 
 from strictdoc.core.document_type import DocumentType
@@ -18,6 +17,7 @@ from strictdoc.features.document.view_object import (
 )
 from strictdoc.formats.sdoc.models.document import SDocDocument
 from strictdoc.helpers.git_client import GitClient
+from strictdoc.helpers.json_serializer import serialize_to_json_bytes
 from strictdoc.html.html_templates import HTMLTemplates
 from strictdoc.html.renderers.link_renderer import LinkRenderer
 from strictdoc.html.renderers.markup_renderer import MarkupRenderer
@@ -83,7 +83,7 @@ class DocumentHTMLGenerator:
             if view_object.project_config.lazy_document_loading_compress_chunks:
                 chunk_payload_bytes = (
                     b'{"z":'
-                    + orjson.dumps(
+                    + serialize_to_json_bytes(
                         base64.b64encode(
                             gzip.compress(
                                 str(chunk_html).encode("utf-8"),
@@ -95,12 +95,12 @@ class DocumentHTMLGenerator:
                     + b"}"
                 )
             else:
-                chunk_payload_bytes = orjson.dumps(str(chunk_html))
+                chunk_payload_bytes = serialize_to_json_bytes(str(chunk_html))
             chunk_js_bytes = (
                 b"window.StrictDoc = window.StrictDoc || {};\n"
                 b"window.StrictDoc.chunks = window.StrictDoc.chunks || {};\n"
                 b"window.StrictDoc.chunks["
-                + orjson.dumps(view_object.static_chunk_key(chunk))
+                + serialize_to_json_bytes(view_object.static_chunk_key(chunk))
                 + b"] = "
                 + chunk_payload_bytes
                 + b";\n"

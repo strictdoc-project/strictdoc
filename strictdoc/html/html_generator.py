@@ -4,9 +4,8 @@ import shutil
 import time
 from collections import defaultdict
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Set, Tuple
 
-import orjson
 from html2pdf4doc import PATH_TO_HTML2PDF4DOC_JS
 
 from strictdoc.core.document_meta import DocumentMeta
@@ -31,6 +30,7 @@ from strictdoc.helpers.file_modification_time import get_file_modification_time
 from strictdoc.helpers.file_system import sync_dir
 from strictdoc.helpers.garbage_collector import run_fewer_garbage_collections
 from strictdoc.helpers.git_client import GitClient
+from strictdoc.helpers.json_serializer import serialize_to_json_bytes
 from strictdoc.helpers.mid import MID
 from strictdoc.helpers.parallelizer import Parallelizer, get_worker_context
 from strictdoc.helpers.paths import (
@@ -1018,30 +1018,19 @@ class HTMLGenerator:
                 node = traceability_index.get_node_by_mid(MID(node_["MID"]))
                 node_["_LINK"] = link_renderer.render_local_anchor(node)
 
-        def default(obj: Any) -> Any:
-            if isinstance(obj, set):
-                return list(obj)
-            raise TypeError
-
         with measure_performance("Serialize search index to JS"):
             document_content = (
                 b"window.StrictDoc = window.StrictDoc || {};\n"
                 b"window.StrictDoc.search = window.StrictDoc.search || {};\n"
                 b"window.StrictDoc.search.index = "
-                + orjson.dumps(
-                    global_index,
-                    option=orjson.OPT_NON_STR_KEYS,
-                    default=default,
-                )
+                + serialize_to_json_bytes(global_index)
                 + b";\n\n"
             )
 
         with measure_performance("Serialize lookup map {MID => node} to JS"):
             document_content += (
                 b"window.StrictDoc.search.nodesByMid = "
-                + orjson.dumps(
-                    global_map_nodes_by_mid, option=orjson.OPT_NON_STR_KEYS
-                )
+                + serialize_to_json_bytes(global_map_nodes_by_mid)
                 + b";\n"
             )
 

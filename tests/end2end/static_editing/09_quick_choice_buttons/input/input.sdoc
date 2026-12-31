@@ -1,0 +1,29 @@
+[DOCUMENT]
+TITLE: Static editing document
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(Draft, Active, Obsolete)
+    REQUIRED: False
+  - TITLE: PRIORITY
+    TYPE: SingleChoice(P1, P2, P3, P4, P5, P6)
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+
+[REQUIREMENT]
+UID: REQ-1
+STATUS: Draft
+PRIORITY: P1
+TITLE: Requirement with choices
+STATEMENT: System X shall do Y.

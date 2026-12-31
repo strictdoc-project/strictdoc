@@ -220,6 +220,8 @@ backslash. The SDoc grammar already rejected a backslash in a UID.
 - The UID rename message says "parent or child relations" instead of "parent
   relations".
 - The document form says "document UID" instead of "node UID".
+- The Source coverage screen reports when StrictDoc finds no source files.
+  The screen then skips the table sorter to avoid a JavaScript error.
 <<<
 
 [[/SECTION]]

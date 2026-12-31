@@ -8,4 +8,5 @@ CHECK: Export completed.
 RUN: %check_exists --file "%T/html/source_coverage.html"
 
 RUN: %cat "%T/html/source_coverage.html" | filecheck %s --dump-input=fail --check-prefix CHECK-HTML
+CHECK-HTML: src="_static/source_coverage_screen.js"
 CHECK-HTML: href="_source_files/file.py.html"

@@ -1,5 +1,7 @@
 {% extends "base.jinja.html" %}
 {% set template_type = "Source coverage" %}
+{% set root_tree_ = view_object.traceability_index.document_tree.source_tree.file_tree %}
+{% set has_source_files = root_tree_.root_folder_or_file.has_content() %}
 
 {% block head_css %}
   {{ super() }}
@@ -8,7 +10,9 @@
 
 {% block head_scripts %}
   {{ super() }}
-  <script src="{{ view_object.render_static_url('source_coverage_screen.js') }}"></script>
+  {% if has_source_files %}
+    <script src="{{ view_object.render_static_url('source_coverage_screen.js') }}"></script>
+  {% endif %}
 {% endblock head_scripts %}
 
 {% block title %}

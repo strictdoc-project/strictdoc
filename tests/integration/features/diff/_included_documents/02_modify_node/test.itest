@@ -1,0 +1,20 @@
+#
+# @relation(SDOC-SRS-111, scope=file)
+#
+
+RUN: cp %S/strictdoc_config.py %T/
+RUN: cd %T && %strictdoc export . --generate-diff-dirs %S/lhs %S/rhs --output-dir %T
+
+RUN: cat %T/html/changelog.html | filecheck %s --check-prefix=CHECK-CHANGELOG
+
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-key">Nodes modified</div>
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-value"{{.*}}>1</div>
+
+# The nodes of an included document belong to the including document.
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-key">Documents modified</div>
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-value"{{.*}}>1</div>
+
+CHECK-CHANGELOG-NOT:DOCUMENT (included) nodes
+
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-key">REQUIREMENT nodes</div>
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-value"{{.*}}>1 (1 modified)</div>

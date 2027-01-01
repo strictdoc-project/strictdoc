@@ -1,0 +1,24 @@
+#
+# @relation(SDOC-SRS-111, scope=file)
+#
+
+RUN: cp %S/strictdoc_config.py %T/
+RUN: cd %T && %strictdoc export . --generate-diff-dirs %S/lhs %S/rhs --output-dir %T
+
+RUN: cat %T/html/changelog.html | filecheck %s --check-prefix=CHECK-CHANGELOG
+
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-key">Nodes modified</div>
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-value"{{.*}}>0</div>
+
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-key">Documents modified</div>
+CHECK-CHANGELOG:<div class="sdoc-table_key_value-value"{{.*}}>2</div>
+
+RUN: cat %T/html/diff.html | filecheck %s --check-prefix=CHECK-DIFF
+
+# The second document is marked on both sides, on the right as an included one.
+CHECK-DIFF:modified="left"
+CHECK-DIFF:modified="left"
+CHECK-DIFF:modified="right"
+CHECK-DIFF:class="diff_node"
+CHECK-DIFF:modified="right"
+CHECK-DIFF:DOCUMENT (included)

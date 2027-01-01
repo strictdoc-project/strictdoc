@@ -274,7 +274,7 @@ def test_case_23_wildcards_match_parentheses_in_paths() -> None:
     assert not path_filter.match("docs\\input(1).sdoc")
 
 
-def test_case_24_double_wildcard_matches_any_depth_and_separators() -> None:
+def test_case_24_double_wildcard_matches_any_depth() -> None:
     mask = "**.test.py"
     path_filter = PathFilter([mask], positive_or_negative=True)
 
@@ -283,11 +283,11 @@ def test_case_24_double_wildcard_matches_any_depth_and_separators() -> None:
     assert path_filter.match("file.test.py")
     assert path_filter.match("/file.test.py")
     assert path_filter.match("folder/subfolder/file.test.py")
-    assert path_filter.match("folder\\subfolder\\file.test.py")
-    assert path_filter.match("folder/subfolder\\file.test.py")
     assert path_filter.match("folder//file.test.py")
 
     # NEGATIVE.
+    assert not path_filter.match("folder\\subfolder\\file.test.py")
+    assert not path_filter.match("folder/subfolder\\file.test.py")
     assert not path_filter.match("folder/subfolder/file.py")
     assert not path_filter.match("folder/subfolder/file.test.pyc")
     assert not path_filter.match("folder/file.test.py.bak")
@@ -372,6 +372,13 @@ def test_case_80_windows_supported() -> None:
     path_filter = PathFilter([mask], positive_or_negative=False)
 
     assert not path_filter.match("docs\\hello.sdoc")
+
+    # The same rule applies to "**": a path needs "/" separators.
+    path_filter = PathFilter(["**.sdoc"], positive_or_negative=False)
+
+    assert path_filter.match("docs/hello.sdoc")
+    assert not path_filter.match("docs\\hello.sdoc")
+    assert not path_filter.match("docs/subfolder\\hello.sdoc")
 
 
 def test_case_81_windows_hidden_files_with_dollar_are_supported() -> None:

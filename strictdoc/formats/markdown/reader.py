@@ -59,7 +59,7 @@ from strictdoc.formats.sdoc.models.reference import (
     ParentReqReference,
     Reference,
 )
-from strictdoc.formats.sdoc.pickle_cache import PickleCache
+from strictdoc.formats.sdoc.pickle_cache import FileState, PickleCache
 from strictdoc.formats.sdoc_source_code.reader_registry import (
     SourceCodeReaderRegistry,
 )
@@ -298,6 +298,7 @@ class SDMarkdownReader:
         if cached_document is not None:
             return cached_document
 
+        file_state: FileState = PickleCache.get_file_state(file_path)
         # Keep original line endings in fields; writer normalizes to LF.
         with Path(file_path).open(encoding="utf-8-sig", newline="") as file:
             markdown_content = file.read()
@@ -312,6 +313,7 @@ class SDMarkdownReader:
             file_path,
             project_config,
             "markdown",
+            file_state,
         )
 
         return document

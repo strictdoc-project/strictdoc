@@ -75,10 +75,25 @@ class ExcelSheetProxy:
 
     def row_values(self, row: int) -> List[str]:
         """
-        Return a full row as list.
+        Return a full row as a list of strings.
         """
         if self.lib == ExcelLibType.OPENPYXL:
-            return [(cell.value or "") for cell in self.sheet[row + 1]]
+            return [
+                ExcelSheetProxy._to_string(cell.value)
+                for cell in self.sheet[row + 1]
+            ]
         if self.lib == ExcelLibType.XLRD:
-            return assert_cast(self.sheet.row_values(row), list)
+            return [
+                ExcelSheetProxy._to_string(value)
+                for value in self.sheet.row_values(row)
+            ]
         raise AssertionError
+
+    @staticmethod
+    def _to_string(value: object) -> str:
+        if value is None:
+            return ""
+        # xlrd reads every number as a float, so 1 would become "1.0".
+        if isinstance(value, float) and value.is_integer():
+            return str(int(value))
+        return str(value)

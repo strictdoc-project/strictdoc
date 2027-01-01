@@ -162,7 +162,7 @@ Source = "https://github.com/strictdoc-project/strictdoc"
 development = []
 check = [
     # Lint
-    "mypy>=0.910,<2.5",
+    "mypy>=0.910,<2.6",
     "types-PyYAML",
     "ruff>=0.9",
     "fixit",

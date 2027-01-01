@@ -1,0 +1,14 @@
+#
+# @relation(SDOC-SRS-35, scope=file)
+#
+
+RUN: %strictdoc export %S --output-dir %T | filecheck %s --dump-input=fail
+CHECK: Export completed.
+
+RUN: %cat "%T/html/index.html" | filecheck %s --dump-input=fail --check-prefix CHECK-INDEX
+CHECK-INDEX: Project requirements
+
+RUN: %cat "%T/html/source_coverage.html" | filecheck %s --dump-input=fail --check-prefix CHECK-HTML
+CHECK-HTML-NOT: source_coverage_screen.js
+CHECK-HTML: data-testid="source-tree-empty-text">StrictDoc found no source files.
+CHECK-HTML-NOT: source_coverage_screen.js

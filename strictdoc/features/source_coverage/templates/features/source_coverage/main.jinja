@@ -14,9 +14,7 @@ todo: automate thead.jinja and file.jinja th/td generation
 #}
 
 <div class="main">
-  {% set root_tree_ = view_object.traceability_index.document_tree.source_tree.file_tree %}
-
-  {% if root_tree_.root_folder_or_file.has_content() %}
+  {% if has_source_files %}
 
     <table class="project_coverage" js-project_coverage>
       {% include "features/source_coverage/thead.jinja" %}
@@ -25,7 +23,7 @@ todo: automate thead.jinja and file.jinja th/td generation
       </tbody>
     </table>
   {%- else -%}
-    <span data-testid="document-tree-empty-text">The document tree has no documents yet.</span>
+    <span data-testid="source-tree-empty-text">StrictDoc found no source files.</span>
   {%- endif -%}
 
 </div>

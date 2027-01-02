@@ -91,23 +91,6 @@ def _run_git_action(
                     action_name,
                     f"{action_name} completed successfully.",
                 )
-            elif "commit " in git_args:
-                self.set_status(f"{action_name} completed.")
-                self._append_log(
-                    f"[{action_name.upper()}] Update from StrictDoc Launcher\n"
-                )
-                if completed.stdout:
-                    self._append_log(
-                        f"[{action_name.upper()} STDOUT]\n"
-                        + completed.stdout
-                        + "\n"
-                    )
-                if completed.stderr:
-                    self._append_log(
-                        f"[{action_name.upper()} STDERR]\n"
-                        + completed.stderr
-                        + "\n"
-                    )
             else:
                 self.set_status(f"{action_name} failed.")
                 self._append_log(
